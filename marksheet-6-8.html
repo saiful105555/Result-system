@@ -16,6 +16,27 @@
             padding: 10px;
         }
 
+        /* Messenger In-App Browser Notice */
+        .inapp-banner {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto 12px auto;
+            background-color: #fff3cd;
+            color: #664d03;
+            border: 1px solid #ffecb5;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .inapp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
         /* Form Styling */
         .form-container {
             max-width: 900px;
@@ -113,12 +134,48 @@
             background-color: #5a6268;
         }
 
+        .btn-transfer {
+            display: inline-block;
+            padding: 9px 16px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-transfer:hover {
+            background-color: #0b5ed7;
+        }
+        .btn-copy-link {
+            display: inline-block;
+            padding: 9px 16px;
+            background-color: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-copy-link:hover {
+            background-color: #157347;
+        }
+
         /* Output Sheet Styling */
         .sheet-wrapper {
             display: none;
             text-align: center;
             overflow-x: auto;
             padding-bottom: 20px;
+        }
+        .sheet-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px auto;
         }
         .sheet-container {
             width: 100%;
@@ -209,7 +266,6 @@
 
         .btn-print {
             display: inline-block;
-            margin: 15px auto;
             padding: 12px 25px;
             background-color: #28a745;
             color: white;
@@ -238,7 +294,8 @@
                 print-color-adjust: exact;
             }
             .no-print,
-            .form-container {
+            .form-container,
+            .inapp-banner {
                 display: none !important;
             }
             .sheet-wrapper {
@@ -257,6 +314,16 @@
     </style>
 </head>
 <body>
+
+    <!-- MESSENGER / IN-APP BROWSER WARNING BANNER -->
+    <div class="inapp-banner no-print" id="inAppBanner">
+        <strong>সতর্কতা:</strong> আপনি মেসেঞ্জার/ফেসবুক ব্রাউজারে আছেন, এখানে প্রিন্ট কাজ করবে না।<br>
+        আপনার সব তথ্যসহ Chrome-এ যেতে নিচের বাটনে ক্লিক করুন:
+        <div class="inapp-actions">
+            <button class="btn-transfer" onclick="openInChromeWithData(false)">ডেটাসহ Chrome-এ ওপেন করুন</button>
+            <button class="btn-copy-link" onclick="copyTransferLink(false)">ডেটা লিংক কপি করুন</button>
+        </div>
+    </div>
 
     <!-- INPUT FORM -->
     <div class="form-container" id="inputForm">
@@ -312,13 +379,18 @@
         </div>
 
         <button class="btn-submit" onclick="generateMarksSheet()">Generate Marks Sheet</button>
+        <button class="btn-transfer" style="width: 100%; margin-top: 10px; padding: 10px;" onclick="copyTransferLink(false)">Copy Data Transfer Link (অন্য ব্রাউজারে নেওয়ার জন্য)</button>
         <button class="btn-clear" onclick="clearCacheMemory()">Clear Cache Memory</button>
     </div>
 
     <!-- OUTPUT MARKS SHEET WRAPPER -->
     <div class="sheet-wrapper" id="outputWrapper">
-        <button class="btn-print no-print" onclick="printMarksSheet()">Print Marks Sheet</button>
-        <button class="btn-clear no-print" style="max-width: 200px; margin: 10px auto;" onclick="goBackToForm()">Back to Form</button>
+        <div class="sheet-controls no-print">
+            <button class="btn-print" onclick="printMarksSheet()">Print Marks Sheet</button>
+            <button class="btn-transfer" id="sheetChromeBtn" style="display: none;" onclick="openInChromeWithData(true)">ডেটাসহ Chrome-এ ওপেন ও প্রিন্ট করুন</button>
+            <button class="btn-copy-link" onclick="copyTransferLink(true)">ডেটা লিংক কপি করুন</button>
+            <button class="btn-clear" style="width: auto; margin-top: 0; padding: 10px 18px;" onclick="goBackToForm()">Back to Form</button>
+        </div>
 
         <div class="sheet-container" id="outputSheet">
             <div class="inst-title" id="out_inst">Ibn Taimiya School & College</div>
@@ -396,6 +468,14 @@
     </div>
 
     <script>
+        const CACHE_KEY = 'marksSheetCache_SixEight';
+
+        // মেসেঞ্জার বা ফেসবুক ইন-অ্যাপ ব্রাউজার ডিটেক্ট করা
+        function isInAppBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            return /FBAN|FBAV|Messenger|Instagram/i.test(ua);
+        }
+
         // LocalStorage এ ডেটা সেভ করার ফাংশন
         function saveToCache() {
             const data = {
@@ -418,12 +498,12 @@
                 if (tutoEl) data.marks[`tuto_${i}`] = tutoEl.value;
             }
 
-            localStorage.setItem('marksSheetCache_SixEight', JSON.stringify(data));
+            localStorage.setItem(CACHE_KEY, JSON.stringify(data));
         }
 
         // LocalStorage থেকে ডেটা লোড করার ফাংশন
         function loadFromCache() {
-            const savedData = localStorage.getItem('marksSheetCache_SixEight');
+            const savedData = localStorage.getItem(CACHE_KEY);
             if (!savedData) return false;
 
             try {
@@ -445,10 +525,158 @@
             }
         }
 
+        // ক্যাশ ডেটাকে শর্ট URL লিংকে রূপান্তর করা
+        function buildTransferUrl(openSheetView = false) {
+            saveToCache();
+            const saved = localStorage.getItem(CACHE_KEY);
+            const baseUrl = window.location.href.split('#')[0];
+            if (!saved) return baseUrl;
+
+            const raw = JSON.parse(saved);
+            const count = parseInt(raw.in_total_students) || 0;
+            const compactMarks = [];
+
+            for (let i = 1; i <= count; i++) {
+                compactMarks.push([
+                    raw.marks[`essay_${i}`] || '',
+                    raw.marks[`tuto_${i}`] || ''
+                ]);
+            }
+
+            // শেষের ফাঁকা ঘরগুলো বাদ দিয়ে লিংক ছোট রাখা
+            while (
+                compactMarks.length > 0 &&
+                compactMarks[compactMarks.length - 1][0] === '' &&
+                compactMarks[compactMarks.length - 1][1] === ''
+            ) {
+                compactMarks.pop();
+            }
+
+            const payload = {
+                e: raw.in_exam,
+                c: raw.in_class,
+                s: raw.in_sec,
+                sh: raw.in_shift,
+                su: raw.in_subject,
+                ts: raw.in_total_students,
+                tm: raw.in_total_marks,
+                t: raw.in_teacher,
+                m: compactMarks,
+                v: openSheetView ? 1 : 0
+            };
+
+            const bytes = new TextEncoder().encode(JSON.stringify(payload));
+            let binary = '';
+            bytes.forEach(b => binary += String.fromCharCode(b));
+            const base64 = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+            return `${baseUrl}#data=${base64}`;
+        }
+
+        // URL থেকে ট্রান্সফার করা ডেটা লোড ও সেভ করা
+        function loadFromUrlHash() {
+            const hash = window.location.hash;
+            if (!hash || !hash.startsWith('#data=')) return null;
+
+            try {
+                let base64 = hash.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+
+                const p = JSON.parse(new TextDecoder().decode(bytes));
+                const marksObj = {};
+
+                if (Array.isArray(p.m)) {
+                    p.m.forEach((pair, idx) => {
+                        const roll = idx + 1;
+                        marksObj[`essay_${roll}`] = pair[0] || '';
+                        marksObj[`tuto_${roll}`] = pair[1] || '';
+                    });
+                }
+
+                const restoredData = {
+                    in_exam: p.e || '',
+                    in_class: p.c || '',
+                    in_sec: p.s || '',
+                    in_shift: p.sh || '',
+                    in_subject: p.su || '',
+                    in_total_students: p.ts || '70',
+                    in_total_marks: p.tm || '',
+                    in_teacher: p.t || '',
+                    marks: marksObj
+                };
+
+                localStorage.setItem(CACHE_KEY, JSON.stringify(restoredData));
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+
+                loadFromCache();
+                return { openSheetView: p.v === 1 };
+            } catch (err) {
+                console.error("URL data decode error:", err);
+                return null;
+            }
+        }
+
+        // সরাসরি Chrome-এ ওপেন করা (Android) অথবা লিংক কপি করা (iPhone/Other)
+        function openInChromeWithData(openSheetView = false) {
+            const transferUrl = buildTransferUrl(openSheetView);
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            if (isAndroid && /^https?:\/\//i.test(transferUrl)) {
+                const scheme = transferUrl.startsWith('https://') ? 'https' : 'http';
+                const urlWithoutScheme = transferUrl.replace(/^https?:\/\//i, '');
+                window.location.href = `intent://${urlWithoutScheme}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+            } else {
+                copyTransferLink(openSheetView);
+            }
+        }
+
+        // ডেটা ট্রান্সফার লিংক কপি করা
+        function copyTransferLink(openSheetView = false) {
+            const transferUrl = buildTransferUrl(openSheetView);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(transferUrl)
+                    .then(() => {
+                        alert("ডেটাসহ লিংক কপি হয়েছে! এখন Chrome বা Safari ওপেন করে অ্যাড্রেস বারে পেস্ট করুন।");
+                    })
+                    .catch(() => fallbackCopy(transferUrl));
+            } else {
+                fallbackCopy(transferUrl);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+
+            try {
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    alert("ডেটাসহ লিংক কপি হয়েছে! এখন Chrome বা Safari ওপেন করে অ্যাড্রেস বারে পেস্ট করুন।");
+                } else {
+                    prompt("নিচের লিংকটি কপি করে Chrome-এ পেস্ট করুন:", text);
+                }
+            } catch (e) {
+                prompt("নিচের লিংকটি কপি করে Chrome-এ পেস্ট করুন:", text);
+            }
+            document.body.removeChild(tempInput);
+        }
+
         // ক্যাশ মেমোরি ক্লিয়ার করার ফাংশন
         function clearCacheMemory() {
             if (confirm("আপনি কি নিশ্চিতভাবে সব সংরক্ষিত ক্যাশ মেমোরি মুছে ফেলতে চান?")) {
-                localStorage.removeItem('marksSheetCache_SixEight');
+                localStorage.removeItem(CACHE_KEY);
                 location.reload();
             }
         }
@@ -478,18 +706,27 @@
             }
         }
 
-        // পেজ লোড হওয়ার সময় ক্যাশ থেকে ডেটা লোড করা
+        // পেজ লোড হওয়ার সময় URL ডেটা অথবা ক্যাশ থেকে ডেটা লোড করা
         window.onload = function() {
-            if (!loadFromCache()) {
+            if (isInAppBrowser()) {
+                document.getElementById('inAppBanner').style.display = 'block';
+                document.getElementById('sheetChromeBtn').style.display = 'inline-block';
+            }
+
+            const transferred = loadFromUrlHash();
+            if (transferred) {
+                if (transferred.openSheetView) {
+                    generateMarksSheet();
+                }
+            } else if (!loadFromCache()) {
                 renderInputRows();
             }
         };
 
         function generateMarksSheet() {
-            saveToCache(); // জেনারেট করার আগেও সেভ করে রাখা ভালো
+            saveToCache();
             const total = parseInt(document.getElementById('in_total_students').value) || 0;
 
-            // 'Ibn Taimiya School & College' is fixed in HTML, so no need to update it via JS.
             document.getElementById('out_exam').innerHTML = `Marks Sheet (Six–Eight) <br> ${document.getElementById('in_exam').value}`;
             document.getElementById('out_total_students').innerText = total;
             document.getElementById('out_total_marks').innerText = document.getElementById('in_total_marks').value;
@@ -558,6 +795,12 @@
 
         // সরাসরি প্রিন্ট অপশন
         function printMarksSheet() {
+            if (isInAppBrowser()) {
+                if (confirm("মেসেঞ্জার ব্রাউজারে প্রিন্ট কাজ করে না। আপনার সব তথ্যসহ Chrome-এ ওপেন করতে চান?")) {
+                    openInChromeWithData(true);
+                }
+                return;
+            }
             window.print();
         }
     </script>
