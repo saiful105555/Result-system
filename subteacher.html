@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>বিষয় শিক্ষক নম্বর এন্ট্রি - ইবনে তাইমিয়া স্কুল এন্ড কলেজ</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
@@ -139,6 +141,231 @@
     .kbd-tip {
       font-size: 12.5px; color: #475569; text-align: center; margin-top: 6px;
     }
+
+    /* =======================================================
+       DRAFT PDF BUTTON & PROFESSIONAL PRINT LAYOUT (KALPURUSH)
+       ======================================================= */
+    .btn-pdf {
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      margin-top: 12px;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+    .btn-pdf:hover:not(:disabled) { filter: brightness(1.06); }
+
+    #pdfPrintSheet {
+      display: none;
+    }
+
+    #pdfPrintSheet, #pdfPrintSheet * {
+      font-family: 'Kalpurush', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .pdf-header {
+      text-align: center;
+      border-bottom: 2.5px double #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .pdf-draft-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      border: 1.5px solid #475569;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+    .pdf-school-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+    .pdf-school-sub {
+      margin: 2px 0 6px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .pdf-doc-title {
+      display: inline-block;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 16px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .pdf-meta-box {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .pdf-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    .pdf-meta-row + .pdf-meta-row {
+      border-top: 1px dashed #cbd5e1;
+      margin-top: 5px;
+      padding-top: 5px;
+    }
+    .pdf-meta-item b {
+      color: #1e293b;
+    }
+
+    #pdfPrintSheet table.pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    #pdfPrintSheet .pdf-table thead {
+      display: table-header-group;
+    }
+    #pdfPrintSheet .pdf-table tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    #pdfPrintSheet .pdf-table th,
+    #pdfPrintSheet .pdf-table td {
+      position: static !important;
+      box-shadow: none !important;
+      border: 1px solid #334155 !important;
+      padding: 4.5px 6px;
+      text-align: center;
+      color: #0f172a;
+      background: #ffffff;
+      vertical-align: middle;
+    }
+    #pdfPrintSheet .pdf-table thead tr.pdf-head-main th {
+      background: #1e293b !important;
+      color: #ffffff !important;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 6px;
+    }
+    #pdfPrintSheet .pdf-table thead tr.pdf-head-sub th {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 4px;
+    }
+    #pdfPrintSheet .pdf-table tbody tr:nth-child(even) td {
+      background: #f8fafc !important;
+    }
+    #pdfPrintSheet .pdf-table tbody td:first-child {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    #pdfPrintSheet .pdf-table tbody td.pdf-name-col {
+      text-align: left !important;
+      padding-left: 8px !important;
+      font-weight: 400;
+    }
+    #pdfPrintSheet .pdf-table tbody td.pdf-tot-col {
+      font-weight: 700;
+    }
+    #pdfPrintSheet .pdf-table tbody td.pdf-fail {
+      color: #b91c1c !important;
+      background: #fef2f2 !important;
+      font-weight: 700;
+    }
+    #pdfPrintSheet .pdf-table tbody td.pdf-err {
+      color: #ffffff !important;
+      background: #dc2626 !important;
+      font-weight: 700;
+    }
+    .pdf-sub-note {
+      font-size: 10.5px;
+      color: #475569;
+      font-weight: 400;
+    }
+
+    .pdf-footer-wrap {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin-top: 8px;
+    }
+    .pdf-summary-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: #0f172a;
+      margin-bottom: 34px;
+    }
+    .pdf-signatures {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      padding: 0 10px;
+      margin-top: 10px;
+    }
+    .pdf-sig-box {
+      width: 42%;
+      text-align: center;
+      border-top: 1px solid #0f172a;
+      padding-top: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .pdf-bottom-note {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 11mm 12mm 12mm 12mm;
+    }
+
+    @media print {
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        min-height: auto !important;
+        color: #000000 !important;
+      }
+      .container {
+        display: none !important;
+      }
+      #pdfPrintSheet {
+        display: block !important;
+        width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -248,11 +475,18 @@
       <i class="fa-regular fa-keyboard"></i> টিপস: কম্পিউটারে দ্রুত এন্ট্রির জন্য নম্বর লিখে <b>Enter</b> চাপলে পরের ঘরে চলে যাবে।
     </div>
 
+    <button type="button" class="btn btn-pdf" id="pdfBtn" onclick="exportDraftPDF()">
+      <i class="fa-solid fa-file-pdf"></i> খসড়া PDF সেভ করুন (Draft PDF)
+    </button>
+
     <button type="button" class="btn btn-save" id="saveBtn" onclick="saveMarks()">
       <i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)
     </button>
   </div>
 </div>
+
+<!-- প্রিন্ট ও PDF খসড়া শিট (স্ক্রিনে লুকানো থাকবে) -->
+<div id="pdfPrintSheet" aria-hidden="true"></div>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
@@ -806,6 +1040,200 @@
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
     }
+  }
+
+  /* =======================================================
+     PROFESSIONAL DRAFT PDF EXPORT (KALPURUSH FONT)
+     ======================================================= */
+  async function exportDraftPDF() {
+    if (!loadedContext) {
+      showStatus('⚠️ খসড়া PDF তৈরি করার আগে অনুগ্রহ করে শিক্ষার্থী তালিকা লোড করুন।', 'err');
+      return;
+    }
+
+    const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
+    const cfg = SUBJECT_CONFIG[subject] || { label: subjectLabel, max: 100, pass: 40, tuHalf: false };
+    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+
+    if (rows.length === 0) {
+      showStatus('⚠️ তালিকায় কোনো শিক্ষার্থী নেই।', 'warn');
+      return;
+    }
+
+    let filledCount = 0;
+    let passCount = 0;
+    let failCount = 0;
+    let invalidCount = 0;
+    let highestMark = null;
+    let rowsHtml = '';
+
+    rows.forEach(tr => {
+      const roll = tr.dataset.roll || '';
+      const name = tr.querySelector('.name-col')?.innerText.trim() || '';
+      const etRaw = tr.querySelector('.m-et').value.trim();
+      const tuRaw = tr.querySelector('.m-tu').value.trim();
+      const res = evaluateRowMarks(tr, subject);
+
+      const etIn = etRaw !== '' ? parseFloat(etRaw) : 0;
+      const tuIn = tuRaw !== '' ? parseFloat(tuRaw) : 0;
+      const safeEt = (etIn < 0 || Number.isNaN(etIn)) ? 0 : etIn;
+      const safeTu = (tuIn < 0 || Number.isNaN(tuIn)) ? 0 : tuIn;
+      const et70 = Math.round(Number((safeEt * 0.70).toFixed(4)));
+      const tuVal = cfg.tuHalf ? Math.round(Number((safeTu * 0.50).toFixed(4))) : safeTu;
+
+      let etDisplay = '-';
+      let et70Display = '-';
+      let tuDisplay = '-';
+      let totDisplay = '-';
+      let grDisplay = '-';
+      let totClass = 'pdf-tot-col';
+      let grClass = '';
+
+      if (res.hasInput) {
+        filledCount++;
+        etDisplay = etRaw !== '' ? escapeHtml(etRaw) : '-';
+        et70Display = res.isNegative ? 'ERR' : (etRaw !== '' ? String(et70) : '0');
+
+        if (res.isNegative) {
+          tuDisplay = 'ERR';
+        } else if (tuRaw !== '') {
+          tuDisplay = cfg.tuHalf
+            ? `${tuVal} <span class="pdf-sub-note">(${escapeHtml(tuRaw)})</span>`
+            : escapeHtml(tuRaw);
+        } else {
+          tuDisplay = '0';
+        }
+
+        if (res.isInvalid) {
+          invalidCount++;
+          totDisplay = res.isNegative ? 'ERR' : String(res.rawTot);
+          grDisplay = 'ERR';
+          totClass += ' pdf-err';
+          grClass = 'pdf-err';
+        } else {
+          totDisplay = String(res.rawTot);
+          grDisplay = res.gr;
+          if (res.gr === 'F') {
+            failCount++;
+            totClass += ' pdf-fail';
+            grClass = 'pdf-fail';
+          } else {
+            passCount++;
+          }
+          if (highestMark === null || res.rawTot > highestMark) {
+            highestMark = res.rawTot;
+          }
+        }
+      }
+
+      rowsHtml += `
+        <tr>
+          <td>${escapeHtml(roll)}</td>
+          <td class="pdf-name-col">${escapeHtml(name)}</td>
+          <td>${etDisplay}</td>
+          <td>${et70Display}</td>
+          <td>${tuDisplay}</td>
+          <td class="${totClass}">${totDisplay}</td>
+          <td class="${grClass}">${escapeHtml(grDisplay)}</td>
+        </tr>
+      `;
+    });
+
+    if (invalidCount > 0) {
+      const proceedWithErr = confirm(
+        `⚠️ তালিকায় ${toBnNum(invalidCount)} টি ঘরে ভুল বা পূর্ণমানের চেয়ে বেশি নম্বর (ERR) রয়েছে।\n\n` +
+        `তবুও কি খসড়া PDF তৈরি করতে চান?`
+      );
+      if (!proceedWithErr) return;
+    }
+
+    const emptyCount = rows.length - filledCount;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+    const tuHeaderLabel = cfg.tuHalf ? 'Tutorial (50%)' : 'Tutorial';
+    const formulaLabel = cfg.tuHalf ? 'E.T (70%) + Tutorial (50%)' : 'E.T (70%) + Tutorial';
+    const syncBadgeText = hasUnsavedChanges ? 'খসড়া কপি (আনসেভড)' : 'খসড়া কপি (সিঙ্কড)';
+
+    const printSheet = document.getElementById('pdfPrintSheet');
+    printSheet.innerHTML = `
+      <div class="pdf-header">
+        <div class="pdf-draft-tag">${syncBadgeText}</div>
+        <h1 class="pdf-school-name">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+        <div class="pdf-school-sub">কুমিল্লা</div>
+        <div class="pdf-doc-title">বিষয়ভিত্তিক নম্বরপত্র (খসড়া)</div>
+      </div>
+
+      <div class="pdf-meta-box">
+        <div class="pdf-meta-row">
+          <span class="pdf-meta-item"><b>বিষয়ের নাম:</b> ${escapeHtml(cfg.label)}</span>
+          <span class="pdf-meta-item"><b>শ্রেণি:</b> ${escapeHtml(cls)} &nbsp;|&nbsp; <b>শাখা:</b> ${escapeHtml(sec)} &nbsp;|&nbsp; <b>শিফট:</b> ${escapeHtml(shift)} &nbsp;|&nbsp; <b>সাল:</b> ${escapeHtml(year)}</span>
+        </div>
+        <div class="pdf-meta-row">
+          <span class="pdf-meta-item"><b>পূর্ণমান:</b> ${toBnNum(cfg.max)} &nbsp;|&nbsp; <b>পাস নম্বর:</b> ${toBnNum(cfg.pass)} &nbsp;|&nbsp; <b>পদ্ধতি:</b> ${formulaLabel}</span>
+          <span class="pdf-meta-item"><b>সংরক্ষণের সময়:</b> ${escapeHtml(dateStr)}, ${escapeHtml(timeStr)}</span>
+        </div>
+      </div>
+
+      <table class="pdf-table">
+        <thead>
+          <tr class="pdf-head-main">
+            <th rowspan="2" style="width:9%;">রোল</th>
+            <th rowspan="2" style="width:35%; text-align:left; padding-left:8px;">শিক্ষার্থীর নাম</th>
+            <th colspan="5">${escapeHtml(cfg.label)}</th>
+          </tr>
+          <tr class="pdf-head-sub">
+            <th style="width:10%;">E.T</th>
+            <th style="width:12%;">E.T (70%)</th>
+            <th style="width:13%;">${tuHeaderLabel}</th>
+            <th style="width:11%;">Total</th>
+            <th style="width:10%;">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <div class="pdf-footer-wrap">
+        <div class="pdf-summary-grid">
+          <span><b>মোট শিক্ষার্থী:</b> ${toBnNum(rows.length)} জন</span>
+          <span><b>নম্বর এন্ট্রি:</b> ${toBnNum(filledCount)} জন</span>
+          <span><b>ফাঁকা/অনুপস্থিত:</b> ${toBnNum(emptyCount)} জন</span>
+          <span><b>পাস:</b> ${toBnNum(passCount)} জন</span>
+          <span><b>ফেল:</b> ${toBnNum(failCount)} জন</span>
+          <span><b>সর্বোচ্চ নম্বর:</b> ${highestMark !== null ? highestMark : '-'}</span>
+        </div>
+
+        <div class="pdf-signatures">
+          <div class="pdf-sig-box">বিষয় শিক্ষকের স্বাক্ষর ও তারিখ</div>
+          <div class="pdf-sig-box">শ্রেণি শিক্ষক / প্রধান শিক্ষকের স্বাক্ষর</div>
+        </div>
+
+        <div class="pdf-bottom-note">
+          <span>ইবনে তাইমিয়া স্কুল এন্ড কলেজ — বিষয় শিক্ষক নম্বর এন্ট্রি পোর্টাল</span>
+          <span>এটি শিক্ষকের ব্যক্তিগত সংরক্ষণের জন্য তৈরি খসড়া কপি</span>
+        </div>
+      </div>
+    `;
+
+    const originalTitle = document.title;
+    const safeFileName = `খসড়া_নম্বরপত্র_${cls}_${sec}_${shift}_${cfg.label}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
+    document.title = safeFileName;
+
+    const restoreTitle = () => {
+      document.title = originalTitle;
+    };
+    window.addEventListener('afterprint', restoreTitle, { once: true });
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+    } catch (e) {}
+
+    window.print();
+    setTimeout(restoreTitle, 1500);
   }
 </script>
 </body>
