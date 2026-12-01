@@ -122,6 +122,9 @@
       font-family: 'Poppins', sans-serif; background: #fff; color: #0f172a;
     }
     td input[type="number"]:focus { border-color: #4f46e5; outline: none; background: #eef2ff; }
+    td input[type="number"].input-modified {
+      border-color: #d97706; background: #fffbeb;
+    }
     td input[type="number"].input-error {
       border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important;
     }
@@ -472,7 +475,7 @@
     </div>
 
     <div class="kbd-tip">
-      <i class="fa-regular fa-keyboard"></i> টিপস: কম্পিউটারে দ্রুত এন্ট্রির জন্য নম্বর লিখে <b>Enter</b> চাপলে পরের ঘরে চলে যাবে।
+      <i class="fa-regular fa-keyboard"></i> টিপস: হলুদ ঘরগুলো আপনার পরিবর্তিত নম্বর। সেভ করলে শুধু এই পরিবর্তিত ঘরগুলোই অনলাইনে আপডেট হবে।
     </div>
 
     <button type="button" class="btn btn-pdf" id="pdfBtn" onclick="exportDraftPDF()">
@@ -593,12 +596,13 @@
     box.style.display = 'block';
   }
 
+  // v3: শুধুমাত্র পরিবর্তিত ঘরগুলো সংরক্ষণ করবে (Partial Draft)
   function getDraftKey(ctx) {
-    return `itsc_teacher_draft_v2_${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
+    return `itsc_teacher_draft_v3_${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
   }
 
   /* =======================================================
-     FILTER CHANGE GUARD (PREVENTS CROSS-SECTION OVERWRITE)
+     FILTER CHANGE GUARD
      ======================================================= */
   function handleFilterChange(changedEl) {
     if (loadedContext) {
@@ -623,7 +627,53 @@
   }
 
   /* =======================================================
-     CALCULATION & VALIDATION (MATCHES MAIN PROGRESS REPORT)
+     DIRTY TRACKING (ONLY CHANGED CELLS)
+     ======================================================= */
+  function isInputDirty(inputEl) {
+    return inputEl.value.trim() !== (inputEl.dataset.orig ?? '');
+  }
+
+  function collectChangedMarksFromTable() {
+    const rows = document.querySelectorAll('#marksBody tr');
+    const changed = [];
+    let changedCells = 0;
+
+    rows.forEach(tr => {
+      const etEl = tr.querySelector('.m-et');
+      const tuEl = tr.querySelector('.m-tu');
+      const etDirty = isInputDirty(etEl);
+      const tuDirty = isInputDirty(tuEl);
+
+      if (etDirty || tuDirty) {
+        const item = { roll: tr.dataset.roll };
+        if (etDirty) {
+          item.et = etEl.value.trim();
+          changedCells++;
+        }
+        if (tuDirty) {
+          item.tu = tuEl.value.trim();
+          changedCells++;
+        }
+        changed.push(item);
+      }
+    });
+
+    return { changed, changedCells };
+  }
+
+  function syncOriginalMarkersAfterSave() {
+    document.querySelectorAll('#marksBody tr').forEach(tr => {
+      const etEl = tr.querySelector('.m-et');
+      const tuEl = tr.querySelector('.m-tu');
+      etEl.dataset.orig = etEl.value.trim();
+      tuEl.dataset.orig = tuEl.value.trim();
+      etEl.classList.remove('input-modified');
+      tuEl.classList.remove('input-modified');
+    });
+  }
+
+  /* =======================================================
+     CALCULATION & VALIDATION
      ======================================================= */
   function evaluateRowMarks(tr, subId) {
     const cfg = SUBJECT_CONFIG[subId] || { max: 100, pass: 40, tuHalf: false };
@@ -640,7 +690,6 @@
     const safeEt = isNegative ? 0 : etIn;
     const safeTu = isNegative ? 0 : tuIn;
 
-    // মূল Progress Report-এর সাথে হুবহু মিল রেখে ফ্লোটিং-পয়েন্ট ফিক্স
     const et70 = Math.round(Number((safeEt * 0.70).toFixed(4)));
     const tuVal = cfg.tuHalf ? Math.round(Number((safeTu * 0.50).toFixed(4))) : safeTu;
     const rawTot = et70 + tuVal;
@@ -667,13 +716,15 @@
     return { hasInput, rawTot, gr, isOverLimit, isNegative, isInvalid, max: cfg.max };
   }
 
-  function calcPreview(tr, subId, markDirty = false) {
+  function calcPreview(tr, subId, triggerDraft = false) {
     const res = evaluateRowMarks(tr, subId);
     const etEl = tr.querySelector('.m-et');
     const tuEl = tr.querySelector('.m-tu');
     const totEl = tr.querySelector('.m-tot');
     const grEl = tr.querySelector('.m-gr');
 
+    etEl.classList.toggle('input-modified', isInputDirty(etEl));
+    tuEl.classList.toggle('input-modified', isInputDirty(tuEl));
     etEl.classList.toggle('input-error', res.isInvalid);
     tuEl.classList.toggle('input-error', res.isInvalid);
 
@@ -699,11 +750,11 @@
       grEl.className = 'badge-gr m-gr' + (res.gr === 'F' ? ' badge-fail' : '');
     }
 
-    if (markDirty) {
-      hasUnsavedChanges = true;
+    updateProgressUI();
+
+    if (triggerDraft) {
       scheduleDraftSave();
     }
-    updateProgressUI();
   }
 
   function updateProgressUI() {
@@ -719,6 +770,9 @@
       if (res.isInvalid) errors++;
     });
 
+    const { changedCells } = collectChangedMarksFromTable();
+    hasUnsavedChanges = changedCells > 0;
+
     const empty = total - filled;
     const cfg = SUBJECT_CONFIG[loadedContext.subject];
     const formulaText = cfg.tuHalf ? 'ET×৭০% + Tu×৫০%' : 'ET×৭০% + Tu';
@@ -727,6 +781,7 @@
       <span class="pill"><i class="fa-solid fa-calculator"></i> পূর্ণমান: ${toBnNum(cfg.max)} | পাস: ${toBnNum(cfg.pass)} (${formulaText})</span>
       <span class="pill pill-ok"><i class="fa-solid fa-check"></i> এন্ট্রি হয়েছে: ${toBnNum(filled)} / ${toBnNum(total)} জন</span>
       <span class="pill">বাকি: ${toBnNum(empty)} জন</span>
+      ${changedCells > 0 ? `<span class="pill pill-draft"><i class="fa-solid fa-pen"></i> পরিবর্তিত: ${toBnNum(changedCells)} টি ঘর</span>` : ''}
       ${errors > 0 ? `<span class="pill pill-err"><i class="fa-solid fa-triangle-exclamation"></i> ভুল নম্বর: ${toBnNum(errors)} টি</span>` : ''}
     `;
 
@@ -741,27 +796,19 @@
   }
 
   /* =======================================================
-     LOCAL AUTO-DRAFT STORAGE
+     LOCAL AUTO-DRAFT STORAGE (PARTIAL CHANGES ONLY)
      ======================================================= */
-  function collectMarksFromTable() {
-    const rows = document.querySelectorAll('#marksBody tr');
-    const marks = [];
-    rows.forEach(tr => {
-      marks.push({
-        roll: tr.dataset.roll,
-        et: tr.querySelector('.m-et').value.trim(),
-        tu: tr.querySelector('.m-tu').value.trim()
-      });
-    });
-    return marks;
-  }
-
   function saveDraftNow() {
     if (!loadedContext) return;
     try {
+      const { changed } = collectChangedMarksFromTable();
+      if (changed.length === 0) {
+        localStorage.removeItem(getDraftKey(loadedContext));
+        return;
+      }
       const payload = {
         savedAt: new Date().toISOString(),
-        marks: collectMarksFromTable()
+        marks: changed
       };
       localStorage.setItem(getDraftKey(loadedContext), JSON.stringify(payload));
     } catch (e) {
@@ -797,7 +844,7 @@
   }
 
   /* =======================================================
-     LOAD & SAVE (GOOGLE SHEETS SYNC)
+     LOAD & SAVE (SAFE PARTIAL SYNC)
      ======================================================= */
   async function loadStudents() {
     const cls = document.getElementById('tClass').value.trim();
@@ -819,7 +866,7 @@
     }
 
     if (hasUnsavedChanges && loadedContext) {
-      if (!confirm('⚠️ বর্তমান তালিকায় আনসেভড নম্বর আছে। নতুন করে লোড করলে অনলাইন ডেটা দেখাবে। এগিয়ে যেতে চান?')) {
+      if (!confirm('⚠️ বর্তমান তালিকায় আনসেভড নম্বর আছে। নতুন করে লোড করলে অনলাইনের সর্বশেষ ডেটা দেখাবে। এগিয়ে যেতে চান?')) {
         return;
       }
     }
@@ -853,7 +900,7 @@
       const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40 };
       const nextContext = { cls, sec, shift, year, subject, subjectLabel: cfg.label };
 
-      // লোকাল আনসেভড ড্রাফট আছে কি না চেক করা
+      // শুধু পরিবর্তিত ঘরের লোকাল খসড়া আছে কি না চেক করা
       let draftMap = null;
       let restoredDraft = false;
       const draftRaw = localStorage.getItem(getDraftKey(nextContext));
@@ -864,19 +911,21 @@
             const tempMap = new Map();
             parsedDraft.marks.forEach(m => tempMap.set(normalizeRollKey(m.roll), m));
 
-            // ক্লাউডের সাথে আদৌ পার্থক্য আছে কি না দেখি
             const hasDiff = data.students.some(st => {
               const d = tempMap.get(normalizeRollKey(st.roll));
               if (!d) return false;
               const cloudEt = (st.et !== undefined && st.et !== null) ? String(st.et).trim() : '';
               const cloudTu = (st.tu !== undefined && st.tu !== null) ? String(st.tu).trim() : '';
-              return d.et !== cloudEt || d.tu !== cloudTu;
+              const etDiff = Object.prototype.hasOwnProperty.call(d, 'et') && d.et !== cloudEt;
+              const tuDiff = Object.prototype.hasOwnProperty.call(d, 'tu') && d.tu !== cloudTu;
+              return etDiff || tuDiff;
             });
 
             if (hasDiff) {
               const useDraft = confirm(
-                `💾 এই বিষয়ের (${cls} | শাখা: ${sec} | ${cfg.label}) আগে এন্ট্রি করা একটি আনসেভড খসড়া (Draft) আপনার ডিভাইসে পাওয়া গেছে।\n\n` +
-                `OK চাপলে আগের খসড়া নম্বরগুলো ফিরে আসবে।\nCancel চাপলে অনলাইনের সর্বশেষ নম্বর লোড হবে।`
+                `💾 এই বিষয়ের (${cls} | শাখা: ${sec} | ${cfg.label}) আগে এন্ট্রি করা কিছু আনসেভড খসড়া নম্বর আপনার ডিভাইসে পাওয়া গেছে।\n\n` +
+                `OK চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো ফিরে আসবে (বাকি ঘরগুলোতে অনলাইনের সর্বশেষ নম্বর থাকবে)।\n` +
+                `Cancel চাপলে সম্পূর্ণ অনলাইনের সর্বশেষ নম্বর লোড হবে।`
               );
               if (useDraft) {
                 draftMap = tempMap;
@@ -884,13 +933,14 @@
               } else {
                 localStorage.removeItem(getDraftKey(nextContext));
               }
+            } else {
+              localStorage.removeItem(getDraftKey(nextContext));
             }
           }
         } catch (e) {}
       }
 
       loadedContext = nextContext;
-      hasUnsavedChanges = restoredDraft;
 
       const tbody = document.getElementById('marksBody');
       tbody.innerHTML = '';
@@ -898,14 +948,18 @@
       data.students.forEach(st => {
         const rollStr = (st.roll !== undefined && st.roll !== null) ? String(st.roll) : '';
         const nameStr = (st.name !== undefined && st.name !== null) ? String(st.name) : '';
-        let etVal = (st.et !== undefined && st.et !== null) ? String(st.et) : '';
-        let tuVal = (st.tu !== undefined && st.tu !== null) ? String(st.tu) : '';
+        const cloudEt = (st.et !== undefined && st.et !== null) ? String(st.et).trim() : '';
+        const cloudTu = (st.tu !== undefined && st.tu !== null) ? String(st.tu).trim() : '';
 
+        let etVal = cloudEt;
+        let tuVal = cloudTu;
+
+        // ড্রাফট রিস্টোর করলে শুধু ড্রাফটে থাকা ফিল্ডটাই বসবে, বাকিটা ক্লাউড থেকে থাকবে
         if (draftMap) {
           const d = draftMap.get(normalizeRollKey(rollStr));
           if (d) {
-            etVal = d.et;
-            tuVal = d.tu;
+            if (Object.prototype.hasOwnProperty.call(d, 'et')) etVal = d.et;
+            if (Object.prototype.hasOwnProperty.call(d, 'tu')) tuVal = d.tu;
           }
         }
 
@@ -914,8 +968,8 @@
         tr.innerHTML = `
           <td>${escapeHtml(rollStr)}</td>
           <td class="name-col">${escapeHtml(nameStr)}</td>
-          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}"></td>
-          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}"></td>
+          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
+          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}" data-orig="${escapeHtml(cloudTu)}"></td>
           <td><span class="badge-tot m-tot">-</span></td>
           <td><span class="badge-gr m-gr">-</span></td>
         `;
@@ -940,7 +994,7 @@
       updateProgressUI();
 
       if (restoredDraft) {
-        showStatus(`💾 ${toBnNum(data.students.length)} জন শিক্ষার্থীর আনসেভড খসড়া পুনরুদ্ধার হয়েছে। যাচাই করে নিচে "নম্বর সেভ করুন" বাটনে ক্লিক করুন।`, 'warn');
+        showStatus(`💾 ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকায় আপনার আনসেভড খসড়া যুক্ত করা হয়েছে। যাচাই করে নিচে "নম্বর সেভ করুন" বাটনে ক্লিক করুন।`, 'warn');
       } else {
         showStatus(`✅ ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে। নম্বর বসিয়ে নিচে সেভ করুন।`, 'ok');
       }
@@ -968,13 +1022,11 @@
 
     // ১. ভুল/সীমা অতিক্রম করা নম্বর আছে কি না যাচাই
     const rows = Array.from(document.querySelectorAll('#marksBody tr'));
-    let filledCount = 0;
     let firstInvalidInput = null;
     let invalidRolls = [];
 
     rows.forEach(tr => {
       const res = evaluateRowMarks(tr, loadedContext.subject);
-      if (res.hasInput) filledCount++;
       if (res.isInvalid) {
         invalidRolls.push(tr.dataset.roll);
         if (!firstInvalidInput) {
@@ -995,18 +1047,24 @@
       return;
     }
 
-    // ২. লক করা কনটেক্সট দেখিয়ে চূড়ান্ত কনফার্মেশন
+    // ২. শুধুমাত্র পরিবর্তিত ঘরগুলো সংগ্রহ করা
+    const { changed: changedMarks, changedCells } = collectChangedMarksFromTable();
+    if (changedMarks.length === 0) {
+      showStatus('ℹ️ আপনি কোনো নম্বর পরিবর্তন করেননি। নতুন নম্বর বসিয়ে তারপর সেভ করুন।', 'warn');
+      return;
+    }
+
+    // ৩. লক করা কনটেক্সট দেখিয়ে চূড়ান্ত কনফার্মেশন
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
-    const emptyCount = rows.length - filledCount;
     const confirmMsg =
-      `নিচের বিষয়ের নম্বর অনলাইনে সেভ করতে চান?\n\n` +
+      `শুধুমাত্র আপনার পরিবর্তিত নম্বরগুলো অনলাইনে সেভ করতে চান?\n\n` +
       `• শ্রেণি: ${cls} | শাখা: ${sec} | শিফট: ${shift} (${year})\n` +
       `• বিষয়: ${subjectLabel}\n` +
-      `• নম্বর বসানো হয়েছে: ${toBnNum(filledCount)} জন (ফাঁকা: ${toBnNum(emptyCount)} জন)`;
+      `• পরিবর্তিত শিক্ষার্থী: ${toBnNum(changedMarks.length)} জন (${toBnNum(changedCells)} টি ঘর)\n\n` +
+      `(বাকি অপরিবর্তিত ঘরগুলোতে অন্য শিক্ষকের বসানো নম্বর অক্ষত থাকবে)`;
 
     if (!confirm(confirmMsg)) return;
 
-    const marks = collectMarksFromTable();
     const btn = document.getElementById('saveBtn');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...';
@@ -1017,17 +1075,41 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'saveSubjectMarks',
-          cls, sec, shift, year, subject, pin, marks
+          partialUpdate: true,
+          cls, sec, shift, year, subject, pin,
+          marks: changedMarks
         })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
       if (data.status === 'ok') {
+        syncOriginalMarkersAfterSave();
+
+        // সার্ভার থেকে সর্বশেষ তালিকা ফেরত এলে স্ক্রিনও সাথে সাথে সিঙ্ক করে নেওয়া
+        if (Array.isArray(data.students) && data.students.length > 0) {
+          const latestMap = new Map();
+          data.students.forEach(st => latestMap.set(normalizeRollKey(st.roll), st));
+          document.querySelectorAll('#marksBody tr').forEach(tr => {
+            const latest = latestMap.get(normalizeRollKey(tr.dataset.roll));
+            if (latest) {
+              const etEl = tr.querySelector('.m-et');
+              const tuEl = tr.querySelector('.m-tu');
+              const latestEt = (latest.et !== undefined && latest.et !== null) ? String(latest.et).trim() : '';
+              const latestTu = (latest.tu !== undefined && latest.tu !== null) ? String(latest.tu).trim() : '';
+              etEl.value = latestEt;
+              tuEl.value = latestTu;
+              etEl.dataset.orig = latestEt;
+              tuEl.dataset.orig = latestTu;
+              calcPreview(tr, subject, false);
+            }
+          });
+        }
+
         hasUnsavedChanges = false;
         clearCurrentDraft();
         updateProgressUI();
-        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর নম্বর সফলভাবে সেভ হয়েছে!`), 'ok');
+        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে!`), 'ok');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         showStatus('❌ ' + (data.message || 'সেভ করা যায়নি। পিন ও তথ্য যাচাই করুন।'), 'err');
