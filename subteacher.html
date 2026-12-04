@@ -75,11 +75,14 @@
     .status-err { background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5; }
     .status-warn { background: #fffbeb; color: #92400e; border: 1.5px solid #fcd34d; }
 
-    /* Locked Context Banner & Progress Bar */
+    /* Context Banner & Progress Bar */
     .context-banner {
       background: #eef2ff; border: 2px solid #818cf8; border-radius: 10px;
       padding: 12px 14px; margin-top: 12px; display: flex;
       flex-direction: column; gap: 6px;
+    }
+    .context-banner.is-locked-banner {
+      background: #fef2f2; border-color: #f87171;
     }
     .context-banner-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -95,6 +98,31 @@
     .pill-draft { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
     .pill-err { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
     .pill-ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .pill-locked { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+
+    /* Locked Alert Strip */
+    .locked-notice-bar {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      border-radius: 10px;
+      color: #991b1b;
+      font-size: 14px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .locked-notice-bar.show { display: flex; }
+    .btn-unlock-inline {
+      background: #1e293b; color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-unlock-inline:hover { background: #0f172a; }
 
     .table-wrap {
       overflow: auto; max-height: 62vh; margin-top: 12px; margin-bottom: 16px;
@@ -128,6 +156,12 @@
     td input[type="number"].input-error {
       border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important;
     }
+    td input[type="number"]:disabled {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+      cursor: not-allowed;
+    }
 
     .badge-tot {
       background: #e0e7ff; color: #3730a3; padding: 4px 8px;
@@ -146,6 +180,101 @@
     }
 
     /* =======================================================
+       LOCK PANEL & INSTRUCTIONS BOX
+       ======================================================= */
+    .lock-panel {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .lock-panel.locked-state {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .lock-panel-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px 0;
+    }
+    .lock-panel.locked-state .lock-panel-title {
+      color: #1e293b;
+    }
+    .lock-instructions {
+      margin: 0 0 12px 0;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: #78350f;
+      line-height: 1.65;
+    }
+    .lock-instructions li { margin-bottom: 3px; }
+    .btn-lock {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.28);
+    }
+    .btn-lock:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-unlock {
+      background: linear-gradient(135deg, #334155, #0f172a);
+    }
+    .btn-unlock:hover:not(:disabled) { filter: brightness(1.1); }
+
+    /* =======================================================
+       LOCK / UNLOCK MODAL
+       ======================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 440px;
+      border-radius: 14px; padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      animation: modalFade 0.18s ease-out;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .modal-header h3 {
+      margin: 0; font-size: 17px; color: #0f172a;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .modal-close {
+      background: none; border: none; font-size: 18px; color: #64748b;
+      cursor: pointer; padding: 4px;
+    }
+    .modal-context {
+      background: #f1f5f9; border-radius: 8px; padding: 9px 12px;
+      font-size: 13.5px; font-weight: 600; color: #1e293b; margin-bottom: 12px;
+    }
+    .modal-note {
+      font-size: 13px; color: #475569; margin: 0 0 12px 0; line-height: 1.5;
+    }
+    .modal-err {
+      color: #b91c1c; background: #fef2f2; border: 1px solid #fca5a5;
+      border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600;
+      margin-bottom: 10px; display: none;
+    }
+    .modal-actions {
+      display: flex; gap: 10px; margin-top: 14px;
+    }
+    .btn-cancel {
+      background: #e2e8f0; color: #1e293b;
+    }
+    .btn-cancel:hover { background: #cbd5e1; }
+
+    /* =======================================================
        DRAFT PDF BUTTON & PROFESSIONAL PRINT LAYOUT (KALPURUSH)
        ======================================================= */
     .btn-pdf {
@@ -155,9 +284,7 @@
     }
     .btn-pdf:hover:not(:disabled) { filter: brightness(1.06); }
 
-    #pdfPrintSheet {
-      display: none;
-    }
+    #pdfPrintSheet { display: none; }
 
     #pdfPrintSheet, #pdfPrintSheet * {
       font-family: 'Kalpurush', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif !important;
@@ -229,9 +356,7 @@
       margin-top: 5px;
       padding-top: 5px;
     }
-    .pdf-meta-item b {
-      color: #1e293b;
-    }
+    .pdf-meta-item b { color: #1e293b; }
 
     #pdfPrintSheet table.pdf-table {
       width: 100%;
@@ -240,9 +365,7 @@
       font-size: 13px;
       margin-bottom: 12px;
     }
-    #pdfPrintSheet .pdf-table thead {
-      display: table-header-group;
-    }
+    #pdfPrintSheet .pdf-table thead { display: table-header-group; }
     #pdfPrintSheet .pdf-table tr {
       page-break-inside: avoid;
       break-inside: avoid;
@@ -272,21 +395,14 @@
       font-weight: 700;
       padding: 5px 4px;
     }
-    #pdfPrintSheet .pdf-table tbody tr:nth-child(even) td {
-      background: #f8fafc !important;
-    }
-    #pdfPrintSheet .pdf-table tbody td:first-child {
-      font-weight: 700;
-      color: #0f172a;
-    }
+    #pdfPrintSheet .pdf-table tbody tr:nth-child(even) td { background: #f8fafc !important; }
+    #pdfPrintSheet .pdf-table tbody td:first-child { font-weight: 700; color: #0f172a; }
     #pdfPrintSheet .pdf-table tbody td.pdf-name-col {
       text-align: left !important;
       padding-left: 8px !important;
       font-weight: 400;
     }
-    #pdfPrintSheet .pdf-table tbody td.pdf-tot-col {
-      font-weight: 700;
-    }
+    #pdfPrintSheet .pdf-table tbody td.pdf-tot-col { font-weight: 700; }
     #pdfPrintSheet .pdf-table tbody td.pdf-fail {
       color: #b91c1c !important;
       background: #fef2f2 !important;
@@ -297,11 +413,7 @@
       background: #dc2626 !important;
       font-weight: 700;
     }
-    .pdf-sub-note {
-      font-size: 10.5px;
-      color: #475569;
-      font-weight: 400;
-    }
+    .pdf-sub-note { font-size: 10.5px; color: #475569; font-weight: 400; }
 
     .pdf-footer-wrap {
       page-break-inside: avoid;
@@ -361,7 +473,7 @@
         min-height: auto !important;
         color: #000000 !important;
       }
-      .container {
+      .container, .modal-backdrop {
         display: none !important;
       }
       #pdfPrintSheet {
@@ -416,7 +528,7 @@
       <label for="tPin">পিন নম্বর (PIN)</label>
       <div class="pin-wrap">
         <input type="password" id="tPin" placeholder="পিন দিন" autocomplete="off" oninput="saveSessionPin()">
-        <button type="button" class="pin-toggle" onclick="togglePinVisibility()" title="পিন দেখুন/লুকান">
+        <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('tPin', 'pinEyeIcon')" title="পিন দেখুন/লুকান">
           <i class="fa-solid fa-eye" id="pinEyeIcon"></i>
         </button>
       </div>
@@ -450,12 +562,20 @@
   <div id="statusBox" class="status-box"></div>
 
   <div id="marksSection" style="display:none;">
-    <div class="context-banner">
+    <div class="context-banner" id="contextBanner">
       <div class="context-banner-top">
         <span id="activeContextTitle"></span>
         <span id="draftStatusPill" class="pill pill-ok"><i class="fa-solid fa-cloud-check"></i> সিঙ্কড</span>
       </div>
       <div class="context-meta" id="progressMeta"></div>
+    </div>
+
+    <!-- লক করা থাকলে উপরের সতর্কতা বার -->
+    <div class="locked-notice-bar" id="lockedNoticeBar">
+      <span id="lockedNoticeText"><i class="fa-solid fa-lock"></i> এই বিষয়ের নম্বর চূড়ান্তভাবে লক করা আছে। কোনো পরিবর্তন করা যাবে না।</span>
+      <button type="button" class="btn-unlock-inline" onclick="openUnlockModal()">
+        <i class="fa-solid fa-key"></i> পাসওয়ার্ড দিয়ে আনলক করুন
+      </button>
     </div>
 
     <div class="table-wrap">
@@ -485,6 +605,56 @@
     <button type="button" class="btn btn-save" id="saveBtn" onclick="saveMarks()">
       <i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)
     </button>
+
+    <!-- বিষয়ভিত্তিক নম্বর লক করার প্যানেল ও নির্দেশনা -->
+    <div class="lock-panel" id="lockPanel">
+      <h3 class="lock-panel-title" id="lockPanelTitle">
+        <i class="fa-solid fa-shield-halved"></i> বিষয়ভিত্তিক নম্বর লক করার নির্দেশনা
+      </h3>
+      <ol class="lock-instructions" id="lockInstructionsList">
+        <li>সকল শিক্ষার্থীর নম্বর সঠিকভাবে এন্ট্রি ও যাচাই করার পর প্রথমে <b>"নম্বর সেভ করুন (Submit)"</b> বাটনে ক্লিক করে অনলাইনে সংরক্ষণ করুন।</li>
+        <li>তালিকায় কোনো <b>ভুল নম্বর (ERR)</b> বা <b>আনসেভড পরিবর্তন</b> থাকলে বিষয়টি লক করা যাবে না।</li>
+        <li>লক করার আগে আপনার ব্যক্তিগত রেকর্ডের জন্য একটি <b>খসড়া PDF</b> সেভ করে রাখা ভালো।</li>
+        <li>আর কোনো এডিটের প্রয়োজন না থাকলে নিচের বাটনে ক্লিক করে <b>লক পাসওয়ার্ড</b> দিয়ে বিষয়টি চূড়ান্তভাবে লক করে দিন।</li>
+        <li>একবার লক করলে অন্য কেউ বা ভুলবশত কোনো নম্বর পরিবর্তন করতে পারবে না। জরুরি প্রয়োজনে একই পাসওয়ার্ড দিয়ে আনলক করা যাবে।</li>
+      </ol>
+      <button type="button" class="btn btn-lock" id="lockActionBtn" onclick="openLockModal()">
+        <i class="fa-solid fa-lock"></i> বিষয়টির নম্বর চূড়ান্তভাবে লক করুন (Lock Subject)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- লক / আনলক পাসওয়ার্ড মডাল -->
+<div class="modal-backdrop" id="lockModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle"><i class="fa-solid fa-lock"></i> বিষয়টি লক করুন</h3>
+      <button type="button" class="modal-close" onclick="closeLockModal()" title="বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-context" id="modalContextInfo"></div>
+    <p class="modal-note" id="modalNoteText"></p>
+    <div class="modal-err" id="modalErrBox"></div>
+
+    <div class="field" style="margin-bottom: 10px;">
+      <label for="lockPassInput" id="lockPassLabel">লক পাসওয়ার্ড দিন</label>
+      <div class="pin-wrap">
+        <input type="password" id="lockPassInput" placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
+        <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('lockPassInput', 'lockEye1')">
+          <i class="fa-solid fa-eye" id="lockEye1"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cancel" onclick="closeLockModal()">বাতিল</button>
+      <button type="button" class="btn btn-lock" id="modalSubmitBtn" onclick="submitLockModal()">
+        <i class="fa-solid fa-lock"></i> নিশ্চিত করুন
+      </button>
+    </div>
   </div>
 </div>
 
@@ -514,6 +684,9 @@
 
   let loadedContext = null;
   let hasUnsavedChanges = false;
+  let isSubjectLocked = false;
+  let lockMeta = null;
+  let modalMode = 'lock'; // 'lock' | 'unlock'
   let draftTimer = null;
   let lastFilterValues = {};
 
@@ -526,10 +699,17 @@
       document.getElementById('tPin').value = savedPin;
     }
     snapshotFilters();
+
+    document.getElementById('lockPassInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitLockModal();
+      }
+    });
   };
 
   window.addEventListener('beforeunload', function(e) {
-    if (hasUnsavedChanges) {
+    if (hasUnsavedChanges && !isSubjectLocked) {
       saveDraftNow();
       e.preventDefault();
       e.returnValue = '';
@@ -576,9 +756,10 @@
     sessionStorage.setItem('itsc_teacher_pin', document.getElementById('tPin').value.trim());
   }
 
-  function togglePinVisibility() {
-    const input = document.getElementById('tPin');
-    const icon = document.getElementById('pinEyeIcon');
+  function togglePasswordVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (!input || !icon) return;
     if (input.type === 'password') {
       input.type = 'text';
       icon.className = 'fa-solid fa-eye-slash';
@@ -596,9 +777,196 @@
     box.style.display = 'block';
   }
 
-  // v3: শুধুমাত্র পরিবর্তিত ঘরগুলো সংরক্ষণ করবে (Partial Draft)
   function getDraftKey(ctx) {
     return `itsc_teacher_draft_v3_${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
+  }
+
+  /* =======================================================
+     LOCK UI & MODAL LOGIC (SERVER SYNCED)
+     ======================================================= */
+  function applyLockUI() {
+    const inputs = document.querySelectorAll('#marksBody input[type="number"]');
+    inputs.forEach(inp => {
+      inp.disabled = isSubjectLocked;
+    });
+
+    const saveBtn = document.getElementById('saveBtn');
+    const contextBanner = document.getElementById('contextBanner');
+    const noticeBar = document.getElementById('lockedNoticeBar');
+    const noticeText = document.getElementById('lockedNoticeText');
+    const lockPanel = document.getElementById('lockPanel');
+    const lockPanelTitle = document.getElementById('lockPanelTitle');
+    const lockInstructions = document.getElementById('lockInstructionsList');
+    const lockActionBtn = document.getElementById('lockActionBtn');
+
+    if (isSubjectLocked) {
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<i class="fa-solid fa-lock"></i> নম্বর লক করা আছে (এডিট বন্ধ)';
+      contextBanner.classList.add('is-locked-banner');
+      noticeBar.classList.add('show');
+
+      const timeInfo = lockMeta && lockMeta.lockedAt
+        ? ` (লকের সময়: ${new Date(lockMeta.lockedAt).toLocaleString('bn-BD')})`
+        : '';
+      noticeText.innerHTML = `<i class="fa-solid fa-lock"></i> এই বিষয়ের নম্বর চূড়ান্তভাবে লক করা আছে${escapeHtml(timeInfo)}।`;
+
+      lockPanel.classList.add('locked-state');
+      lockPanelTitle.innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়টি বর্তমানে লক অবস্থায় রয়েছে';
+      lockInstructions.style.display = 'none';
+      lockActionBtn.className = 'btn btn-unlock';
+      lockActionBtn.innerHTML = '<i class="fa-solid fa-key"></i> পাসওয়ার্ড দিয়ে আনলক করুন (Unlock Subject)';
+      lockActionBtn.onclick = openUnlockModal;
+    } else {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
+      contextBanner.classList.remove('is-locked-banner');
+      noticeBar.classList.remove('show');
+
+      lockPanel.classList.remove('locked-state');
+      lockPanelTitle.innerHTML = '<i class="fa-solid fa-shield-halved"></i> বিষয়ভিত্তিক নম্বর লক করার নির্দেশনা';
+      lockInstructions.style.display = 'block';
+      lockActionBtn.className = 'btn btn-lock';
+      lockActionBtn.innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়টির নম্বর চূড়ান্তভাবে লক করুন (Lock Subject)';
+      lockActionBtn.onclick = openLockModal;
+    }
+
+    updateProgressUI();
+  }
+
+  function showModalError(msg) {
+    const box = document.getElementById('modalErrBox');
+    if (!msg) {
+      box.style.display = 'none';
+      box.innerText = '';
+      return;
+    }
+    box.innerText = msg;
+    box.style.display = 'block';
+  }
+
+  function openLockModal() {
+    if (!loadedContext) {
+      showStatus('⚠️ আগে শিক্ষার্থী তালিকা লোড করুন।', 'err');
+      return;
+    }
+
+    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+    const invalidRolls = [];
+    rows.forEach(tr => {
+      if (evaluateRowMarks(tr, loadedContext.subject).isInvalid) {
+        invalidRolls.push(tr.dataset.roll);
+      }
+    });
+    if (invalidRolls.length > 0) {
+      showStatus(`❌ তালিকায় ভুল নম্বর (ERR) রয়েছে (রোল: ${invalidRolls.slice(0, 5).join(', ')})। আগে ভুল নম্বর ঠিক করে সেভ করুন, তারপর লক করুন।`, 'err');
+      return;
+    }
+
+    if (hasUnsavedChanges) {
+      showStatus('⚠️ আপনার তালিকায় আনসেভড নম্বর রয়েছে! লক করার আগে অবশ্যই "নম্বর সেভ করুন (Submit)" বাটনে ক্লিক করে নম্বরগুলো অনলাইনে সেভ করুন।', 'warn');
+      document.getElementById('saveBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    modalMode = 'lock';
+    const { cls, sec, shift, year, subjectLabel } = loadedContext;
+    document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়ভিত্তিক নম্বর লক করুন';
+    document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
+    document.getElementById('modalNoteText').innerText =
+      'বিষয়টি চূড়ান্তভাবে লক করার জন্য লক পাসওয়ার্ড দিন। লক হয়ে গেলে সবার জন্য এডিট বন্ধ হয়ে যাবে।';
+    document.getElementById('lockPassLabel').innerText = 'লক পাসওয়ার্ড দিন';
+    document.getElementById('lockPassInput').value = '';
+    document.getElementById('modalSubmitBtn').className = 'btn btn-lock';
+    document.getElementById('modalSubmitBtn').innerHTML = '<i class="fa-solid fa-lock"></i> চূড়ান্তভাবে লক করুন';
+    showModalError('');
+
+    document.getElementById('lockModal').classList.add('open');
+    setTimeout(() => document.getElementById('lockPassInput').focus(), 80);
+  }
+
+  function openUnlockModal() {
+    if (!loadedContext) return;
+    modalMode = 'unlock';
+    const { cls, sec, shift, year, subjectLabel } = loadedContext;
+    document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-key"></i> বিষয়টি আনলক করুন';
+    document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
+    document.getElementById('modalNoteText').innerText =
+      'এই বিষয়টি আনলক করার জন্য লক পাসওয়ার্ড লিখুন।';
+    document.getElementById('lockPassLabel').innerText = 'লক পাসওয়ার্ড লিখুন';
+    document.getElementById('lockPassInput').value = '';
+    document.getElementById('modalSubmitBtn').className = 'btn btn-unlock';
+    document.getElementById('modalSubmitBtn').innerHTML = '<i class="fa-solid fa-lock-open"></i> আনলক করুন';
+    showModalError('');
+
+    document.getElementById('lockModal').classList.add('open');
+    setTimeout(() => document.getElementById('lockPassInput').focus(), 80);
+  }
+
+  function closeLockModal() {
+    document.getElementById('lockModal').classList.remove('open');
+    showModalError('');
+  }
+
+  async function submitLockModal() {
+    if (!loadedContext) return;
+    const pass = document.getElementById('lockPassInput').value.trim();
+    const pin = document.getElementById('tPin').value.trim();
+    const btn = document.getElementById('modalSubmitBtn');
+
+    if (!pass) {
+      showModalError('অনুগ্রহ করে লক পাসওয়ার্ড লিখুন।');
+      return;
+    }
+
+    const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
+    const isLocking = modalMode === 'lock';
+
+    btn.disabled = true;
+    btn.innerHTML = isLocking
+      ? '<i class="fa-solid fa-spinner fa-spin"></i> লক করা হচ্ছে...'
+      : '<i class="fa-solid fa-spinner fa-spin"></i> আনলক হচ্ছে...';
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: isLocking ? 'lockSubject' : 'unlockSubject',
+          cls, sec, shift, year, subject, pin,
+          lockPassword: pass
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      if (data.status !== 'ok') {
+        showModalError('❌ ' + (data.message || 'ভুল পাসওয়ার্ড!'));
+        return;
+      }
+
+      if (isLocking) {
+        isSubjectLocked = true;
+        lockMeta = { locked: true, lockedAt: data.lockedAt || new Date().toISOString() };
+        closeLockModal();
+        applyLockUI();
+        showStatus(`🔒 ${cls} (${sec}) - ${subjectLabel} এর নম্বর সবার জন্য সফলভাবে লক করা হয়েছে!`, 'ok');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        isSubjectLocked = false;
+        lockMeta = null;
+        closeLockModal();
+        applyLockUI();
+        showStatus(`🔓 ${cls} (${sec}) - ${subjectLabel} আনলক করা হয়েছে। এখন নম্বর এডিট করে সেভ করা যাবে।`, 'warn');
+      }
+    } catch (err) {
+      console.error(err);
+      showModalError('❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = isLocking
+        ? '<i class="fa-solid fa-lock"></i> চূড়ান্তভাবে লক করুন'
+        : '<i class="fa-solid fa-lock-open"></i> আনলক করুন';
+    }
   }
 
   /* =======================================================
@@ -606,7 +974,7 @@
      ======================================================= */
   function handleFilterChange(changedEl) {
     if (loadedContext) {
-      if (hasUnsavedChanges) {
+      if (hasUnsavedChanges && !isSubjectLocked) {
         const proceed = confirm(
           `⚠️ আপনার বর্তমান তালিকা (${loadedContext.cls} | শাখা: ${loadedContext.sec} | ${loadedContext.subjectLabel})-এ আনসেভড নম্বর রয়েছে!\n\n` +
           `ফিল্টার পরিবর্তন করলে বর্তমান টেবিলটি বন্ধ হয়ে যাবে (যদিও খসড়া ব্রাউজারে সেভ থাকবে)। এগিয়ে যেতে চান?`
@@ -619,6 +987,8 @@
       }
       loadedContext = null;
       hasUnsavedChanges = false;
+      isSubjectLocked = false;
+      lockMeta = null;
       document.getElementById('marksBody').innerHTML = '';
       document.getElementById('marksSection').style.display = 'none';
       showStatus('ℹ️ শ্রেণি/শাখা বা বিষয় পরিবর্তন করা হয়েছে। নতুন তালিকা দেখতে "শিক্ষার্থী তালিকা লোড করুন" বাটনে ক্লিক করুন।', 'warn');
@@ -752,7 +1122,7 @@
 
     updateProgressUI();
 
-    if (triggerDraft) {
+    if (triggerDraft && !isSubjectLocked) {
       scheduleDraftSave();
     }
   }
@@ -786,7 +1156,10 @@
     `;
 
     const draftPill = document.getElementById('draftStatusPill');
-    if (hasUnsavedChanges) {
+    if (isSubjectLocked) {
+      draftPill.className = 'pill pill-locked';
+      draftPill.innerHTML = '<i class="fa-solid fa-lock"></i> চূড়ান্ত লকড';
+    } else if (hasUnsavedChanges) {
       draftPill.className = 'pill pill-draft';
       draftPill.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> আনসেভড (খসড়া সংরক্ষিত)';
     } else {
@@ -799,7 +1172,7 @@
      LOCAL AUTO-DRAFT STORAGE (PARTIAL CHANGES ONLY)
      ======================================================= */
   function saveDraftNow() {
-    if (!loadedContext) return;
+    if (!loadedContext || isSubjectLocked) return;
     try {
       const { changed } = collectChangedMarksFromTable();
       if (changed.length === 0) {
@@ -832,7 +1205,7 @@
   function handleInputKeydown(e, inputEl) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    const inputs = Array.from(document.querySelectorAll('#marksBody input[type="number"]'));
+    const inputs = Array.from(document.querySelectorAll('#marksBody input[type="number"]:not(:disabled)'));
     const idx = inputs.indexOf(inputEl);
     if (idx >= 0 && idx + 1 < inputs.length) {
       const next = inputs[idx + 1];
@@ -865,7 +1238,7 @@
       return;
     }
 
-    if (hasUnsavedChanges && loadedContext) {
+    if (hasUnsavedChanges && loadedContext && !isSubjectLocked) {
       if (!confirm('⚠️ বর্তমান তালিকায় আনসেভড নম্বর আছে। নতুন করে লোড করলে অনলাইনের সর্বশেষ ডেটা দেখাবে। এগিয়ে যেতে চান?')) {
         return;
       }
@@ -893,6 +1266,8 @@
       if (!Array.isArray(data.students) || data.students.length === 0) {
         loadedContext = null;
         hasUnsavedChanges = false;
+        isSubjectLocked = false;
+        lockMeta = null;
         showStatus('⚠️ এই শ্রেণি/শাখা/শিফটে কোনো শিক্ষার্থীর তালিকা পাওয়া যায়নি। আগে শ্রেণি শিক্ষককে ছাত্র তালিকা ক্লাউডে পাঠাতে বলুন।', 'warn');
         return;
       }
@@ -900,44 +1275,55 @@
       const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40 };
       const nextContext = { cls, sec, shift, year, subject, subjectLabel: cfg.label };
 
-      // শুধু পরিবর্তিত ঘরের লোকাল খসড়া আছে কি না চেক করা
+      // সার্ভার থেকে লক স্ট্যাটাস সেট করা
+      if (data.isLocked) {
+        isSubjectLocked = true;
+        lockMeta = { locked: true, lockedAt: data.lockedAt || null };
+      } else {
+        isSubjectLocked = false;
+        lockMeta = null;
+      }
+
+      // লক না থাকলে আনসেভড লোকাল খসড়া চেক করা
       let draftMap = null;
       let restoredDraft = false;
-      const draftRaw = localStorage.getItem(getDraftKey(nextContext));
-      if (draftRaw) {
-        try {
-          const parsedDraft = JSON.parse(draftRaw);
-          if (parsedDraft && Array.isArray(parsedDraft.marks) && parsedDraft.marks.length > 0) {
-            const tempMap = new Map();
-            parsedDraft.marks.forEach(m => tempMap.set(normalizeRollKey(m.roll), m));
+      if (!isSubjectLocked) {
+        const draftRaw = localStorage.getItem(getDraftKey(nextContext));
+        if (draftRaw) {
+          try {
+            const parsedDraft = JSON.parse(draftRaw);
+            if (parsedDraft && Array.isArray(parsedDraft.marks) && parsedDraft.marks.length > 0) {
+              const tempMap = new Map();
+              parsedDraft.marks.forEach(m => tempMap.set(normalizeRollKey(m.roll), m));
 
-            const hasDiff = data.students.some(st => {
-              const d = tempMap.get(normalizeRollKey(st.roll));
-              if (!d) return false;
-              const cloudEt = (st.et !== undefined && st.et !== null) ? String(st.et).trim() : '';
-              const cloudTu = (st.tu !== undefined && st.tu !== null) ? String(st.tu).trim() : '';
-              const etDiff = Object.prototype.hasOwnProperty.call(d, 'et') && d.et !== cloudEt;
-              const tuDiff = Object.prototype.hasOwnProperty.call(d, 'tu') && d.tu !== cloudTu;
-              return etDiff || tuDiff;
-            });
+              const hasDiff = data.students.some(st => {
+                const d = tempMap.get(normalizeRollKey(st.roll));
+                if (!d) return false;
+                const cloudEt = (st.et !== undefined && st.et !== null) ? String(st.et).trim() : '';
+                const cloudTu = (st.tu !== undefined && st.tu !== null) ? String(st.tu).trim() : '';
+                const etDiff = Object.prototype.hasOwnProperty.call(d, 'et') && d.et !== cloudEt;
+                const tuDiff = Object.prototype.hasOwnProperty.call(d, 'tu') && d.tu !== cloudTu;
+                return etDiff || tuDiff;
+              });
 
-            if (hasDiff) {
-              const useDraft = confirm(
-                `💾 এই বিষয়ের (${cls} | শাখা: ${sec} | ${cfg.label}) আগে এন্ট্রি করা কিছু আনসেভড খসড়া নম্বর আপনার ডিভাইসে পাওয়া গেছে।\n\n` +
-                `OK চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো ফিরে আসবে (বাকি ঘরগুলোতে অনলাইনের সর্বশেষ নম্বর থাকবে)।\n` +
-                `Cancel চাপলে সম্পূর্ণ অনলাইনের সর্বশেষ নম্বর লোড হবে।`
-              );
-              if (useDraft) {
-                draftMap = tempMap;
-                restoredDraft = true;
+              if (hasDiff) {
+                const useDraft = confirm(
+                  `💾 এই বিষয়ের (${cls} | শাখা: ${sec} | ${cfg.label}) আগে এন্ট্রি করা কিছু আনসেভড খসড়া নম্বর আপনার ডিভাইসে পাওয়া গেছে।\n\n` +
+                  `OK চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো ফিরে আসবে (বাকি ঘরগুলোতে অনলাইনের সর্বশেষ নম্বর থাকবে)।\n` +
+                  `Cancel চাপলে সম্পূর্ণ অনলাইনের সর্বশেষ নম্বর লোড হবে।`
+                );
+                if (useDraft) {
+                  draftMap = tempMap;
+                  restoredDraft = true;
+                } else {
+                  localStorage.removeItem(getDraftKey(nextContext));
+                }
               } else {
                 localStorage.removeItem(getDraftKey(nextContext));
               }
-            } else {
-              localStorage.removeItem(getDraftKey(nextContext));
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }
       }
 
       loadedContext = nextContext;
@@ -954,7 +1340,6 @@
         let etVal = cloudEt;
         let tuVal = cloudTu;
 
-        // ড্রাফট রিস্টোর করলে শুধু ড্রাফটে থাকা ফিল্ডটাই বসবে, বাকিটা ক্লাউড থেকে থাকবে
         if (draftMap) {
           const d = draftMap.get(normalizeRollKey(rollStr));
           if (d) {
@@ -988,12 +1373,14 @@
       });
 
       document.getElementById('activeContextTitle').innerHTML =
-        `<i class="fa-solid fa-lock"></i> ${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
+        `<i class="fa-solid fa-book-open"></i> ${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
 
       document.getElementById('marksSection').style.display = 'block';
-      updateProgressUI();
+      applyLockUI();
 
-      if (restoredDraft) {
+      if (isSubjectLocked) {
+        showStatus(`🔒 ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে। এই বিষয়ের নম্বর লক করা আছে।`, 'warn');
+      } else if (restoredDraft) {
         showStatus(`💾 ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকায় আপনার আনসেভড খসড়া যুক্ত করা হয়েছে। যাচাই করে নিচে "নম্বর সেভ করুন" বাটনে ক্লিক করুন।`, 'warn');
       } else {
         showStatus(`✅ ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে। নম্বর বসিয়ে নিচে সেভ করুন।`, 'ok');
@@ -1013,6 +1400,11 @@
       return;
     }
 
+    if (isSubjectLocked) {
+      showStatus('🔒 এই বিষয়ের নম্বর লক করা আছে। পরিবর্তন করতে হলে আগে পাসওয়ার্ড দিয়ে আনলক করুন।', 'err');
+      return;
+    }
+
     const pin = document.getElementById('tPin').value.trim();
     if (!pin) {
       showStatus('🔒 সেভ করার জন্য পিন নম্বর (PIN) দেওয়া আবশ্যক।', 'err');
@@ -1020,7 +1412,6 @@
       return;
     }
 
-    // ১. ভুল/সীমা অতিক্রম করা নম্বর আছে কি না যাচাই
     const rows = Array.from(document.querySelectorAll('#marksBody tr'));
     let firstInvalidInput = null;
     let invalidRolls = [];
@@ -1047,14 +1438,12 @@
       return;
     }
 
-    // ২. শুধুমাত্র পরিবর্তিত ঘরগুলো সংগ্রহ করা
     const { changed: changedMarks, changedCells } = collectChangedMarksFromTable();
     if (changedMarks.length === 0) {
       showStatus('ℹ️ আপনি কোনো নম্বর পরিবর্তন করেননি। নতুন নম্বর বসিয়ে তারপর সেভ করুন।', 'warn');
       return;
     }
 
-    // ৩. লক করা কনটেক্সট দেখিয়ে চূড়ান্ত কনফার্মেশন
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
     const confirmMsg =
       `শুধুমাত্র আপনার পরিবর্তিত নম্বরগুলো অনলাইনে সেভ করতে চান?\n\n` +
@@ -1086,7 +1475,6 @@
       if (data.status === 'ok') {
         syncOriginalMarkersAfterSave();
 
-        // সার্ভার থেকে সর্বশেষ তালিকা ফেরত এলে স্ক্রিনও সাথে সাথে সিঙ্ক করে নেওয়া
         if (Array.isArray(data.students) && data.students.length > 0) {
           const latestMap = new Map();
           data.students.forEach(st => latestMap.set(normalizeRollKey(st.roll), st));
@@ -1109,7 +1497,7 @@
         hasUnsavedChanges = false;
         clearCurrentDraft();
         updateProgressUI();
-        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে!`), 'ok');
+        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে! আর কোনো এডিট না থাকলে নিচ থেকে বিষয়টি লক করে দিতে পারেন।`), 'ok');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         showStatus('❌ ' + (data.message || 'সেভ করা যায়নি। পিন ও তথ্য যাচাই করুন।'), 'err');
@@ -1119,8 +1507,10 @@
       saveDraftNow();
       showStatus('❌ নেটওয়ার্ক সমস্যার কারণে সেভ করা যায়নি! চিন্তার কারণ নেই—আপনার বসানো নম্বরগুলো ডিভাইসে খসড়া হিসেবে নিরাপদে আছে। ইন্টারনেট ঠিক হলে আবার "নম্বর সেভ করুন" চাপুন।', 'err');
     } finally {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
+      if (!isSubjectLocked) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
+      }
     }
   }
 
@@ -1235,7 +1625,9 @@
     const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
     const tuHeaderLabel = cfg.tuHalf ? 'Tutorial (50%)' : 'Tutorial';
     const formulaLabel = cfg.tuHalf ? 'E.T (70%) + Tutorial (50%)' : 'E.T (70%) + Tutorial';
-    const syncBadgeText = hasUnsavedChanges ? 'খসড়া কপি (আনসেভড)' : 'খসড়া কপি (সিঙ্কড)';
+    const syncBadgeText = isSubjectLocked
+      ? 'চূড়ান্ত কপি (লকড)'
+      : (hasUnsavedChanges ? 'খসড়া কপি (আনসেভড)' : 'খসড়া কপি (সিঙ্কড)');
 
     const printSheet = document.getElementById('pdfPrintSheet');
     printSheet.innerHTML = `
@@ -1243,7 +1635,7 @@
         <div class="pdf-draft-tag">${syncBadgeText}</div>
         <h1 class="pdf-school-name">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
         <div class="pdf-school-sub">কুমিল্লা</div>
-        <div class="pdf-doc-title">বিষয়ভিত্তিক নম্বরপত্র (খসড়া)</div>
+        <div class="pdf-doc-title">বিষয়ভিত্তিক নম্বরপত্র (${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'})</div>
       </div>
 
       <div class="pdf-meta-box">
@@ -1294,13 +1686,13 @@
 
         <div class="pdf-bottom-note">
           <span>ইবনে তাইমিয়া স্কুল এন্ড কলেজ — বিষয় শিক্ষক নম্বর এন্ট্রি পোর্টাল</span>
-          <span>এটি শিক্ষকের ব্যক্তিগত সংরক্ষণের জন্য তৈরি খসড়া কপি</span>
+          <span>এটি শিক্ষকের ব্যক্তিগত সংরক্ষণের জন্য তৈরি কপি</span>
         </div>
       </div>
     `;
 
     const originalTitle = document.title;
-    const safeFileName = `খসড়া_নম্বরপত্র_${cls}_${sec}_${shift}_${cfg.label}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
+    const safeFileName = `${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'}_নম্বরপত্র_${cls}_${sec}_${shift}_${cfg.label}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
     document.title = safeFileName;
 
     const restoreTitle = () => {
