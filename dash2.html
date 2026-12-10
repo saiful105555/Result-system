@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>লাইভ নম্বর আপলোড ড্যাশবোর্ড - ইবনে তাইমিয়া স্কুল এন্ড কলেজ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
@@ -16,22 +16,153 @@
       color: #1e293b;
     }
     .container {
-      max-width: 1200px; margin: 0 auto; background: #fff;
-      border-radius: 16px; padding: 20px 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 1180px; margin: 0 auto; background: #fff;
+      border-radius: 18px; padding: 20px 18px;
+      box-shadow: 0 22px 45px rgba(0,0,0,0.32);
     }
 
-    /* Header */
+    /* =======================================================
+       ENHANCED ATTRACTIVE HEADER WITH LOGO
+       ======================================================= */
     .header {
-      background: linear-gradient(135deg, #4338ca, #6d28d9, #be185d);
-      color: #fff; padding: 18px 20px; border-radius: 12px;
-      text-align: center; margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 42%, #4338ca 75%, #9d174d 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.32);
     }
-    .header h1 { margin: 0; font-size: 22px; }
-    .header p { margin: 4px 0 0; font-size: 14px; color: #e0e7ff; }
-    .header-sub {
-      display: inline-block; margin-top: 8px; background: rgba(255,255,255,0.16);
-      padding: 3px 12px; border-radius: 99px; font-size: 12.5px; color: #f8fafc;
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -45px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(250, 204, 21, 0) 70%);
+      pointer-events: none;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -75px; left: -35px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo-ring {
+      flex-shrink: 0;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #facc15, #f97316, #38bdf8, #ffffff);
+      background-size: 240% 240%;
+      animation: ringShimmer 4s ease infinite;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 8px 16px rgba(0, 0, 0, 0.28);
+    }
+    @keyframes ringShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2.5px solid #ffffff;
+      display: block;
+    }
+    .header-text {
+      flex: 1;
+      text-align: left;
+    }
+    .header-top-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: livePulse 1.4s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+    .portal-tag {
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 11px;
+      border-radius: 99px;
+    }
+    .header h1 {
+      margin: 0;
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .header-address {
+      margin: 3px 0 6px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .header-title-sub {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .header-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      color: #e2e8f0;
+      backdrop-filter: blur(6px);
     }
 
     /* Mode Tabs */
@@ -116,7 +247,7 @@
 
     /* Subject Cards Grid (Single Section View) */
     .subject-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 12px;
     }
     .sub-card {
@@ -182,7 +313,7 @@
     }
     table.matrix-table {
       width: 100%; border-collapse: separate; border-spacing: 0;
-      font-size: 12.5px; min-width: 1060px;
+      font-size: 12.5px; min-width: 860px;
     }
     .matrix-table th, .matrix-table td {
       border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
@@ -190,7 +321,7 @@
     }
     .matrix-table thead th {
       position: sticky; top: 0; z-index: 5; background: #1e1b4b; color: #fff;
-      font-size: 12px; white-space: nowrap; padding: 9px 5px;
+      font-size: 12.5px; white-space: nowrap; padding: 9px 5px;
     }
     .matrix-table thead th:first-child { left: 0; z-index: 7; text-align: left; padding-left: 10px; }
     .matrix-table tbody td:first-child {
@@ -218,18 +349,25 @@
       font-size: 12px; color: #64748b; font-weight: 600;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .header { padding: 18px 15px; }
+      .header-inner { flex-direction: column; text-align: center; gap: 12px; }
+      .header-text { text-align: center; }
+      .header-top-tags { justify-content: center; }
+      .logo-ring { width: 82px; height: 82px; }
+      .header h1 { font-size: 21px; }
       .mode-tabs { grid-template-columns: 1fr; }
-      .header h1 { font-size: 19px; }
     }
 
     @media print {
       @page { size: A4 landscape; margin: 8mm; }
       body { background: #fff !important; padding: 0 !important; }
       .container { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      .header { padding: 14px 18px !important; margin-bottom: 12px !important; }
+      .logo-ring { width: 68px !important; height: 68px !important; }
       .mode-tabs, .filter-bar, .pill-group, .btn { display: none !important; }
       .table-wrap { max-height: none !important; overflow: visible !important; }
-      table.matrix-table { min-width: 100% !important; font-size: 10.5px !important; }
+      table.matrix-table { min-width: 100% !important; font-size: 11px !important; }
       .matrix-table th, .matrix-table td { position: static !important; box-shadow: none !important; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
@@ -238,11 +376,30 @@
 <body>
 
 <div class="container">
-  <div class="header">
-    <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-    <p>লাইভ নম্বর আপলোড ও লক স্ট্যাটাস ড্যাশবোর্ড</p>
-    <span class="header-sub"><i class="fa-solid fa-shield-halved"></i> এখানে কোনো শিক্ষার্থীর ব্যক্তিগত নম্বর প্রদর্শিত হয় না — শুধু আপলোড অগ্রগতি দেখানো হয়</span>
-  </div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-ring">
+        <img
+          src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000"
+          onerror="this.onerror=null;this.src='https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+          alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+          crossorigin="anonymous">
+      </div>
+      <div class="header-text">
+        <div class="header-top-tags">
+          <span class="live-badge"><span class="live-dot"></span> LIVE SYNC</span>
+          <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১১ বিষয় মনিটরিং</span>
+        </div>
+        <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+        <div class="header-address"><i class="fa-solid fa-location-dot"></i> ১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</div>
+        <p class="header-title-sub">লাইভ নম্বর আপলোড ও লক স্ট্যাটাস ড্যাশবোর্ড</p>
+        <div class="header-privacy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>এখানে কোনো শিক্ষার্থীর ব্যক্তিগত নম্বর প্রদর্শিত হয় না — শুধু আপলোড অগ্রগতি দেখানো হয়</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <!-- ট্যাব সুইচার -->
   <div class="mode-tabs">
@@ -250,7 +407,7 @@
       <i class="fa-solid fa-table-cells"></i> সকল শাখা এক নজরে (Matrix)
     </button>
     <button type="button" class="tab-btn" id="tabSingleBtn" onclick="switchMode('single')">
-      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক বিস্তারিত (১৫ বিষয়)
+      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক বিস্তারিত (১১ বিষয়)
     </button>
   </div>
 
@@ -339,7 +496,7 @@
 
     <div class="pill-row" id="singleFilterRow" style="display:none;">
       <div class="pill-group" id="singleFilterPills">
-        <button type="button" class="filter-pill active" onclick="setSingleStatusFilter('all', this)">সব (১৫)</button>
+        <button type="button" class="filter-pill active" onclick="setSingleStatusFilter('all', this)">সব (১১)</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('done', this)">🟢 সম্পূর্ণ</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('partial', this)">🟡 চলমান</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('empty', this)">🔴 বাকি</button>
@@ -362,22 +519,19 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
 
+  // মূল ১১টি বিষয় (Art & Craft, Spoken Eng, Moral Activ ও ড্রীল বাদ দেওয়া হয়েছে)
   const SUBJECTS = [
-    { id: 'b1',     name: 'বাংলা-১',      short: 'বাংলা-১' },
-    { id: 'b2',     name: 'বাংলা-২',      short: 'বাংলা-২' },
-    { id: 'e1',     name: 'ইংরেজি-১',    short: 'ইং-১' },
-    { id: 'e2',     name: 'ইংরেজি-২',    short: 'ইং-২' },
-    { id: 'math',   name: 'গণিত',         short: 'গণিত' },
-    { id: 'rel',    name: 'ধর্ম শিক্ষা',  short: 'ধর্ম' },
-    { id: 'arab',   name: 'আরবী',         short: 'আরবী' },
-    { id: 'bgs',    name: 'BGS',          short: 'BGS' },
-    { id: 'sci',    name: 'বিজ্ঞান',      short: 'বিজ্ঞান' },
-    { id: 'ict',    name: 'ICT',          short: 'ICT' },
-    { id: 'agri',   name: 'Agri / Home',  short: 'Agri' },
-    { id: 'art',    name: 'Art & Craft',  short: 'Art' },
-    { id: 'spoken', name: 'Spoken Eng',   short: 'Spoken' },
-    { id: 'moral',  name: 'Moral Activ',  short: 'Moral' },
-    { id: 'drill',  name: 'ড্রীল',        short: 'ড্রীল' }
+    { id: 'b1',   name: 'বাংলা-১',      short: 'বাংলা-১' },
+    { id: 'b2',   name: 'বাংলা-২',      short: 'বাংলা-২' },
+    { id: 'e1',   name: 'ইংরেজি-১',    short: 'ইং-১' },
+    { id: 'e2',   name: 'ইংরেজি-২',    short: 'ইং-২' },
+    { id: 'math', name: 'গণিত',         short: 'গণিত' },
+    { id: 'rel',  name: 'ধর্ম শিক্ষা',  short: 'ধর্ম' },
+    { id: 'arab', name: 'আরবী',         short: 'আরবী' },
+    { id: 'bgs',  name: 'BGS',          short: 'BGS' },
+    { id: 'sci',  name: 'বিজ্ঞান',      short: 'বিজ্ঞান' },
+    { id: 'ict',  name: 'ICT',          short: 'ICT' },
+    { id: 'agri', name: 'Agri / Home',  short: 'Agri' }
   ];
 
   let currentMode = 'all';
@@ -640,6 +794,7 @@
   function renderSingleSectionCards() {
     if (!singleDataCache) return;
     const { totalStudents, subjects, generatedAt } = singleDataCache;
+    const totalSubCount = SUBJECTS.length;
 
     let doneCnt = 0, partialCnt = 0, emptyCnt = 0, lockedCnt = 0;
 
@@ -661,7 +816,7 @@
         <div class="kpi-lbl">মোট শিক্ষার্থী</div>
       </div>
       <div class="kpi-card kpi-green">
-        <div class="kpi-num">${toBnNum(doneCnt)} / ১৫</div>
+        <div class="kpi-num">${toBnNum(doneCnt)} / ${toBnNum(totalSubCount)}</div>
         <div class="kpi-lbl">সম্পূর্ণ (১০০%)</div>
       </div>
       <div class="kpi-card kpi-amber">
@@ -673,7 +828,7 @@
         <div class="kpi-lbl">বাকি (০%)</div>
       </div>
       <div class="kpi-card kpi-indigo">
-        <div class="kpi-num">${toBnNum(lockedCnt)} / ১৫</div>
+        <div class="kpi-num">${toBnNum(lockedCnt)} / ${toBnNum(totalSubCount)}</div>
         <div class="kpi-lbl">ফাইনাল লকড (🔒)</div>
       </div>
     `;
