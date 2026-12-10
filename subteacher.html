@@ -574,7 +574,7 @@
     <div class="locked-notice-bar" id="lockedNoticeBar">
       <span id="lockedNoticeText"><i class="fa-solid fa-lock"></i> এই বিষয়ের নম্বর চূড়ান্তভাবে লক করা আছে। কোনো পরিবর্তন করা যাবে না।</span>
       <button type="button" class="btn-unlock-inline" onclick="openUnlockModal()">
-        <i class="fa-solid fa-key"></i> পাসওয়ার্ড দিয়ে আনলক করুন
+        <i class="fa-solid fa-key"></i> পিন দিয়ে আনলক করুন
       </button>
     </div>
 
@@ -615,8 +615,8 @@
         <li>সকল শিক্ষার্থীর নম্বর সঠিকভাবে এন্ট্রি ও যাচাই করার পর প্রথমে <b>"নম্বর সেভ করুন (Submit)"</b> বাটনে ক্লিক করে অনলাইনে সংরক্ষণ করুন।</li>
         <li>তালিকায় কোনো <b>ভুল নম্বর (ERR)</b> বা <b>আনসেভড পরিবর্তন</b> থাকলে বিষয়টি লক করা যাবে না।</li>
         <li>লক করার আগে আপনার ব্যক্তিগত রেকর্ডের জন্য একটি <b>খসড়া PDF</b> সেভ করে রাখা ভালো।</li>
-        <li>আর কোনো এডিটের প্রয়োজন না থাকলে নিচের বাটনে ক্লিক করে <b>লক পাসওয়ার্ড</b> দিয়ে বিষয়টি চূড়ান্তভাবে লক করে দিন।</li>
-        <li>একবার লক করলে অন্য কেউ বা ভুলবশত কোনো নম্বর পরিবর্তন করতে পারবে না। জরুরি প্রয়োজনে একই পাসওয়ার্ড দিয়ে আনলক করা যাবে।</li>
+        <li>আর কোনো এডিটের প্রয়োজন না থাকলে নিচের বাটনে ক্লিক করে <b>আপনার নিজের পছন্দমতো একটি গোপন পিন</b> দিয়ে বিষয়টি চূড়ান্তভাবে লক করে দিন।</li>
+        <li>একবার লক করলে আপনার সেট করা পিন ছাড়া আর কেউ নম্বর পরিবর্তন বা আনলক করতে পারবে না। পিনটি অবশ্যই মনে রাখুন (ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন)।</li>
       </ol>
       <button type="button" class="btn btn-lock" id="lockActionBtn" onclick="openLockModal()">
         <i class="fa-solid fa-lock"></i> বিষয়টির নম্বর চূড়ান্তভাবে লক করুন (Lock Subject)
@@ -625,7 +625,7 @@
   </div>
 </div>
 
-<!-- লক / আনলক পাসওয়ার্ড মডাল -->
+<!-- লক / আনলক পিন মডাল -->
 <div class="modal-backdrop" id="lockModal" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-header">
@@ -640,11 +640,21 @@
     <div class="modal-err" id="modalErrBox"></div>
 
     <div class="field" style="margin-bottom: 10px;">
-      <label for="lockPassInput" id="lockPassLabel">লক পাসওয়ার্ড দিন</label>
+      <label for="lockPassInput" id="lockPassLabel">আপনার গোপন পিন দিন (কমপক্ষে ৪ অক্ষর/সংখ্যা)</label>
       <div class="pin-wrap">
-        <input type="password" id="lockPassInput" placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
+        <input type="password" id="lockPassInput" placeholder="পিন লিখুন" autocomplete="new-password">
         <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('lockPassInput', 'lockEye1')">
           <i class="fa-solid fa-eye" id="lockEye1"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="field" id="lockPassConfirmWrap">
+      <label for="lockPassConfirm">পিনটি পুনরায় দিন</label>
+      <div class="pin-wrap">
+        <input type="password" id="lockPassConfirm" placeholder="একই পিন আবার লিখুন" autocomplete="new-password">
+        <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('lockPassConfirm', 'lockEye2')">
+          <i class="fa-solid fa-eye" id="lockEye2"></i>
         </button>
       </div>
     </div>
@@ -701,6 +711,17 @@
     snapshotFilters();
 
     document.getElementById('lockPassInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (modalMode === 'lock') {
+          document.getElementById('lockPassConfirm').focus();
+        } else {
+          submitLockModal();
+        }
+      }
+    });
+
+    document.getElementById('lockPassConfirm').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         submitLockModal();
@@ -782,7 +803,7 @@
   }
 
   /* =======================================================
-     LOCK UI & MODAL LOGIC (SERVER SYNCED)
+     LOCK UI & MODAL LOGIC (TEACHER OWN PIN + MASTER PIN)
      ======================================================= */
   function applyLockUI() {
     const inputs = document.querySelectorAll('#marksBody input[type="number"]');
@@ -814,7 +835,7 @@
       lockPanelTitle.innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়টি বর্তমানে লক অবস্থায় রয়েছে';
       lockInstructions.style.display = 'none';
       lockActionBtn.className = 'btn btn-unlock';
-      lockActionBtn.innerHTML = '<i class="fa-solid fa-key"></i> পাসওয়ার্ড দিয়ে আনলক করুন (Unlock Subject)';
+      lockActionBtn.innerHTML = '<i class="fa-solid fa-key"></i> পিন দিয়ে আনলক করুন (Unlock Subject)';
       lockActionBtn.onclick = openUnlockModal;
     } else {
       saveBtn.disabled = false;
@@ -870,12 +891,14 @@
 
     modalMode = 'lock';
     const { cls, sec, shift, year, subjectLabel } = loadedContext;
-    document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়ভিত্তিক নম্বর লক করুন';
+    document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-lock"></i> নিজের পিন দিয়ে লক করুন';
     document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
     document.getElementById('modalNoteText').innerText =
-      'বিষয়টি চূড়ান্তভাবে লক করার জন্য লক পাসওয়ার্ড দিন। লক হয়ে গেলে সবার জন্য এডিট বন্ধ হয়ে যাবে।';
-    document.getElementById('lockPassLabel').innerText = 'লক পাসওয়ার্ড দিন';
+      'আপনার নিজের পছন্দমতো একটি গোপন পিন সেট করুন এবং মনে রাখুন। এই পিন ছাড়া আর কেউ বিষয়টি আনলক করতে পারবে না।';
+    document.getElementById('lockPassLabel').innerText = 'আপনার নতুন লক পিন দিন (কমপক্ষে ৪ অক্ষর/সংখ্যা)';
+    document.getElementById('lockPassConfirmWrap').style.display = 'flex';
     document.getElementById('lockPassInput').value = '';
+    document.getElementById('lockPassConfirm').value = '';
     document.getElementById('modalSubmitBtn').className = 'btn btn-lock';
     document.getElementById('modalSubmitBtn').innerHTML = '<i class="fa-solid fa-lock"></i> চূড়ান্তভাবে লক করুন';
     showModalError('');
@@ -891,9 +914,11 @@
     document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-key"></i> বিষয়টি আনলক করুন';
     document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
     document.getElementById('modalNoteText').innerText =
-      'এই বিষয়টি আনলক করার জন্য লক পাসওয়ার্ড লিখুন।';
-    document.getElementById('lockPassLabel').innerText = 'লক পাসওয়ার্ড লিখুন';
+      'লক করার সময় আপনি যে গোপন পিনটি দিয়েছিলেন তা লিখুন (অথবা অ্যাডমিনের মাস্টার পিন ব্যবহার করুন)।';
+    document.getElementById('lockPassLabel').innerText = 'আপনার লক পিন লিখুন';
+    document.getElementById('lockPassConfirmWrap').style.display = 'none';
     document.getElementById('lockPassInput').value = '';
+    document.getElementById('lockPassConfirm').value = '';
     document.getElementById('modalSubmitBtn').className = 'btn btn-unlock';
     document.getElementById('modalSubmitBtn').innerHTML = '<i class="fa-solid fa-lock-open"></i> আনলক করুন';
     showModalError('');
@@ -910,16 +935,26 @@
   async function submitLockModal() {
     if (!loadedContext) return;
     const pass = document.getElementById('lockPassInput').value.trim();
+    const confirmPass = document.getElementById('lockPassConfirm').value.trim();
     const pin = document.getElementById('tPin').value.trim();
     const btn = document.getElementById('modalSubmitBtn');
+    const isLocking = modalMode === 'lock';
 
-    if (!pass) {
-      showModalError('অনুগ্রহ করে লক পাসওয়ার্ড লিখুন।');
+    if (isLocking) {
+      if (pass.length < 4) {
+        showModalError('লক পিন কমপক্ষে ৪ অক্ষর বা সংখ্যার হতে হবে।');
+        return;
+      }
+      if (pass !== confirmPass) {
+        showModalError('দুইটি পিন মেলেনি! অনুগ্রহ করে একই পিন দুইবার লিখুন।');
+        return;
+      }
+    } else if (!pass) {
+      showModalError('অনুগ্রহ করে আপনার লক পিন লিখুন।');
       return;
     }
 
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
-    const isLocking = modalMode === 'lock';
 
     btn.disabled = true;
     btn.innerHTML = isLocking
@@ -940,7 +975,7 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        showModalError('❌ ' + (data.message || 'ভুল পাসওয়ার্ড!'));
+        showModalError('❌ ' + (data.message || 'ভুল পিন!'));
         return;
       }
 
@@ -949,7 +984,7 @@
         lockMeta = { locked: true, lockedAt: data.lockedAt || new Date().toISOString() };
         closeLockModal();
         applyLockUI();
-        showStatus(`🔒 ${cls} (${sec}) - ${subjectLabel} এর নম্বর সবার জন্য সফলভাবে লক করা হয়েছে!`, 'ok');
+        showStatus(`🔒 ${cls} (${sec}) - ${subjectLabel} আপনার গোপন পিন দিয়ে সফলভাবে লক করা হয়েছে! আপনার পিন ছাড়া আর কেউ আনলক করতে পারবে না।`, 'ok');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         isSubjectLocked = false;
@@ -1275,7 +1310,6 @@
       const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40 };
       const nextContext = { cls, sec, shift, year, subject, subjectLabel: cfg.label };
 
-      // সার্ভার থেকে লক স্ট্যাটাস সেট করা
       if (data.isLocked) {
         isSubjectLocked = true;
         lockMeta = { locked: true, lockedAt: data.lockedAt || null };
@@ -1284,7 +1318,6 @@
         lockMeta = null;
       }
 
-      // লক না থাকলে আনসেভড লোকাল খসড়া চেক করা
       let draftMap = null;
       let restoredDraft = false;
       if (!isSubjectLocked) {
@@ -1401,7 +1434,7 @@
     }
 
     if (isSubjectLocked) {
-      showStatus('🔒 এই বিষয়ের নম্বর লক করা আছে। পরিবর্তন করতে হলে আগে পাসওয়ার্ড দিয়ে আনলক করুন।', 'err');
+      showStatus('🔒 এই বিষয়ের নম্বর লক করা আছে। পরিবর্তন করতে হলে আগে পিন দিয়ে আনলক করুন।', 'err');
       return;
     }
 
@@ -1497,7 +1530,7 @@
         hasUnsavedChanges = false;
         clearCurrentDraft();
         updateProgressUI();
-        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে! আর কোনো এডিট না থাকলে নিচ থেকে বিষয়টি লক করে দিতে পারেন।`), 'ok');
+        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে! আর কোনো এডিট না থাকলে নিচ থেকে নিজের পিন দিয়ে বিষয়টি লক করে দিন।`), 'ok');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         showStatus('❌ ' + (data.message || 'সেভ করা যায়নি। পিন ও তথ্য যাচাই করুন।'), 'err');
