@@ -74,6 +74,100 @@
     .section-title { font-size: 17px; font-weight: 700; color: #3730a3; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .save-status-badge { font-size: 12.5px; font-weight: 600; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 99px; }
 
+    /* =======================================================
+       ONLINE LOCK CONTROL BAR & SUBJECT LOCK BUTTONS
+       ======================================================= */
+    .online-lock-bar {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .online-lock-bar.show { display: flex; }
+    .online-lock-info {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #991b1b;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 240px;
+    }
+    .online-lock-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .online-lock-controls select {
+      padding: 8px 10px;
+      border: 1.5px solid #dc2626;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fff;
+    }
+    .btn-quick-unlock {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-quick-unlock:hover { background: #0f172a; }
+    .btn-relock-all {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-relock-all:hover { background: #b91c1c; }
+
+    .sub-th-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .sub-lock-btn {
+      border: none;
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+    }
+    .sub-lock-btn.visible { display: inline-flex; }
+    .sub-lock-btn.state-locked { background: #d97706; }
+    .sub-lock-btn.state-locked:hover { background: #b45309; }
+    .sub-lock-btn.state-teacher-locked { background: #dc2626; }
+    .sub-lock-btn.state-teacher-locked:hover { background: #b91c1c; }
+    .sub-lock-btn.state-unlocked { background: #059669; }
+    .sub-lock-btn.state-unlocked:hover { background: #047857; }
+
     .multi-table-container { width: 100%; overflow-x: auto; max-height: 520px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); position: relative; }
     .multi-input-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 2600px; }
     .multi-input-table th, .multi-input-table td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; vertical-align: middle; }
@@ -121,8 +215,15 @@
       border-radius: 8px; text-align: center; font-size: 15px; font-family: 'Poppins', sans-serif;
       background: #f8fafc; font-weight: 700; color: #0f172a;
     }
-    .multi-input-table input:hover { border-color: #94a3b8; }
+    .multi-input-table input:hover:not(:disabled) { border-color: #94a3b8; }
     .multi-input-table input:focus { background: #ffffff; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); outline: none; }
+    .multi-input-table input:disabled {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+      cursor: not-allowed;
+      opacity: 0.92;
+    }
     .multi-input-table input.input-error { border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important; }
     .multi-input-table input[type="text"] { text-align: left; padding-left: 12px; min-width: 150px; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; }
     .multi-input-table td:nth-child(1) input { min-width: 70px; text-align: center; color: #b91c1c; font-weight: 800; background: #ffffff; }
@@ -186,6 +287,124 @@
       box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
     }
     .btn-print-all:hover { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); transform: translateY(-2px); }
+
+    /* =======================================================
+       SUBJECT UNLOCK MODAL
+       ======================================================= */
+    .unlock-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 14px;
+    }
+    .unlock-modal-backdrop.open { display: flex; }
+    .unlock-modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+    .unlock-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .unlock-modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .unlock-modal-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .unlock-ctx-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .unlock-note {
+      font-size: 13px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .unlock-err {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .unlock-pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .unlock-pass-wrap input {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .unlock-pass-wrap input:focus {
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+    }
+    .unlock-eye-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .unlock-modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .unlock-modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-cancel { background: #e2e8f0; color: #1e293b; }
+    .btn-modal-confirm { background: #1e293b; color: #fff; }
+    .btn-modal-confirm:hover:not(:disabled) { background: #0f172a; }
+    .btn-modal-confirm:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* =======================================================
        OUTPUT PART CSS (Marksheet Print & Watermark)
@@ -283,7 +502,7 @@
         padding: 0 !important;
         width: 100% !important;
       }
-      #mainAppContainer { display: none !important; }
+      #mainAppContainer, .unlock-modal-backdrop { display: none !important; }
       #printArea {
         display: block !important;
         width: 100% !important;
@@ -367,9 +586,41 @@
       <span><i class="fa-solid fa-users-rectangle"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল</span>
       <span class="save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
     </div>
-    <p style="font-size: 14px; color: #475569; margin-bottom: 15px; font-weight: 500;">
+    <p style="font-size: 14px; color: #475569; margin-bottom: 12px; font-weight: 500;">
       নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর খালি ঘরে বসান। (অটোমেটিক ক্যালকুলেট হবে ও শ্রেণি-শাখা অনুযায়ী আলাদাভাবে সেভ থাকবে)
     </p>
+
+    <!-- অনলাইন নম্বর লক কন্ট্রোল বার -->
+    <div class="online-lock-bar" id="onlineLockBar">
+      <div class="online-lock-info" id="onlineLockInfoText">
+        <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা টেবিলের হেডারের 🔒 বাটনে ক্লিক করে) বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন।
+      </div>
+      <div class="online-lock-controls">
+        <select id="quickUnlockSelect">
+          <option value="b1">বাংলা-১</option>
+          <option value="b2">বাংলা-২</option>
+          <option value="e1">ইংরেজি-১</option>
+          <option value="e2">ইংরেজি-২</option>
+          <option value="math">গণিত</option>
+          <option value="rel">ধর্ম শিক্ষা</option>
+          <option value="arab">আরবী</option>
+          <option value="bgs">BGS</option>
+          <option value="sci">বিজ্ঞান</option>
+          <option value="ict">ICT</option>
+          <option value="agri">Agri/Home</option>
+          <option value="art">Art &amp; Craft</option>
+          <option value="spoken">Spoken Eng</option>
+          <option value="moral">Moral Activ</option>
+          <option value="drill">ড্রীল</option>
+        </select>
+        <button type="button" class="btn-quick-unlock" onclick="quickUnlockSelectedSubject()">
+          <i class="fa-solid fa-key"></i> বিষয় আনলক করুন
+        </button>
+        <button type="button" class="btn-relock-all" id="relockAllBtn" onclick="relockAllSubjects()" style="display:none;">
+          <i class="fa-solid fa-lock"></i> সব আবার লক করুন
+        </button>
+      </div>
+    </div>
 
     <div class="multi-table-container">
       <table class="multi-input-table" id="mainInputTable">
@@ -381,21 +632,21 @@
             <th rowspan="2" style="width: 150px;">মাতার নাম</th>
             <th rowspan="2" style="width: 80px;" class="border-right-thick">উপস্থিতি</th>
 
-            <th colspan="4" class="border-right-thick">বাংলা-১ (১০০)</th>
-            <th colspan="4" class="border-right-thick">বাংলা-২ (৫০)</th>
-            <th colspan="4" class="border-right-thick">ইংরেজি-১ (১০০)</th>
-            <th colspan="4" class="border-right-thick">ইংরেজি-২ (১০০)</th>
-            <th colspan="4" class="border-right-thick">গণিত (১০০)</th>
-            <th colspan="4" class="border-right-thick">ধর্ম শিক্ষা (১০০)</th>
-            <th colspan="4" class="border-right-thick">আরবী (১০০)</th>
-            <th colspan="4" class="border-right-thick">BGS (১০০)</th>
-            <th colspan="4" class="border-right-thick">বিজ্ঞান (১০০)</th>
-            <th colspan="4" class="border-right-thick">ICT (৫০)</th>
-            <th colspan="4" class="border-right-thick">Agri/Home (৫০)</th>
-            <th colspan="4" class="border-right-thick">Art &amp; Craft (৫০)</th>
-            <th colspan="4" class="border-right-thick">Spoken Eng (২৫)</th>
-            <th colspan="4" class="border-right-thick">Moral Activ (৫০)</th>
-            <th colspan="4" class="border-right-thick">ড্রীল (২৫)</th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b1" onclick="handleSubjectLockClick('b1')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-২ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b2" onclick="handleSubjectLockClick('b2')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e1" onclick="handleSubjectLockClick('e1')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-২ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e2" onclick="handleSubjectLockClick('e2')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>গণিত (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-math" onclick="handleSubjectLockClick('math')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ধর্ম শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-rel" onclick="handleSubjectLockClick('rel')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>আরবী (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-arab" onclick="handleSubjectLockClick('arab')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>BGS (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-bgs" onclick="handleSubjectLockClick('bgs')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বিজ্ঞান (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-sci" onclick="handleSubjectLockClick('sci')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ICT (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-ict" onclick="handleSubjectLockClick('ict')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Agri/Home (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-agri" onclick="handleSubjectLockClick('agri')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Art &amp; Craft (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-art" onclick="handleSubjectLockClick('art')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Spoken Eng (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-spoken" onclick="handleSubjectLockClick('spoken')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Moral Activ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ড্রীল (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-drill" onclick="handleSubjectLockClick('drill')"></button></div></th>
             <th rowspan="2" style="width: 65px;">ডিলিট</th>
           </tr>
           <tr>
@@ -451,6 +702,36 @@
   </div>
 </div>
 
+<!-- বিষয়ভিত্তিক আনলক মডাল -->
+<div class="unlock-modal-backdrop" id="subjectUnlockModal" role="dialog" aria-modal="true">
+  <div class="unlock-modal-card">
+    <div class="unlock-modal-head">
+      <h3><i class="fa-solid fa-key"></i> বিষয় এডিটের জন্য আনলক করুন</h3>
+      <button type="button" class="unlock-modal-close" onclick="closeSubjectUnlockModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="unlock-ctx-box" id="unlockModalCtx"></div>
+    <p class="unlock-note" id="unlockModalNote"></p>
+    <div class="unlock-err" id="unlockModalErr"></div>
+
+    <label for="unlockModalPass" style="font-size:13.5px; font-weight:700; color:#334155;">বিষয়ভিত্তিক পাসওয়ার্ড / পিন দিন</label>
+    <div class="unlock-pass-wrap">
+      <input type="password" id="unlockModalPass" placeholder="পাসওয়ার্ড লিখুন" autocomplete="off">
+      <button type="button" class="unlock-eye-btn" onclick="toggleUnlockModalEye()">
+        <i class="fa-solid fa-eye" id="unlockEyeIcon"></i>
+      </button>
+    </div>
+
+    <div class="unlock-modal-actions">
+      <button type="button" class="btn-modal-cancel" onclick="closeSubjectUnlockModal()">বাতিল</button>
+      <button type="button" class="btn-modal-confirm" id="unlockModalSubmitBtn" onclick="submitSubjectUnlock()">
+        <i class="fa-solid fa-lock-open"></i> আনলক করুন
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="printArea"></div>
 
 <!-- পেজ লোড হওয়ার সাথে সাথেই লোগো ও অধ্যক্ষের স্বাক্ষর ক্যাশ মেমোরিতে লোড করে রাখবে -->
@@ -461,22 +742,6 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
   const LOGO_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
   const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
-
-  /* =======================================================
-     শাখাভিত্তিক পিন কোড ও অ্যাডমিন পিন
-     নোট: Google Apps Script ব্যাকএন্ডে শাখা পিন সাপোর্ট যুক্ত করলে
-     SEND_ENTERED_PIN_TO_SERVER = true করে দেবেন।
-     ======================================================= */
-  const SEND_ENTERED_PIN_TO_SERVER = false;
-  const MASTER_PIN = "9999";
-  const SECTION_PINS = {
-    "A": "1111",
-    "B": "2222",
-    "C": "3333",
-    "D": "4444",
-    "E": "5555",
-    "F": "6666"
-  };
 
   const subjectsConfig = [
     { id: 'b1', name: 'Bangla-I', bnName: 'বাংলা ১ম পত্র (Bangla-I)', max: 100, pass: 40 },
@@ -500,6 +765,12 @@
 
   let currentContextKey = '';
   let saveTimer = null;
+
+  // অনলাইন নম্বর লক স্টেট
+  let onlineMarksLockActive = false;       // অনলাইন থেকে আনলে true হবে (সব বিষয় লক থাকবে)
+  let teacherLockedSubjects = new Set();   // যেসব বিষয় subteacher পোর্টালে শিক্ষকের পিন দিয়ে লক করা
+  let sessionUnlockedPasswords = {};       // এই সেশনে পাসওয়ার্ড দিয়ে খোলা বিষয়গুলো { subId: verifiedPass }
+  let pendingUnlockSubId = null;
 
   /* =======================================================
      HELPER UTILITIES
@@ -583,11 +854,209 @@
   }
 
   /* =======================================================
+     SUBJECT LOCK ENGINE ON MARKSHEET PAGE
+     ======================================================= */
+  function isSubjectLockedOnPage(subId) {
+    if (!onlineMarksLockActive && !teacherLockedSubjects.has(subId)) return false;
+    return !Object.prototype.hasOwnProperty.call(sessionUnlockedPasswords, subId);
+  }
+
+  function applyAllSubjectLockStates() {
+    const lockBar = document.getElementById('onlineLockBar');
+    const relockAllBtn = document.getElementById('relockAllBtn');
+    const unlockedCount = Object.keys(sessionUnlockedPasswords).length;
+    const shouldShowBar = onlineMarksLockActive || teacherLockedSubjects.size > 0;
+
+    if (lockBar) lockBar.classList.toggle('show', shouldShowBar);
+    if (relockAllBtn) relockAllBtn.style.display = unlockedCount > 0 ? 'inline-flex' : 'none';
+
+    const infoEl = document.getElementById('onlineLockInfoText');
+    if (infoEl && shouldShowBar) {
+      if (unlockedCount > 0) {
+        const unlockedNames = Object.keys(sessionUnlockedPasswords)
+          .map(id => subjectsConfig.find(s => s.id === id)?.bnName.split(' (')[0] || id)
+          .join(', ');
+        infoEl.innerHTML = `<i class="fa-solid fa-lock-open"></i> বর্তমানে <b>${escapeHtml(unlockedNames)}</b> এডিটের জন্য খোলা আছে। বাকি বিষয়গুলো লক অবস্থায় সুরক্ষিত রয়েছে।`;
+      } else {
+        infoEl.innerHTML = `<i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা সব বিষয়ের নম্বর <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা টেবিলের হেডারের 🔒 বাটনে ক্লিক করে) বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন।`;
+      }
+    }
+
+    subjectsConfig.forEach(sub => {
+      const locked = isSubjectLockedOnPage(sub.id);
+      const isTeacherLocked = teacherLockedSubjects.has(sub.id);
+      const btn = document.getElementById(`lockBtn-${sub.id}`);
+
+      if (btn) {
+        if (shouldShowBar) {
+          btn.classList.add('visible');
+          btn.classList.remove('state-locked', 'state-teacher-locked', 'state-unlocked');
+          if (!locked) {
+            btn.classList.add('state-unlocked');
+            btn.innerHTML = '<i class="fa-solid fa-lock-open"></i> খোলা';
+            btn.title = 'পুনরায় লক করতে ক্লিক করুন';
+          } else if (isTeacherLocked) {
+            btn.classList.add('state-teacher-locked');
+            btn.innerHTML = '<i class="fa-solid fa-lock"></i> টিচার লকড';
+            btn.title = 'টিচারের লক পিন বা মাস্টার পিন দিয়ে আনলক করুন';
+          } else {
+            btn.classList.add('state-locked');
+            btn.innerHTML = '<i class="fa-solid fa-lock"></i> আনলক';
+            btn.title = 'বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন';
+          }
+        } else {
+          btn.classList.remove('visible');
+        }
+      }
+
+      document.querySelectorAll(`#mainTableBody .${sub.id}-et, #mainTableBody .${sub.id}-tu`).forEach(inp => {
+        inp.disabled = locked;
+      });
+    });
+  }
+
+  function handleSubjectLockClick(subId) {
+    if (!isSubjectLockedOnPage(subId)) {
+      // আগে থেকেই আনলক করা আছে -> আবার লক করে দেওয়া
+      delete sessionUnlockedPasswords[subId];
+      applyAllSubjectLockStates();
+      return;
+    }
+    openSubjectUnlockModal(subId);
+  }
+
+  function quickUnlockSelectedSubject() {
+    const subId = document.getElementById('quickUnlockSelect').value;
+    if (!subId) return;
+    if (!isSubjectLockedOnPage(subId)) {
+      alert('এই বিষয়টি ইতিমধ্যেই এডিটের জন্য খোলা আছে!');
+      return;
+    }
+    openSubjectUnlockModal(subId);
+  }
+
+  function relockAllSubjects() {
+    sessionUnlockedPasswords = {};
+    applyAllSubjectLockStates();
+  }
+
+  function openSubjectUnlockModal(subId) {
+    const sub = subjectsConfig.find(s => s.id === subId);
+    if (!sub) return;
+    pendingUnlockSubId = subId;
+
+    const { cls, sec, shift, year } = getContextParams();
+    const isTeacherLocked = teacherLockedSubjects.has(subId);
+
+    document.getElementById('unlockModalCtx').innerText =
+      `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${sub.bnName}`;
+
+    document.getElementById('unlockModalNote').innerText = isTeacherLocked
+      ? 'এই বিষয়টি বিষয় শিক্ষক নিজস্ব গোপন পিন দিয়ে লক করেছেন। এডিট করতে হলে শিক্ষকের সেই লক পিন (অথবা অ্যাডমিনের মাস্টার পিন) দিন।'
+      : 'অনলাইন থেকে আনা নম্বর সুরক্ষিত রাখতে বিষয়টি লক করা আছে। এডিট করতে এই বিষয়ের পিন নম্বর (অথবা অ্যাডমিনের মাস্টার পিন) দিন।';
+
+    const errBox = document.getElementById('unlockModalErr');
+    errBox.style.display = 'none';
+    errBox.innerText = '';
+
+    const passInput = document.getElementById('unlockModalPass');
+    passInput.value = '';
+    passInput.type = 'password';
+    document.getElementById('unlockEyeIcon').className = 'fa-solid fa-eye';
+
+    document.getElementById('subjectUnlockModal').classList.add('open');
+    setTimeout(() => passInput.focus(), 80);
+  }
+
+  function closeSubjectUnlockModal() {
+    pendingUnlockSubId = null;
+    document.getElementById('subjectUnlockModal').classList.remove('open');
+  }
+
+  function toggleUnlockModalEye() {
+    const inp = document.getElementById('unlockModalPass');
+    const icon = document.getElementById('unlockEyeIcon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.className = 'fa-solid fa-eye-slash';
+    } else {
+      inp.type = 'password';
+      icon.className = 'fa-solid fa-eye';
+    }
+  }
+
+  async function submitSubjectUnlock() {
+    if (!pendingUnlockSubId) return;
+    const subId = pendingUnlockSubId;
+    const pass = document.getElementById('unlockModalPass').value.trim();
+    const errBox = document.getElementById('unlockModalErr');
+    const btn = document.getElementById('unlockModalSubmitBtn');
+
+    if (!pass) {
+      errBox.innerText = 'অনুগ্রহ করে পাসওয়ার্ড লিখুন।';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    const { cls, sec, shift, year } = getContextParams();
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> যাচাই হচ্ছে...';
+    errBox.style.display = 'none';
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'verifySubjectEdit',
+          cls, sec, shift, year,
+          subject: subId,
+          password: pass
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      if (data.status !== 'ok') {
+        errBox.innerText = '❌ ' + (data.message || 'ভুল পাসওয়ার্ড!');
+        errBox.style.display = 'block';
+        return;
+      }
+
+      sessionUnlockedPasswords[subId] = pass;
+      closeSubjectUnlockModal();
+      applyAllSubjectLockStates();
+
+      // আনলক করা বিষয়ের প্রথম ইনপুট ঘরে ফোকাস করা
+      const firstInp = document.querySelector(`#mainTableBody .${subId}-et`);
+      if (firstInp) {
+        firstInp.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        firstInp.focus();
+      }
+      alert('✅ ' + (data.message || 'বিষয়টি এখন এডিট করতে পারবেন!'));
+    } catch (err) {
+      console.error(err);
+      errBox.innerText = '❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।';
+      errBox.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-lock-open"></i> আনলক করুন';
+    }
+  }
+
+  /* =======================================================
      INITIALIZATION & CONTEXT-AWARE STORAGE
      ======================================================= */
   window.onload = function() {
     migrateLegacyV5IfNeeded();
     loadLastSelectionAndData();
+
+    document.getElementById('unlockModalPass').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitSubjectUnlock();
+      }
+    });
   };
 
   window.addEventListener('beforeunload', function() {
@@ -673,6 +1142,8 @@
     const payload = {
       workingDays: document.getElementById('globalWorkingDays').value,
       highestAtt: document.getElementById('globalHighestAtt').value,
+      onlineMarksLockActive: onlineMarksLockActive,
+      teacherLockedSubjects: Array.from(teacherLockedSubjects),
       students: collectCurrentStudentsData()
     };
 
@@ -697,6 +1168,10 @@
     currentContextKey = buildStorageKey(params);
     localStorage.setItem('itsc_last_selection_v6', JSON.stringify(params));
 
+    sessionUnlockedPasswords = {};
+    onlineMarksLockActive = false;
+    teacherLockedSubjects = new Set();
+
     const tbody = document.getElementById('mainTableBody');
     tbody.innerHTML = '';
 
@@ -706,8 +1181,13 @@
         const parsed = JSON.parse(raw);
         document.getElementById('globalWorkingDays').value = parsed.workingDays || '';
         document.getElementById('globalHighestAtt').value = parsed.highestAtt || '';
+        onlineMarksLockActive = Boolean(parsed.onlineMarksLockActive);
+        if (Array.isArray(parsed.teacherLockedSubjects)) {
+          teacherLockedSubjects = new Set(parsed.teacherLockedSubjects);
+        }
         if (Array.isArray(parsed.students) && parsed.students.length > 0) {
           parsed.students.forEach(st => addStudentRow(st));
+          applyAllSubjectLockStates();
           updateSaveStatus(`${params.cls} (${params.sec}) লোড হয়েছে`);
           return;
         }
@@ -719,6 +1199,7 @@
     document.getElementById('globalWorkingDays').value = '';
     document.getElementById('globalHighestAtt').value = '';
     addMultipleRows(3, false);
+    applyAllSubjectLockStates();
     updateSaveStatus(`${params.cls} (${params.sec}) নতুন তালিকা`);
   }
 
@@ -754,9 +1235,10 @@
     subjectsConfig.forEach(sub => {
       const etVal = data && data[`${sub.id}et`] !== undefined && data[`${sub.id}et`] !== null ? data[`${sub.id}et`] : '';
       const tuVal = data && data[`${sub.id}tu`] !== undefined && data[`${sub.id}tu`] !== null ? data[`${sub.id}tu`] : '';
+      const disabledAttr = isSubjectLockedOnPage(sub.id) ? 'disabled' : '';
       html += `
-        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-et" value="${escapeHtml(etVal)}" oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
-        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-tu" value="${escapeHtml(tuVal)}" oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
+        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-et" value="${escapeHtml(etVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
+        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-tu" value="${escapeHtml(tuVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
         <td><span class="${sub.id}-tot">-</span></td>
         <td class="border-right-thick"><span class="${sub.id}-gr">-</span></td>
       `;
@@ -789,10 +1271,14 @@
     const p = getContextParams();
     if (confirm(`${p.cls} (শাখা: ${p.sec}, শিফট: ${p.shift}, ${p.year})-এর ক্যাশ মেমোরি থেকে সব ডেটা মুছে ফেলতে চান?`)) {
       localStorage.removeItem(buildStorageKey(p));
+      onlineMarksLockActive = false;
+      teacherLockedSubjects = new Set();
+      sessionUnlockedPasswords = {};
       document.getElementById('globalWorkingDays').value = '';
       document.getElementById('globalHighestAtt').value = '';
       document.getElementById('mainTableBody').innerHTML = '';
       addMultipleRows(3, true);
+      applyAllSubjectLockStates();
     }
   }
 
@@ -1017,21 +1503,16 @@
       return;
     }
 
-    // ১. শাখাভিত্তিক পিন যাচাই
     const secKey = sec.toUpperCase();
-    const expectedSectionPin = SECTION_PINS[secKey];
     const enteredPin = prompt(
       `🔒 নিরাপত্তা যাচাই (${cls} | শাখা: ${sec} | শিফট: ${shift} | ${year})\n\n` +
-      `ক্লাউডে ডেটা পাঠাতে "${sec}" শাখার পিন নম্বর (অথবা অ্যাডমিন পিন) দিন:`
+      `ক্লাউডে ডেটা পাঠাতে "${sec}" শাখার পিন নম্বর (অথবা অ্যাডমিন/মাস্টার পিন) দিন:`
     );
 
     if (enteredPin === null) return;
-
     const cleanPin = enteredPin.trim();
-    const isPinValid = (cleanPin === MASTER_PIN) || (expectedSectionPin && cleanPin === expectedSectionPin);
-
-    if (!isPinValid) {
-      alert(`❌ ভুল পিন নম্বর!\n\nএটি "${sec}" শাখার সঠিক পিন নয়। দয়া করে উপরের শাখা (Section) সঠিকভাবে সিলেক্ট করা আছে কি না যাচাই করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন।`);
+    if (!cleanPin) {
+      alert("❌ পিন নম্বর দেওয়া আবশ্যক!");
       return;
     }
 
@@ -1043,7 +1524,6 @@
     }
 
     try {
-      // ২. ক্লাউডে আগে থেকেই এই শাখার ডেটা আছে কি না তা যাচাই (Fail-safe Overwrite Pre-Check)
       let existingStudents = [];
       const checkUrl = `${SCRIPT_URL}?action=getAll&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
       const checkRes = await fetch(checkUrl);
@@ -1066,7 +1546,7 @@
           `⚠️ সাবধান! ওভাররাইট সতর্কবার্তা (OVERWRITE WARNING)!\n\n` +
           `${cls} (শাখা: ${sec} | শিফট: ${shift} | ${year}) এ ক্লাউডে ইতিমধ্যেই ${existingStudents.length} জন শিক্ষার্থীর তথ্য সংরক্ষিত আছে!\n\n` +
           `ক্লাউডে থাকা প্রথম কয়েকজন শিক্ষার্থী:\n${sampleList}\n\n` +
-          `নতুন করে ${studentsData.length} জনের তালিকা পাঠালে ক্লাউডের আগের নাম/তথ্য পরিবর্তন হয়ে যাবে।\n` +
+          `(লক করা বিষয়গুলোর নম্বর ক্লাউডে স্বয়ংক্রিয়ভাবে সুরক্ষিত থাকবে)\n` +
           `আপনি যদি ১০০% নিশ্চিত হন যে এটি সঠিক শাখা, তবে নিচের ঘরে হুবহু লিখুন:\n${confirmKeyword}`
         );
 
@@ -1080,7 +1560,6 @@
         }
       }
 
-      // ৩. নিশ্চিত হওয়ার পর ক্লাউডে ডেটা পাঠানো
       if (btn) {
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউডে পাঠানো হচ্ছে...';
       }
@@ -1090,11 +1569,12 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'syncAll',
-          pin: SEND_ENTERED_PIN_TO_SERVER ? cleanPin : MASTER_PIN,
+          pin: cleanPin,
           cls: cls,
           sec: sec,
           shift: shift,
           year: year,
+          subjectPasswords: sessionUnlockedPasswords,
           students: studentsData
         })
       });
@@ -1136,6 +1616,10 @@
       if (!Array.isArray(data.students) || data.students.length === 0) {
         alert("ক্লাউডে এই শ্রেণি/শাখার কোনো শিক্ষার্থীর নাম পাওয়া যায়নি।");
         return;
+      }
+
+      if (Array.isArray(data.lockedSubjects)) {
+        teacherLockedSubjects = new Set(data.lockedSubjects);
       }
 
       const existingRows = Array.from(document.querySelectorAll('#mainTableBody tr'));
@@ -1216,6 +1700,7 @@
       const tbody = document.getElementById('mainTableBody');
       tbody.innerHTML = '';
       finalStudents.forEach(st => addStudentRow(st));
+      applyAllSubjectLockStates();
       saveDataToCache();
 
       alert(`✅ সফলভাবে ক্লাউড থেকে ${data.students.length} জন শিক্ষার্থীর নাম সিঙ্ক হয়েছে! (লোকাল নম্বরসমূহ অক্ষত আছে)`);
@@ -1233,7 +1718,7 @@
   async function pullFromGoogleSheet() {
     const { cls, sec, shift, year } = getContextParams();
 
-    if (!confirm(`${cls} (${sec} - ${shift}, ${year}) এর সব শিক্ষকের ইনপুট করা নম্বর অনলাইন থেকে লোড করবেন?\n\n(বর্তমান টেবিলের ডেটা ক্লাউডের ডেটা দিয়ে রিপ্লেস হবে)`)) return;
+    if (!confirm(`${cls} (${sec} - ${shift}, ${year}) এর সব শিক্ষকের ইনপুট করা নম্বর অনলাইন থেকে লোড করবেন?\n\n(লোড হওয়ার পর নিরাপত্তার জন্য সব বিষয়ের নম্বর লক অবস্থায় থাকবে)`)) return;
 
     const btn = document.getElementById('cloudPullBtn');
     const originalHTML = btn ? btn.innerHTML : '';
@@ -1257,11 +1742,18 @@
         return;
       }
 
+      // অনলাইন থেকে আনা সব বিষয়ের নম্বর লক করে দেওয়া হচ্ছে
+      onlineMarksLockActive = true;
+      teacherLockedSubjects = new Set(Array.isArray(data.lockedSubjects) ? data.lockedSubjects : []);
+      sessionUnlockedPasswords = {};
+
       const tbody = document.getElementById('mainTableBody');
       tbody.innerHTML = '';
       data.students.forEach(st => addStudentRow(st));
+      applyAllSubjectLockStates();
       saveDataToCache();
-      alert(`✅ সফলভাবে ${data.students.length} জন শিক্ষার্থীর সর্বশেষ নম্বর সিঙ্ক হয়েছে!`);
+
+      alert(`🔒 সফলভাবে ${data.students.length} জন শিক্ষার্থীর সর্বশেষ নম্বর লোড হয়েছে এবং সব বিষয় লক অবস্থায় রয়েছে!\n\nকোনো বিষয় এডিট করতে চাইলে সেই বিষয়ের পাসওয়ার্ড দিয়ে আনলক করুন।`);
     } catch (err) {
       console.error(err);
       alert("অনলাইন থেকে ডেটা আনতে সমস্যা হয়েছে!");
@@ -1331,6 +1823,9 @@
           document.getElementById('globalHighestAtt').value = backup.global.highestAtt || '';
 
           currentContextKey = buildStorageKey(getContextParams());
+          onlineMarksLockActive = false;
+          teacherLockedSubjects = new Set();
+          sessionUnlockedPasswords = {};
 
           const tbody = document.getElementById('mainTableBody');
           tbody.innerHTML = '';
@@ -1340,6 +1835,7 @@
             addMultipleRows(3, false);
           }
 
+          applyAllSubjectLockStates();
           saveDataToCache(currentContextKey);
           alert('JSON ফাইল থেকে সকল ডেটা সফলভাবে লোড এবং সংরক্ষণ করা হয়েছে!');
         } else {
@@ -2079,7 +2575,6 @@
         else if (st.finalGPA >= 3.00) gpaDist['B']++;
         else gpaDist['C']++;
 
-        // শুধুমাত্র উত্তীর্ণদের মধ্য থেকেই ১ম স্থান বাছাই
         if (
           !topStudent ||
           st.finalGPA > topStudent.gpa ||
@@ -2097,7 +2592,6 @@
       }
     });
 
-    // ফেইল রোলগুলো ছোট থেকে বড় ক্রমে সাজানো
     [1, 2, 3, 4].forEach(k => {
       failBySubCount[k].sort((a, b) => a.num - b.num);
     });
@@ -2430,7 +2924,6 @@
           <div class="a4-sheet" id="summarySheetArea">
             <div class="sheet-border">
               <div class="top-content-flex">
-                <!-- Header -->
                 <div class="inst-header">
                   <img src="${LOGO_URL}" class="inst-logo" alt="Logo" crossorigin="anonymous">
                   <div class="inst-center">
@@ -2445,7 +2938,6 @@
                   <div style="width:62px; flex-shrink:0;"></div>
                 </div>
 
-                <!-- Class/Section Info -->
                 <div class="meta-info-grid">
                   <div class="meta-cell">
                     <span class="meta-label">শ্রেণি:</span>
@@ -2465,7 +2957,6 @@
                   </div>
                 </div>
 
-                <!-- 1. Overall KPIs -->
                 <div>
                   <div class="sec-title">
                     <span>১. এক নজরে সামগ্রিক ফলাফল (Overall Pass/Fail Statistics)</span>
@@ -2499,7 +2990,6 @@
                   </div>
                 </div>
 
-                <!-- 2. Subject-wise Breakdown -->
                 <div class="table-stretch-wrap">
                   <div class="sec-title">
                     <span>২. বিষয়ভিত্তিক পাশ-ফেইল ও গ্রেড বিবরণী (Subject-wise Breakdown)</span>
@@ -2532,7 +3022,6 @@
                   </table>
                 </div>
 
-                <!-- 3 & 4. GPA Distribution & Multi-Subject Fail Analysis -->
                 <div class="analytics-row">
                   <div class="analytics-col">
                     <div class="sec-title">
@@ -2637,7 +3126,6 @@
                 </div>
               </div>
 
-              <!-- Footer & Signatures -->
               <div class="bottom-footer-wrap">
                 <div class="signature-grid">
                   <div class="sig-box" contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</div>
