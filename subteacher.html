@@ -1,289 +1,1396 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>বিষয় শিক্ষক নম্বর এন্ট্রি - ইবনে তাইমিয়া স্কুল এন্ড কলেজ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
-    button, input, select { transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+    /* =======================================================
+       THEME TOKENS (NAVY-GOLD LIGHT & DARK MODE)
+       ======================================================= */
+    :root {
+      --bg-page: radial-gradient(circle at top left, #172554 0%, #0f172a 48%, #020617 100%);
+      --bg-shell: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy-950: #070d1f;
+      --navy-900: #0f2049;
+      --navy-800: #172e6b;
+      --navy-700: #1e3a8a;
+      --gold-500: #eab308;
+      --gold-400: #facc15;
+      --gold-300: #fde047;
+
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+
+      --rose-bg: #fef2f2;
+      --rose-border: #fca5a5;
+      --rose-text: #991b1b;
+
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #3730a3;
+
+      --sticky-col-bg: #f1f5f9;
+      --sticky-col-even: #e8eef7;
+      --row-even: #f8fafc;
+      --row-focus-bg: #eff6ff;
+      --row-focus-sticky: #dbeafe;
+      --input-bg: #ffffff;
+      --input-disabled-bg: #f1f5f9;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --skeleton-base: #e2e8f0;
+      --skeleton-shine: #f8fafc;
+
+      --shadow-shell: 0 25px 60px rgba(2, 6, 23, 0.45);
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-dock: 0 -8px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: radial-gradient(circle at top left, #0b142c 0%, #050a18 55%, #02040a 100%);
+      --bg-shell: #0b1220;
+      --bg-surface: #111c32;
+      --bg-subtle: #16233d;
+      --bg-hover: #1e2f52;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2e4d;
+      --border-strong: #2d4066;
+
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --emerald-text: #6ee7b7;
+
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --amber-text: #fcd34d;
+
+      --rose-bg: rgba(239, 68, 68, 0.15);
+      --rose-border: rgba(248, 113, 113, 0.38);
+      --rose-text: #fca5a5;
+
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+      --indigo-text: #a5b4fc;
+
+      --sticky-col-bg: #14223d;
+      --sticky-col-even: #172746;
+      --row-even: #0e182c;
+      --row-focus-bg: rgba(30, 58, 138, 0.38);
+      --row-focus-sticky: #1e3a8a;
+      --input-bg: #0b1326;
+      --input-disabled-bg: #15213a;
+      --dock-bg: rgba(17, 28, 50, 0.94);
+
+      --skeleton-base: #1a2845;
+      --skeleton-shine: #24365c;
+
+      --shadow-shell: 0 28px 65px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-dock: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    }
+
+    button, input, select {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
     body {
-      margin: 0; padding: 14px 10px 30px; min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #1e293b;
+      margin: 0;
+      padding: 16px 12px 92px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease;
     }
+
     .container {
-      max-width: 860px; margin: 0 auto; background: #fff;
-      border-radius: 16px; padding: 20px 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(234, 179, 8, 0.2);
+      box-shadow: var(--shadow-shell);
     }
+
+    /* =======================================================
+       PREMIUM NAVY-GOLD HEADER WITH LOGO (MATCHING DASHBOARD)
+       ======================================================= */
     .header {
-      background: linear-gradient(135deg, #4338ca, #6d28d9, #be185d);
-      color: #fff; padding: 18px 20px; border-radius: 12px;
-      text-align: center; margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #070d1f 0%, #0f2049 52%, #172e6b 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      box-shadow: 0 14px 32px rgba(7, 13, 31, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .header h1 { margin: 0; font-size: 22px; }
-    .header p { margin: 4px 0 0; font-size: 14px; color: #e0e7ff; }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 204, 21, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      top: -85px;
+      right: -45px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, rgba(234, 179, 8, 0) 68%);
+      pointer-events: none;
+    }
+
+    .header-top-utility {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .portal-tag {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 99px;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-ring {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, #fde047 0%, #ca8a04 55%, #fef08a 100%);
+      box-shadow: 0 0 22px rgba(234, 179, 8, 0.28), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      display: block;
+    }
+
+    .header-text {
+      flex: 1;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-address {
+      margin: 3px 0 5px;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .header-title-sub {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    /* =======================================================
+       COLLAPSIBLE FILTER PANEL (ACCORDION)
+       ======================================================= */
+    .filter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .filter-summary-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+
+    .filter-summary-strip.visible {
+      display: flex;
+    }
+
+    .filter-summary-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .summary-chip {
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      border: 1px solid var(--indigo-border);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn-toggle-filter {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-toggle-filter:hover {
+      border-color: var(--gold-500);
+      background: var(--bg-hover);
+    }
+
+    .filter-body {
+      padding: 16px;
+      border-top: 1px solid transparent;
+    }
+
+    .filter-card.has-strip .filter-body {
+      border-top-color: var(--border-color);
+    }
+
+    .filter-card.collapsed .filter-body {
+      display: none;
+    }
 
     .filter-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px; background: #f8fafc; padding: 16px;
-      border-radius: 12px; border: 1.5px solid #cbd5e1; margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 13px; font-weight: 700; color: #334155; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
     .field input, .field select {
-      padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 8px;
-      font-size: 15px; font-weight: 600; background: #fff; color: #0f172a; width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      width: 100%;
     }
+
     .field input:focus, .field select:focus {
-      border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+      border-color: var(--gold-500);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
     }
 
-    .pin-wrap { position: relative; display: flex; align-items: center; }
-    .pin-wrap input { padding-right: 40px; }
+    .pin-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pin-wrap input {
+      padding-right: 40px;
+    }
+
     .pin-toggle {
-      position: absolute; right: 10px; background: none; border: none;
-      color: #64748b; cursor: pointer; font-size: 15px; padding: 4px;
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px;
     }
 
+    .pin-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
     .btn {
-      width: 100%; padding: 13px 18px; border: none; border-radius: 10px;
-      font-size: 16px; font-weight: 700; cursor: pointer; color: #fff;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn-load { background: linear-gradient(135deg, #2563eb, #4f46e5); }
-    .btn-load:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-load {
+      background: linear-gradient(135deg, #0f2049 0%, #1e40af 100%);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 6px 16px rgba(15, 32, 73, 0.25);
+    }
+
+    .btn-load:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
     .btn-save {
-      background: linear-gradient(135deg, #059669, #10b981);
-      margin-top: 14px; position: sticky; bottom: 10px; z-index: 15;
-      box-shadow: 0 8px 20px rgba(16,185,129,0.4);
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.32);
     }
-    .btn-save:hover:not(:disabled) { filter: brightness(1.05); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .btn-save:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.24);
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-lock {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
+    }
+
+    .btn-lock:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-unlock {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .btn-unlock:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    .btn-undo {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-undo:hover:not(:disabled) {
+      border-color: #ef4444;
+      color: var(--rose-text);
+      background: var(--rose-bg);
+    }
+
+    /* Inline Critical Status Alert */
     .status-box {
-      padding: 12px 15px; border-radius: 10px; margin: 14px 0;
-      font-weight: 600; font-size: 14px; display: none; line-height: 1.5;
+      padding: 11px 15px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.5;
     }
-    .status-ok { background: #ecfdf5; color: #065f46; border: 1.5px solid #6ee7b7; }
-    .status-err { background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5; }
-    .status-warn { background: #fffbeb; color: #92400e; border: 1.5px solid #fcd34d; }
 
-    /* Context Banner & Progress Bar */
+    .status-ok { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .status-err { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .status-warn { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+
+    /* =======================================================
+       CONTEXT BANNER & LIVE PROGRESS BAR
+       ======================================================= */
     .context-banner {
-      background: #eef2ff; border: 2px solid #818cf8; border-radius: 10px;
-      padding: 12px 14px; margin-top: 12px; display: flex;
-      flex-direction: column; gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4.5px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
     }
+
     .context-banner.is-locked-banner {
-      background: #fef2f2; border-color: #f87171;
+      border-left-color: #ef4444;
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
     }
+
     .context-banner-top {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; font-weight: 700; color: #1e1b4b; font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 15px;
     }
+
+    .ctx-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctx-progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .ctx-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #1e3a8a, #eab308, #10b981);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ctx-progress-pct {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 78px;
+      text-align: right;
+    }
+
     .context-meta {
-      display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #3730a3; font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
     }
+
     .pill {
-      background: #fff; border: 1px solid #c7d2fe; padding: 3px 10px;
-      border-radius: 99px; display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 3px 10px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .pill-draft { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-    .pill-err { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
-    .pill-ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+    .pill-draft { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .pill-err { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .pill-ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .pill-indigo { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-text); }
     .pill-locked { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
 
     /* Locked Alert Strip */
     .locked-notice-bar {
       display: none;
       margin-top: 12px;
-      padding: 12px 15px;
-      background: #fef2f2;
-      border: 2px solid #ef4444;
-      border-radius: 10px;
-      color: #991b1b;
-      font-size: 14px;
+      padding: 12px 16px;
+      background: var(--rose-bg);
+      border: 1.5px solid var(--rose-border);
+      border-radius: 12px;
+      color: var(--rose-text);
+      font-size: 13.5px;
       font-weight: 600;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .locked-notice-bar.show { display: flex; }
+
     .btn-unlock-inline {
-      background: #1e293b; color: #fff; border: none; border-radius: 8px;
-      padding: 8px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f2049;
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-unlock-inline:hover { background: #0f172a; }
 
+    .btn-unlock-inline:hover {
+      background: #172e6b;
+    }
+
+    /* =======================================================
+       SMART TABLE TOOLBAR (SEARCH, ENTER-MODE & FILTER PILLS)
+       ======================================================= */
+    .table-toolbar {
+      margin-top: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 35px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-shell);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+
+    /* Column vs Row Enter Mode Switch */
+    .enter-mode-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .enter-mode-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .segmented-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 32, 73, 0.25);
+    }
+
+    .seg-btn.active i {
+      color: #fde047;
+    }
+
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .t-pill {
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-shell);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .t-pill:hover {
+      border-color: var(--gold-500);
+      color: var(--text-primary);
+    }
+
+    .t-pill.active {
+      background: #0f2049;
+      border-color: #eab308;
+      color: #ffffff;
+    }
+
+    .t-pill-count {
+      background: rgba(148, 163, 184, 0.22);
+      padding: 0 6px;
+      border-radius: 99px;
+      font-size: 11px;
+    }
+
+    .t-pill.active .t-pill-count {
+      background: rgba(250, 204, 21, 0.25);
+      color: #fde047;
+    }
+
+    /* =======================================================
+       MARKS ENTRY TABLE WITH ACTIVE ROW HIGHLIGHT
+       ======================================================= */
     .table-wrap {
-      overflow: auto; max-height: 62vh; margin-top: 12px; margin-bottom: 16px;
-      border-radius: 10px; border: 1.5px solid #cbd5e1; position: relative;
+      overflow: auto;
+      max-height: 60vh;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
     }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-    th, td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 8px 6px; text-align: center; }
-    th:last-child, td:last-child { border-right: none; }
-    thead th {
-      position: sticky; top: 0; z-index: 5;
-      background: #1e1b4b; color: #fff; font-size: 13.5px; white-space: nowrap;
-    }
-    thead th:first-child { left: 0; z-index: 6; }
-    tbody td:first-child {
-      position: sticky; left: 0; z-index: 3; background: #eef2ff;
-      font-weight: 700; color: #1e1b4b; box-shadow: 2px 0 4px rgba(0,0,0,0.06);
-    }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-    tbody tr:nth-child(even) td:first-child { background: #e0e7ff; }
-    td.name-col { text-align: left; padding-left: 10px; font-weight: 600; min-width: 145px; }
 
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #0f2049;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 10px 6px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    thead th:first-child {
+      left: 0;
+      z-index: 7;
+    }
+
+    tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--sticky-col-bg);
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.06);
+      border-left: 3px solid transparent;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--row-even);
+    }
+
+    tbody tr:nth-child(even) td:first-child {
+      background: var(--sticky-col-even);
+    }
+
+    /* ACTIVE ROW HIGHLIGHT ON FOCUS */
+    tbody tr:focus-within {
+      background: var(--row-focus-bg) !important;
+    }
+
+    tbody tr:focus-within td:first-child {
+      background: var(--row-focus-sticky) !important;
+      border-left-color: #eab308;
+      color: var(--indigo-text);
+    }
+
+    [data-theme="dark"] tbody tr:focus-within td:first-child {
+      color: #fde047;
+    }
+
+    td.name-col {
+      text-align: left;
+      padding-left: 11px;
+      font-weight: 600;
+      min-width: 155px;
+      color: var(--text-primary);
+    }
+
+    /* Clean Number Inputs (No Spinners) */
     td input[type="number"] {
-      width: 74px; padding: 8px 6px; border: 2px solid #cbd5e1;
-      border-radius: 8px; text-align: center; font-size: 15px; font-weight: 700;
-      font-family: 'Poppins', sans-serif; background: #fff; color: #0f172a;
+      width: 78px;
+      padding: 8px 6px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      -moz-appearance: textfield;
+      appearance: textfield;
     }
-    td input[type="number"]:focus { border-color: #4f46e5; outline: none; background: #eef2ff; }
+
+    td input[type="number"]::-webkit-outer-spin-button,
+    td input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    td input[type="number"]:focus {
+      border-color: #eab308;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.24);
+    }
+
     td input[type="number"].input-modified {
-      border-color: #d97706; background: #fffbeb;
+      border-color: #f59e0b;
+      background: var(--amber-bg);
+      color: var(--amber-text);
     }
+
     td input[type="number"].input-error {
-      border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important;
+      border-color: #ef4444 !important;
+      background: var(--rose-bg) !important;
+      color: var(--rose-text) !important;
     }
+
     td input[type="number"]:disabled {
-      background: #f1f5f9 !important;
-      border-color: #cbd5e1 !important;
-      color: #475569 !important;
+      background: var(--input-disabled-bg) !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-muted) !important;
       cursor: not-allowed;
     }
 
     .badge-tot {
-      background: #e0e7ff; color: #3730a3; padding: 4px 8px;
-      border-radius: 6px; font-weight: 700; display: inline-block; min-width: 34px;
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      border: 1px solid var(--indigo-border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 36px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
     }
+
     .badge-gr {
-      background: #fef3c7; color: #b45309; padding: 4px 8px;
-      border-radius: 6px; font-weight: 700; display: inline-block; min-width: 34px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 36px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
     }
-    .badge-empty { background: #f1f5f9; color: #94a3b8; }
-    .badge-fail { background: #fee2e2; color: #b91c1c; }
-    .badge-over { background: #dc2626; color: #ffffff; }
+
+    .badge-empty {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-color);
+    }
+
+    .badge-fail {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .badge-over {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .filter-empty-row td {
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--bg-surface) !important;
+    }
 
     .kbd-tip {
-      font-size: 12.5px; color: #475569; text-align: center; margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 6px 0 14px;
     }
+
+    /* =======================================================
+       SKELETON SHIMMER LOADER
+       ======================================================= */
+    #skeletonWrap {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .skeleton-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--skeleton-base);
+      border-radius: 10px;
+    }
+
+    .skeleton-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+      animation: shimmer 1.35s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .sk-banner { height: 92px; border-radius: 14px; margin-bottom: 12px; }
+    .sk-toolbar { height: 64px; border-radius: 14px; margin-bottom: 12px; }
+    .sk-table {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sk-row { height: 42px; border-radius: 8px; }
 
     /* =======================================================
        LOCK PANEL & INSTRUCTIONS BOX
        ======================================================= */
     .lock-panel {
-      margin-top: 16px;
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 12px;
+      margin-top: 14px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4.5px solid #d97706;
+      border-radius: 14px;
       padding: 15px 16px;
     }
+
     .lock-panel.locked-state {
-      background: #f8fafc;
-      border-color: #94a3b8;
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      border-left-color: #64748b;
     }
+
     .lock-panel-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
-      color: #92400e;
+      color: var(--amber-text);
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 0 0 8px 0;
     }
+
     .lock-panel.locked-state .lock-panel-title {
-      color: #1e293b;
+      color: var(--text-primary);
     }
+
     .lock-instructions {
       margin: 0 0 12px 0;
       padding-left: 20px;
-      font-size: 13.5px;
-      color: #78350f;
+      font-size: 13px;
+      color: var(--amber-text);
       line-height: 1.65;
     }
+
     .lock-instructions li { margin-bottom: 3px; }
-    .btn-lock {
-      background: linear-gradient(135deg, #d97706, #b45309);
-      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.28);
-    }
-    .btn-lock:hover:not(:disabled) { filter: brightness(1.06); }
-    .btn-unlock {
-      background: linear-gradient(135deg, #334155, #0f172a);
-    }
-    .btn-unlock:hover:not(:disabled) { filter: brightness(1.1); }
 
     /* =======================================================
-       LOCK / UNLOCK MODAL
+       STICKY BOTTOM ACTION DOCK
+       ======================================================= */
+    .action-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: none;
+      justify-content: center;
+      padding: 10px 12px;
+      pointer-events: none;
+    }
+
+    .action-dock.visible {
+      display: flex;
+    }
+
+    .action-dock-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 960px;
+      background: var(--dock-bg);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-dock);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-change-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-change-badge.has-changes {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .dock-change-badge.is-locked {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .dock-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-btn {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* =======================================================
+       MODALS (LOCK / UNLOCK + CUSTOM CONFIRM)
        ======================================================= */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      display: none; align-items: center; justify-content: center;
-      z-index: 1000; padding: 14px;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 31, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 14px;
     }
+
     .modal-backdrop.open { display: flex; }
+
     .modal-card {
-      background: #fff; width: 100%; max-width: 440px;
-      border-radius: 14px; padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-      animation: modalFade 0.18s ease-out;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      animation: modalFade 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     @keyframes modalFade {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
     .modal-header {
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
+
     .modal-header h3 {
-      margin: 0; font-size: 17px; color: #0f172a;
-      display: flex; align-items: center; gap: 8px;
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+
     .modal-close {
-      background: none; border: none; font-size: 18px; color: #64748b;
-      cursor: pointer; padding: 4px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
     }
+
     .modal-context {
-      background: #f1f5f9; border-radius: 8px; padding: 9px 12px;
-      font-size: 13.5px; font-weight: 600; color: #1e293b; margin-bottom: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
     }
+
     .modal-note {
-      font-size: 13px; color: #475569; margin: 0 0 12px 0; line-height: 1.5;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 12px 0;
+      line-height: 1.6;
     }
+
     .modal-err {
-      color: #b91c1c; background: #fef2f2; border: 1px solid #fca5a5;
-      border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600;
-      margin-bottom: 10px; display: none;
+      color: var(--rose-text);
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
     }
+
     .modal-actions {
-      display: flex; gap: 10px; margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
     }
+
     .btn-cancel {
-      background: #e2e8f0; color: #1e293b;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
     }
-    .btn-cancel:hover { background: #cbd5e1; }
+
+    .btn-cancel:hover {
+      background: var(--bg-hover);
+    }
 
     /* =======================================================
-       DRAFT PDF BUTTON & PROFESSIONAL PRINT LAYOUT (KALPURUSH)
+       GLASSMORPHIC FLOATING TOAST
        ======================================================= */
-    .btn-pdf {
-      background: linear-gradient(135deg, #b91c1c, #dc2626);
-      margin-top: 12px;
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
     }
-    .btn-pdf:hover:not(:disabled) { filter: brightness(1.06); }
 
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 260px;
+      max-width: 390px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(15, 32, 73, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.toast-success { border-color: rgba(52, 211, 153, 0.6); }
+    .toast.toast-error { border-color: rgba(248, 113, 113, 0.65); }
+    .toast.toast-warn { border-color: rgba(251, 191, 36, 0.65); }
+
+    .toast.toast-out {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s ease;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* =======================================================
+       RESPONSIVE DESIGN
+       ======================================================= */
+    @media (max-width: 680px) {
+      body { padding: 10px 6px 128px; }
+      .container { padding: 14px 12px; border-radius: 16px; }
+      .header { padding: 15px 14px; }
+      .header-top-utility { justify-content: center; }
+      .header-inner { flex-direction: column; text-align: center; gap: 10px; }
+      .header-text { text-align: center; }
+      .logo-ring { width: 72px; height: 72px; }
+      .header h1 { font-size: 20px; }
+      td input[type="number"] { width: 66px; padding: 7px 4px; font-size: 14.5px; }
+      .action-dock { padding: 8px; }
+      .action-dock-inner { padding: 9px 10px; gap: 8px; }
+      .dock-left { width: 100%; justify-content: space-between; }
+      .dock-right { width: 100%; display: grid; grid-template-columns: auto auto 1fr; gap: 6px; }
+      .dock-btn { padding: 9px 10px; font-size: 12.5px; }
+      .toast-container { left: 10px; right: 10px; top: 12px; }
+      .toast { max-width: 100%; }
+    }
+
+    /* =======================================================
+       PROFESSIONAL KALPURUSH PRINT / PDF SHEET WITH LOGO
+       ======================================================= */
     #pdfPrintSheet { display: none; }
 
     #pdfPrintSheet, #pdfPrintSheet * {
@@ -293,42 +1400,64 @@
     }
 
     .pdf-header {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       border-bottom: 2.5px double #0f172a;
       padding-bottom: 10px;
       margin-bottom: 12px;
       position: relative;
     }
+
+    .pdf-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 1.5px solid #0f2049;
+      padding: 2px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .pdf-header-center {
+      text-align: center;
+    }
+
     .pdf-draft-tag {
       position: absolute;
       top: 0;
       right: 0;
-      border: 1.5px solid #475569;
+      border: 1.5px solid #0f2049;
       background: #f1f5f9;
-      color: #1e293b;
-      font-size: 11.5px;
+      color: #0f2049;
+      font-size: 11px;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 4px;
     }
+
     .pdf-school-name {
       margin: 0;
       font-size: 22px;
       font-weight: 700;
       color: #0f172a;
       letter-spacing: 0.2px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
+
     .pdf-school-sub {
       margin: 2px 0 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #334155;
     }
+
     .pdf-doc-title {
       display: inline-block;
-      background: #1e293b;
+      background: #0f2049;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       padding: 3px 16px;
       border-radius: 4px;
@@ -345,18 +1474,21 @@
       color: #0f172a;
       line-height: 1.55;
     }
+
     .pdf-meta-row {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px 16px;
     }
+
     .pdf-meta-row + .pdf-meta-row {
       border-top: 1px dashed #cbd5e1;
       margin-top: 5px;
       padding-top: 5px;
     }
-    .pdf-meta-item b { color: #1e293b; }
+
+    .pdf-meta-item b { color: #0f2049; }
 
     #pdfPrintSheet table.pdf-table {
       width: 100%;
@@ -365,11 +1497,13 @@
       font-size: 13px;
       margin-bottom: 12px;
     }
+
     #pdfPrintSheet .pdf-table thead { display: table-header-group; }
     #pdfPrintSheet .pdf-table tr {
       page-break-inside: avoid;
       break-inside: avoid;
     }
+
     #pdfPrintSheet .pdf-table th,
     #pdfPrintSheet .pdf-table td {
       position: static !important;
@@ -381,13 +1515,15 @@
       background: #ffffff;
       vertical-align: middle;
     }
+
     #pdfPrintSheet .pdf-table thead tr.pdf-head-main th {
-      background: #1e293b !important;
+      background: #0f2049 !important;
       color: #ffffff !important;
       font-size: 13.5px;
       font-weight: 700;
       padding: 6px 6px;
     }
+
     #pdfPrintSheet .pdf-table thead tr.pdf-head-sub th {
       background: #e2e8f0 !important;
       color: #0f172a !important;
@@ -395,6 +1531,7 @@
       font-weight: 700;
       padding: 5px 4px;
     }
+
     #pdfPrintSheet .pdf-table tbody tr:nth-child(even) td { background: #f8fafc !important; }
     #pdfPrintSheet .pdf-table tbody td:first-child { font-weight: 700; color: #0f172a; }
     #pdfPrintSheet .pdf-table tbody td.pdf-name-col {
@@ -420,6 +1557,7 @@
       break-inside: avoid;
       margin-top: 8px;
     }
+
     .pdf-summary-grid {
       display: flex;
       justify-content: space-between;
@@ -433,6 +1571,7 @@
       color: #0f172a;
       margin-bottom: 34px;
     }
+
     .pdf-signatures {
       display: flex;
       justify-content: space-between;
@@ -441,6 +1580,7 @@
       padding: 0 10px;
       margin-top: 10px;
     }
+
     .pdf-sig-box {
       width: 42%;
       text-align: center;
@@ -450,6 +1590,7 @@
       font-weight: 700;
       color: #0f172a;
     }
+
     .pdf-bottom-note {
       margin-top: 14px;
       padding-top: 6px;
@@ -473,7 +1614,7 @@
         min-height: auto !important;
         color: #000000 !important;
       }
-      .container, .modal-backdrop {
+      .container, .modal-backdrop, .action-dock, .toast-container {
         display: none !important;
       }
       #pdfPrintSheet {
@@ -486,86 +1627,144 @@
 <body>
 
 <div class="container">
-  <div class="header">
-    <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-    <p>বিষয় শিক্ষক নম্বর এন্ট্রি পোর্টাল (অনলাইন সিঙ্ক)</p>
-  </div>
+  <!-- PREMIUM NAVY-GOLD HEADER -->
+  <header class="header">
+    <div class="header-top-utility">
+      <div class="header-tags">
+        <span class="sync-badge"><span class="sync-dot"></span> ONLINE SYNC</span>
+        <span class="portal-tag"><i class="fa-solid fa-pen-nib"></i> নিরাপদ পার্শিয়াল আপডেট</span>
+      </div>
+      <button type="button" class="glass-btn" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক / লাইট মোড পরিবর্তন করুন">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+        <span id="themeLabel">ডার্ক মোড</span>
+      </button>
+    </div>
 
-  <div class="filter-grid">
-    <div class="field">
-      <label for="tClass">শ্রেণি (Class)</label>
-      <select id="tClass" onchange="handleFilterChange(this)">
-        <option value="Six">Six</option>
-        <option value="Seven">Seven</option>
-        <option value="Eight" selected>Eight</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="tSection">শাখা (Section)</label>
-      <select id="tSection" onchange="handleFilterChange(this)">
-        <option value="A" selected>A</option>
-        <option value="B">B</option>
-        <option value="C">C</option>
-        <option value="D">D</option>
-        <option value="E">E</option>
-        <option value="F">F</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="tShift">শিফট (Shift)</label>
-      <select id="tShift" onchange="handleFilterChange(this)">
-        <option value="Joba" selected>Joba</option>
-        <option value="Beli">Beli</option>
-        <option value="Bokul">Bokul</option>
-        <option value="Shapla">Shapla</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="tYear">সাল (Year)</label>
-      <input type="text" id="tYear" value="2026" onchange="handleFilterChange(this)">
-    </div>
-    <div class="field">
-      <label for="tPin">পিন নম্বর (PIN)</label>
-      <div class="pin-wrap">
-        <input type="password" id="tPin" placeholder="পিন দিন" autocomplete="off" oninput="saveSessionPin()">
-        <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('tPin', 'pinEyeIcon')" title="পিন দেখুন/লুকান">
-          <i class="fa-solid fa-eye" id="pinEyeIcon"></i>
-        </button>
+    <div class="header-inner">
+      <div class="logo-ring">
+        <img
+          id="schoolLogoImg"
+          src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000"
+          onerror="this.onerror=null;this.src='https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+          alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+          crossorigin="anonymous">
+      </div>
+      <div class="header-text">
+        <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+        <div class="header-address"><i class="fa-solid fa-location-dot"></i> ১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</div>
+        <p class="header-title-sub">বিষয় শিক্ষক নম্বর এন্ট্রি পোর্টাল</p>
       </div>
     </div>
-    <div class="field" style="grid-column: 1 / -1;">
-      <label for="tSubject">আপনার বিষয় নির্বাচন করুন</label>
-      <select id="tSubject" onchange="handleFilterChange(this)">
-        <option value="b1">বাংলা-১ (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="b2">বাংলা-২ (পূর্ণমান ৫০ | পাস ২০)</option>
-        <option value="e1">ইংরেজি-১ (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="e2">ইংরেজি-২ (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="math">গণিত (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="rel">ধর্ম শিক্ষা (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="arab">আরবী (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="bgs">BGS (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="sci">বিজ্ঞান (পূর্ণমান ১০০ | পাস ৪০)</option>
-        <option value="ict">ICT (পূর্ণমান ৫০ | পাস ২০)</option>
-        <option value="agri">Agriculture / Home Science (পূর্ণমান ৫০ | পাস ২০)</option>
-        <option value="art">Art &amp; Craft (পূর্ণমান ৫০ | পাস ২০)</option>
-        <option value="spoken">Spoken English (পূর্ণমান ২৫ | পাস ১৫)</option>
-        <option value="moral">Moral Activities (পূর্ণমান ৫০ | পাস ২০)</option>
-        <option value="drill">ড্রীল (পূর্ণমান ২৫ | পাস ১৫)</option>
-      </select>
-    </div>
-  </div>
+  </header>
 
-  <button type="button" class="btn btn-load" id="loadBtn" onclick="loadStudents()">
-    <i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন
-  </button>
+  <!-- কলাপ্সিবল ফিল্টার কার্ড -->
+  <section class="filter-card" id="filterCard">
+    <div class="filter-summary-strip" id="filterSummaryStrip" onclick="toggleFilterPanel()">
+      <div class="filter-summary-left" id="filterSummaryText"></div>
+      <button type="button" class="btn-toggle-filter" id="filterToggleBtn">
+        <i class="fa-solid fa-sliders"></i> <span>পরিবর্তন করুন</span>
+      </button>
+    </div>
+
+    <div class="filter-body" id="filterBody">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="tClass">শ্রেণি (Class)</label>
+          <select id="tClass" onchange="handleFilterChange(this)">
+            <option value="Six">Six</option>
+            <option value="Seven">Seven</option>
+            <option value="Eight" selected>Eight</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tSection">শাখা (Section)</label>
+          <select id="tSection" onchange="handleFilterChange(this)">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tShift">শিফট (Shift)</label>
+          <select id="tShift" onchange="handleFilterChange(this)">
+            <option value="Joba" selected>Joba</option>
+            <option value="Beli">Beli</option>
+            <option value="Bokul">Bokul</option>
+            <option value="Shapla">Shapla</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tYear">সাল (Year)</label>
+          <input type="text" id="tYear" value="2026" onchange="handleFilterChange(this)">
+        </div>
+        <div class="field">
+          <label for="tPin">পিন নম্বর (PIN)</label>
+          <div class="pin-wrap">
+            <input type="password" id="tPin" placeholder="পিন দিন" autocomplete="off" oninput="saveSessionPin()">
+            <button type="button" class="pin-toggle" onclick="togglePasswordVisibility('tPin', 'pinEyeIcon')" title="পিন দেখুন/লুকান">
+              <i class="fa-solid fa-eye" id="pinEyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="tSubject">আপনার বিষয় নির্বাচন করুন</label>
+          <select id="tSubject" onchange="handleFilterChange(this)">
+            <option value="b1">বাংলা-১ (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="b2">বাংলা-২ (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="e1">ইংরেজি-১ (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="e2">ইংরেজি-২ (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="math">গণিত (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="rel">ধর্ম শিক্ষা (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="arab">আরবী (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="bgs">BGS (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="sci">বিজ্ঞান (পূর্ণমান ১০০ | পাস ৪০)</option>
+            <option value="ict">ICT (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="agri">Agriculture / Home Science (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="art">Art &amp; Craft (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="spoken">Spoken English (পূর্ণমান ২৫ | পাস ১৫)</option>
+            <option value="moral">Moral Activities (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="drill">ড্রীল (পূর্ণমান ২৫ | পাস ১৫)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-load" id="loadBtn" onclick="loadStudents()">
+        <i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন
+      </button>
+    </div>
+  </section>
 
   <div id="statusBox" class="status-box"></div>
 
+  <!-- স্কেলেটন লোডার -->
+  <div id="skeletonWrap">
+    <div class="skeleton-box sk-banner"></div>
+    <div class="skeleton-box sk-toolbar"></div>
+    <div class="sk-table">
+      <div class="skeleton-box sk-row" style="height:46px;"></div>
+      <div class="skeleton-box sk-row"></div>
+      <div class="skeleton-box sk-row"></div>
+      <div class="skeleton-box sk-row"></div>
+      <div class="skeleton-box sk-row"></div>
+      <div class="skeleton-box sk-row"></div>
+    </div>
+  </div>
+
+  <!-- নম্বর এন্ট্রি সেকশন -->
   <div id="marksSection" style="display:none;">
     <div class="context-banner" id="contextBanner">
       <div class="context-banner-top">
         <span id="activeContextTitle"></span>
         <span id="draftStatusPill" class="pill pill-ok"><i class="fa-solid fa-cloud-check"></i> সিঙ্কড</span>
+      </div>
+      <div class="ctx-progress-wrap">
+        <div class="ctx-progress-track">
+          <div class="ctx-progress-fill" id="ctxProgressFill"></div>
+        </div>
+        <span class="ctx-progress-pct" id="ctxProgressPct">০% সম্পন্ন</span>
       </div>
       <div class="context-meta" id="progressMeta"></div>
     </div>
@@ -578,12 +1777,55 @@
       </button>
     </div>
 
+    <!-- স্মার্ট টুলবার: রোল সার্চ + এন্টার-মোড সুইচ + স্ট্যাটাস ফিল্টার পিল -->
+    <div class="table-toolbar">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="studentSearchInput" placeholder="রোল বা নাম দিয়ে খুঁজুন..." oninput="handleSearchInput()">
+          <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearch()" title="মুছুন">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="enter-mode-wrap">
+          <span class="enter-mode-lbl"><i class="fa-regular fa-keyboard"></i> Enter যাবে:</span>
+          <div class="segmented-switch" role="group" aria-label="Enter key direction">
+            <button type="button" class="seg-btn active" id="modeColBtn" onclick="setEnterMode('col')" title="Enter চাপলে নিচের রোলের একই কলামে (ET → ET) যাবে">
+              <i class="fa-solid fa-arrow-down"></i> নিচে নিচে (ET→ET)
+            </button>
+            <button type="button" class="seg-btn" id="modeRowBtn" onclick="setEnterMode('row')" title="Enter চাপলে পাশের ঘরে (ET → Tu) যাবে">
+              <i class="fa-solid fa-arrow-right"></i> পাশাপাশি (ET→Tu)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-pills-row" id="tableFilterPills">
+        <button type="button" class="t-pill active" data-filter="all" onclick="setTableFilter('all', this)">
+          সব <span class="t-pill-count" id="cntAll">০</span>
+        </button>
+        <button type="button" class="t-pill" data-filter="empty" onclick="setTableFilter('empty', this)">
+          ফাঁকা/বাকি <span class="t-pill-count" id="cntEmpty">০</span>
+        </button>
+        <button type="button" class="t-pill" data-filter="modified" onclick="setTableFilter('modified', this)">
+          🟡 পরিবর্তিত <span class="t-pill-count" id="cntMod">০</span>
+        </button>
+        <button type="button" class="t-pill" data-filter="error" onclick="setTableFilter('error', this)">
+          🔴 ভুল (ERR) <span class="t-pill-count" id="cntErr">০</span>
+        </button>
+        <button type="button" class="t-pill" data-filter="fail" onclick="setTableFilter('fail', this)">
+          ফেল (F) <span class="t-pill-count" id="cntFail">০</span>
+        </button>
+      </div>
+    </div>
+
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th style="width:62px;">রোল</th>
-            <th style="text-align:left; padding-left:10px;">শিক্ষার্থীর নাম</th>
+            <th style="text-align:left; padding-left:11px;">শিক্ষার্থীর নাম</th>
             <th>ET</th>
             <th>Tu</th>
             <th>Tot</th>
@@ -595,16 +1837,8 @@
     </div>
 
     <div class="kbd-tip">
-      <i class="fa-regular fa-keyboard"></i> টিপস: হলুদ ঘরগুলো আপনার পরিবর্তিত নম্বর। সেভ করলে শুধু এই পরিবর্তিত ঘরগুলোই অনলাইনে আপডেট হবে।
+      <i class="fa-regular fa-lightbulb"></i> টিপস: <b>↑ / ↓</b> অ্যারো কী দিয়েও সরাসরি নিচের বা উপরের রোলে যাওয়া যাবে। হলুদ ঘরগুলো শুধু আপনার পরিবর্তিত নম্বর।
     </div>
-
-    <button type="button" class="btn btn-pdf" id="pdfBtn" onclick="exportDraftPDF()">
-      <i class="fa-solid fa-file-pdf"></i> খসড়া PDF সেভ করুন (Draft PDF)
-    </button>
-
-    <button type="button" class="btn btn-save" id="saveBtn" onclick="saveMarks()">
-      <i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)
-    </button>
 
     <!-- বিষয়ভিত্তিক নম্বর লক করার প্যানেল ও নির্দেশনা -->
     <div class="lock-panel" id="lockPanel">
@@ -612,7 +1846,7 @@
         <i class="fa-solid fa-shield-halved"></i> বিষয়ভিত্তিক নম্বর লক করার নির্দেশনা
       </h3>
       <ol class="lock-instructions" id="lockInstructionsList">
-        <li>সকল শিক্ষার্থীর নম্বর সঠিকভাবে এন্ট্রি ও যাচাই করার পর প্রথমে <b>"নম্বর সেভ করুন (Submit)"</b> বাটনে ক্লিক করে অনলাইনে সংরক্ষণ করুন।</li>
+        <li>সকল শিক্ষার্থীর নম্বর সঠিকভাবে এন্ট্রি ও যাচাই করার পর প্রথমে <b>"নম্বর সেভ করুন"</b> বাটনে ক্লিক করে অনলাইনে সংরক্ষণ করুন।</li>
         <li>তালিকায় কোনো <b>ভুল নম্বর (ERR)</b> বা <b>আনসেভড পরিবর্তন</b> থাকলে বিষয়টি লক করা যাবে না।</li>
         <li>লক করার আগে আপনার ব্যক্তিগত রেকর্ডের জন্য একটি <b>খসড়া PDF</b> সেভ করে রাখা ভালো।</li>
         <li>আর কোনো এডিটের প্রয়োজন না থাকলে নিচের বাটনে ক্লিক করে <b>আপনার নিজের পছন্দমতো একটি গোপন পিন</b> দিয়ে বিষয়টি চূড়ান্তভাবে লক করে দিন।</li>
@@ -620,6 +1854,36 @@
       </ol>
       <button type="button" class="btn btn-lock" id="lockActionBtn" onclick="openLockModal()">
         <i class="fa-solid fa-lock"></i> বিষয়টির নম্বর চূড়ান্তভাবে লক করুন (Lock Subject)
+      </button>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)</span>
+    <span>ইবনে তাইমিয়া স্কুল এন্ড কলেজ — অনলাইন রেজাল্ট সিস্টেম</span>
+  </div>
+</div>
+
+<!-- স্টিকি বটম অ্যাকশন ডক -->
+<div class="action-dock" id="actionDock">
+  <div class="action-dock-inner">
+    <div class="dock-left">
+      <span class="dock-change-badge" id="dockChangeBadge">
+        <i class="fa-solid fa-cloud-check"></i> কোনো পরিবর্তন নেই
+      </span>
+      <button type="button" class="btn btn-undo dock-btn" id="undoBtn" onclick="undoAllChanges()" disabled title="সব আনসেভড পরিবর্তন বাতিল করে আগের অবস্থায় ফিরুন">
+        <i class="fa-solid fa-rotate-left"></i> আনডু
+      </button>
+    </div>
+    <div class="dock-right">
+      <button type="button" class="btn btn-pdf dock-btn" id="pdfBtn" onclick="exportDraftPDF()" title="খসড়া PDF সেভ/প্রিন্ট করুন">
+        <i class="fa-solid fa-file-pdf"></i> খসড়া PDF
+      </button>
+      <button type="button" class="btn btn-lock dock-btn" id="dockLockBtn" onclick="openLockModal()" title="বিষয়টি লক বা আনলক করুন">
+        <i class="fa-solid fa-lock"></i> লক
+      </button>
+      <button type="button" class="btn btn-save dock-btn" id="saveBtn" onclick="saveMarks()">
+        <i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন
       </button>
     </div>
   </div>
@@ -668,11 +1932,34 @@
   </div>
 </div>
 
+<!-- কাস্টম কনফার্মেশন মডাল -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="confirmModalTitle"><i class="fa-solid fa-circle-question"></i> নিশ্চিতকরণ</h3>
+      <button type="button" class="modal-close" onclick="resolveConfirmModal(false)" title="বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-note" id="confirmModalBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cancel" id="confirmCancelBtn" onclick="resolveConfirmModal(false)">বাতিল</button>
+      <button type="button" class="btn btn-save" id="confirmOkBtn" onclick="resolveConfirmModal(true)">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ফ্লোটিং টোস্ট কন্টেইনার -->
+<div class="toast-container" id="toastContainer"></div>
+
 <!-- প্রিন্ট ও PDF খসড়া শিট (স্ক্রিনে লুকানো থাকবে) -->
 <div id="pdfPrintSheet" aria-hidden="true"></div>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+  const PREFS_KEY = "itsc_teacher_entry_prefs_v2";
+  const SCHOOL_LOGO_PRIMARY = "https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000";
+  const SCHOOL_LOGO_FALLBACK = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
 
   const SUBJECT_CONFIG = {
     b1:     { label: 'বাংলা-১', max: 100, pass: 40, tuHalf: false },
@@ -699,11 +1986,15 @@
   let modalMode = 'lock'; // 'lock' | 'unlock'
   let draftTimer = null;
   let lastFilterValues = {};
+  let enterMode = 'col'; // 'col' (ET->ET) | 'row' (ET->Tu)
+  let activeTableFilter = 'all';
+  let confirmResolver = null;
 
   /* =======================================================
-     INITIALIZATION & UTILITIES
+     INITIALIZATION & PREFERENCES
      ======================================================= */
   window.onload = function() {
+    restorePrefs();
     const savedPin = sessionStorage.getItem('itsc_teacher_pin');
     if (savedPin) {
       document.getElementById('tPin').value = savedPin;
@@ -737,22 +2028,158 @@
     }
   });
 
+  function restorePrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      if (saved.theme === 'dark') applyTheme('dark', false);
+      if (saved.enterMode === 'row' || saved.enterMode === 'col') {
+        setEnterMode(saved.enterMode, false);
+      }
+      if (saved.tClass) document.getElementById('tClass').value = saved.tClass;
+      if (saved.tSection) document.getElementById('tSection').value = saved.tSection;
+      if (saved.tShift) document.getElementById('tShift').value = saved.tShift;
+      if (saved.tYear) document.getElementById('tYear').value = saved.tYear;
+      if (saved.tSubject) document.getElementById('tSubject').value = saved.tSubject;
+    } catch (e) {}
+  }
+
+  function savePrefs(partial = {}) {
+    try {
+      const existing = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      const next = {
+        ...existing,
+        tClass: document.getElementById('tClass').value,
+        tSection: document.getElementById('tSection').value,
+        tShift: document.getElementById('tShift').value,
+        tYear: document.getElementById('tYear').value.trim() || '2026',
+        tSubject: document.getElementById('tSubject').value,
+        ...partial
+      };
+      localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+    } catch (e) {}
+  }
+
+  /* =======================================================
+     DARK / LIGHT THEME TOGGLE
+     ======================================================= */
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+  }
+
+  function applyTheme(theme, persist = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    if (theme === 'dark') {
+      icon.className = 'fa-solid fa-sun';
+      label.textContent = 'লাইট মোড';
+    } else {
+      icon.className = 'fa-solid fa-moon';
+      label.textContent = 'ডার্ক মোড';
+    }
+    if (persist) savePrefs({ theme });
+  }
+
+  /* =======================================================
+     COLLAPSIBLE FILTER PANEL
+     ======================================================= */
+  function setFilterCollapsed(collapsed) {
+    const card = document.getElementById('filterCard');
+    const strip = document.getElementById('filterSummaryStrip');
+    const btn = document.getElementById('filterToggleBtn');
+
+    if (loadedContext) {
+      card.classList.add('has-strip');
+      strip.classList.add('visible');
+      const { cls, sec, shift, year, subjectLabel } = loadedContext;
+      document.getElementById('filterSummaryText').innerHTML = `
+        <span class="summary-chip">${escapeHtml(cls)} — শাখা ${escapeHtml(sec)}</span>
+        <span class="summary-chip">${escapeHtml(shift)} (${escapeHtml(year)})</span>
+        <span>${escapeHtml(subjectLabel)}</span>
+      `;
+    } else {
+      card.classList.remove('has-strip', 'collapsed');
+      strip.classList.remove('visible');
+      return;
+    }
+
+    card.classList.toggle('collapsed', collapsed);
+    btn.innerHTML = collapsed
+      ? '<i class="fa-solid fa-sliders"></i> <span>ফিল্টার পরিবর্তন</span>'
+      : '<i class="fa-solid fa-chevron-up"></i> <span>সংকুচিত করুন</span>';
+  }
+
+  function toggleFilterPanel() {
+    const card = document.getElementById('filterCard');
+    setFilterCollapsed(!card.classList.contains('collapsed'));
+  }
+
+  /* =======================================================
+     TOAST & CUSTOM CONFIRM MODAL
+     ======================================================= */
+  function showToast(msg, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    const icon = type === 'success'
+      ? '<i class="fa-solid fa-circle-check" style="color:#34d399;font-size:16px;"></i>'
+      : (type === 'error'
+        ? '<i class="fa-solid fa-circle-xmark" style="color:#f87171;font-size:16px;"></i>'
+        : '<i class="fa-solid fa-circle-info" style="color:#fde047;font-size:16px;"></i>');
+
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `${icon}<span>${escapeHtml(msg)}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('toast-out');
+      setTimeout(() => toast.remove(), 260);
+    }, 3400);
+  }
+
+  function showConfirmModal({ title, bodyHtml, confirmText = 'নিশ্চিত করুন', cancelText = 'বাতিল', confirmClass = 'btn-save' }) {
+    return new Promise(resolve => {
+      confirmResolver = resolve;
+      document.getElementById('confirmModalTitle').innerHTML = title;
+      document.getElementById('confirmModalBody').innerHTML = bodyHtml;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.className = 'btn ' + confirmClass;
+      okBtn.innerText = confirmText;
+      document.getElementById('confirmCancelBtn').innerText = cancelText;
+      document.getElementById('confirmModal').classList.add('open');
+      setTimeout(() => okBtn.focus(), 60);
+    });
+  }
+
+  function resolveConfirmModal(result) {
+    document.getElementById('confirmModal').classList.remove('open');
+    if (confirmResolver) {
+      const fn = confirmResolver;
+      confirmResolver = null;
+      fn(result);
+    }
+  }
+
+  /* =======================================================
+     UTILITIES
+     ======================================================= */
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function toBnNum(val) {
     return String(val ?? '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   }
 
+  function toEnDigits(val) {
+    return String(val ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  }
+
   function normalizeRollKey(val) {
-    const en = String(val ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).trim();
+    const en = toEnDigits(val).trim();
     return /^\d+$/.test(en) ? String(parseInt(en, 10)) : en.toLowerCase();
   }
 
@@ -792,14 +2219,104 @@
 
   function showStatus(msg, type = 'ok') {
     const box = document.getElementById('statusBox');
-    box.innerText = msg;
+    if (!msg) {
+      box.style.display = 'none';
+      return;
+    }
     const clsMap = { ok: 'status-ok', err: 'status-err', warn: 'status-warn' };
+    const iconMap = {
+      ok: 'fa-circle-check',
+      err: 'fa-circle-exclamation',
+      warn: 'fa-triangle-exclamation'
+    };
     box.className = 'status-box ' + (clsMap[type] || 'status-ok');
-    box.style.display = 'block';
+    box.innerHTML = `<i class="fa-solid ${iconMap[type] || 'fa-circle-info'}"></i><span>${escapeHtml(msg)}</span>`;
+    box.style.display = 'flex';
   }
 
   function getDraftKey(ctx) {
     return `itsc_teacher_draft_v3_${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
+  }
+
+  /* =======================================================
+     ENTER-MODE SWITCH & SEARCH / TABLE FILTERS
+     ======================================================= */
+  function setEnterMode(mode, persist = true) {
+    enterMode = mode === 'row' ? 'row' : 'col';
+    document.getElementById('modeColBtn').classList.toggle('active', enterMode === 'col');
+    document.getElementById('modeRowBtn').classList.toggle('active', enterMode === 'row');
+    if (persist) {
+      savePrefs({ enterMode });
+      showToast(
+        enterMode === 'col'
+          ? 'এন্টার-মোড: নিচে নিচে (ET → পরের রোল ET)'
+          : 'এন্টার-মোড: পাশাপাশি (ET → Tu → পরের রোল)',
+        'success'
+      );
+    }
+  }
+
+  function handleSearchInput() {
+    const val = document.getElementById('studentSearchInput').value;
+    document.getElementById('searchClearBtn').style.display = val ? 'block' : 'none';
+    applyTableFilters();
+  }
+
+  function clearSearch() {
+    document.getElementById('studentSearchInput').value = '';
+    document.getElementById('searchClearBtn').style.display = 'none';
+    applyTableFilters();
+  }
+
+  function setTableFilter(filterType, btnEl) {
+    activeTableFilter = filterType;
+    document.querySelectorAll('#tableFilterPills .t-pill').forEach(p => p.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    applyTableFilters();
+  }
+
+  function applyTableFilters() {
+    if (!loadedContext) return;
+    const tbody = document.getElementById('marksBody');
+    const existingEmpty = tbody.querySelector('.filter-empty-row');
+    if (existingEmpty) existingEmpty.remove();
+
+    const rawQ = document.getElementById('studentSearchInput').value.trim().toLowerCase();
+    const enQ = toEnDigits(rawQ);
+    const rows = Array.from(tbody.querySelectorAll('tr[data-roll]'));
+    let visibleCount = 0;
+
+    rows.forEach(tr => {
+      const rollRaw = (tr.dataset.roll || '').toLowerCase();
+      const rollEn = toEnDigits(rollRaw);
+      const nameRaw = (tr.querySelector('.name-col')?.innerText || '').toLowerCase();
+
+      const matchesSearch = !rawQ || rollRaw.includes(rawQ) || rollEn.includes(enQ) || nameRaw.includes(rawQ);
+
+      let matchesStatus = true;
+      if (activeTableFilter !== 'all') {
+        const res = evaluateRowMarks(tr, loadedContext.subject);
+        const etEl = tr.querySelector('.m-et');
+        const tuEl = tr.querySelector('.m-tu');
+        const isMod = isInputDirty(etEl) || isInputDirty(tuEl);
+
+        if (activeTableFilter === 'empty') matchesStatus = !res.hasInput;
+        else if (activeTableFilter === 'modified') matchesStatus = isMod;
+        else if (activeTableFilter === 'error') matchesStatus = res.isInvalid;
+        else if (activeTableFilter === 'fail') matchesStatus = res.hasInput && !res.isInvalid && res.gr === 'F';
+      }
+
+      const show = matchesSearch && matchesStatus;
+      tr.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (visibleCount === 0 && rows.length > 0) {
+      const emptyTr = document.createElement('tr');
+      emptyTr.className = 'filter-empty-row';
+      emptyTr.innerHTML = `<td colspan="6"><i class="fa-solid fa-magnifying-glass"></i> এই সার্চ বা ফিল্টারে কোনো শিক্ষার্থী পাওয়া যায়নি।</td>`;
+      tbody.appendChild(emptyTr);
+    }
   }
 
   /* =======================================================
@@ -819,10 +2336,11 @@
     const lockPanelTitle = document.getElementById('lockPanelTitle');
     const lockInstructions = document.getElementById('lockInstructionsList');
     const lockActionBtn = document.getElementById('lockActionBtn');
+    const dockLockBtn = document.getElementById('dockLockBtn');
 
     if (isSubjectLocked) {
       saveBtn.disabled = true;
-      saveBtn.innerHTML = '<i class="fa-solid fa-lock"></i> নম্বর লক করা আছে (এডিট বন্ধ)';
+      saveBtn.innerHTML = '<i class="fa-solid fa-lock"></i> লক করা আছে';
       contextBanner.classList.add('is-locked-banner');
       noticeBar.classList.add('show');
 
@@ -837,9 +2355,13 @@
       lockActionBtn.className = 'btn btn-unlock';
       lockActionBtn.innerHTML = '<i class="fa-solid fa-key"></i> পিন দিয়ে আনলক করুন (Unlock Subject)';
       lockActionBtn.onclick = openUnlockModal;
+
+      dockLockBtn.className = 'btn btn-unlock dock-btn';
+      dockLockBtn.innerHTML = '<i class="fa-solid fa-key"></i> আনলক';
+      dockLockBtn.onclick = openUnlockModal;
     } else {
       saveBtn.disabled = false;
-      saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
+      saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন';
       contextBanner.classList.remove('is-locked-banner');
       noticeBar.classList.remove('show');
 
@@ -849,6 +2371,10 @@
       lockActionBtn.className = 'btn btn-lock';
       lockActionBtn.innerHTML = '<i class="fa-solid fa-lock"></i> বিষয়টির নম্বর চূড়ান্তভাবে লক করুন (Lock Subject)';
       lockActionBtn.onclick = openLockModal;
+
+      dockLockBtn.className = 'btn btn-lock dock-btn';
+      dockLockBtn.innerHTML = '<i class="fa-solid fa-lock"></i> লক';
+      dockLockBtn.onclick = openLockModal;
     }
 
     updateProgressUI();
@@ -867,11 +2393,11 @@
 
   function openLockModal() {
     if (!loadedContext) {
-      showStatus('⚠️ আগে শিক্ষার্থী তালিকা লোড করুন।', 'err');
+      showToast('আগে শিক্ষার্থী তালিকা লোড করুন।', 'error');
       return;
     }
 
-    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+    const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
     const invalidRolls = [];
     rows.forEach(tr => {
       if (evaluateRowMarks(tr, loadedContext.subject).isInvalid) {
@@ -879,13 +2405,14 @@
       }
     });
     if (invalidRolls.length > 0) {
-      showStatus(`❌ তালিকায় ভুল নম্বর (ERR) রয়েছে (রোল: ${invalidRolls.slice(0, 5).join(', ')})। আগে ভুল নম্বর ঠিক করে সেভ করুন, তারপর লক করুন।`, 'err');
+      showStatus(`তালিকায় ভুল নম্বর (ERR) রয়েছে (রোল: ${invalidRolls.slice(0, 5).join(', ')})। আগে ভুল নম্বর ঠিক করে সেভ করুন, তারপর লক করুন।`, 'err');
+      showToast('ভুল নম্বর (ERR) ঠিক না করে লক করা যাবে না', 'error');
       return;
     }
 
     if (hasUnsavedChanges) {
-      showStatus('⚠️ আপনার তালিকায় আনসেভড নম্বর রয়েছে! লক করার আগে অবশ্যই "নম্বর সেভ করুন (Submit)" বাটনে ক্লিক করে নম্বরগুলো অনলাইনে সেভ করুন।', 'warn');
-      document.getElementById('saveBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showStatus('আপনার তালিকায় আনসেভড নম্বর রয়েছে! লক করার আগে অবশ্যই "নম্বর সেভ করুন" বাটনে ক্লিক করে অনলাইনে সেভ করুন।', 'warn');
+      showToast('লক করার আগে আনসেভড নম্বরগুলো সেভ করুন', 'warn');
       return;
     }
 
@@ -975,7 +2502,7 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        showModalError('❌ ' + (data.message || 'ভুল পিন!'));
+        showModalError(data.message || 'ভুল পিন!');
         return;
       }
 
@@ -984,18 +2511,20 @@
         lockMeta = { locked: true, lockedAt: data.lockedAt || new Date().toISOString() };
         closeLockModal();
         applyLockUI();
-        showStatus(`🔒 ${cls} (${sec}) - ${subjectLabel} আপনার গোপন পিন দিয়ে সফলভাবে লক করা হয়েছে! আপনার পিন ছাড়া আর কেউ আনলক করতে পারবে না।`, 'ok');
+        showStatus(`${cls} (${sec}) - ${subjectLabel} আপনার গোপন পিন দিয়ে সফলভাবে লক করা হয়েছে!`, 'ok');
+        showToast('বিষয়টি চূড়ান্তভাবে লক করা হয়েছে!', 'success');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         isSubjectLocked = false;
         lockMeta = null;
         closeLockModal();
         applyLockUI();
-        showStatus(`🔓 ${cls} (${sec}) - ${subjectLabel} আনলক করা হয়েছে। এখন নম্বর এডিট করে সেভ করা যাবে।`, 'warn');
+        showStatus(`${cls} (${sec}) - ${subjectLabel} আনলক করা হয়েছে। এখন নম্বর এডিট করে সেভ করা যাবে।`, 'warn');
+        showToast('বিষয়টি আনলক করা হয়েছে', 'warn');
       }
     } catch (err) {
       console.error(err);
-      showModalError('❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।');
+      showModalError('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।');
     } finally {
       btn.disabled = false;
       btn.innerHTML = isLocking
@@ -1005,15 +2534,17 @@
   }
 
   /* =======================================================
-     FILTER CHANGE GUARD
+     FILTER CHANGE GUARD & UNDO ALL CHANGES
      ======================================================= */
-  function handleFilterChange(changedEl) {
+  async function handleFilterChange(changedEl) {
     if (loadedContext) {
       if (hasUnsavedChanges && !isSubjectLocked) {
-        const proceed = confirm(
-          `⚠️ আপনার বর্তমান তালিকা (${loadedContext.cls} | শাখা: ${loadedContext.sec} | ${loadedContext.subjectLabel})-এ আনসেভড নম্বর রয়েছে!\n\n` +
-          `ফিল্টার পরিবর্তন করলে বর্তমান টেবিলটি বন্ধ হয়ে যাবে (যদিও খসড়া ব্রাউজারে সেভ থাকবে)। এগিয়ে যেতে চান?`
-        );
+        const proceed = await showConfirmModal({
+          title: '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> আনসেভড নম্বর রয়েছে',
+          bodyHtml: `বর্তমান তালিকা (<b>${escapeHtml(loadedContext.cls)} | শাখা ${escapeHtml(loadedContext.sec)} | ${escapeHtml(loadedContext.subjectLabel)}</b>)-এ আনসেভড নম্বর রয়েছে।<br><br>ফিল্টার পরিবর্তন করলে বর্তমান টেবিল বন্ধ হয়ে যাবে (খসড়া ডিভাইসে সংরক্ষিত থাকবে)। এগিয়ে যেতে চান?`,
+          confirmText: 'হ্যাঁ, পরিবর্তন করুন',
+          confirmClass: 'btn-lock'
+        });
         if (!proceed) {
           restoreFilters();
           return;
@@ -1026,9 +2557,39 @@
       lockMeta = null;
       document.getElementById('marksBody').innerHTML = '';
       document.getElementById('marksSection').style.display = 'none';
-      showStatus('ℹ️ শ্রেণি/শাখা বা বিষয় পরিবর্তন করা হয়েছে। নতুন তালিকা দেখতে "শিক্ষার্থী তালিকা লোড করুন" বাটনে ক্লিক করুন।', 'warn');
+      document.getElementById('actionDock').classList.remove('visible');
+      setFilterCollapsed(false);
+      showStatus('শ্রেণি/শাখা বা বিষয় পরিবর্তন করা হয়েছে। নতুন তালিকা দেখতে "শিক্ষার্থী তালিকা লোড করুন" চাপুন।', 'warn');
     }
     snapshotFilters();
+    savePrefs();
+  }
+
+  async function undoAllChanges() {
+    if (!loadedContext || !hasUnsavedChanges || isSubjectLocked) return;
+    const { changedCells } = collectChangedMarksFromTable();
+
+    const ok = await showConfirmModal({
+      title: '<i class="fa-solid fa-rotate-left" style="color:#ef4444;"></i> সব পরিবর্তন বাতিল করবেন?',
+      bodyHtml: `আপনার পরিবর্তিত <b>${toBnNum(changedCells)} টি ঘরের</b> নম্বর বাতিল করে সর্বশেষ ক্লাউডে সেভ থাকা অবস্থায় ফিরিয়ে নেওয়া হবে।`,
+      confirmText: 'হ্যাঁ, আনডু করুন',
+      confirmClass: 'btn-pdf'
+    });
+    if (!ok) return;
+
+    document.querySelectorAll('#marksBody tr[data-roll]').forEach(tr => {
+      const etEl = tr.querySelector('.m-et');
+      const tuEl = tr.querySelector('.m-tu');
+      etEl.value = etEl.dataset.orig ?? '';
+      tuEl.value = tuEl.dataset.orig ?? '';
+      calcPreview(tr, loadedContext.subject, false);
+    });
+
+    clearCurrentDraft();
+    hasUnsavedChanges = false;
+    updateProgressUI();
+    applyTableFilters();
+    showToast('সব আনসেভড পরিবর্তন বাতিল করা হয়েছে', 'warn');
   }
 
   /* =======================================================
@@ -1039,7 +2600,7 @@
   }
 
   function collectChangedMarksFromTable() {
-    const rows = document.querySelectorAll('#marksBody tr');
+    const rows = document.querySelectorAll('#marksBody tr[data-roll]');
     const changed = [];
     let changedCells = 0;
 
@@ -1067,7 +2628,7 @@
   }
 
   function syncOriginalMarkersAfterSave() {
-    document.querySelectorAll('#marksBody tr').forEach(tr => {
+    document.querySelectorAll('#marksBody tr[data-roll]').forEach(tr => {
       const etEl = tr.querySelector('.m-et');
       const tuEl = tr.querySelector('.m-tu');
       etEl.dataset.orig = etEl.value.trim();
@@ -1164,42 +2725,82 @@
 
   function updateProgressUI() {
     if (!loadedContext) return;
-    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+    const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
     const total = rows.length;
     let filled = 0;
     let errors = 0;
+    let passCount = 0;
+    let failCount = 0;
+    let modifiedRows = 0;
+    let highest = null;
 
     rows.forEach(tr => {
       const res = evaluateRowMarks(tr, loadedContext.subject);
-      if (res.hasInput) filled++;
-      if (res.isInvalid) errors++;
+      const etEl = tr.querySelector('.m-et');
+      const tuEl = tr.querySelector('.m-tu');
+      if (isInputDirty(etEl) || isInputDirty(tuEl)) modifiedRows++;
+
+      if (res.hasInput) {
+        filled++;
+        if (res.isInvalid) {
+          errors++;
+        } else {
+          if (res.gr === 'F') failCount++;
+          else passCount++;
+          if (highest === null || res.rawTot > highest) highest = res.rawTot;
+        }
+      }
     });
 
     const { changedCells } = collectChangedMarksFromTable();
     hasUnsavedChanges = changedCells > 0;
 
     const empty = total - filled;
+    const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
     const cfg = SUBJECT_CONFIG[loadedContext.subject];
     const formulaText = cfg.tuHalf ? 'ET×৭০% + Tu×৫০%' : 'ET×৭০% + Tu';
 
+    // Live Progress Bar
+    document.getElementById('ctxProgressFill').style.width = pct + '%';
+    document.getElementById('ctxProgressPct').textContent = `${toBnNum(pct)}% সম্পন্ন`;
+
+    // Filter pill counts
+    document.getElementById('cntAll').textContent = toBnNum(total);
+    document.getElementById('cntEmpty').textContent = toBnNum(empty);
+    document.getElementById('cntMod').textContent = toBnNum(modifiedRows);
+    document.getElementById('cntErr').textContent = toBnNum(errors);
+    document.getElementById('cntFail').textContent = toBnNum(failCount);
+
     document.getElementById('progressMeta').innerHTML = `
-      <span class="pill"><i class="fa-solid fa-calculator"></i> পূর্ণমান: ${toBnNum(cfg.max)} | পাস: ${toBnNum(cfg.pass)} (${formulaText})</span>
-      <span class="pill pill-ok"><i class="fa-solid fa-check"></i> এন্ট্রি হয়েছে: ${toBnNum(filled)} / ${toBnNum(total)} জন</span>
-      <span class="pill">বাকি: ${toBnNum(empty)} জন</span>
+      <span class="pill"><i class="fa-solid fa-calculator"></i> পূর্ণমান ${toBnNum(cfg.max)} | পাস ${toBnNum(cfg.pass)} (${formulaText})</span>
+      <span class="pill pill-ok"><i class="fa-solid fa-check"></i> এন্ট্রি: ${toBnNum(filled)}/${toBnNum(total)}</span>
+      <span class="pill pill-indigo"><i class="fa-solid fa-award"></i> পাস: ${toBnNum(passCount)} | ফেল: ${toBnNum(failCount)}${highest !== null ? ` | সর্বোচ্চ: ${toBnNum(highest)}` : ''}</span>
       ${changedCells > 0 ? `<span class="pill pill-draft"><i class="fa-solid fa-pen"></i> পরিবর্তিত: ${toBnNum(changedCells)} টি ঘর</span>` : ''}
-      ${errors > 0 ? `<span class="pill pill-err"><i class="fa-solid fa-triangle-exclamation"></i> ভুল নম্বর: ${toBnNum(errors)} টি</span>` : ''}
+      ${errors > 0 ? `<span class="pill pill-err"><i class="fa-solid fa-triangle-exclamation"></i> ভুল: ${toBnNum(errors)} টি</span>` : ''}
     `;
 
     const draftPill = document.getElementById('draftStatusPill');
+    const dockBadge = document.getElementById('dockChangeBadge');
+    const undoBtn = document.getElementById('undoBtn');
+
     if (isSubjectLocked) {
       draftPill.className = 'pill pill-locked';
       draftPill.innerHTML = '<i class="fa-solid fa-lock"></i> চূড়ান্ত লকড';
+      dockBadge.className = 'dock-change-badge is-locked';
+      dockBadge.innerHTML = '<i class="fa-solid fa-lock"></i> লক করা আছে';
+      undoBtn.disabled = true;
     } else if (hasUnsavedChanges) {
       draftPill.className = 'pill pill-draft';
-      draftPill.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> আনসেভড (খসড়া সংরক্ষিত)';
+      draftPill.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> আনসেভড (খসড়া সেভ)';
+      dockBadge.className = 'dock-change-badge has-changes';
+      dockBadge.innerHTML = `<i class="fa-solid fa-pen"></i> ${toBnNum(changedCells)} টি ঘর পরিবর্তিত`;
+      undoBtn.disabled = false;
     } else {
       draftPill.className = 'pill pill-ok';
       draftPill.innerHTML = '<i class="fa-solid fa-cloud-check"></i> ক্লাউডে সেভ আছে';
+      dockBadge.className = 'dock-change-badge';
+      dockBadge.innerHTML = '<i class="fa-solid fa-cloud-check"></i> সিঙ্কড';
+      undoBtn.disabled = true;
     }
   }
 
@@ -1235,19 +2836,64 @@
   }
 
   /* =======================================================
-     KEYBOARD ENTER NAVIGATION & WHEEL GUARD
+     KEYBOARD NAVIGATION (COL / ROW ENTER-MODE + ARROWS)
      ======================================================= */
+  function getVisibleRows() {
+    return Array.from(document.querySelectorAll('#marksBody tr[data-roll]'))
+      .filter(tr => tr.style.display !== 'none');
+  }
+
+  function focusAndSelect(el) {
+    if (!el || el.disabled) return;
+    el.focus();
+    el.select();
+  }
+
   function handleInputKeydown(e, inputEl) {
+    const isEt = inputEl.classList.contains('m-et');
+    const colSelector = isEt ? '.m-et' : '.m-tu';
+    const currentRow = inputEl.closest('tr');
+    const visibleRows = getVisibleRows();
+    const rowIdx = visibleRows.indexOf(currentRow);
+
+    // ArrowUp / ArrowDown: move vertically in same column without altering number
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (rowIdx >= 0 && rowIdx + 1 < visibleRows.length) {
+        focusAndSelect(visibleRows[rowIdx + 1].querySelector(colSelector));
+      }
+      return;
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (rowIdx > 0) {
+        focusAndSelect(visibleRows[rowIdx - 1].querySelector(colSelector));
+      }
+      return;
+    }
+
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    const inputs = Array.from(document.querySelectorAll('#marksBody input[type="number"]:not(:disabled)'));
-    const idx = inputs.indexOf(inputEl);
-    if (idx >= 0 && idx + 1 < inputs.length) {
-      const next = inputs[idx + 1];
-      next.focus();
-      next.select();
-    } else if (idx === inputs.length - 1) {
-      document.getElementById('saveBtn').focus();
+
+    if (enterMode === 'col') {
+      // Vertical: ET -> next row ET -> ... -> first row Tu -> ... -> Save
+      if (rowIdx >= 0 && rowIdx + 1 < visibleRows.length) {
+        focusAndSelect(visibleRows[rowIdx + 1].querySelector(colSelector));
+      } else if (isEt && visibleRows.length > 0) {
+        focusAndSelect(visibleRows[0].querySelector('.m-tu'));
+        showToast('ET শেষ! এখন Tu কলামে চলে গেছে', 'success');
+      } else {
+        document.getElementById('saveBtn').focus();
+      }
+    } else {
+      // Horizontal: ET -> Tu -> next row ET -> ... -> Save
+      if (isEt) {
+        focusAndSelect(currentRow.querySelector('.m-tu'));
+      } else if (rowIdx >= 0 && rowIdx + 1 < visibleRows.length) {
+        focusAndSelect(visibleRows[rowIdx + 1].querySelector('.m-et'));
+      } else {
+        document.getElementById('saveBtn').focus();
+      }
     }
   }
 
@@ -1263,29 +2909,37 @@
     const pin = document.getElementById('tPin').value.trim();
 
     if (!cls || !sec || !shift || !year) {
-      showStatus('⚠️ অনুগ্রহ করে শ্রেণি, শাখা, শিফট এবং সাল সঠিকভাবে পূরণ করুন।', 'err');
+      showStatus('অনুগ্রহ করে শ্রেণি, শাখা, শিফট এবং সাল সঠিকভাবে পূরণ করুন।', 'err');
       return;
     }
 
     if (!pin) {
-      showStatus('🔒 অনুগ্রহ করে প্রথমে আপনার শিক্ষক/অ্যাডমিন পিন নম্বর (PIN) দিন।', 'err');
+      showStatus('অনুগ্রহ করে প্রথমে আপনার শিক্ষক/অ্যাডমিন পিন নম্বর (PIN) দিন।', 'err');
       document.getElementById('tPin').focus();
       return;
     }
 
     if (hasUnsavedChanges && loadedContext && !isSubjectLocked) {
-      if (!confirm('⚠️ বর্তমান তালিকায় আনসেভড নম্বর আছে। নতুন করে লোড করলে অনলাইনের সর্বশেষ ডেটা দেখাবে। এগিয়ে যেতে চান?')) {
-        return;
-      }
+      const ok = await showConfirmModal({
+        title: '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> আনসেভড নম্বর আছে',
+        bodyHtml: 'বর্তমান তালিকায় আনসেভড নম্বর রয়েছে। নতুন করে লোড করলে অনলাইনের সর্বশেষ ডেটা দেখাবে। এগিয়ে যেতে চান?',
+        confirmText: 'হ্যাঁ, লোড করুন',
+        confirmClass: 'btn-load'
+      });
+      if (!ok) return;
     }
 
     saveSessionPin();
     snapshotFilters();
+    savePrefs();
 
     const btn = document.getElementById('loadBtn');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
+    showStatus('');
     document.getElementById('marksSection').style.display = 'none';
+    document.getElementById('actionDock').classList.remove('visible');
+    document.getElementById('skeletonWrap').style.display = 'block';
 
     try {
       const url = `${SCRIPT_URL}?action=getSubject&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}&subject=${encodeURIComponent(subject)}&pin=${encodeURIComponent(pin)}`;
@@ -1294,7 +2948,7 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        showStatus('❌ ' + (data.message || 'ডেটা লোড করা যায়নি। পিন নম্বর যাচাই করুন।'), 'err');
+        showStatus(data.message || 'ডেটা লোড করা যায়নি। পিন নম্বর যাচাই করুন।', 'err');
         return;
       }
 
@@ -1303,7 +2957,8 @@
         hasUnsavedChanges = false;
         isSubjectLocked = false;
         lockMeta = null;
-        showStatus('⚠️ এই শ্রেণি/শাখা/শিফটে কোনো শিক্ষার্থীর তালিকা পাওয়া যায়নি। আগে শ্রেণি শিক্ষককে ছাত্র তালিকা ক্লাউডে পাঠাতে বলুন।', 'warn');
+        setFilterCollapsed(false);
+        showStatus('এই শ্রেণি/শাখা/শিফটে কোনো শিক্ষার্থীর তালিকা পাওয়া যায়নি। আগে শ্রেণি শিক্ষককে ছাত্র তালিকা ক্লাউডে পাঠাতে বলুন।', 'warn');
         return;
       }
 
@@ -1340,11 +2995,14 @@
               });
 
               if (hasDiff) {
-                const useDraft = confirm(
-                  `💾 এই বিষয়ের (${cls} | শাখা: ${sec} | ${cfg.label}) আগে এন্ট্রি করা কিছু আনসেভড খসড়া নম্বর আপনার ডিভাইসে পাওয়া গেছে।\n\n` +
-                  `OK চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো ফিরে আসবে (বাকি ঘরগুলোতে অনলাইনের সর্বশেষ নম্বর থাকবে)।\n` +
-                  `Cancel চাপলে সম্পূর্ণ অনলাইনের সর্বশেষ নম্বর লোড হবে।`
-                );
+                document.getElementById('skeletonWrap').style.display = 'none';
+                const useDraft = await showConfirmModal({
+                  title: '<i class="fa-solid fa-floppy-disk" style="color:#eab308;"></i> আনসেভড খসড়া পাওয়া গেছে',
+                  bodyHtml: `<b>${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | ${escapeHtml(cfg.label)}</b>-এর আগে এন্ট্রি করা কিছু আনসেভড নম্বর আপনার ডিভাইসে সংরক্ষিত আছে।<br><br>• <b>খসড়া ফিরিয়ে আনুন</b> চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো বসবে।<br>• <b>অনলাইন ডেটা নিন</b> চাপলে ক্লাউডের সর্বশেষ নম্বর লোড হবে।`,
+                  confirmText: 'খসড়া ফিরিয়ে আনুন',
+                  cancelText: 'অনলাইন ডেটা নিন',
+                  confirmClass: 'btn-lock'
+                });
                 if (useDraft) {
                   draftMap = tempMap;
                   restoredDraft = true;
@@ -1360,6 +3018,12 @@
       }
 
       loadedContext = nextContext;
+
+      // Reset table search & filter pills
+      document.getElementById('studentSearchInput').value = '';
+      document.getElementById('searchClearBtn').style.display = 'none';
+      activeTableFilter = 'all';
+      document.querySelectorAll('#tableFilterPills .t-pill').forEach((p, i) => p.classList.toggle('active', i === 0));
 
       const tbody = document.getElementById('marksBody');
       tbody.innerHTML = '';
@@ -1386,8 +3050,8 @@
         tr.innerHTML = `
           <td>${escapeHtml(rollStr)}</td>
           <td class="name-col">${escapeHtml(nameStr)}</td>
-          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
-          <td><input type="number" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}" data-orig="${escapeHtml(cloudTu)}"></td>
+          <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
+          <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}" data-orig="${escapeHtml(cloudTu)}"></td>
           <td><span class="badge-tot m-tot">-</span></td>
           <td><span class="badge-gr m-gr">-</span></td>
         `;
@@ -1406,22 +3070,25 @@
       });
 
       document.getElementById('activeContextTitle').innerHTML =
-        `<i class="fa-solid fa-book-open"></i> ${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
+        `<i class="fa-solid fa-book-open" style="color:#eab308;"></i> ${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
 
       document.getElementById('marksSection').style.display = 'block';
+      document.getElementById('actionDock').classList.add('visible');
+      setFilterCollapsed(true); // Auto-collapse filter panel for clean workspace
       applyLockUI();
 
       if (isSubjectLocked) {
-        showStatus(`🔒 ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে। এই বিষয়ের নম্বর লক করা আছে।`, 'warn');
+        showToast(`${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে (লকড)`, 'warn');
       } else if (restoredDraft) {
-        showStatus(`💾 ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকায় আপনার আনসেভড খসড়া যুক্ত করা হয়েছে। যাচাই করে নিচে "নম্বর সেভ করুন" বাটনে ক্লিক করুন।`, 'warn');
+        showToast('আপনার আনসেভড খসড়া যুক্ত করা হয়েছে — যাচাই করে সেভ করুন', 'warn');
       } else {
-        showStatus(`✅ ${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে। নম্বর বসিয়ে নিচে সেভ করুন।`, 'ok');
+        showToast(`${toBnNum(data.students.length)} জন শিক্ষার্থীর তালিকা লোড হয়েছে`, 'success');
       }
     } catch (err) {
       console.error(err);
-      showStatus('❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।', 'err');
+      showStatus('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।', 'err');
     } finally {
+      document.getElementById('skeletonWrap').style.display = 'none';
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন';
     }
@@ -1429,23 +3096,24 @@
 
   async function saveMarks() {
     if (!loadedContext) {
-      showStatus('⚠️ কোনো তালিকা লোড করা নেই। আগে শিক্ষার্থী তালিকা লোড করুন।', 'err');
+      showToast('আগে শিক্ষার্থী তালিকা লোড করুন।', 'error');
       return;
     }
 
     if (isSubjectLocked) {
-      showStatus('🔒 এই বিষয়ের নম্বর লক করা আছে। পরিবর্তন করতে হলে আগে পিন দিয়ে আনলক করুন।', 'err');
+      showToast('এই বিষয়ের নম্বর লক করা আছে। আগে পিন দিয়ে আনলক করুন।', 'error');
       return;
     }
 
     const pin = document.getElementById('tPin').value.trim();
     if (!pin) {
-      showStatus('🔒 সেভ করার জন্য পিন নম্বর (PIN) দেওয়া আবশ্যক।', 'err');
+      setFilterCollapsed(false);
+      showStatus('সেভ করার জন্য পিন নম্বর (PIN) দেওয়া আবশ্যক।', 'err');
       document.getElementById('tPin').focus();
       return;
     }
 
-    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+    const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
     let firstInvalidInput = null;
     let invalidRolls = [];
 
@@ -1460,10 +3128,14 @@
     });
 
     if (invalidRolls.length > 0) {
+      // Switch to error filter automatically so teacher sees them immediately
+      const errPill = document.querySelector('#tableFilterPills .t-pill[data-filter="error"]');
+      if (errPill) setTableFilter('error', errPill);
       showStatus(
-        `❌ রোল ${invalidRolls.slice(0, 5).join(', ')}${invalidRolls.length > 5 ? '...' : ''}-এ ভুল বা পূর্ণমানের চেয়ে বেশি নম্বর দেওয়া আছে! লাল ঘরগুলো ঠিক করে আবার সেভ করুন।`,
+        `রোল ${invalidRolls.slice(0, 5).join(', ')}${invalidRolls.length > 5 ? '...' : ''}-এ ভুল বা পূর্ণমানের চেয়ে বেশি নম্বর দেওয়া আছে! লাল ঘরগুলো ঠিক করে আবার সেভ করুন।`,
         'err'
       );
+      showToast('ভুল নম্বর (ERR) রয়েছে — ঠিক করে আবার চেষ্টা করুন', 'error');
       if (firstInvalidInput) {
         firstInvalidInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         firstInvalidInput.focus();
@@ -1473,19 +3145,24 @@
 
     const { changed: changedMarks, changedCells } = collectChangedMarksFromTable();
     if (changedMarks.length === 0) {
-      showStatus('ℹ️ আপনি কোনো নম্বর পরিবর্তন করেননি। নতুন নম্বর বসিয়ে তারপর সেভ করুন।', 'warn');
+      showToast('আপনি কোনো নম্বর পরিবর্তন করেননি', 'warn');
       return;
     }
 
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
-    const confirmMsg =
-      `শুধুমাত্র আপনার পরিবর্তিত নম্বরগুলো অনলাইনে সেভ করতে চান?\n\n` +
-      `• শ্রেণি: ${cls} | শাখা: ${sec} | শিফট: ${shift} (${year})\n` +
-      `• বিষয়: ${subjectLabel}\n` +
-      `• পরিবর্তিত শিক্ষার্থী: ${toBnNum(changedMarks.length)} জন (${toBnNum(changedCells)} টি ঘর)\n\n` +
-      `(বাকি অপরিবর্তিত ঘরগুলোতে অন্য শিক্ষকের বসানো নম্বর অক্ষত থাকবে)`;
-
-    if (!confirm(confirmMsg)) return;
+    const ok = await showConfirmModal({
+      title: '<i class="fa-solid fa-cloud-arrow-up" style="color:#10b981;"></i> নম্বর অনলাইনে সেভ করুন',
+      bodyHtml: `
+        শুধুমাত্র আপনার পরিবর্তিত নম্বরগুলো অনলাইনে আপডেট হবে:<br><br>
+        • <b>শ্রেণি ও শাখা:</b> ${escapeHtml(cls)} — শাখা ${escapeHtml(sec)} (${escapeHtml(shift)}, ${escapeHtml(year)})<br>
+        • <b>বিষয়:</b> ${escapeHtml(subjectLabel)}<br>
+        • <b>পরিবর্তিত শিক্ষার্থী:</b> ${toBnNum(changedMarks.length)} জন (${toBnNum(changedCells)} টি ঘর)<br><br>
+        <span style="font-size:12px;opacity:0.85;">(বাকি অপরিবর্তিত ঘরগুলোতে অন্য শিক্ষকের বসানো নম্বর সম্পূর্ণ অক্ষত থাকবে)</span>
+      `,
+      confirmText: 'হ্যাঁ, সেভ করুন',
+      confirmClass: 'btn-save'
+    });
+    if (!ok) return;
 
     const btn = document.getElementById('saveBtn');
     btn.disabled = true;
@@ -1511,7 +3188,7 @@
         if (Array.isArray(data.students) && data.students.length > 0) {
           const latestMap = new Map();
           data.students.forEach(st => latestMap.set(normalizeRollKey(st.roll), st));
-          document.querySelectorAll('#marksBody tr').forEach(tr => {
+          document.querySelectorAll('#marksBody tr[data-roll]').forEach(tr => {
             const latest = latestMap.get(normalizeRollKey(tr.dataset.roll));
             if (latest) {
               const etEl = tr.querySelector('.m-et');
@@ -1530,38 +3207,41 @@
         hasUnsavedChanges = false;
         clearCurrentDraft();
         updateProgressUI();
-        showStatus('✅ ' + (data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে! আর কোনো এডিট না থাকলে নিচ থেকে নিজের পিন দিয়ে বিষয়টি লক করে দিন।`), 'ok');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        applyTableFilters();
+        showStatus(data.message || `${cls} (${sec}) - ${subjectLabel} এর ${toBnNum(changedCells)} টি পরিবর্তিত নম্বর সফলভাবে সেভ হয়েছে! আর কোনো এডিট না থাকলে নিচ থেকে নিজের পিন দিয়ে বিষয়টি লক করে দিন।`, 'ok');
+        showToast(`${toBnNum(changedCells)} টি নম্বর সফলভাবে ক্লাউডে সেভ হয়েছে!`, 'success');
       } else {
-        showStatus('❌ ' + (data.message || 'সেভ করা যায়নি। পিন ও তথ্য যাচাই করুন।'), 'err');
+        showStatus(data.message || 'সেভ করা যায়নি। পিন ও তথ্য যাচাই করুন।', 'err');
+        showToast(data.message || 'সেভ ব্যর্থ হয়েছে', 'error');
       }
     } catch (err) {
       console.error(err);
       saveDraftNow();
-      showStatus('❌ নেটওয়ার্ক সমস্যার কারণে সেভ করা যায়নি! চিন্তার কারণ নেই—আপনার বসানো নম্বরগুলো ডিভাইসে খসড়া হিসেবে নিরাপদে আছে। ইন্টারনেট ঠিক হলে আবার "নম্বর সেভ করুন" চাপুন।', 'err');
+      showStatus('নেটওয়ার্ক সমস্যার কারণে সেভ করা যায়নি! আপনার নম্বরগুলো ডিভাইসে খসড়া হিসেবে নিরাপদে আছে। ইন্টারনেট ঠিক হলে আবার সেভ চাপুন।', 'err');
+      showToast('নেটওয়ার্ক সমস্যা! নম্বরগুলো খসড়া হিসেবে সেভ আছে', 'error');
     } finally {
       if (!isSubjectLocked) {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন (Submit)';
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> নম্বর সেভ করুন';
       }
     }
   }
 
   /* =======================================================
-     PROFESSIONAL DRAFT PDF EXPORT (KALPURUSH FONT)
+     PROFESSIONAL DRAFT PDF EXPORT (KALPURUSH FONT + LOGO)
      ======================================================= */
   async function exportDraftPDF() {
     if (!loadedContext) {
-      showStatus('⚠️ খসড়া PDF তৈরি করার আগে অনুগ্রহ করে শিক্ষার্থী তালিকা লোড করুন।', 'err');
+      showToast('খসড়া PDF তৈরি করার আগে তালিকা লোড করুন।', 'error');
       return;
     }
 
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
     const cfg = SUBJECT_CONFIG[subject] || { label: subjectLabel, max: 100, pass: 40, tuHalf: false };
-    const rows = Array.from(document.querySelectorAll('#marksBody tr'));
+    const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
 
     if (rows.length === 0) {
-      showStatus('⚠️ তালিকায় কোনো শিক্ষার্থী নেই।', 'warn');
+      showToast('তালিকায় কোনো শিক্ষার্থী নেই।', 'warn');
       return;
     }
 
@@ -1645,10 +3325,12 @@
     });
 
     if (invalidCount > 0) {
-      const proceedWithErr = confirm(
-        `⚠️ তালিকায় ${toBnNum(invalidCount)} টি ঘরে ভুল বা পূর্ণমানের চেয়ে বেশি নম্বর (ERR) রয়েছে।\n\n` +
-        `তবুও কি খসড়া PDF তৈরি করতে চান?`
-      );
+      const proceedWithErr = await showConfirmModal({
+        title: '<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> তালিকায় ভুল নম্বর আছে',
+        bodyHtml: `তালিকায় <b>${toBnNum(invalidCount)} টি ঘরে</b> ভুল বা পূর্ণমানের চেয়ে বেশি নম্বর (ERR) রয়েছে।<br><br>তবুও কি খসড়া PDF তৈরি করতে চান?`,
+        confirmText: 'হ্যাঁ, PDF তৈরি করুন',
+        confirmClass: 'btn-pdf'
+      });
       if (!proceedWithErr) return;
     }
 
@@ -1662,13 +3344,18 @@
       ? 'চূড়ান্ত কপি (লকড)'
       : (hasUnsavedChanges ? 'খসড়া কপি (আনসেভড)' : 'খসড়া কপি (সিঙ্কড)');
 
+    const headerLogoSrc = document.getElementById('schoolLogoImg')?.currentSrc || SCHOOL_LOGO_PRIMARY;
+
     const printSheet = document.getElementById('pdfPrintSheet');
     printSheet.innerHTML = `
       <div class="pdf-header">
         <div class="pdf-draft-tag">${syncBadgeText}</div>
-        <h1 class="pdf-school-name">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-        <div class="pdf-school-sub">কুমিল্লা</div>
-        <div class="pdf-doc-title">বিষয়ভিত্তিক নম্বরপত্র (${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'})</div>
+        <img class="pdf-logo" src="${escapeHtml(headerLogoSrc)}" onerror="this.onerror=null;this.src='${SCHOOL_LOGO_FALLBACK}';" alt="লোগো">
+        <div class="pdf-header-center">
+          <h1 class="pdf-school-name">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+          <div class="pdf-school-sub">১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</div>
+          <div class="pdf-doc-title">বিষয়ভিত্তিক নম্বরপত্র (${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'})</div>
+        </div>
       </div>
 
       <div class="pdf-meta-box">
