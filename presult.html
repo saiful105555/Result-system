@@ -530,7 +530,7 @@
     }
 
     /* =======================================================
-       SKELETON SHIMMER LOADER (REPLACES BLOCKING PRELOADER)
+       SKELETON SHIMMER LOADER
        ======================================================= */
     #resultSkeleton {
       display: none;
@@ -592,7 +592,6 @@
       gap: 12px;
     }
 
-    /* View Mode Segmented Switch */
     .view-tabs {
       display: inline-flex;
       background: var(--bg-subtle);
@@ -720,7 +719,6 @@
       gap: 16px;
     }
 
-    /* Hero Banner with SVG GPA Ring */
     .smart-hero {
       position: relative;
       overflow: hidden;
@@ -950,16 +948,8 @@
     .ac-tot .analytic-icon { background: rgba(234, 179, 8, 0.16); color: #b45309; }
     [data-theme="dark"] .ac-tot .analytic-icon { color: #fde047; }
 
-    .analytic-body {
-      min-width: 0;
-    }
-
-    .analytic-lbl {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
+    .analytic-body { min-width: 0; }
+    .analytic-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
     .analytic-val {
       font-size: 15px;
       font-weight: 700;
@@ -968,12 +958,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .analytic-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .analytic-sub { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
     /* Subject Cards Grid */
     .smart-section-heading {
@@ -1083,7 +1068,7 @@
     }
 
     /* =========================================================
-       OFFICIAL 1-PAGE A4 MARKSHEET VIEW (WITH QR CODE)
+       OFFICIAL 1-PAGE A4 MARKSHEET VIEW (SCREEN PREVIEW)
        ========================================================= */
     .a4-sheet-panel {
       width: 100%;
@@ -1111,7 +1096,6 @@
       flex-shrink: 0;
     }
 
-    /* Exact Single-Page A4 Marksheet Container (1050px x 1485px) */
     .a4-marksheet-page {
       position: relative;
       width: 1050px;
@@ -1355,18 +1339,13 @@
       gap: 10px;
     }
 
-    .pr-field {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .pr-field { display: flex; flex-direction: column; }
     .pr-field-label {
       font-size: 11.5px;
       font-weight: 600;
       color: #475569 !important;
       text-transform: uppercase;
     }
-
     .pr-field-val {
       font-size: 15px;
       font-weight: 700;
@@ -1538,7 +1517,7 @@
     }
 
     /* =======================================================
-       CROSS-BROWSER STRICT 1-PAGE A4 PRINT FIX (NO ZOOM HACK)
+       CROSS-BROWSER STRICT 1-PAGE A4 PRINT FIX (NATIVE A4)
        ======================================================= */
     @media print {
       @page {
@@ -1548,11 +1527,11 @@
 
       html, body {
         width: 210mm !important;
-        height: 297mm !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
-        overflow: hidden !important;
+        overflow: visible !important;
       }
 
       #confettiCanvas,
@@ -1566,52 +1545,106 @@
         display: none !important;
       }
 
-      .container {
+      .container,
+      #resultViewSection,
+      .a4-sheet-panel,
+      .a4-preview-outer,
+      .a4-scale-wrapper {
+        display: block !important;
+        position: static !important;
         max-width: none !important;
         width: 210mm !important;
-        height: 297mm !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         background: #ffffff !important;
+        overflow: visible !important;
       }
 
-      #resultViewSection,
-      .a4-sheet-panel,
-      .a4-preview-outer {
-        display: block !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-      }
-
-      .a4-scale-wrapper {
-        position: relative !important;
-        width: 210mm !important;
-        height: 296.5mm !important;
-        margin: 0 auto !important;
-        overflow: hidden !important;
-      }
-
-      /* Standard transform scale: 1050 * 0.754 = 791.7px (<= 210mm), 1485 * 0.754 = 1119.7px (<= 297mm) */
+      /* Native A4 dimensions (No transform scale, No clipping, Strictly 1 Page) */
       .a4-marksheet-page {
-        position: absolute !important;
-        top: 0 !important;
-        left: 50% !important;
-        margin-left: -525px !important;
-        width: 1050px !important;
-        height: 1485px !important;
-        transform: scale(0.754) !important;
-        transform-origin: top center !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 0 auto !important;
+        width: 210mm !important;
+        height: 294mm !important;
+        padding: 6mm 7mm !important;
+        transform: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
+        overflow: hidden !important;
         page-break-after: avoid !important;
         page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
+
+      .a4-inner-border {
+        padding: 5mm 6mm !important;
+        border-width: 2.5px !important;
+      }
+
+      .pr-watermark {
+        width: 92mm !important;
+      }
+
+      /* Header scaled natively for A4 */
+      .pr-header-section {
+        padding-bottom: 6px !important;
+        border-bottom-width: 2px !important;
+      }
+      .pr-header-left { width: 112px !important; gap: 4px !important; }
+      .pr-progress-badge { width: 108px !important; font-size: 12px !important; padding: 4px 6px !important; }
+      .pr-class-badge { width: 108px !important; font-size: 10.5px !important; padding: 3px 6px !important; }
+      .pr-logo { width: 64px !important; height: 64px !important; }
+      .pr-header-center { padding: 0 8px !important; }
+      .pr-bismillah { font-size: 16px !important; margin-bottom: 1px !important; }
+      .pr-school-name-bn { font-size: 21px !important; }
+      .pr-school-name { font-size: 16px !important; margin-bottom: 3px !important; }
+      .pr-school-address { font-size: 10px !important; }
+      .pr-school-contact { font-size: 9.5px !important; }
+      .pr-exam-banner { font-size: 11.5px !important; padding: 3px 16px !important; margin-top: 5px !important; }
+
+      .pr-grading-table { width: 132px !important; font-size: 9.5px !important; }
+      .pr-grading-table th, .pr-grading-table td { padding: 1.5px 3px !important; }
+
+      /* Student Box & QR Code */
+      .pr-student-box {
+        padding: 7px 11px !important;
+        gap: 6px !important;
+        border-width: 1.5px !important;
+      }
+      .pr-student-top-flex { padding-bottom: 6px !important; gap: 10px !important; }
+      .pr-info-grid-top { gap: 8px !important; }
+      .pr-info-grid-bottom { gap: 6px !important; }
+      .pr-field-label { font-size: 8.5px !important; }
+      .pr-field-val { font-size: 11.5px !important; }
+      .pr-kpi-pill { padding: 3px 5px !important; }
+      .pr-qr-box { width: 60px !important; padding: 3px !important; }
+      .pr-qr-box img { width: 50px !important; height: 50px !important; }
+      .pr-qr-caption { font-size: 7px !important; }
+
+      /* Marks Table */
+      .pr-marks-table { border-width: 1.5px !important; }
+      .pr-marks-table thead th { font-size: 10.5px !important; padding: 4px 3px !important; }
+      .pr-marks-table tbody td { font-size: 11px !important; padding: 3.2px 4px !important; }
+      .pr-text-green, .pr-text-blue { font-size: 11px !important; padding-left: 7px !important; }
+      .pr-text-red { font-size: 12px !important; }
+      .pr-mark-val { font-size: 11.5px !important; }
+      .pr-marks-table td[rowspan="17"] { font-size: 19px !important; }
+      .pr-vertical-text { padding: 5px 2px !important; }
+      .pr-marks-col { width: 38px !important; }
+
+      /* Footer & Signatures */
+      .pr-footer-section { margin-top: 6px !important; }
+      .pr-attendance-table { font-size: 9.5px !important; }
+      .pr-attendance-table th, .pr-attendance-table td { padding: 3.5px 6px !important; }
+      .pr-signatures { gap: 14px !important; font-size: 10.5px !important; }
+      .pr-sign-box { width: 126px !important; padding-top: 4px !important; }
+      .pr-bottom-bar { font-size: 9px !important; margin-top: 6px !important; padding-top: 4px !important; }
 
       * {
         -webkit-print-color-adjust: exact !important;
@@ -1853,8 +1886,8 @@
     };
 
     const classDataCache = {};
-    let currentViewTab = 'smart'; // 'smart' | 'a4'
-    let currentRenderedState = null; // { cls, sec, shift, year, student, sortedStudents, studentIndex, ev, meritPos, overallGrade, verifyUrl }
+    let currentViewTab = 'smart';
+    let currentRenderedState = null;
 
     const portalSubjectsConfig = [
       { id: 'b1',     name: 'Bangla-I', max: 100, pass: 40, tuHalf: false },
@@ -2127,7 +2160,6 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      // Auto-load if opened via QR code or direct shared link (?cls=...&sec=...&shift=...&roll=...)
       try {
         const params = new URLSearchParams(window.location.search);
         const qCls = params.get('cls');
@@ -2155,6 +2187,7 @@
     });
 
     window.addEventListener('resize', adjustA4MobileScale);
+    window.addEventListener('beforeprint', resetA4InlineStylesForPrint);
     window.addEventListener('afterprint', adjustA4MobileScale);
 
     function updateClock() {
@@ -2168,6 +2201,16 @@
       const ampm = hours >= 12 ? 'অপরাহ্ন' : 'পূর্বাহ্ন';
       hours = String(hours % 12 || 12).padStart(2, '0');
       document.getElementById('portalCurrentTime').innerText = `${toBnNum(hours)}:${toBnNum(minutes)}:${toBnNum(seconds)} ${ampm}`;
+    }
+
+    function resetA4InlineStylesForPrint() {
+      const sheet = document.getElementById('a4MarksheetArea');
+      const wrapper = document.getElementById('a4ScaleWrapper');
+      if (sheet) sheet.style.transform = '';
+      if (wrapper) {
+        wrapper.style.width = '';
+        wrapper.style.height = '';
+      }
     }
 
     function adjustA4MobileScale() {
@@ -2260,7 +2303,7 @@
     }
 
     /* =======================================================
-       UNIFIED GRADING & MERIT ENGINE (ORIGINAL LOGIC INTACT)
+       UNIFIED GRADING & MERIT ENGINE
        ======================================================= */
     function getPortalGrading(percentage) {
       if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
@@ -2468,7 +2511,6 @@
         return;
       }
 
-      // Sorted copy for Prev/Next roll navigation
       const sortedStudents = [...resultsData].sort((a, b) => parseRollNumber(a.roll) - parseRollNumber(b.roll));
       const studentIndex = sortedStudents.indexOf(student);
 
@@ -2564,7 +2606,6 @@
     function renderSmartResultCard(state) {
       const { cls, sec, shift, year, workingDays, student, ev, meritPos, overallGrade, isFail } = state;
 
-      // Compute subject analytics (best & weakest based on percentage across entered subjects)
       const enteredSubs = portalSubjectsConfig
         .map(sub => {
           const r = ev.subRes[sub.id];
@@ -2593,7 +2634,7 @@
             : '<i class="fa-solid fa-circle-check"></i> অভিনন্দন! কৃতকার্য (PASSED)'));
 
       const gpaRatio = ev.isAbsent ? 0 : Math.min(1, ev.finalGPA / 5.0);
-      const ringCirc = 2 * Math.PI * 40; // ~251.33
+      const ringCirc = 2 * Math.PI * 40;
       const ringOffset = ringCirc - gpaRatio * ringCirc;
       const ringStroke = ev.isAbsent ? '#fbbf24' : (isFail ? '#f87171' : (ev.finalGPA >= 5.00 ? '#34d399' : '#facc15'));
 
@@ -2728,7 +2769,6 @@
         </div>
       `;
 
-      // Animate GPA SVG ring smoothly after DOM paint
       requestAnimationFrame(() => {
         const circle = document.getElementById('smartGpaCircle');
         if (circle) circle.style.strokeDashoffset = ringOffset;
@@ -2778,7 +2818,6 @@
         ? 'ABSENT (অনুপস্থিত)'
         : (isFail ? 'FAILED (অকৃতকার্য)' : 'PASSED (কৃতকার্য)');
 
-      // Verification QR Code URL
       const qrPrimary = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&color=0f2049&data=${encodeURIComponent(verifyUrl)}`;
       const qrFallback = `https://quickchart.io/qr?size=160&margin=1&text=${encodeURIComponent(verifyUrl)}`;
 
@@ -3042,7 +3081,7 @@
         try {
           await navigator.share(shareData);
           return;
-        } catch (e) { /* fallback to clipboard */ }
+        } catch (e) {}
       }
 
       const ok = await copyToClipboard(verifyUrl);
@@ -3061,8 +3100,14 @@
       const safeFile = `Marksheet_${cls}_${sec}_${shift}_Roll_${student.roll}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
       document.title = safeFile;
 
-      const restoreTitle = () => { document.title = originalTitle; };
-      window.addEventListener('afterprint', restoreTitle, { once: true });
+      const cleanupAfterPrint = () => {
+        document.title = originalTitle;
+        adjustA4MobileScale();
+      };
+      window.addEventListener('afterprint', cleanupAfterPrint, { once: true });
+
+      // Clear mobile inline scale before print dialog opens
+      resetA4InlineStylesForPrint();
 
       // Ensure logo & QR code images are loaded before opening print dialog
       const images = Array.from(area.querySelectorAll('img'));
@@ -3077,7 +3122,7 @@
 
       setTimeout(() => {
         window.print();
-        setTimeout(restoreTitle, 1500);
+        setTimeout(cleanupAfterPrint, 1500);
       }, 120);
     }
   </script>
