@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,52 +7,267 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
-    button, input, select { transition: all 0.2s ease; }
+    /* =======================================================
+       THEME TOKENS (LIGHT & DARK MODE)
+       ======================================================= */
+    :root {
+      --bg-page: radial-gradient(circle at top left, #172554 0%, #0f172a 48%, #020617 100%);
+      --bg-shell: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy-950: #091024;
+      --navy-900: #0f1d3d;
+      --navy-800: #172a58;
+      --navy-700: #1e3a8a;
+      --gold-500: #eab308;
+      --gold-400: #facc15;
+      --gold-300: #fde047;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+
+      --emerald-600: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --amber-600: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --rose-600: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --rose-text: #991b1b;
+
+      --indigo-600: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #3730a3;
+
+      --sticky-col-bg: #f8fafc;
+      --sticky-col-hover: #eef2ff;
+      --skeleton-base: #e2e8f0;
+      --skeleton-shine: #f8fafc;
+
+      --shadow-shell: 0 25px 60px rgba(2, 6, 23, 0.45);
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: radial-gradient(circle at top left, #0b142c 0%, #050a18 55%, #02040a 100%);
+      --bg-shell: #0b1220;
+      --bg-surface: #111c32;
+      --bg-subtle: #16233d;
+      --bg-hover: #1e2f52;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2e4d;
+      --border-strong: #2d4066;
+
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --emerald-text: #6ee7b7;
+
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --amber-text: #fcd34d;
+
+      --rose-bg: rgba(239, 68, 68, 0.14);
+      --rose-border: rgba(248, 113, 113, 0.35);
+      --rose-text: #fca5a5;
+
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+      --indigo-text: #a5b4fc;
+
+      --sticky-col-bg: #14223d;
+      --sticky-col-hover: #1d3157;
+      --skeleton-base: #1a2845;
+      --skeleton-shine: #24365c;
+
+      --shadow-shell: 0 28px 65px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-card-hover: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    }
+
+    button, input, select {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
     body {
-      margin: 0; padding: 14px 10px 36px; min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #1e293b;
+      margin: 0;
+      padding: 16px 12px 42px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease;
     }
+
     .container {
-      max-width: 1180px; margin: 0 auto; background: #fff;
-      border-radius: 18px; padding: 20px 18px;
-      box-shadow: 0 22px 45px rgba(0,0,0,0.32);
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(234, 179, 8, 0.18);
+      box-shadow: var(--shadow-shell);
     }
 
     /* =======================================================
-       ENHANCED ATTRACTIVE HEADER WITH LOGO
+       PREMIUM NAVY-GOLD HEADER WITH LIVE SVG PROGRESS RING
        ======================================================= */
     .header {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 42%, #4338ca 75%, #9d174d 100%);
-      color: #fff;
-      padding: 22px 24px;
-      border-radius: 16px;
+      background: linear-gradient(135deg, #070d1f 0%, #0f2049 52%, #172e6b 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 18px;
       margin-bottom: 18px;
-      border: 1.5px solid rgba(250, 204, 21, 0.45);
-      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.32);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      box-shadow: 0 16px 36px rgba(7, 13, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
+
+    /* Subtle architectural dot grid */
     .header::before {
       content: '';
       position: absolute;
-      top: -60px; right: -45px;
-      width: 220px; height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(250, 204, 21, 0) 70%);
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 204, 21, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.45;
       pointer-events: none;
     }
+
+    /* Warm gold ambient glow */
     .header::after {
       content: '';
       position: absolute;
-      bottom: -75px; left: -35px;
-      width: 240px; height: 240px;
+      top: -90px;
+      right: -50px;
+      width: 320px;
+      height: 320px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, rgba(234, 179, 8, 0) 68%);
       pointer-events: none;
     }
+
+    .header-top-utility {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-top-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: livePulse 1.6s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .portal-tag {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 99px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+
+    .glass-btn.auto-active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #a7f3d0;
+    }
+
+    .countdown-pill {
+      background: rgba(15, 23, 42, 0.55);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+      min-width: 34px;
+      text-align: center;
+    }
+
     .header-inner {
       position: relative;
       z-index: 2;
@@ -60,76 +275,33 @@
       align-items: center;
       gap: 20px;
     }
+
     .logo-ring {
       flex-shrink: 0;
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #facc15, #f97316, #38bdf8, #ffffff);
-      background-size: 240% 240%;
-      animation: ringShimmer 4s ease infinite;
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 8px 16px rgba(0, 0, 0, 0.28);
+      padding: 3px;
+      background: linear-gradient(145deg, #fde047 0%, #ca8a04 55%, #fef08a 100%);
+      box-shadow: 0 0 24px rgba(234, 179, 8, 0.3), 0 8px 18px rgba(0, 0, 0, 0.35);
     }
-    @keyframes ringShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+
     .logo-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: contain;
       background: #ffffff;
-      border: 2.5px solid #ffffff;
+      border: 2px solid #ffffff;
       display: block;
     }
+
     .header-text {
       flex: 1;
       text-align: left;
+      min-width: 0;
     }
-    .header-top-tags {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(110, 231, 183, 0.65);
-      color: #a7f3d0;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 99px;
-      letter-spacing: 0.4px;
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-      animation: livePulse 1.4s infinite;
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.75); }
-    }
-    .portal-tag {
-      background: rgba(250, 204, 21, 0.2);
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      color: #fef08a;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 11px;
-      border-radius: 99px;
-    }
+
     .header h1 {
       margin: 0;
       font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
@@ -137,27 +309,31 @@
       font-weight: 700;
       color: #ffffff;
       line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
+
     .header-address {
       margin: 3px 0 6px;
       font-size: 13.5px;
       color: #cbd5e1;
       font-weight: 500;
     }
+
     .header-title-sub {
       margin: 0;
       font-size: 15.5px;
       font-weight: 700;
-      color: #fde68a;
+      color: #fde047;
     }
+
     .header-privacy {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       margin-top: 9px;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 13, 31, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 12px;
       border-radius: 99px;
       font-size: 12px;
@@ -165,208 +341,937 @@
       backdrop-filter: blur(6px);
     }
 
-    /* Mode Tabs */
-    .mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
-    }
-    .tab-btn {
-      padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 10px;
-      background: #f8fafc; color: #334155; font-size: 15px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .tab-btn:hover { border-color: #6366f1; color: #4338ca; }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #4338ca, #4f46e5);
-      border-color: #4338ca; color: #fff;
-      box-shadow: 0 6px 14px rgba(79,70,229,0.28);
+    /* Live SVG Progress Ring Card inside Header */
+    .header-ring-box {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(7, 13, 31, 0.46);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      padding: 10px 16px 10px 12px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
     }
 
-    /* Filter Bar */
-    .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
-      background: #f8fafc; padding: 14px 16px; border-radius: 12px;
-      border: 1.5px solid #cbd5e1; margin-bottom: 16px;
-    }
-    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
-    .field label { font-size: 12.5px; font-weight: 700; color: #334155; }
-    .field input, .field select {
-      padding: 9px 11px; border: 2px solid #cbd5e1; border-radius: 8px;
-      font-size: 14.5px; font-weight: 600; background: #fff; color: #0f172a;
-    }
-    .field input:focus, .field select:focus {
-      border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgba(79,70,229,0.18);
-    }
-    .btn {
-      padding: 10px 18px; border: none; border-radius: 9px; font-size: 14.5px;
-      font-weight: 700; cursor: pointer; color: #fff; display: inline-flex;
-      align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
-    }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-    .btn-print { background: #1e293b; }
-    .btn-print:hover { background: #0f172a; }
-
-    /* Status Alert */
-    .status-box {
-      padding: 11px 14px; border-radius: 10px; margin-bottom: 14px;
-      font-weight: 600; font-size: 14px; display: none;
-    }
-    .status-ok { background: #ecfdf5; color: #065f46; border: 1.5px solid #6ee7b7; }
-    .status-err { background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5; }
-    .status-warn { background: #fffbeb; color: #92400e; border: 1.5px solid #fcd34d; }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
-    .kpi-card {
-      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
-      background: #fff; text-align: center;
-    }
-    .kpi-card.kpi-green { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-    .kpi-card.kpi-amber { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
-    .kpi-card.kpi-red { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
-    .kpi-card.kpi-indigo { background: #eef2ff; border-color: #a5b4fc; color: #3730a3; }
-    .kpi-num { font-size: 24px; font-weight: 700; line-height: 1.15; }
-    .kpi-lbl { font-size: 12.5px; font-weight: 700; margin-top: 3px; opacity: 0.9; }
-
-    /* Filter Pills */
-    .pill-row {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      justify-content: space-between; margin-bottom: 14px;
-    }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
-    .filter-pill {
-      padding: 6px 13px; border-radius: 99px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .filter-pill.active { background: #1e1b4b; border-color: #1e1b4b; color: #fff; }
-    .sync-time { font-size: 12.5px; color: #64748b; font-weight: 600; }
-
-    /* Subject Cards Grid (Single Section View) */
-    .subject-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 12px;
-    }
-    .sub-card {
-      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 13px 14px;
-      background: #fff; display: flex; flex-direction: column; gap: 8px;
+    .svg-ring-wrap {
       position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .sub-card.st-done { border-color: #34d399; background: #f0fdf4; }
-    .sub-card.st-partial { border-color: #fbbf24; background: #fffbeb; }
-    .sub-card.st-empty { border-color: #fca5a5; background: #fef2f2; }
+
+    .svg-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 78px;
+      height: 78px;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 7;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: #facc15;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 213.63;
+      stroke-dashoffset: 213.63;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
+    }
+
+    .ring-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .ring-pct {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ring-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #fde047;
+      margin-top: 2px;
+    }
+
+    .ring-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .ring-meta-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .ring-meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ring-meta-lock {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =======================================================
+       SEGMENTED MODE TABS
+       ======================================================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 32, 73, 0.28), inset 0 1px 0 rgba(250, 204, 21, 0.35);
+    }
+
+    .tab-btn.active i {
+      color: #fde047;
+    }
+
+    /* =======================================================
+       FILTER BAR & BUTTONS
+       ======================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      background: var(--bg-surface);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 118px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .field input, .field select {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--bg-shell);
+      color: var(--text-primary);
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: #eab308;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+    }
+
+    .btn-actions-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #172e6b 0%, #1e40af 100%);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      box-shadow: 0 4px 12px rgba(23, 46, 107, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #059669 0%, #16a34a 100%);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .btn-print {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-print:hover {
+      background: var(--bg-hover);
+      border-color: #eab308;
+    }
+
+    /* Inline Error Banner (Only for critical load failures) */
+    .status-box {
+      padding: 11px 15px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: none;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .status-ok { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .status-err { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .status-warn { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+
+    /* =======================================================
+       ELEVATED KPI CARDS
+       ======================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3.5px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .kpi-card.kpi-green { border-top-color: #10b981; }
+    .kpi-card.kpi-amber { border-top-color: #f59e0b; }
+    .kpi-card.kpi-red { border-top-color: #ef4444; }
+    .kpi-card.kpi-indigo { border-top-color: #6366f1; }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: var(--bg-subtle);
+      color: var(--navy-700);
+    }
+
+    [data-theme="dark"] .kpi-icon { color: #93c5fd; }
+    .kpi-green .kpi-icon { background: var(--emerald-bg); color: var(--emerald-text); }
+    .kpi-amber .kpi-icon { background: var(--amber-bg); color: var(--amber-text); }
+    .kpi-red .kpi-icon { background: var(--rose-bg); color: var(--rose-text); }
+    .kpi-indigo .kpi-icon { background: var(--indigo-bg); color: var(--indigo-text); }
+
+    .kpi-num {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =======================================================
+       FILTER PILLS & MATRIX TOOLBAR
+       ======================================================= */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-shell);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-pill:hover {
+      border-color: #eab308;
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 100%);
+      border-color: #eab308;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 32, 73, 0.25);
+    }
+
+    .filter-pill.toggle-warn.active {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .sync-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =======================================================
+       CLEAN SUBJECT CARDS WITH DUAL ET / TU BARS
+       ======================================================= */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .sub-card.st-done { border-left-color: #10b981; }
+    .sub-card.st-partial { border-left-color: #f59e0b; }
+    .sub-card.st-empty { border-left-color: #ef4444; }
+
+    .sub-card.card-highlight {
+      animation: highlightPulse 2s ease;
+      box-shadow: 0 0 0 3px #eab308, var(--shadow-card-hover);
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+      25%, 65% { box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.75); }
+    }
 
     .sub-card-top {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
     }
-    .sub-name { font-size: 15.5px; font-weight: 700; color: #0f172a; line-height: 1.25; }
-    .badges-wrap { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+
+    .sub-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
     .badge {
-      padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      padding: 2.5px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
-    .b-done { background: #10b981; color: #fff; }
-    .b-partial { background: #f59e0b; color: #fff; }
-    .b-empty { background: #ef4444; color: #fff; }
-    .b-lock { background: #1e293b; color: #fff; }
-    .b-open { background: #e2e8f0; color: #475569; }
-    .b-warn-tu { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+
+    .b-done { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .b-partial { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .b-empty { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .b-lock { background: #0f2049; color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .b-open { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color); }
+    .b-warn-tu { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
 
     .progress-track {
-      width: 100%; height: 9px; background: rgba(15,23,42,0.1);
-      border-radius: 99px; overflow: hidden;
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
     }
-    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
-    .st-done .progress-fill { background: #059669; }
-    .st-partial .progress-fill { background: #d97706; }
-    .st-empty .progress-fill { background: #dc2626; }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .st-done .progress-fill { background: linear-gradient(90deg, #059669, #10b981); }
+    .st-partial .progress-fill { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .st-empty .progress-fill { background: linear-gradient(90deg, #dc2626, #ef4444); }
 
     .sub-stats-row {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; font-weight: 700; color: #334155;
-    }
-    .sub-detail-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600;
-    }
-    .chip {
-      background: rgba(255,255,255,0.85); border: 1px solid #cbd5e1;
-      padding: 2px 8px; border-radius: 6px; color: #334155;
-    }
-    .lock-time-note {
-      font-size: 11.5px; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
-    /* Matrix Table (All Sections View) */
-    .matrix-legend {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      font-size: 12.5px; font-weight: 700; margin-bottom: 10px; color: #334155;
+    /* Dual ET & Tu Mini Progress Bars */
+    .dual-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .mini-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .mini-track {
+      height: 5px;
+      background: var(--border-color);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-fill-et { height: 100%; background: #3b82f6; border-radius: 99px; }
+    .mini-fill-tu { height: 100%; background: #8b5cf6; border-radius: 99px; }
+
+    .lock-time-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =======================================================
+       MATRIX TABLE WITH SUMMARY COLUMN & FOOTER ROW
+       ======================================================= */
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
 
     .table-wrap {
-      overflow: auto; max-height: 66vh; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; position: relative;
+      overflow: auto;
+      max-height: 66vh;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      position: relative;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
     }
-    table.matrix-table {
-      width: 100%; border-collapse: separate; border-spacing: 0;
-      font-size: 12.5px; min-width: 860px;
-    }
-    .matrix-table th, .matrix-table td {
-      border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
-      padding: 7px 5px; text-align: center; vertical-align: middle;
-    }
-    .matrix-table thead th {
-      position: sticky; top: 0; z-index: 5; background: #1e1b4b; color: #fff;
-      font-size: 12.5px; white-space: nowrap; padding: 9px 5px;
-    }
-    .matrix-table thead th:first-child { left: 0; z-index: 7; text-align: left; padding-left: 10px; }
-    .matrix-table tbody td:first-child {
-      position: sticky; left: 0; z-index: 3; background: #eef2ff;
-      text-align: left; padding-left: 10px; font-weight: 700; color: #1e1b4b;
-      box-shadow: 2px 0 5px rgba(0,0,0,0.08); white-space: nowrap; cursor: pointer;
-    }
-    .matrix-table tbody td:first-child:hover { background: #e0e7ff; text-decoration: underline; }
 
-    .sec-submeta { display: block; font-size: 11px; font-weight: 600; color: #475569; }
-    .cell-done { background: #dcfce7; color: #166534; font-weight: 700; }
-    .cell-partial { background: #fef3c7; color: #92400e; font-weight: 700; }
-    .cell-empty { background: #fee2e2; color: #991b1b; font-weight: 600; }
-    .cell-lock-icon { display: block; font-size: 10.5px; color: #1e293b; margin-top: 2px; }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      min-width: 960px;
+    }
+
+    .matrix-table th, .matrix-table td {
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .matrix-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #0f2049;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 10px 6px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .matrix-table thead th:first-child {
+      left: 0;
+      z-index: 8;
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    .matrix-table thead th.summary-col-head {
+      right: 0;
+      z-index: 7;
+      background: #091533;
+      color: #fde047;
+      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .matrix-table tbody tr:hover td {
+      filter: brightness(0.96);
+    }
+
+    [data-theme="dark"] .matrix-table tbody tr:hover td {
+      filter: brightness(1.12);
+    }
+
+    .matrix-table tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--sticky-col-bg);
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .matrix-table tbody td:first-child:hover {
+      background: var(--sticky-col-hover);
+      color: var(--indigo-text);
+    }
+
+    .matrix-table tbody td.summary-cell {
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      background: var(--sticky-col-bg);
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.08);
+      min-width: 82px;
+    }
+
+    .row-mini-bar {
+      width: 54px;
+      height: 5px;
+      background: var(--border-color);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 4px auto 0;
+    }
+
+    .row-mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #10b981;
+    }
+
+    .sec-submeta {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .matrix-cell-clickable {
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .matrix-cell-clickable:hover {
+      outline: 2px solid #eab308;
+      outline-offset: -2px;
+    }
+
+    .cell-done { background: var(--emerald-bg); color: var(--emerald-text); font-weight: 700; }
+    .cell-partial { background: var(--amber-bg); color: var(--amber-text); font-weight: 700; }
+    .cell-empty { background: var(--rose-bg); color: var(--rose-text); font-weight: 600; }
+    .cell-lock-icon { display: block; font-size: 10.5px; margin-top: 2px; opacity: 0.9; }
+
+    /* Matrix Footer Summary Row */
+    .matrix-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 12px;
+      border-top: 2px solid var(--border-strong);
+      padding: 9px 5px;
+    }
+
+    .matrix-table tfoot td:first-child {
+      left: 0;
+      z-index: 7;
+      text-align: left;
+      padding-left: 12px;
+      background: var(--sticky-col-bg);
+    }
+
+    .matrix-table tfoot td.summary-cell {
+      right: 0;
+      z-index: 7;
+      background: #0f2049;
+      color: #fde047;
+    }
+
+    .foot-subpct {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =======================================================
+       SKELETON SHIMMER LOADER
+       ======================================================= */
+    .skeleton-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--skeleton-base);
+      border-radius: 10px;
+    }
+
+    .skeleton-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+      animation: shimmer 1.35s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .sk-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sk-kpi { height: 96px; border-radius: 14px; }
+    .sk-table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sk-row { height: 42px; border-radius: 8px; }
+    .sk-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .sk-card { height: 158px; border-radius: 14px; }
+
+    /* =======================================================
+       GLASSMORPHIC FLOATING TOAST
+       ======================================================= */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 260px;
+      max-width: 390px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(15, 29, 61, 0.94);
+      color: #ffffff;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.toast-success { border-color: rgba(52, 211, 153, 0.6); }
+    .toast.toast-error { border-color: rgba(248, 113, 113, 0.65); }
+    .toast.toast-warn { border-color: rgba(251, 191, 36, 0.65); }
+
+    .toast.toast-out {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     .empty-state {
-      text-align: center; padding: 36px 16px; color: #64748b;
-      font-size: 15px; font-weight: 600; border: 1.5px dashed #cbd5e1;
-      border-radius: 12px; background: #f8fafc;
+      text-align: center;
+      padding: 38px 16px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--bg-surface);
     }
 
     .footer-note {
-      margin-top: 18px; padding-top: 10px; border-top: 1px solid #e2e8f0;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
-      font-size: 12px; color: #64748b; font-weight: 600;
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* =======================================================
+       RESPONSIVE DESIGN
+       ======================================================= */
+    @media (max-width: 860px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .header-ring-box {
+        width: 100%;
+        justify-content: center;
+      }
     }
 
     @media (max-width: 680px) {
-      .header { padding: 18px 15px; }
+      body { padding: 10px 6px 32px; }
+      .container { padding: 14px 12px; border-radius: 16px; }
+      .header { padding: 16px 14px; }
+      .header-top-utility { justify-content: center; }
       .header-inner { flex-direction: column; text-align: center; gap: 12px; }
       .header-text { text-align: center; }
-      .header-top-tags { justify-content: center; }
-      .logo-ring { width: 82px; height: 82px; }
+      .logo-ring { width: 78px; height: 78px; }
       .header h1 { font-size: 21px; }
-      .mode-tabs { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 13px; padding: 10px 8px; gap: 5px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-card:last-child { grid-column: span 2; }
+      .btn-actions-wrap { width: 100%; }
+      .btn-actions-wrap .btn { flex: 1; }
+      .toast-container { left: 12px; right: 12px; bottom: 14px; }
+      .toast { max-width: 100%; }
     }
 
+    /* =======================================================
+       A4 LANDSCAPE PRINT OPTIMIZATION (ALWAYS LIGHT THEME)
+       ======================================================= */
     @media print {
       @page { size: A4 landscape; margin: 8mm; }
-      body { background: #fff !important; padding: 0 !important; }
-      .container { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      :root, [data-theme="dark"] {
+        --bg-shell: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f1f5f9;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --border-color: #cbd5e1;
+        --border-strong: #94a3b8;
+        --sticky-col-bg: #eef2ff;
+        --emerald-bg: #dcfce7;
+        --emerald-text: #166534;
+        --amber-bg: #fef3c7;
+        --amber-text: #92400e;
+        --rose-bg: #fee2e2;
+        --rose-text: #991b1b;
+      }
+      body { background: #fff !important; padding: 0 !important; color: #0f172a !important; }
+      .container { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
       .header { padding: 14px 18px !important; margin-bottom: 12px !important; }
-      .logo-ring { width: 68px !important; height: 68px !important; }
-      .mode-tabs, .filter-bar, .pill-group, .btn { display: none !important; }
-      .table-wrap { max-height: none !important; overflow: visible !important; }
+      .header-top-utility, .mode-tabs, .filter-bar, .pill-row, .btn, .toast-container { display: none !important; }
+      .logo-ring { width: 64px !important; height: 64px !important; }
+      .header-ring-box { padding: 6px 12px !important; }
+      .table-wrap { max-height: none !important; overflow: visible !important; box-shadow: none !important; }
       table.matrix-table { min-width: 100% !important; font-size: 11px !important; }
       .matrix-table th, .matrix-table td { position: static !important; box-shadow: none !important; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -376,7 +1281,26 @@
 <body>
 
 <div class="container">
+  <!-- PREMIUM NAVY-GOLD HEADER -->
   <header class="header">
+    <div class="header-top-utility">
+      <div class="header-top-tags">
+        <span class="live-badge"><span class="live-dot"></span> LIVE SYNC</span>
+        <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১১ বিষয় মনিটরিং</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="glass-btn" id="autoRefreshBtn" onclick="toggleAutoRefresh()" title="প্রতি ৬০ সেকেন্ডে স্বয়ংক্রিয়ভাবে ডেটা আপডেট হবে">
+          <i class="fa-solid fa-arrows-rotate" id="autoRefreshIcon"></i>
+          <span>অটো-রিফ্রেশ</span>
+          <span class="countdown-pill" id="autoRefreshCountdown">OFF</span>
+        </button>
+        <button type="button" class="glass-btn" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক / লাইট মোড পরিবর্তন করুন">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span id="themeLabel">ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+
     <div class="header-inner">
       <div class="logo-ring">
         <img
@@ -385,11 +1309,8 @@
           alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
           crossorigin="anonymous">
       </div>
+
       <div class="header-text">
-        <div class="header-top-tags">
-          <span class="live-badge"><span class="live-dot"></span> LIVE SYNC</span>
-          <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১১ বিষয় মনিটরিং</span>
-        </div>
         <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
         <div class="header-address"><i class="fa-solid fa-location-dot"></i> ১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</div>
         <p class="header-title-sub">লাইভ নম্বর আপলোড ও লক স্ট্যাটাস ড্যাশবোর্ড</p>
@@ -398,16 +1319,35 @@
           <span>এখানে কোনো শিক্ষার্থীর ব্যক্তিগত নম্বর প্রদর্শিত হয় না — শুধু আপলোড অগ্রগতি দেখানো হয়</span>
         </div>
       </div>
+
+      <!-- LIVE SVG OVERALL PROGRESS RING -->
+      <div class="header-ring-box" id="headerRingBox">
+        <div class="svg-ring-wrap">
+          <svg viewBox="0 0 80 80" aria-label="সামগ্রিক অগ্রগতি">
+            <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+            <circle class="ring-progress" id="headerRingCircle" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <div class="ring-center-text">
+            <span class="ring-pct" id="headerRingPct">০%</span>
+            <span class="ring-sub">সম্পন্ন</span>
+          </div>
+        </div>
+        <div class="ring-meta">
+          <span class="ring-meta-title" id="headerRingScope">সামগ্রিক অগ্রগতি</span>
+          <span class="ring-meta-val" id="headerRingCount">লোড হচ্ছে...</span>
+          <span class="ring-meta-lock" id="headerRingLock"><i class="fa-solid fa-lock"></i> লকড: ০%</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- ট্যাব সুইচার -->
+  <!-- ট্যাব সুইচার (Segmented Control) -->
   <div class="mode-tabs">
     <button type="button" class="tab-btn active" id="tabAllBtn" onclick="switchMode('all')">
-      <i class="fa-solid fa-table-cells"></i> সকল শাখা এক নজরে (Matrix)
+      <i class="fa-solid fa-table-cells"></i> সকল শাখা (Matrix)
     </button>
     <button type="button" class="tab-btn" id="tabSingleBtn" onclick="switchMode('single')">
-      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক বিস্তারিত (১১ বিষয়)
+      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (১১ বিষয়)
     </button>
   </div>
 
@@ -415,7 +1355,7 @@
   <div class="filter-bar" id="allFilterBar">
     <div class="field">
       <label for="allShift">শিফট (Shift)</label>
-      <select id="allShift">
+      <select id="allShift" onchange="saveFilterPrefs()">
         <option value="ALL">সকল শিফট</option>
         <option value="Joba" selected>Joba</option>
         <option value="Beli">Beli</option>
@@ -425,21 +1365,26 @@
     </div>
     <div class="field">
       <label for="allYear">সাল (Year)</label>
-      <input type="text" id="allYear" value="2026">
+      <input type="text" id="allYear" value="2026" onchange="saveFilterPrefs()">
     </div>
-    <button type="button" class="btn btn-primary" id="loadAllBtn" onclick="loadAllSectionsDashboard()">
-      <i class="fa-solid fa-rotate"></i> লাইভ স্ট্যাটাস লোড করুন
-    </button>
-    <button type="button" class="btn btn-print" onclick="window.print()">
-      <i class="fa-solid fa-print"></i> প্রিন্ট
-    </button>
+    <div class="btn-actions-wrap">
+      <button type="button" class="btn btn-primary" id="loadAllBtn" onclick="loadAllSectionsDashboard()">
+        <i class="fa-solid fa-rotate"></i> লাইভ লোড
+      </button>
+      <button type="button" class="btn btn-whatsapp" onclick="copyWhatsAppPendingReport('all')" title="বাকি ও আনলকড বিষয়ের রিপোর্ট কপি করুন">
+        <i class="fa-brands fa-whatsapp"></i> বাকি রিপোর্ট কপি
+      </button>
+      <button type="button" class="btn btn-print" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট
+      </button>
+    </div>
   </div>
 
   <!-- ফিল্টার বার: শাখাভিত্তিক -->
   <div class="filter-bar" id="singleFilterBar" style="display:none;">
     <div class="field">
       <label for="sClass">শ্রেণি (Class)</label>
-      <select id="sClass">
+      <select id="sClass" onchange="saveFilterPrefs()">
         <option value="Six">Six</option>
         <option value="Seven">Seven</option>
         <option value="Eight" selected>Eight</option>
@@ -447,7 +1392,7 @@
     </div>
     <div class="field">
       <label for="sSection">শাখা (Section)</label>
-      <select id="sSection">
+      <select id="sSection" onchange="saveFilterPrefs()">
         <option value="A" selected>A</option>
         <option value="B">B</option>
         <option value="C">C</option>
@@ -458,7 +1403,7 @@
     </div>
     <div class="field">
       <label for="sShift">শিফট (Shift)</label>
-      <select id="sShift">
+      <select id="sShift" onchange="saveFilterPrefs()">
         <option value="Joba" selected>Joba</option>
         <option value="Beli">Beli</option>
         <option value="Bokul">Bokul</option>
@@ -467,14 +1412,19 @@
     </div>
     <div class="field">
       <label for="sYear">সাল (Year)</label>
-      <input type="text" id="sYear" value="2026">
+      <input type="text" id="sYear" value="2026" onchange="saveFilterPrefs()">
     </div>
-    <button type="button" class="btn btn-primary" id="loadSingleBtn" onclick="loadSingleSectionDashboard()">
-      <i class="fa-solid fa-magnifying-glass-chart"></i> স্ট্যাটাস দেখুন
-    </button>
-    <button type="button" class="btn btn-print" onclick="window.print()">
-      <i class="fa-solid fa-print"></i> প্রিন্ট
-    </button>
+    <div class="btn-actions-wrap">
+      <button type="button" class="btn btn-primary" id="loadSingleBtn" onclick="loadSingleSectionDashboard()">
+        <i class="fa-solid fa-magnifying-glass-chart"></i> স্ট্যাটাস দেখুন
+      </button>
+      <button type="button" class="btn btn-whatsapp" onclick="copyWhatsAppPendingReport('single')" title="এই শাখার বাকি ও আনলকড রিপোর্ট কপি করুন">
+        <i class="fa-brands fa-whatsapp"></i> রিপোর্ট কপি
+      </button>
+      <button type="button" class="btn btn-print" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট
+      </button>
+    </div>
   </div>
 
   <div id="statusBox" class="status-box"></div>
@@ -482,12 +1432,19 @@
   <!-- সকল শাখা ভিউ -->
   <div id="allSectionsView">
     <div class="kpi-grid" id="allKpiGrid" style="display:none;"></div>
-    <div id="allMatrixContainer">
-      <div class="empty-state">
-        <i class="fa-solid fa-spinner fa-spin" style="font-size:22px; margin-bottom:8px; display:block;"></i>
-        লাইভ ডেটা লোড হচ্ছে...
+
+    <!-- ম্যাট্রিক্স শ্রেণি ফিল্টার বার -->
+    <div class="pill-row" id="matrixFilterRow" style="display:none;">
+      <div class="pill-group" id="matrixClassPills"></div>
+      <div class="pill-group">
+        <button type="button" class="filter-pill toggle-warn" id="pendingOnlyBtn" onclick="toggleMatrixPendingOnly()">
+          <i class="fa-solid fa-filter"></i> শুধু অসম্পূর্ণ শাখা
+        </button>
+        <span class="sync-time" id="allSyncTime"></span>
       </div>
     </div>
+
+    <div id="allMatrixContainer"></div>
   </div>
 
   <!-- শাখাভিত্তিক বিস্তারিত ভিউ -->
@@ -501,6 +1458,7 @@
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('partial', this)">🟡 চলমান</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('empty', this)">🔴 বাকি</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('locked', this)">🔒 লকড</button>
+        <button type="button" class="filter-pill" onclick="setSingleStatusFilter('unlocked', this)">🔓 আনলকড</button>
       </div>
       <span class="sync-time" id="singleSyncTime"></span>
     </div>
@@ -516,8 +1474,13 @@
   </div>
 </div>
 
+<!-- ফ্লোটিং টোস্ট কন্টেইনার -->
+<div class="toast-container" id="toastContainer"></div>
+
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+  const STORAGE_KEY = "itsc_live_dashboard_prefs_v2";
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // ~213.63
 
   // মূল ১১টি বিষয় (Art & Craft, Spoken Eng, Moral Activ ও ড্রীল বাদ দেওয়া হয়েছে)
   const SUBJECTS = [
@@ -535,13 +1498,140 @@
   ];
 
   let currentMode = 'all';
+  let allDataCache = null;         // { sections, generatedAt, shift, year }
+  let matrixClassFilter = 'ALL';
+  let matrixOnlyPending = false;
+
   let singleDataCache = null;
   let singleStatusFilter = 'all';
+  let pendingHighlightSubId = null;
 
+  // Auto-Refresh State
+  const AUTO_REFRESH_INTERVAL = 60;
+  let autoRefreshEnabled = false;
+  let autoRefreshSec = AUTO_REFRESH_INTERVAL;
+  let autoRefreshTimer = null;
+
+  /* =======================================================
+     INITIALIZATION & PREFERENCES
+     ======================================================= */
   window.onload = function() {
+    restorePreferences();
     loadAllSectionsDashboard();
   };
 
+  function restorePreferences() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.theme === 'dark') {
+        applyTheme('dark', false);
+      }
+      if (saved.allShift) document.getElementById('allShift').value = saved.allShift;
+      if (saved.allYear) document.getElementById('allYear').value = saved.allYear;
+      if (saved.sClass) document.getElementById('sClass').value = saved.sClass;
+      if (saved.sSection) document.getElementById('sSection').value = saved.sSection;
+      if (saved.sShift) document.getElementById('sShift').value = saved.sShift;
+      if (saved.sYear) document.getElementById('sYear').value = saved.sYear;
+    } catch (e) { /* ignore storage errors */ }
+  }
+
+  function saveFilterPrefs() {
+    try {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const next = {
+        ...existing,
+        allShift: document.getElementById('allShift').value,
+        allYear: document.getElementById('allYear').value.trim() || '2026',
+        sClass: document.getElementById('sClass').value,
+        sSection: document.getElementById('sSection').value,
+        sShift: document.getElementById('sShift').value,
+        sYear: document.getElementById('sYear').value.trim() || '2026'
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch (e) { /* ignore */ }
+  }
+
+  /* =======================================================
+     DARK / LIGHT THEME TOGGLE
+     ======================================================= */
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+  }
+
+  function applyTheme(theme, persist = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    if (theme === 'dark') {
+      icon.className = 'fa-solid fa-sun';
+      label.textContent = 'লাইট মোড';
+    } else {
+      icon.className = 'fa-solid fa-moon';
+      label.textContent = 'ডার্ক মোড';
+    }
+    if (persist) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        existing.theme = theme;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      } catch (e) { /* ignore */ }
+    }
+  }
+
+  /* =======================================================
+     AUTO-REFRESH TOGGLE (60s LIVE COUNTDOWN)
+     ======================================================= */
+  function toggleAutoRefresh() {
+    autoRefreshEnabled = !autoRefreshEnabled;
+    const btn = document.getElementById('autoRefreshBtn');
+    const cdEl = document.getElementById('autoRefreshCountdown');
+    const iconEl = document.getElementById('autoRefreshIcon');
+
+    if (autoRefreshEnabled) {
+      btn.classList.add('auto-active');
+      iconEl.classList.add('fa-spin');
+      autoRefreshSec = AUTO_REFRESH_INTERVAL;
+      cdEl.textContent = toBnNum(autoRefreshSec) + 's';
+      showToast('অটো-রিফ্রেশ চালু হয়েছে (প্রতি ৬০ সেকেন্ডে আপডেট হবে)', 'success');
+
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => {
+        autoRefreshSec--;
+        if (autoRefreshSec <= 0) {
+          autoRefreshSec = AUTO_REFRESH_INTERVAL;
+          cdEl.textContent = toBnNum(autoRefreshSec) + 's';
+          if (currentMode === 'all') {
+            loadAllSectionsDashboard(true);
+          } else {
+            loadSingleSectionDashboard(true);
+          }
+        } else {
+          cdEl.textContent = toBnNum(autoRefreshSec) + 's';
+        }
+      }, 1000);
+    } else {
+      btn.classList.remove('auto-active');
+      iconEl.classList.remove('fa-spin');
+      cdEl.textContent = 'OFF';
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      showToast('অটো-রিফ্রেশ বন্ধ করা হয়েছে', 'warn');
+    }
+  }
+
+  function resetAutoRefreshCountdown() {
+    if (autoRefreshEnabled) {
+      autoRefreshSec = AUTO_REFRESH_INTERVAL;
+      document.getElementById('autoRefreshCountdown').textContent = toBnNum(autoRefreshSec) + 's';
+    }
+  }
+
+  /* =======================================================
+     HELPERS, TOAST & LIVE SVG PROGRESS RING
+     ======================================================= */
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -561,8 +1651,42 @@
     }
     const cls = { ok: 'status-ok', err: 'status-err', warn: 'status-warn' }[type] || 'status-ok';
     box.className = 'status-box ' + cls;
-    box.innerText = msg;
-    box.style.display = 'block';
+    box.innerHTML = `<i class="fa-solid ${type === 'err' ? 'fa-circle-exclamation' : (type === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-check')}"></i> <span>${escapeHtml(msg)}</span>`;
+    box.style.display = 'flex';
+  }
+
+  function showToast(msg, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    const icon = type === 'success'
+      ? '<i class="fa-solid fa-circle-check" style="color:#34d399;font-size:16px;"></i>'
+      : (type === 'error'
+        ? '<i class="fa-solid fa-circle-xmark" style="color:#f87171;font-size:16px;"></i>'
+        : '<i class="fa-solid fa-circle-info" style="color:#fde047;font-size:16px;"></i>');
+
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `${icon}<span>${escapeHtml(msg)}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('toast-out');
+      setTimeout(() => toast.remove(), 260);
+    }, 3200);
+  }
+
+  function updateHeaderRing({ done, total, locked, scopeLabel }) {
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const lockPct = total > 0 ? Math.round((locked / total) * 100) : 0;
+    const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
+
+    const circle = document.getElementById('headerRingCircle');
+    circle.style.strokeDashoffset = offset;
+    circle.style.stroke = pct >= 90 ? '#34d399' : (pct >= 50 ? '#facc15' : '#fb7185');
+
+    document.getElementById('headerRingPct').textContent = toBnNum(pct) + '%';
+    document.getElementById('headerRingScope').textContent = scopeLabel || 'সামগ্রিক অগ্রগতি';
+    document.getElementById('headerRingCount').textContent = `${toBnNum(done)} / ${toBnNum(total)} বিষয় সম্পন্ন`;
+    document.getElementById('headerRingLock').innerHTML = `<i class="fa-solid fa-lock"></i> লকড: ${toBnNum(locked)} (${toBnNum(lockPct)}%)`;
   }
 
   function classifySubjectStatus(st, totalStudents) {
@@ -571,6 +1695,51 @@
     return 'partial';
   }
 
+  /* =======================================================
+     SKELETON LOADERS
+     ======================================================= */
+  function renderMatrixSkeleton() {
+    document.getElementById('allKpiGrid').style.display = 'none';
+    document.getElementById('matrixFilterRow').style.display = 'none';
+    document.getElementById('allMatrixContainer').innerHTML = `
+      <div class="sk-kpi-grid">
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+      </div>
+      <div class="sk-table-wrap">
+        <div class="skeleton-box sk-row" style="height:46px;"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+      </div>
+    `;
+  }
+
+  function renderSingleSkeleton() {
+    document.getElementById('singleKpiGrid').style.display = 'none';
+    document.getElementById('singleFilterRow').style.display = 'none';
+    document.getElementById('singleCardsContainer').innerHTML = `
+      <div class="sk-kpi-grid">
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+      </div>
+      <div class="sk-card-grid">
+        ${Array(6).fill('<div class="skeleton-box sk-card"></div>').join('')}
+      </div>
+    `;
+  }
+
+  /* =======================================================
+     MODE SWITCHING
+     ======================================================= */
   function switchMode(mode) {
     currentMode = mode;
     showStatus('');
@@ -583,12 +1752,19 @@
 
     document.getElementById('singleFilterBar').style.display = mode === 'single' ? 'flex' : 'none';
     document.getElementById('singleSectionView').style.display = mode === 'single' ? 'block' : 'none';
+
+    if (mode === 'all' && allDataCache) {
+      renderAllSectionsMatrix();
+    } else if (mode === 'single' && singleDataCache) {
+      renderSingleSectionCards();
+    }
   }
 
   /* =======================================================
      ALL SECTIONS MATRIX VIEW
      ======================================================= */
-  async function loadAllSectionsDashboard() {
+  async function loadAllSectionsDashboard(isSilent = false) {
+    saveFilterPrefs();
     const shift = document.getElementById('allShift').value;
     const year = document.getElementById('allYear').value.trim() || '2026';
     const btn = document.getElementById('loadAllBtn');
@@ -596,6 +1772,7 @@
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
     showStatus('');
+    if (!isSilent) renderMatrixSkeleton();
 
     try {
       const url = `${SCRIPT_URL}?action=getDashboardAll&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
@@ -604,52 +1781,136 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        showStatus('❌ ' + (data.message || 'ড্যাশবোর্ড লোড করা যায়নি।'), 'err');
+        showStatus(data.message || 'ড্যাশবোর্ড লোড করা যায়নি।', 'err');
+        document.getElementById('allMatrixContainer').innerHTML =
+          `<div class="empty-state">${escapeHtml(data.message || 'ডেটা পাওয়া যায়নি।')}</div>`;
         return;
       }
 
-      renderAllSectionsMatrix(data.sections || [], data.generatedAt);
+      allDataCache = {
+        sections: data.sections || [],
+        generatedAt: data.generatedAt,
+        shift,
+        year
+      };
+      matrixClassFilter = 'ALL';
+      matrixOnlyPending = false;
+      document.getElementById('pendingOnlyBtn').classList.remove('active');
+
+      buildMatrixClassPills();
+      renderAllSectionsMatrix();
+      resetAutoRefreshCountdown();
+      if (isSilent) showToast('লাইভ ডেটা স্বয়ংক্রিয়ভাবে আপডেট হয়েছে', 'success');
     } catch (err) {
       console.error(err);
-      showStatus('❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।', 'err');
-      document.getElementById('allMatrixContainer').innerHTML =
-        '<div class="empty-state">ডেটা লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
+      showStatus('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।', 'err');
+      if (!allDataCache) {
+        document.getElementById('allMatrixContainer').innerHTML =
+          '<div class="empty-state">ডেটা লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
+      }
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-rotate"></i> লাইভ স্ট্যাটাস লোড করুন';
+      btn.innerHTML = '<i class="fa-solid fa-rotate"></i> লাইভ লোড';
     }
   }
 
-  function renderAllSectionsMatrix(sections, generatedAt) {
+  function buildMatrixClassPills() {
+    const sections = (allDataCache && allDataCache.sections) || [];
+    const pillWrap = document.getElementById('matrixClassPills');
+    const uniqueClasses = [...new Set(sections.map(s => s.cls))];
+
+    let html = `<button type="button" class="filter-pill ${matrixClassFilter === 'ALL' ? 'active' : ''}" onclick="setMatrixClassFilter('ALL')">সব শ্রেণি (${toBnNum(sections.length)})</button>`;
+    uniqueClasses.forEach(cls => {
+      const cnt = sections.filter(s => s.cls === cls).length;
+      html += `<button type="button" class="filter-pill ${matrixClassFilter === cls ? 'active' : ''}" onclick="setMatrixClassFilter('${escapeHtml(cls)}')">${escapeHtml(cls)} (${toBnNum(cnt)})</button>`;
+    });
+    pillWrap.innerHTML = html;
+  }
+
+  function setMatrixClassFilter(cls) {
+    matrixClassFilter = cls;
+    buildMatrixClassPills();
+    renderAllSectionsMatrix();
+  }
+
+  function toggleMatrixPendingOnly() {
+    matrixOnlyPending = !matrixOnlyPending;
+    document.getElementById('pendingOnlyBtn').classList.toggle('active', matrixOnlyPending);
+    renderAllSectionsMatrix();
+  }
+
+  function getFilteredMatrixSections() {
+    if (!allDataCache || !allDataCache.sections) return [];
+    return allDataCache.sections.filter(sec => {
+      if (matrixClassFilter !== 'ALL' && sec.cls !== matrixClassFilter) return false;
+      if (matrixOnlyPending) {
+        const hasIncomplete = SUBJECTS.some(sub => {
+          const st = (sec.subjects && sec.subjects[sub.id]) || { anyCount: 0, isLocked: false };
+          return classifySubjectStatus(st, sec.totalStudents) !== 'done';
+        });
+        if (!hasIncomplete) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderAllSectionsMatrix() {
     const kpiGrid = document.getElementById('allKpiGrid');
+    const filterRow = document.getElementById('matrixFilterRow');
     const container = document.getElementById('allMatrixContainer');
 
-    if (!sections || sections.length === 0) {
+    if (!allDataCache || !allDataCache.sections || allDataCache.sections.length === 0) {
       kpiGrid.style.display = 'none';
+      filterRow.style.display = 'none';
+      updateHeaderRing({ done: 0, total: 0, locked: 0, scopeLabel: 'কোনো শিট নেই' });
       container.innerHTML = '<div class="empty-state">নির্বাচিত শিফট ও সালের জন্য কোনো শ্রেণি/শাখার শিট পাওয়া যায়নি।</div>';
       return;
     }
 
+    filterRow.style.display = 'flex';
+    const timeText = allDataCache.generatedAt
+      ? new Date(allDataCache.generatedAt).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+      : '';
+    document.getElementById('allSyncTime').innerHTML = `<i class="fa-regular fa-clock"></i> আপডেট: ${escapeHtml(timeText)}`;
+
+    const sections = getFilteredMatrixSections();
+    if (sections.length === 0) {
+      kpiGrid.style.display = 'none';
+      container.innerHTML = '<div class="empty-state">এই ফিল্টারে কোনো অসম্পূর্ণ শাখা পাওয়া যায়নি। 🎉</div>';
+      return;
+    }
+
     let totalStudentsAll = 0;
-    let totalSlots = sections.length * SUBJECTS.length;
+    const totalSlots = sections.length * SUBJECTS.length;
     let doneSlots = 0;
     let partialSlots = 0;
     let emptySlots = 0;
     let lockedSlots = 0;
 
+    // Subject-wise totals for footer row
+    const subDoneTotals = {};
+    SUBJECTS.forEach(s => { subDoneTotals[s.id] = 0; });
+
     let rowsHtml = '';
 
     sections.forEach(sec => {
       totalStudentsAll += sec.totalStudents;
+      let secDoneCount = 0;
       let cellsHtml = '';
 
       SUBJECTS.forEach(sub => {
         const st = (sec.subjects && sec.subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, isLocked: false };
         const status = classifySubjectStatus(st, sec.totalStudents);
 
-        if (status === 'done') doneSlots++;
-        else if (status === 'partial') partialSlots++;
-        else emptySlots++;
+        if (status === 'done') {
+          doneSlots++;
+          secDoneCount++;
+          subDoneTotals[sub.id]++;
+        } else if (status === 'partial') {
+          partialSlots++;
+        } else {
+          emptySlots++;
+        }
         if (st.isLocked) lockedSlots++;
 
         const pct = sec.totalStudents > 0 ? Math.round((st.anyCount / sec.totalStudents) * 100) : 0;
@@ -657,52 +1918,80 @@
         const label = status === 'empty'
           ? '০%'
           : `${toBnNum(st.anyCount)}/${toBnNum(sec.totalStudents)}`;
-        const titleTip = `${sub.name}: এন্ট্রি ${st.anyCount}/${sec.totalStudents} (ET: ${st.etCount}, Tu: ${st.tuCount})${st.isLocked ? ' — লকড' : ''}`;
+        const titleTip = `${sec.cls}-${sec.sec} | ${sub.name}: এন্ট্রি ${st.anyCount}/${sec.totalStudents} (ET: ${st.etCount}, Tu: ${st.tuCount})${st.isLocked ? ' — লকড' : ''} (বিস্তারিত দেখতে ক্লিক করুন)`;
 
         cellsHtml += `
-          <td class="${cellCls}" title="${escapeHtml(titleTip)}">
+          <td class="${cellCls} matrix-cell-clickable"
+              onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}','${escapeHtml(sub.id)}')"
+              title="${escapeHtml(titleTip)}">
             ${label}
-            ${st.isLocked ? '<span class="cell-lock-icon"><i class="fa-solid fa-lock"></i> লকড</span>' : `<span class="cell-lock-icon" style="color:inherit;opacity:0.75;">${toBnNum(pct)}%</span>`}
+            ${st.isLocked ? '<span class="cell-lock-icon"><i class="fa-solid fa-lock"></i> লকড</span>' : `<span class="cell-lock-icon" style="opacity:0.78;">${toBnNum(pct)}%</span>`}
           </td>
         `;
       });
 
+      const secPct = Math.round((secDoneCount / SUBJECTS.length) * 100);
+      const barColor = secPct === 100 ? '#10b981' : (secPct >= 50 ? '#f59e0b' : '#ef4444');
+
       rowsHtml += `
         <tr>
-          <td onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}')" title="বিস্তারিত দেখতে ক্লিক করুন">
+          <td onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}')" title="এই শাখার বিস্তারিত দেখতে ক্লিক করুন">
             ${escapeHtml(sec.cls)} — শাখা ${escapeHtml(sec.sec)}
             <span class="sec-submeta">${escapeHtml(sec.shift)} | ${toBnNum(sec.totalStudents)} জন</span>
           </td>
           ${cellsHtml}
+          <td class="summary-cell">
+            ${toBnNum(secDoneCount)}/${toBnNum(SUBJECTS.length)}
+            <div class="row-mini-bar"><div class="row-mini-fill" style="width:${secPct}%;background:${barColor};"></div></div>
+          </td>
         </tr>
       `;
     });
 
+    // Update Header Live Progress Ring
+    const scopeText = `${allDataCache.shift === 'ALL' ? 'সকল শিফট' : allDataCache.shift} • ${matrixClassFilter === 'ALL' ? 'সব শ্রেণি' : matrixClassFilter}`;
+    updateHeaderRing({ done: doneSlots, total: totalSlots, locked: lockedSlots, scopeLabel: scopeText });
+
+    const donePct = totalSlots > 0 ? Math.round((doneSlots / totalSlots) * 100) : 0;
+    const partialPct = totalSlots > 0 ? Math.round((partialSlots / totalSlots) * 100) : 0;
+    const emptyPct = totalSlots > 0 ? Math.round((emptySlots / totalSlots) * 100) : 0;
+    const lockPct = totalSlots > 0 ? Math.round((lockedSlots / totalSlots) * 100) : 0;
+
     kpiGrid.style.display = 'grid';
     kpiGrid.innerHTML = `
       <div class="kpi-card">
+        <div class="kpi-head"><span class="kpi-lbl">মোট শাখা</span><span class="kpi-icon"><i class="fa-solid fa-school"></i></span></div>
         <div class="kpi-num">${toBnNum(sections.length)}</div>
-        <div class="kpi-lbl">মোট শাখা (${toBnNum(totalStudentsAll)} শিক্ষার্থী)</div>
+        <div class="kpi-sub">${toBnNum(totalStudentsAll)} জন শিক্ষার্থী</div>
       </div>
       <div class="kpi-card kpi-green">
+        <div class="kpi-head"><span class="kpi-lbl">সম্পূর্ণ আপলোড</span><span class="kpi-icon"><i class="fa-solid fa-circle-check"></i></span></div>
         <div class="kpi-num">${toBnNum(doneSlots)} / ${toBnNum(totalSlots)}</div>
-        <div class="kpi-lbl">সম্পূর্ণ আপলোড</div>
+        <div class="kpi-sub">মোট স্লটের ${toBnNum(donePct)}%</div>
       </div>
       <div class="kpi-card kpi-amber">
+        <div class="kpi-head"><span class="kpi-lbl">চলমান (আংশিক)</span><span class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></span></div>
         <div class="kpi-num">${toBnNum(partialSlots)}</div>
-        <div class="kpi-lbl">চলমান (আংশিক)</div>
+        <div class="kpi-sub">মোট স্লটের ${toBnNum(partialPct)}%</div>
       </div>
       <div class="kpi-card kpi-red">
+        <div class="kpi-head"><span class="kpi-lbl">বাকি (০%)</span><span class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></span></div>
         <div class="kpi-num">${toBnNum(emptySlots)}</div>
-        <div class="kpi-lbl">বাকি (০%)</div>
+        <div class="kpi-sub">মোট স্লটের ${toBnNum(emptyPct)}%</div>
       </div>
       <div class="kpi-card kpi-indigo">
+        <div class="kpi-head"><span class="kpi-lbl">ফাইনাল লকড</span><span class="kpi-icon"><i class="fa-solid fa-lock"></i></span></div>
         <div class="kpi-num">${toBnNum(lockedSlots)}</div>
-        <div class="kpi-lbl">ফাইনাল লকড (🔒)</div>
+        <div class="kpi-sub">লক সম্পন্ন ${toBnNum(lockPct)}%</div>
       </div>
     `;
 
-    const timeText = generatedAt ? new Date(generatedAt).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) : '';
+    // Footer subject-wise summary row
+    const footerCellsHtml = SUBJECTS.map(sub => {
+      const cnt = subDoneTotals[sub.id];
+      const pct = Math.round((cnt / sections.length) * 100);
+      return `<td>${toBnNum(cnt)}/${toBnNum(sections.length)}<span class="foot-subpct">${toBnNum(pct)}%</span></td>`;
+    }).join('');
 
     container.innerHTML = `
       <div class="matrix-legend">
@@ -710,8 +1999,8 @@
         <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> চলমান (আংশিক)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> বাকি (০%)</span>
         <span class="legend-item"><i class="fa-solid fa-lock"></i> ফাইনাল লকড</span>
-        <span style="margin-left:auto; color:#64748b; font-size:12px;">
-          <i class="fa-regular fa-clock"></i> আপডেট: ${escapeHtml(timeText)} (যেকোনো শাখায় ক্লিক করলে বিস্তারিত দেখাবে)
+        <span style="margin-left:auto; color:var(--text-muted); font-size:11.5px;">
+          <i class="fa-regular fa-hand-pointer"></i> যেকোনো শাখা বা বিষয়ের ঘরে ক্লিক করলে সরাসরি বিস্তারিত খুলবে
         </span>
       </div>
       <div class="table-wrap">
@@ -720,21 +2009,31 @@
             <tr>
               <th>শ্রেণি ও শাখা</th>
               ${SUBJECTS.map(s => `<th>${escapeHtml(s.short)}</th>`).join('')}
+              <th class="summary-col-head">মোট অগ্রগতি</th>
             </tr>
           </thead>
           <tbody>
             ${rowsHtml}
           </tbody>
+          <tfoot>
+            <tr>
+              <td>বিষয়ভিত্তিক সম্পন্ন</td>
+              ${footerCellsHtml}
+              <td class="summary-cell">${toBnNum(donePct)}%</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     `;
   }
 
-  function openSectionDetail(cls, sec, shift, year) {
+  function openSectionDetail(cls, sec, shift, year, subId = null) {
     document.getElementById('sClass').value = cls;
     document.getElementById('sSection').value = sec;
     document.getElementById('sShift').value = shift;
     document.getElementById('sYear').value = year;
+    saveFilterPrefs();
+    pendingHighlightSubId = subId;
     switchMode('single');
     loadSingleSectionDashboard();
   }
@@ -742,7 +2041,8 @@
   /* =======================================================
      SINGLE SECTION DETAILED VIEW
      ======================================================= */
-  async function loadSingleSectionDashboard() {
+  async function loadSingleSectionDashboard(isSilent = false) {
+    saveFilterPrefs();
     const cls = document.getElementById('sClass').value;
     const sec = document.getElementById('sSection').value;
     const shift = document.getElementById('sShift').value;
@@ -752,6 +2052,7 @@
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
     showStatus('');
+    if (!isSilent) renderSingleSkeleton();
 
     try {
       const url = `${SCRIPT_URL}?action=getDashboard&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
@@ -765,7 +2066,8 @@
         document.getElementById('singleFilterRow').style.display = 'none';
         document.getElementById('singleCardsContainer').innerHTML =
           `<div class="empty-state">${escapeHtml(data.message || 'কোনো তথ্য পাওয়া যায়নি।')}</div>`;
-        showStatus('⚠️ ' + (data.message || 'শিট পাওয়া যায়নি।'), 'warn');
+        showStatus(data.message || 'শিট পাওয়া যায়নি।', 'warn');
+        updateHeaderRing({ done: 0, total: 0, locked: 0, scopeLabel: `${cls} - ${sec}` });
         return;
       }
 
@@ -775,9 +2077,11 @@
         p.classList.toggle('active', idx === 0);
       });
       renderSingleSectionCards();
+      resetAutoRefreshCountdown();
+      if (isSilent) showToast('শাখার ডেটা স্বয়ংক্রিয়ভাবে আপডেট হয়েছে', 'success');
     } catch (err) {
       console.error(err);
-      showStatus('❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।', 'err');
+      showStatus('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।', 'err');
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-magnifying-glass-chart"></i> স্ট্যাটাস দেখুন';
@@ -793,7 +2097,7 @@
 
   function renderSingleSectionCards() {
     if (!singleDataCache) return;
-    const { totalStudents, subjects, generatedAt } = singleDataCache;
+    const { cls, sec, shift, totalStudents, subjects, generatedAt } = singleDataCache;
     const totalSubCount = SUBJECTS.length;
 
     let doneCnt = 0, partialCnt = 0, emptyCnt = 0, lockedCnt = 0;
@@ -808,28 +2112,40 @@
       return { ...sub, st, status };
     });
 
+    updateHeaderRing({
+      done: doneCnt,
+      total: totalSubCount,
+      locked: lockedCnt,
+      scopeLabel: `${cls} — শাখা ${sec} (${shift})`
+    });
+
     const kpiGrid = document.getElementById('singleKpiGrid');
     kpiGrid.style.display = 'grid';
     kpiGrid.innerHTML = `
       <div class="kpi-card">
+        <div class="kpi-head"><span class="kpi-lbl">মোট শিক্ষার্থী</span><span class="kpi-icon"><i class="fa-solid fa-users"></i></span></div>
         <div class="kpi-num">${toBnNum(totalStudents)}</div>
-        <div class="kpi-lbl">মোট শিক্ষার্থী</div>
+        <div class="kpi-sub">${escapeHtml(cls)} - শাখা ${escapeHtml(sec)} (${escapeHtml(shift)})</div>
       </div>
       <div class="kpi-card kpi-green">
+        <div class="kpi-head"><span class="kpi-lbl">সম্পূর্ণ (১০০%)</span><span class="kpi-icon"><i class="fa-solid fa-circle-check"></i></span></div>
         <div class="kpi-num">${toBnNum(doneCnt)} / ${toBnNum(totalSubCount)}</div>
-        <div class="kpi-lbl">সম্পূর্ণ (১০০%)</div>
+        <div class="kpi-sub">${toBnNum(Math.round((doneCnt / totalSubCount) * 100))}% বিষয় সম্পন্ন</div>
       </div>
       <div class="kpi-card kpi-amber">
+        <div class="kpi-head"><span class="kpi-lbl">চলমান (আংশিক)</span><span class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></span></div>
         <div class="kpi-num">${toBnNum(partialCnt)}</div>
-        <div class="kpi-lbl">চলমান (আংশিক)</div>
+        <div class="kpi-sub">এন্ট্রি প্রক্রিয়াধীন</div>
       </div>
       <div class="kpi-card kpi-red">
+        <div class="kpi-head"><span class="kpi-lbl">বাকি (০%)</span><span class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></span></div>
         <div class="kpi-num">${toBnNum(emptyCnt)}</div>
-        <div class="kpi-lbl">বাকি (০%)</div>
+        <div class="kpi-sub">এখনও শুরু হয়নি</div>
       </div>
       <div class="kpi-card kpi-indigo">
+        <div class="kpi-head"><span class="kpi-lbl">ফাইনাল লকড</span><span class="kpi-icon"><i class="fa-solid fa-lock"></i></span></div>
         <div class="kpi-num">${toBnNum(lockedCnt)} / ${toBnNum(totalSubCount)}</div>
-        <div class="kpi-lbl">ফাইনাল লকড (🔒)</div>
+        <div class="kpi-sub">আনলকড বাকি: ${toBnNum(totalSubCount - lockedCnt)}টি</div>
       </div>
     `;
 
@@ -840,6 +2156,7 @@
     const filtered = enriched.filter(item => {
       if (singleStatusFilter === 'all') return true;
       if (singleStatusFilter === 'locked') return item.st.isLocked;
+      if (singleStatusFilter === 'unlocked') return !item.st.isLocked;
       return item.status === singleStatusFilter;
     });
 
@@ -854,6 +2171,9 @@
         ${filtered.map(item => {
           const { st, status } = item;
           const pct = totalStudents > 0 ? Math.min(100, Math.round((st.anyCount / totalStudents) * 100)) : 0;
+          const etPct = totalStudents > 0 ? Math.min(100, Math.round((st.etCount / totalStudents) * 100)) : 0;
+          const tuPct = totalStudents > 0 ? Math.min(100, Math.round((st.tuCount / totalStudents) * 100)) : 0;
+
           const cardCls = status === 'done' ? 'st-done' : (status === 'partial' ? 'st-partial' : 'st-empty');
           const statusBadge = status === 'done'
             ? '<span class="badge b-done"><i class="fa-solid fa-check"></i> সম্পূর্ণ</span>'
@@ -866,18 +2186,18 @@
             : '<span class="badge b-open"><i class="fa-solid fa-lock-open"></i> খোলা</span>';
 
           const tuWarning = (st.etCount > 0 && st.tuCount === 0)
-            ? '<span class="badge b-warn-tu">শুধু ET</span>'
+            ? '<span class="badge b-warn-tu"><i class="fa-solid fa-circle-exclamation"></i> শুধু ET</span>'
             : '';
 
           const lockTimeHtml = st.isLocked && st.lockedAt
-            ? `<div class="lock-time-note"><i class="fa-solid fa-clock"></i> লকের সময়: ${escapeHtml(new Date(st.lockedAt).toLocaleString('bn-BD'))}</div>`
+            ? `<div class="lock-time-note"><i class="fa-regular fa-clock"></i> লকের সময়: ${escapeHtml(new Date(st.lockedAt).toLocaleString('bn-BD'))}</div>`
             : '';
 
           return `
-            <div class="sub-card ${cardCls}">
+            <div class="sub-card ${cardCls}" id="sub-card-${escapeHtml(item.id)}">
               <div class="sub-card-top">
                 <div class="sub-name">${escapeHtml(item.name)}</div>
-                <div class="badges-wrap">${statusBadge}${lockBadge}</div>
+                <div class="badges-wrap">${statusBadge}${lockBadge}${tuWarning}</div>
               </div>
               <div class="progress-track">
                 <div class="progress-fill" style="width:${pct}%;"></div>
@@ -886,10 +2206,15 @@
                 <span>এন্ট্রি: ${toBnNum(st.anyCount)} / ${toBnNum(totalStudents)} জন</span>
                 <span>${toBnNum(pct)}%</span>
               </div>
-              <div class="sub-detail-chips">
-                <span class="chip">ET: ${toBnNum(st.etCount)}/${toBnNum(totalStudents)}</span>
-                <span class="chip">Tu: ${toBnNum(st.tuCount)}/${toBnNum(totalStudents)}</span>
-                ${tuWarning}
+              <div class="dual-bars">
+                <div class="mini-bar-item">
+                  <div class="mini-bar-label"><span>ET</span><span>${toBnNum(st.etCount)}/${toBnNum(totalStudents)}</span></div>
+                  <div class="mini-track"><div class="mini-fill-et" style="width:${etPct}%;"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-label"><span>Tu</span><span>${toBnNum(st.tuCount)}/${toBnNum(totalStudents)}</span></div>
+                  <div class="mini-track"><div class="mini-fill-tu" style="width:${tuPct}%;"></div></div>
+                </div>
               </div>
               ${lockTimeHtml}
             </div>
@@ -897,6 +2222,160 @@
         }).join('')}
       </div>
     `;
+
+    // Direct cell click scroll & pulse highlight
+    if (pendingHighlightSubId) {
+      const targetEl = document.getElementById('sub-card-' + pendingHighlightSubId);
+      pendingHighlightSubId = null;
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.add('card-highlight');
+          setTimeout(() => targetEl.classList.remove('card-highlight'), 2200);
+        }, 120);
+      }
+    }
+  }
+
+  /* =======================================================
+     1-CLICK WHATSAPP PENDING REPORT COPY
+     ======================================================= */
+  async function copyWhatsAppPendingReport(mode) {
+    const nowStr = new Date().toLocaleString('bn-BD', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    let reportText = '';
+
+    if (mode === 'all') {
+      const sections = getFilteredMatrixSections();
+      if (!sections || sections.length === 0) {
+        showToast('কপি করার জন্য আগে লাইভ ডেটা লোড করুন', 'warn');
+        return;
+      }
+
+      const shiftLabel = allDataCache.shift === 'ALL' ? 'সকল শিফট' : `${allDataCache.shift} শিফট`;
+      const clsLabel = matrixClassFilter === 'ALL' ? 'সকল শ্রেণি' : `শ্রেণি ${matrixClassFilter}`;
+
+      const lines = [
+        `📊 *নম্বর আপলোড ও লক পেন্ডিং রিপোর্ট*`,
+        `🏫 ইবনে তাইমিয়া স্কুল এন্ড কলেজ`,
+        `📌 ${shiftLabel} | ${clsLabel} (${toBnNum(allDataCache.year)})`,
+        `🕒 আপডেট: ${nowStr}`,
+        `━━━━━━━━━━━━━━━━━━`
+      ];
+
+      let pendingSectionCount = 0;
+
+      sections.forEach(sec => {
+        const emptyList = [];
+        const partialList = [];
+        const unlockedDoneList = [];
+
+        SUBJECTS.forEach(sub => {
+          const st = (sec.subjects && sec.subjects[sub.id]) || { anyCount: 0, isLocked: false };
+          const status = classifySubjectStatus(st, sec.totalStudents);
+          if (status === 'empty') {
+            emptyList.push(sub.short);
+          } else if (status === 'partial') {
+            partialList.push(`${sub.short} (${toBnNum(st.anyCount)}/${toBnNum(sec.totalStudents)})`);
+          } else if (!st.isLocked) {
+            unlockedDoneList.push(sub.short);
+          }
+        });
+
+        if (emptyList.length || partialList.length || unlockedDoneList.length) {
+          pendingSectionCount++;
+          lines.push(`\n🔹 *${sec.cls} — শাখা ${sec.sec} (${sec.shift})*`);
+          if (emptyList.length) lines.push(`   🔴 বাকি (০%): ${emptyList.join(', ')}`);
+          if (partialList.length) lines.push(`   🟡 চলমান: ${partialList.join(', ')}`);
+          if (unlockedDoneList.length) lines.push(`   🔓 আপলোড শেষ কিন্তু লক বাকি: ${unlockedDoneList.join(', ')}`);
+        }
+      });
+
+      if (pendingSectionCount === 0) {
+        lines.push(`\n✅ আলহামদুলিল্লাহ! নির্বাচিত সকল শাখার ১১টি বিষয়ের নম্বর ১০০% আপলোড ও লক সম্পন্ন হয়েছে।`);
+      } else {
+        lines.push(`\n━━━━━━━━━━━━━━━━━━`);
+        lines.push(`অনুগ্রহ করে বাকি নম্বরগুলো দ্রুত আপলোড ও ফাইনাল লক করার অনুরোধ করা হলো।`);
+      }
+
+      reportText = lines.join('\n');
+    } else {
+      if (!singleDataCache) {
+        showToast('আগে কোনো শাখার স্ট্যাটাস লোড করুন', 'warn');
+        return;
+      }
+
+      const { cls, sec, shift, year, totalStudents, subjects } = singleDataCache;
+      const emptyList = [];
+      const partialList = [];
+      const unlockedDoneList = [];
+
+      SUBJECTS.forEach(sub => {
+        const st = (subjects && subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, isLocked: false };
+        const status = classifySubjectStatus(st, totalStudents);
+        if (status === 'empty') {
+          emptyList.push(sub.name);
+        } else if (status === 'partial') {
+          partialList.push(`${sub.name} (${toBnNum(st.anyCount)}/${toBnNum(totalStudents)})`);
+        } else if (!st.isLocked) {
+          unlockedDoneList.push(sub.name);
+        }
+      });
+
+      const lines = [
+        `📊 *শাখাভিত্তিক নম্বর আপলোড রিপোর্ট*`,
+        `🏫 ইবনে তাইমিয়া স্কুল এন্ড কলেজ`,
+        `📌 শ্রেণি: *${cls} — শাখা ${sec}* (${shift}, ${toBnNum(year)})`,
+        `👥 মোট শিক্ষার্থী: ${toBnNum(totalStudents)} জন | 🕒 ${nowStr}`,
+        `━━━━━━━━━━━━━━━━━━`
+      ];
+
+      if (!emptyList.length && !partialList.length && !unlockedDoneList.length) {
+        lines.push(`✅ এই শাখার সকল ১১টি বিষয়ের নম্বর ১০০% আপলোড ও ফাইনাল লক সম্পন্ন হয়েছে।`);
+      } else {
+        if (emptyList.length) lines.push(`🔴 *বাকি (০%):* ${emptyList.join(', ')}`);
+        if (partialList.length) lines.push(`🟡 *চলমান:* ${partialList.join(', ')}`);
+        if (unlockedDoneList.length) lines.push(`🔓 *লক বাকি:* ${unlockedDoneList.join(', ')}`);
+        lines.push(`━━━━━━━━━━━━━━━━━━`);
+        lines.push(`অনুগ্রহ করে বাকি বিষয়গুলো দ্রুত আপলোড ও লক সম্পন্ন করুন।`);
+      }
+
+      reportText = lines.join('\n');
+    }
+
+    const copied = await copyToClipboard(reportText);
+    if (copied) {
+      showToast('হোয়াটসঅ্যাপ পেন্ডিং রিপোর্ট ক্লিপবোর্ডে কপি হয়েছে!', 'success');
+    } else {
+      showToast('ক্লিপবোর্ডে কপি করা যায়নি, আবার চেষ্টা করুন', 'error');
+    }
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fallback below */ }
+
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
   }
 </script>
 </body>
