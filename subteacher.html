@@ -1366,6 +1366,28 @@
       font-weight: 600;
     }
 
+    /* JSON Upload Button */
+    .btn-json-upload {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--indigo-border);
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-json-upload:hover {
+      border-color: var(--gold-500);
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 100%);
+      color: #ffffff;
+    }
+
     /* =======================================================
        RESPONSIVE DESIGN
        ======================================================= */
@@ -1799,6 +1821,11 @@
             </button>
           </div>
         </div>
+
+        <button type="button" class="btn-json-upload" id="jsonUploadBtn" onclick="triggerJsonUpload()" title="JSON ফাইল থেকে নম্বর আপলোড করুন">
+          <i class="fa-solid fa-file-arrow-up"></i> JSON আপলোড
+        </button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleJsonFileUpload(event)">
       </div>
 
       <div class="filter-pills-row" id="tableFilterPills">
@@ -3428,6 +3455,183 @@
 
     window.print();
     setTimeout(restoreTitle, 1500);
+  }
+
+  /* =======================================================
+     JSON FILE UPLOAD (AUTO-FILL MARKS BY ROLL)
+     ======================================================= */
+  function triggerJsonUpload() {
+    if (!loadedContext) {
+      showToast('আগে শিক্ষার্থী তালিকা লোড করুন।', 'error');
+      return;
+    }
+    if (isSubjectLocked) {
+      showToast('এই বিষয়ের নম্বর লক করা আছে। আগে পিন দিয়ে আনলক করুন।', 'error');
+      return;
+    }
+    const fileInput = document.getElementById('jsonFileInput');
+    fileInput.value = '';
+    fileInput.click();
+  }
+
+  function extractMarksFromJson(parsed, subId) {
+    const resultMap = new Map();
+    if (!parsed || typeof parsed !== 'object') return resultMap;
+
+    const pickVal = (obj, keys) => {
+      if (!obj || typeof obj !== 'object') return undefined;
+      for (const k of keys) {
+        if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k] !== undefined && obj[k] !== null) {
+          return obj[k];
+        }
+      }
+      const lowerMap = {};
+      Object.keys(obj).forEach(k => { lowerMap[k.toLowerCase()] = obj[k]; });
+      for (const k of keys) {
+        const lk = k.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(lowerMap, lk) && lowerMap[lk] !== undefined && lowerMap[lk] !== null) {
+          return lowerMap[lk];
+        }
+      }
+      return undefined;
+    };
+
+    const parseEntry = (rollRaw, obj) => {
+      if (rollRaw === undefined || rollRaw === null || String(rollRaw).trim() === '') return;
+      if (!obj || typeof obj !== 'object') return;
+
+      let target = obj;
+      if (subId && obj[subId] && typeof obj[subId] === 'object') {
+        target = obj[subId];
+      } else if (subId && obj.marks && typeof obj.marks === 'object' && obj.marks[subId] && typeof obj.marks[subId] === 'object') {
+        target = obj.marks[subId];
+      }
+
+      const etVal = pickVal(target, ['et', 'ET', 'exam', 'written', `${subId}_et`, `${subId}Et`]);
+      const tuVal = pickVal(target, ['tu', 'TU', 'Tu', 'tutorial', 'ct', `${subId}_tu`, `${subId}Tu`]);
+
+      if (etVal !== undefined || tuVal !== undefined) {
+        const entry = {};
+        if (etVal !== undefined) entry.et = toEnDigits(String(etVal)).trim();
+        if (tuVal !== undefined) entry.tu = toEnDigits(String(tuVal)).trim();
+        resultMap.set(normalizeRollKey(rollRaw), entry);
+      }
+    };
+
+    const list = Array.isArray(parsed)
+      ? parsed
+      : (Array.isArray(parsed.marks) ? parsed.marks
+        : (Array.isArray(parsed.students) ? parsed.students
+          : (Array.isArray(parsed.data) ? parsed.data : null)));
+
+    if (list) {
+      list.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const rollVal = pickVal(item, ['roll', 'Roll', 'rollNo', 'roll_no', 'id', 'রোল']);
+        parseEntry(rollVal, item);
+      });
+    } else {
+      const sourceObj = (parsed.marks && typeof parsed.marks === 'object' && !Array.isArray(parsed.marks))
+        ? parsed.marks
+        : ((parsed.students && typeof parsed.students === 'object' && !Array.isArray(parsed.students))
+          ? parsed.students
+          : parsed);
+      Object.keys(sourceObj).forEach(key => {
+        const val = sourceObj[key];
+        if (val && typeof val === 'object' && !Array.isArray(val)) {
+          parseEntry(key, val);
+        }
+      });
+    }
+
+    return resultMap;
+  }
+
+  function handleJsonFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    if (!loadedContext) {
+      showToast('আগে শিক্ষার্থী তালিকা লোড করুন।', 'error');
+      event.target.value = '';
+      return;
+    }
+
+    if (isSubjectLocked) {
+      showToast('এই বিষয়ের নম্বর লক করা আছে। আগে পিন দিয়ে আনলক করুন।', 'error');
+      event.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const marksMap = extractMarksFromJson(parsed, loadedContext.subject);
+
+        if (marksMap.size === 0) {
+          showStatus('JSON ফাইলে কোনো বৈধ রোল ও নম্বর (et / tu) পাওয়া যায়নি। ফাইল ফরম্যাট যাচাই করুন।', 'err');
+          showToast('বৈধ নম্বর পাওয়া যায়নি', 'error');
+          return;
+        }
+
+        const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
+        let matchedCount = 0;
+
+        rows.forEach(tr => {
+          const entry = marksMap.get(normalizeRollKey(tr.dataset.roll));
+          if (!entry) return;
+
+          const etEl = tr.querySelector('.m-et');
+          const tuEl = tr.querySelector('.m-tu');
+          let updated = false;
+
+          if (Object.prototype.hasOwnProperty.call(entry, 'et')) {
+            etEl.value = entry.et;
+            updated = true;
+          }
+          if (Object.prototype.hasOwnProperty.call(entry, 'tu')) {
+            tuEl.value = entry.tu;
+            updated = true;
+          }
+
+          if (updated) {
+            matchedCount++;
+            calcPreview(tr, loadedContext.subject, false);
+          }
+        });
+
+        if (matchedCount === 0) {
+          showStatus('JSON ফাইলের কোনো রোল বর্তমান শ্রেণি/শাখার তালিকার সাথে মেলেনি।', 'warn');
+          showToast('কোনো রোল মেলেনি', 'warn');
+          return;
+        }
+
+        saveDraftNow();
+        updateProgressUI();
+        applyTableFilters();
+
+        showStatus(
+          `JSON ফাইল (${file.name}) থেকে ${toBnNum(matchedCount)} জন শিক্ষার্থীর নম্বর সফলভাবে বসানো হয়েছে। হলুদ ঘরগুলো যাচাই করে "নম্বর সেভ করুন" বাটনে ক্লিক করুন।`,
+          'ok'
+        );
+        showToast(`${toBnNum(matchedCount)} জন শিক্ষার্থীর নম্বর JSON থেকে লোড হয়েছে!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showStatus('ফাইলটি সঠিক JSON ফরম্যাটে নেই। অনুগ্রহ করে বৈধ .json ফাইল আপলোড করুন।', 'err');
+        showToast('ভুল JSON ফাইল!', 'error');
+      } finally {
+        event.target.value = '';
+      }
+    };
+
+    reader.onerror = function() {
+      showStatus('JSON ফাইলটি পড়া সম্ভব হয়নি। আবার চেষ্টা করুন।', 'err');
+      showToast('ফাইল পড়তে ব্যর্থ হয়েছে', 'error');
+      event.target.value = '';
+    };
+
+    reader.readAsText(file, 'UTF-8');
   }
 </script>
 </body>
