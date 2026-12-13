@@ -1886,6 +1886,7 @@
     let partialSlots = 0;
     let emptySlots = 0;
     let lockedSlots = 0;
+    let totalProgressSlots = 0;
 
     // Subject-wise totals for footer row
     const subDoneTotals = {};
@@ -1904,7 +1905,6 @@
 
         if (status === 'done') {
           doneSlots++;
-          secDoneCount++;
           subDoneTotals[sub.id]++;
         } else if (status === 'partial') {
           partialSlots++;
@@ -1912,6 +1912,11 @@
           emptySlots++;
         }
         if (st.isLocked) lockedSlots++;
+
+        if (status === 'done' || st.isLocked) {
+          secDoneCount++;
+          totalProgressSlots++;
+        }
 
         const pct = sec.totalStudents > 0 ? Math.round((st.anyCount / sec.totalStudents) * 100) : 0;
         const cellCls = status === 'done' ? 'cell-done' : (status === 'partial' ? 'cell-partial' : 'cell-empty');
@@ -1953,6 +1958,7 @@
     updateHeaderRing({ done: doneSlots, total: totalSlots, locked: lockedSlots, scopeLabel: scopeText });
 
     const donePct = totalSlots > 0 ? Math.round((doneSlots / totalSlots) * 100) : 0;
+    const progressPct = totalSlots > 0 ? Math.round((totalProgressSlots / totalSlots) * 100) : 0;
     const partialPct = totalSlots > 0 ? Math.round((partialSlots / totalSlots) * 100) : 0;
     const emptyPct = totalSlots > 0 ? Math.round((emptySlots / totalSlots) * 100) : 0;
     const lockPct = totalSlots > 0 ? Math.round((lockedSlots / totalSlots) * 100) : 0;
@@ -2019,7 +2025,7 @@
             <tr>
               <td>বিষয়ভিত্তিক সম্পন্ন</td>
               ${footerCellsHtml}
-              <td class="summary-cell">${toBnNum(donePct)}%</td>
+              <td class="summary-cell">${toBnNum(progressPct)}%</td>
             </tr>
           </tfoot>
         </table>
