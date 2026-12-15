@@ -1922,24 +1922,35 @@
     const fmtTot = (r) => r.hasInput ? r.tot : '';
     const fmtLg = (r) => r.hasInput ? r.lg : (st.isAbsent ? 'AB' : 'F');
     const fmtGp = (r) => r.hasInput ? r.gp.toFixed(2) : (st.isAbsent ? '-' : '0.00');
+    const getLgColor = (lg) => {
+      if (lg === 'F') return '#b91c1c';
+      if (lg === 'A+') return '#006633';
+      if (lg === 'N/A' || lg === 'AB') return '#475569';
+      return '#1c3c78';
+    };
 
     const renderRow = (id, label, max, pass, customStyle = '') => {
       const r = results[id];
+      const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(id) && (!r.hasInput || r.tot === 0);
+      const displayLg = isExtraEmpty ? 'N/A' : fmtLg(r);
       return `
         <tr>
           <td class="pr-text-green" ${customStyle ? `style="${customStyle}"` : ''}>${escapeHtml(label)}</td>
           <td style="font-weight:bold;">${max}</td><td style="font-weight:bold;">${pass}</td>
-          <td class="pr-mark-val">${fmtEt(r)}</td>
-          <td class="pr-mark-val">${fmtTu(r)}</td>
-          <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(r)}</td>
-          <td class="pr-mark-val" style="color:#b91c1c !important;">${fmtLg(r)}</td>
-          <td class="pr-mark-val">${fmtGp(r)}</td>
+          <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtEt(r)}</td>
+          <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtTu(r)}</td>
+          <td class="pr-mark-val" style="color:#0f172a !important;">${isExtraEmpty ? '-' : fmtTot(r)}</td>
+          <td class="pr-mark-val" style="color:${getLgColor(displayLg)} !important;">${displayLg}</td>
+          <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtGp(r)}</td>
         </tr>
       `;
     };
 
     const banglaHasInput = results.b1.hasInput || results.b2.hasInput;
     const englishHasInput = results.e1.hasInput || results.e2.hasInput;
+    const b1Lg = fmtLg(results.b1);
+    const banglaCombLg = banglaHasInput ? st.banglaRes.lg : (st.isAbsent ? 'AB' : 'F');
+    const englishCombLg = englishHasInput ? st.englishRes.lg : (st.isAbsent ? 'AB' : 'F');
 
     return `
       <div class="print-report-wrapper">
@@ -2034,7 +2045,7 @@
                 <td class="pr-mark-val">${fmtEt(results.b1)}</td>
                 <td class="pr-mark-val">${fmtTu(results.b1)}</td>
                 <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(results.b1)}</td>
-                <td class="pr-mark-val" style="color:#b91c1c !important;">${fmtLg(results.b1)}</td>
+                <td class="pr-mark-val" style="color:${getLgColor(b1Lg)} !important;">${b1Lg}</td>
                 <td class="pr-mark-val">${fmtGp(results.b1)}</td>
                 <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : finalGPA}</td>
                 <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78;">${meritPosition}</td>
@@ -2045,7 +2056,7 @@
                 <td class="pr-bg-blue" style="font-weight:bold;">150</td><td class="pr-bg-blue" style="font-weight:bold;">60</td>
                 <td class="pr-bg-blue"></td><td class="pr-bg-blue"></td>
                 <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#0f172a !important;">${banglaHasInput ? st.banglaTotal : ''}</td>
-                <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#b91c1c !important;">${banglaHasInput ? st.banglaRes.lg : (st.isAbsent ? 'AB' : 'F')}</td>
+                <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:${getLgColor(banglaCombLg)} !important;">${banglaCombLg}</td>
                 <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${banglaHasInput ? st.banglaRes.gp.toFixed(2) : (st.isAbsent ? '-' : '0.00')}</td>
               </tr>
 
@@ -2056,7 +2067,7 @@
                 <td class="pr-bg-blue" style="font-weight:bold;">200</td><td class="pr-bg-blue" style="font-weight:bold;">80</td>
                 <td class="pr-bg-blue"></td><td class="pr-bg-blue"></td>
                 <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#0f172a !important;">${englishHasInput ? st.englishTotal : ''}</td>
-                <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#b91c1c !important;">${englishHasInput ? st.englishRes.lg : (st.isAbsent ? 'AB' : 'F')}</td>
+                <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:${getLgColor(englishCombLg)} !important;">${englishCombLg}</td>
                 <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${englishHasInput ? st.englishRes.gp.toFixed(2) : (st.isAbsent ? '-' : '0.00')}</td>
               </tr>
 
