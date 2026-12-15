@@ -1914,13 +1914,7 @@
     const finalGPA = st.finalGPA.toFixed(2);
     const meritPosition = meritMap.get(st.row) || '-';
 
-    const qrPayload = [
-      'IBNE TAIMIYA SCHOOL & COLLEGE, CUMILLA',
-      `Annual Exam: ${examYear}`,
-      `Name: ${st.name || '-'}`,
-      `Roll: ${st.rollStr} | Class: ${className} | Sec: ${section} | Shift: ${shift}`,
-      `Total: ${st.isAbsent ? 'AB' : st.grandTotalMarks} | GPA: ${st.isAbsent ? 'AB' : finalGPA} | Grade: ${st.overallLG} | Merit: ${meritPosition}`
-    ].join('\n');
+    const qrPayload = 'https://itscresult.xyz/presult.html';
     const qrImgSrc = generateMarksheetQrDataUrl(qrPayload);
 
     const fmtEt = (r) => r.hasEtInput ? r.et70 : '';
