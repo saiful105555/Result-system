@@ -2305,6 +2305,8 @@
     /* =======================================================
        UNIFIED GRADING & MERIT ENGINE
        ======================================================= */
+    const NA_SUBJECT_IDS = ['art', 'drill', 'spoken'];
+
     function getPortalGrading(percentage) {
       if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
       if (percentage >= 70) return { lg: 'A',  gp: 4.00 };
@@ -2324,6 +2326,20 @@
     }
 
     function calculatePortalSubject(studentObj, sub) {
+      if (NA_SUBJECT_IDS.includes(sub.id)) {
+        return {
+          hasEtInput: false,
+          hasTuInput: false,
+          hasInput: false,
+          et70: 'N/A',
+          tu: 'N/A',
+          tot: 'N/A',
+          lg: 'N/A',
+          gp: 'N/A',
+          isNA: true
+        };
+      }
+
       const rawEt = studentObj[`${sub.id}et`];
       const rawTu = studentObj[`${sub.id}tu`];
       const etStr = (rawEt !== undefined && rawEt !== null) ? String(rawEt).trim() : '';
@@ -2338,15 +2354,18 @@
       if (Number.isNaN(etInput) || etInput < 0) etInput = 0;
       if (Number.isNaN(tuInput) || tuInput < 0) tuInput = 0;
 
-      const et70 = Math.round(Number((etInput * 0.70).toFixed(4)));
+      const isMoral = sub.id === 'moral';
+      const et70 = isMoral ? etInput : Math.round(Number((etInput * 0.70).toFixed(4)));
       const tuVal = sub.tuHalf ? Math.round(Number((tuInput * 0.50).toFixed(4))) : tuInput;
 
       let tot = et70 + tuVal;
       if (tot > sub.max) tot = sub.max;
 
-      const grading = (tot < sub.pass)
-        ? { lg: 'F', gp: 0.00 }
-        : getPortalGrading((tot / sub.max) * 100);
+      const grading = isMoral
+        ? { lg: '', gp: '' }
+        : ((tot < sub.pass)
+          ? { lg: 'F', gp: 0.00 }
+          : getPortalGrading((tot / sub.max) * 100));
 
       return {
         hasEtInput,
@@ -2356,7 +2375,8 @@
         tu: tuVal,
         tot,
         lg: grading.lg,
-        gp: grading.gp
+        gp: grading.gp,
+        isNA: false
       };
     }
 
@@ -2371,7 +2391,7 @@
 
       portalSubjectsConfig.forEach(sub => {
         subRes[sub.id] = calculatePortalSubject(st, sub);
-        if (subRes[sub.id].hasInput) anyMarkEntered = true;
+        if (!subRes[sub.id].isNA && subRes[sub.id].hasInput) anyMarkEntered = true;
       });
 
       const isAbsent = !anyMarkEntered;
@@ -2395,7 +2415,7 @@
 
       let grandTotalMarks = 0;
       portalSubjectsConfig.forEach(sub => {
-        grandTotalMarks += subRes[sub.id].tot;
+        if (!subRes[sub.id].isNA) grandTotalMarks += subRes[sub.id].tot;
       });
 
       let totalGP = gpaSubjects.reduce((acc, sub) => acc + sub.gp, 0);
@@ -2612,10 +2632,10 @@
           return {
             ...sub,
             r,
-            pct: sub.max > 0 ? Math.round((r.tot / sub.max) * 100) : 0
+            pct: (!r.isNA && r.hasInput && sub.max > 0) ? Math.round((r.tot / sub.max) * 100) : 0
           };
         })
-        .filter(item => item.r.hasInput);
+        .filter(item => !item.r.isNA && item.r.hasInput);
 
       let bestSub = null;
       let weakSub = null;
@@ -2641,25 +2661,44 @@
       const banglaHas = ev.subRes.b1.hasInput || ev.subRes.b2.hasInput;
       const englishHas = ev.subRes.e1.hasInput || ev.subRes.e2.hasInput;
 
-      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false) => {
+      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false, isMoral = false, isNA = false) => {
+        if (isNA) {
+          return `
+            <div class="smart-sub-card">
+              <div class="smart-sub-top">
+                <div class="smart-sub-title">${escapeHtml(title)}</div>
+                <span class="smart-grade-pill">N/A</span>
+              </div>
+              <div class="smart-bar-track">
+                <div class="smart-bar-fill" style="width:0%;"></div>
+              </div>
+              <div class="smart-sub-bottom">
+                <span>N/A</span>
+                <span class="smart-sub-score">N/A</span>
+              </div>
+            </div>
+          `;
+        }
+
         const pct = (hasInput && max > 0) ? Math.min(100, Math.round((tot / max) * 100)) : 0;
         let clsCard = 'sub-good';
         if (isCombined) clsCard = 'sub-combined';
-        else if (!hasInput || lg === 'F' || lg === 'AB') clsCard = 'sub-fail';
+        else if (!hasInput || (!isMoral && (lg === 'F' || lg === 'AB'))) clsCard = 'sub-fail';
         else if (lg === 'A+') clsCard = 'sub-aplus';
         else if (lg === 'B' || lg === 'C') clsCard = 'sub-mid';
 
-        const lgDisplay = hasInput ? lg : (ev.isAbsent ? 'AB' : 'F');
-        const gpDisplay = hasInput ? gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00');
+        const lgDisplay = isMoral ? '' : (hasInput ? lg : (ev.isAbsent ? 'AB' : 'F'));
+        const gpDisplay = isMoral ? '' : (hasInput ? gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00'));
         const detailText = isCombined
           ? `সমন্বিত (পূর্ণমান ${toBnNum(max)})`
-          : (hasInput ? `ET(৭০%): ${toBnNum(et70)} | Tu: ${toBnNum(tu)}` : 'নম্বর এন্ট্রি নেই');
+          : (hasInput ? (isMoral ? `ET: ${toBnNum(et70)} | Tu: ${toBnNum(tu)}` : `ET(৭০%): ${toBnNum(et70)} | Tu: ${toBnNum(tu)}`) : 'নম্বর এন্ট্রি নেই');
+        const pillHtml = isMoral ? '' : `<span class="smart-grade-pill">${escapeHtml(lgDisplay)} (${gpDisplay})</span>`;
 
         return `
           <div class="smart-sub-card ${clsCard}">
             <div class="smart-sub-top">
               <div class="smart-sub-title">${escapeHtml(title)}</div>
-              <span class="smart-grade-pill">${escapeHtml(lgDisplay)} (${gpDisplay})</span>
+              ${pillHtml}
             </div>
             <div class="smart-bar-track">
               <div class="smart-bar-fill" style="width:${pct}%;"></div>
@@ -2677,7 +2716,7 @@
         buildSubCard('ইংরেজি সমন্বিত (১ম + ২য়)', 200, ev.englishTotal, ev.englishRes.lg, ev.englishRes.gp, englishHas, 0, 0, true),
         ...portalSubjectsConfig.map(sub => {
           const r = ev.subRes[sub.id];
-          return buildSubCard(sub.name, sub.max, r.tot, r.lg, r.gp, r.hasInput, r.et70, r.tu, false);
+          return buildSubCard(sub.name, sub.max, r.tot, r.lg, r.gp, r.hasInput, r.et70, r.tu, false, sub.id === 'moral', !!r.isNA);
         })
       ].join('');
 
@@ -2781,11 +2820,11 @@
     function renderOfficialA4Marksheet(state) {
       const { cls, sec, shift, year, workingDays, highestAtt, student, ev, meritPos, overallGrade, isFail, verifyUrl } = state;
 
-      const fmtEt = (r) => r.hasEtInput ? r.et70 : '';
-      const fmtTu = (r) => r.hasTuInput ? r.tu : '';
-      const fmtTot = (r) => r.hasInput ? r.tot : '';
-      const fmtLg = (r) => r.hasInput ? r.lg : (ev.isAbsent ? 'AB' : 'F');
-      const fmtGp = (r) => r.hasInput ? r.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00');
+      const fmtEt = (r) => r.isNA ? 'N/A' : (r.hasEtInput ? r.et70 : '');
+      const fmtTu = (r) => r.isNA ? 'N/A' : (r.hasTuInput ? r.tu : '');
+      const fmtTot = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.tot : '');
+      const fmtLg = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.lg : (ev.isAbsent ? 'AB' : 'F'));
+      const fmtGp = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00'));
       const gradeColor = (lg) => (lg === 'F' || lg === 'AB') ? '#c00000' : '#1c3c78';
 
       const banglaHasInput = ev.subRes.b1.hasInput || ev.subRes.b2.hasInput;
@@ -2793,7 +2832,9 @@
 
       const renderSubjectRow = (id, label, max, pass) => {
         const r = ev.subRes[id];
-        const lgText = fmtLg(r);
+        const isMoral = id === 'moral';
+        const lgText = isMoral ? '' : fmtLg(r);
+        const gpText = isMoral ? '' : fmtGp(r);
         return `
           <tr>
             <td class="pr-text-green">${escapeHtml(label)}</td>
@@ -2803,7 +2844,7 @@
             <td class="pr-mark-val">${fmtTu(r)}</td>
             <td class="pr-mark-val">${fmtTot(r)}</td>
             <td class="pr-mark-val" style="color:${gradeColor(lgText)} !important;">${lgText}</td>
-            <td class="pr-mark-val">${fmtGp(r)}</td>
+            <td class="pr-mark-val">${gpText}</td>
           </tr>
         `;
       };
