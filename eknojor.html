@@ -1927,6 +1927,14 @@
     const totalWorkingDays = document.getElementById('globalWorkingDays').value || '';
     const highestAttendance = document.getElementById('globalHighestAtt').value || '';
 
+    const workingDaysNum = parseFloat(toEnDigits(totalWorkingDays).trim());
+    const studentAttNum = parseFloat(toEnDigits(st.att).trim());
+    let attendancePercentage = '';
+    if (!Number.isNaN(workingDaysNum) && workingDaysNum > 0 && !Number.isNaN(studentAttNum) && studentAttNum >= 0) {
+      const pct = (studentAttNum / workingDaysNum) * 100;
+      attendancePercentage = `${Number(pct.toFixed(1))}%`;
+    }
+
     const results = st.results;
     const finalGPA = st.finalGPA.toFixed(2);
     const meritPosition = meritMap.get(st.row) || '-';
@@ -2117,12 +2125,14 @@
                 <th class="pr-bg-blue">Name of Exam.</th>
                 <th class="pr-bg-blue">Total Working Days</th>
                 <th class="pr-bg-blue">Attendance</th>
+                <th class="pr-bg-blue">Percentage</th>
                 <th class="pr-bg-blue">Highest Attendance</th>
               </tr>
               <tr>
                 <td class="pr-bg-yellow">Annual</td>
                 <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(totalWorkingDays)}</td>
                 <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(st.att)}</td>
+                <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(attendancePercentage)}</td>
                 <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(highestAttendance)}</td>
               </tr>
             </table>
