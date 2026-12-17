@@ -792,6 +792,7 @@
   ];
 
   const EXTRA_SUBJECT_IDS = ['art', 'spoken', 'moral', 'drill'];
+  const TOTAL_INCLUDED_EXTRA_IDS = ['moral'];
 
   let currentContextKey = '';
   let saveTimer = null;
@@ -1291,7 +1292,7 @@
         <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-et" value="${escapeHtml(etVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
         <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-tu" value="${escapeHtml(tuVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
         <td><span class="${sub.id}-tot">-</span></td>
-        <td class="border-right-thick"><span class="${sub.id}-gr">-</span></td>
+        <td class="border-right-thick"><span class="${sub.id}-gr">${sub.id === 'moral' ? '' : '-'}</span></td>
       `;
     });
 
@@ -1371,7 +1372,9 @@
     if (Number.isNaN(etInput) || etInput < 0) etInput = 0;
     if (Number.isNaN(tuInput) || tuInput < 0) tuInput = 0;
 
-    const et70 = Math.round(Number((etInput * 0.70).toFixed(4)));
+    const et70 = (sub.id === 'moral')
+      ? etInput
+      : Math.round(Number((etInput * 0.70).toFixed(4)));
 
     let tuVal = tuInput;
     if (sub.id === 'ict' || sub.id === 'agri' || sub.id === 'b2') {
@@ -1427,8 +1430,13 @@
           : '';
       }
       if (grSpan) {
-        grSpan.innerText = res.hasInput ? res.lg : '-';
-        grSpan.classList.toggle('grade-fail', res.hasInput && res.lg === 'F');
+        if (sub.id === 'moral') {
+          grSpan.innerText = '';
+          grSpan.classList.remove('grade-fail');
+        } else {
+          grSpan.innerText = res.hasInput ? res.lg : '-';
+          grSpan.classList.toggle('grade-fail', res.hasInput && res.lg === 'F');
+        }
       }
     });
   }
@@ -1474,7 +1482,9 @@
     let grandTotalMarks = 0;
     let coreTotalMarks = 0;
     subjectsConfig.forEach(sub => {
-      grandTotalMarks += results[sub.id].tot;
+      if (!EXTRA_SUBJECT_IDS.includes(sub.id) || TOTAL_INCLUDED_EXTRA_IDS.includes(sub.id)) {
+        grandTotalMarks += results[sub.id].tot;
+      }
       if (!EXTRA_SUBJECT_IDS.includes(sub.id)) {
         coreTotalMarks += results[sub.id].tot;
       }
@@ -1932,7 +1942,9 @@
     const renderRow = (id, label, max, pass, customStyle = '') => {
       const r = results[id];
       const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(id) && (!r.hasInput || r.tot === 0);
-      const displayLg = isExtraEmpty ? 'N/A' : fmtLg(r);
+      const isMoral = id === 'moral';
+      const displayLg = isMoral ? '' : (isExtraEmpty ? 'N/A' : fmtLg(r));
+      const displayGp = isMoral ? '' : (isExtraEmpty ? '-' : fmtGp(r));
       return `
         <tr>
           <td class="pr-text-green" ${customStyle ? `style="${customStyle}"` : ''}>${escapeHtml(label)}</td>
@@ -1941,7 +1953,7 @@
           <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtTu(r)}</td>
           <td class="pr-mark-val" style="color:#0f172a !important;">${isExtraEmpty ? '-' : fmtTot(r)}</td>
           <td class="pr-mark-val" style="color:${getLgColor(displayLg)} !important;">${displayLg}</td>
-          <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtGp(r)}</td>
+          <td class="pr-mark-val">${displayGp}</td>
         </tr>
       `;
     };
