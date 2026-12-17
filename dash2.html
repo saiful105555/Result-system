@@ -943,7 +943,7 @@
       border-collapse: separate;
       border-spacing: 0;
       font-size: 12.5px;
-      min-width: 960px;
+      min-width: 1020px;
     }
 
     .matrix-table th, .matrix-table td {
@@ -1286,7 +1286,7 @@
     <div class="header-top-utility">
       <div class="header-top-tags">
         <span class="live-badge"><span class="live-dot"></span> LIVE SYNC</span>
-        <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১১ বিষয় মনিটরিং</span>
+        <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১২ বিষয় মনিটরিং</span>
       </div>
       <div class="header-controls">
         <button type="button" class="glass-btn" id="autoRefreshBtn" onclick="toggleAutoRefresh()" title="প্রতি ৬০ সেকেন্ডে স্বয়ংক্রিয়ভাবে ডেটা আপডেট হবে">
@@ -1347,7 +1347,7 @@
       <i class="fa-solid fa-table-cells"></i> সকল শাখা (Matrix)
     </button>
     <button type="button" class="tab-btn" id="tabSingleBtn" onclick="switchMode('single')">
-      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (১১ বিষয়)
+      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (১২ বিষয়)
     </button>
   </div>
 
@@ -1453,7 +1453,7 @@
 
     <div class="pill-row" id="singleFilterRow" style="display:none;">
       <div class="pill-group" id="singleFilterPills">
-        <button type="button" class="filter-pill active" onclick="setSingleStatusFilter('all', this)">সব (১১)</button>
+        <button type="button" class="filter-pill active" onclick="setSingleStatusFilter('all', this)">সব (১২)</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('done', this)">🟢 সম্পূর্ণ</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('partial', this)">🟡 চলমান</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('empty', this)">🔴 বাকি</button>
@@ -1482,19 +1482,20 @@
   const STORAGE_KEY = "itsc_live_dashboard_prefs_v2";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // ~213.63
 
-  // মূল ১১টি বিষয় (Art & Craft, Spoken Eng, Moral Activ ও ড্রীল বাদ দেওয়া হয়েছে)
+  // মূল ১২টি বিষয় (Moral Activ যুক্ত করা হয়েছে; Art & Craft, Spoken Eng ও ড্রীল বাদ)
   const SUBJECTS = [
-    { id: 'b1',   name: 'বাংলা-১',      short: 'বাংলা-১' },
-    { id: 'b2',   name: 'বাংলা-২',      short: 'বাংলা-২' },
-    { id: 'e1',   name: 'ইংরেজি-১',    short: 'ইং-১' },
-    { id: 'e2',   name: 'ইংরেজি-২',    short: 'ইং-২' },
-    { id: 'math', name: 'গণিত',         short: 'গণিত' },
-    { id: 'rel',  name: 'ধর্ম শিক্ষা',  short: 'ধর্ম' },
-    { id: 'arab', name: 'আরবী',         short: 'আরবী' },
-    { id: 'bgs',  name: 'BGS',          short: 'BGS' },
-    { id: 'sci',  name: 'বিজ্ঞান',      short: 'বিজ্ঞান' },
-    { id: 'ict',  name: 'ICT',          short: 'ICT' },
-    { id: 'agri', name: 'Agri / Home',  short: 'Agri' }
+    { id: 'b1',    name: 'বাংলা-১',      short: 'বাংলা-১' },
+    { id: 'b2',    name: 'বাংলা-২',      short: 'বাংলা-২' },
+    { id: 'e1',    name: 'ইংরেজি-১',    short: 'ইং-১' },
+    { id: 'e2',    name: 'ইংরেজি-২',    short: 'ইং-২' },
+    { id: 'math',  name: 'গণিত',         short: 'গণিত' },
+    { id: 'rel',   name: 'ধর্ম শিক্ষা',  short: 'ধর্ম' },
+    { id: 'arab',  name: 'আরবী',         short: 'আরবী' },
+    { id: 'bgs',   name: 'BGS',          short: 'BGS' },
+    { id: 'sci',   name: 'বিজ্ঞান',      short: 'বিজ্ঞান' },
+    { id: 'ict',   name: 'ICT',          short: 'ICT' },
+    { id: 'agri',  name: 'Agri / Home',  short: 'Agri' },
+    { id: 'moral', name: 'Moral Activ',  short: 'Moral' }
   ];
 
   let currentMode = 'all';
@@ -2301,7 +2302,7 @@
       });
 
       if (pendingSectionCount === 0) {
-        lines.push(`\n✅ আলহামদুলিল্লাহ! নির্বাচিত সকল শাখার ১১টি বিষয়ের নম্বর ১০০% আপলোড ও লক সম্পন্ন হয়েছে।`);
+        lines.push(`\n✅ আলহামদুলিল্লাহ! নির্বাচিত সকল শাখার ১২টি বিষয়ের নম্বর ১০০% আপলোড ও লক সম্পন্ন হয়েছে।`);
       } else {
         lines.push(`\n━━━━━━━━━━━━━━━━━━`);
         lines.push(`অনুগ্রহ করে বাকি নম্বরগুলো দ্রুত আপলোড ও ফাইনাল লক করার অনুরোধ করা হলো।`);
@@ -2340,7 +2341,7 @@
       ];
 
       if (!emptyList.length && !partialList.length && !unlockedDoneList.length) {
-        lines.push(`✅ এই শাখার সকল ১১টি বিষয়ের নম্বর ১০০% আপলোড ও ফাইনাল লক সম্পন্ন হয়েছে।`);
+        lines.push(`✅ এই শাখার সকল ১২টি বিষয়ের নম্বর ১০০% আপলোড ও ফাইনাল লক সম্পন্ন হয়েছে।`);
       } else {
         if (emptyList.length) lines.push(`🔴 *বাকি (০%):* ${emptyList.join(', ')}`);
         if (partialList.length) lines.push(`🟡 *চলমান:* ${partialList.join(', ')}`);
