@@ -1747,7 +1747,7 @@
             <option value="agri">Agriculture / Home Science (পূর্ণমান ৫০ | পাস ২০)</option>
             <option value="art">Art &amp; Craft (পূর্ণমান ৫০ | পাস ২০)</option>
             <option value="spoken">Spoken English (পূর্ণমান ২৫ | পাস ১৫)</option>
-            <option value="moral">Moral Activities (পূর্ণমান ৫০ | পাস ২০)</option>
+            <option value="moral">Moral Activities (পূর্ণমান ৫০ | পাস ২০ | ৫.০০ স্কেল GP)</option>
             <option value="drill">ড্রীল (পূর্ণমান ২৫ | পাস ১৫)</option>
           </select>
         </div>
@@ -1810,7 +1810,7 @@
           </button>
         </div>
 
-        <div class="enter-mode-wrap">
+        <div class="enter-mode-wrap" id="enterModeWrap">
           <span class="enter-mode-lbl"><i class="fa-regular fa-keyboard"></i> Enter যাবে:</span>
           <div class="segmented-switch" role="group" aria-label="Enter key direction">
             <button type="button" class="seg-btn active" id="modeColBtn" onclick="setEnterMode('col')" title="Enter চাপলে নিচের রোলের একই কলামে (ET → ET) যাবে">
@@ -1849,7 +1849,7 @@
 
     <div class="table-wrap">
       <table>
-        <thead>
+        <thead id="marksHead">
           <tr>
             <th style="width:62px;">রোল</th>
             <th style="text-align:left; padding-left:11px;">শিক্ষার্থীর নাম</th>
@@ -2002,7 +2002,7 @@
     agri:   { label: 'Agriculture / Home Science', max: 50, pass: 20, tuHalf: true },
     art:    { label: 'Art & Craft', max: 50, pass: 20, tuHalf: false },
     spoken: { label: 'Spoken English', max: 25, pass: 15, tuHalf: false },
-    moral:  { label: 'Moral Activities', max: 50, pass: 20, tuHalf: false },
+    moral:  { label: 'Moral Activities', max: 50, pass: 20, tuHalf: false, singleTotal: true },
     drill:  { label: 'ড্রীল', max: 25, pass: 15, tuHalf: false }
   };
 
@@ -2016,6 +2016,36 @@
   let enterMode = 'col'; // 'col' (ET->ET) | 'row' (ET->Tu)
   let activeTableFilter = 'all';
   let confirmResolver = null;
+
+  function isSingleTotalSubject(subId) {
+    return !!(SUBJECT_CONFIG[subId] && SUBJECT_CONFIG[subId].singleTotal);
+  }
+
+  function renderTableHeader(subId) {
+    const thead = document.getElementById('marksHead');
+    if (isSingleTotalSubject(subId)) {
+      thead.innerHTML = `
+        <tr>
+          <th style="width:62px;">রোল</th>
+          <th style="text-align:left; padding-left:11px;">শিক্ষার্থীর নাম</th>
+          <th>টোটাল</th>
+          <th>GP (5.00)</th>
+          <th>Gr</th>
+        </tr>
+      `;
+    } else {
+      thead.innerHTML = `
+        <tr>
+          <th style="width:62px;">রোল</th>
+          <th style="text-align:left; padding-left:11px;">শিক্ষার্থীর নাম</th>
+          <th>ET</th>
+          <th>Tu</th>
+          <th>Tot</th>
+          <th>Gr</th>
+        </tr>
+      `;
+    }
+  }
 
   /* =======================================================
      INITIALIZATION & PREFERENCES
@@ -2339,9 +2369,10 @@
     });
 
     if (visibleCount === 0 && rows.length > 0) {
+      const colCount = isSingleTotalSubject(loadedContext.subject) ? 5 : 6;
       const emptyTr = document.createElement('tr');
       emptyTr.className = 'filter-empty-row';
-      emptyTr.innerHTML = `<td colspan="6"><i class="fa-solid fa-magnifying-glass"></i> এই সার্চ বা ফিল্টারে কোনো শিক্ষার্থী পাওয়া যায়নি।</td>`;
+      emptyTr.innerHTML = `<td colspan="${colCount}"><i class="fa-solid fa-magnifying-glass"></i> এই সার্চ বা ফিল্টারে কোনো শিক্ষার্থী পাওয়া যায়নি।</td>`;
       tbody.appendChild(emptyTr);
     }
   }
@@ -2607,8 +2638,8 @@
     document.querySelectorAll('#marksBody tr[data-roll]').forEach(tr => {
       const etEl = tr.querySelector('.m-et');
       const tuEl = tr.querySelector('.m-tu');
-      etEl.value = etEl.dataset.orig ?? '';
-      tuEl.value = tuEl.dataset.orig ?? '';
+      if (etEl) etEl.value = etEl.dataset.orig ?? '';
+      if (tuEl) tuEl.value = tuEl.dataset.orig ?? '';
       calcPreview(tr, loadedContext.subject, false);
     });
 
@@ -2623,6 +2654,7 @@
      DIRTY TRACKING (ONLY CHANGED CELLS)
      ======================================================= */
   function isInputDirty(inputEl) {
+    if (!inputEl) return false;
     return inputEl.value.trim() !== (inputEl.dataset.orig ?? '');
   }
 
@@ -2658,10 +2690,14 @@
     document.querySelectorAll('#marksBody tr[data-roll]').forEach(tr => {
       const etEl = tr.querySelector('.m-et');
       const tuEl = tr.querySelector('.m-tu');
-      etEl.dataset.orig = etEl.value.trim();
-      tuEl.dataset.orig = tuEl.value.trim();
-      etEl.classList.remove('input-modified');
-      tuEl.classList.remove('input-modified');
+      if (etEl) {
+        etEl.dataset.orig = etEl.value.trim();
+        etEl.classList.remove('input-modified');
+      }
+      if (tuEl) {
+        tuEl.dataset.orig = tuEl.value.trim();
+        tuEl.classList.remove('input-modified');
+      }
     });
   }
 
@@ -2669,13 +2705,44 @@
      CALCULATION & VALIDATION
      ======================================================= */
   function evaluateRowMarks(tr, subId) {
-    const cfg = SUBJECT_CONFIG[subId] || { max: 100, pass: 40, tuHalf: false };
+    const cfg = SUBJECT_CONFIG[subId] || { max: 100, pass: 40, tuHalf: false, singleTotal: false };
     const etEl = tr.querySelector('.m-et');
     const tuEl = tr.querySelector('.m-tu');
-    const etRaw = etEl.value.trim();
-    const tuRaw = tuEl.value.trim();
-    const hasInput = etRaw !== '' || tuRaw !== '';
+    const etRaw = etEl ? etEl.value.trim() : '';
+    const tuRaw = tuEl ? tuEl.value.trim() : '';
 
+    if (cfg.singleTotal) {
+      const hasInput = etRaw !== '';
+      const totIn = hasInput ? parseFloat(etRaw) : 0;
+      const isNegative = (totIn < 0) || Number.isNaN(totIn);
+      const rawTot = isNegative ? 0 : totIn;
+      const isOverLimit = rawTot > cfg.max;
+      const isInvalid = isNegative || isOverLimit;
+
+      let gr = '-';
+      let gp = '-';
+      if (hasInput) {
+        if (isInvalid) {
+          gr = 'ERR';
+          gp = 'ERR';
+        } else if (rawTot < cfg.pass) {
+          gr = 'F';
+          gp = '0.00';
+        } else {
+          const pct = (rawTot / cfg.max) * 100;
+          if (pct >= 80) { gr = 'A+'; gp = '5.00'; }
+          else if (pct >= 70) { gr = 'A'; gp = '4.00'; }
+          else if (pct >= 60) { gr = 'A-'; gp = '3.50'; }
+          else if (pct >= 50) { gr = 'B'; gp = '3.00'; }
+          else if (pct >= 40) { gr = 'C'; gp = '2.00'; }
+          else { gr = 'F'; gp = '0.00'; }
+        }
+      }
+
+      return { hasInput, rawTot, gr, gp, isOverLimit, isNegative, isInvalid, max: cfg.max };
+    }
+
+    const hasInput = etRaw !== '' || tuRaw !== '';
     const etIn = etRaw !== '' ? parseFloat(etRaw) : 0;
     const tuIn = tuRaw !== '' ? parseFloat(tuRaw) : 0;
 
@@ -2711,36 +2778,65 @@
 
   function calcPreview(tr, subId, triggerDraft = false) {
     const res = evaluateRowMarks(tr, subId);
+    const isSingle = isSingleTotalSubject(subId);
     const etEl = tr.querySelector('.m-et');
     const tuEl = tr.querySelector('.m-tu');
     const totEl = tr.querySelector('.m-tot');
     const grEl = tr.querySelector('.m-gr');
 
-    etEl.classList.toggle('input-modified', isInputDirty(etEl));
-    tuEl.classList.toggle('input-modified', isInputDirty(tuEl));
-    etEl.classList.toggle('input-error', res.isInvalid);
-    tuEl.classList.toggle('input-error', res.isInvalid);
+    if (etEl) {
+      etEl.classList.toggle('input-modified', isInputDirty(etEl));
+      etEl.classList.toggle('input-error', res.isInvalid);
+    }
+    if (tuEl) {
+      tuEl.classList.toggle('input-modified', isInputDirty(tuEl));
+      tuEl.classList.toggle('input-error', res.isInvalid);
+    }
 
-    if (!res.hasInput) {
-      totEl.innerText = '-';
-      totEl.className = 'badge-tot badge-empty m-tot';
-      totEl.title = '';
-      grEl.innerText = '-';
-      grEl.className = 'badge-gr badge-empty m-gr';
-    } else if (res.isInvalid) {
-      totEl.innerText = res.isNegative ? 'ERR' : res.rawTot;
-      totEl.className = 'badge-tot badge-over m-tot';
-      totEl.title = res.isNegative
-        ? 'ঋণাত্মক নম্বর গ্রহণযোগ্য নয়!'
-        : `হিসাবকৃত মোট (${res.rawTot}) পূর্ণমান (${res.max})-এর চেয়ে বেশি!`;
-      grEl.innerText = 'ERR';
-      grEl.className = 'badge-gr badge-over m-gr';
+    if (isSingle) {
+      if (!res.hasInput) {
+        totEl.innerText = '-';
+        totEl.className = 'badge-tot badge-empty m-tot';
+        totEl.title = '';
+        grEl.innerText = '-';
+        grEl.className = 'badge-gr badge-empty m-gr';
+      } else if (res.isInvalid) {
+        totEl.innerText = 'ERR';
+        totEl.className = 'badge-tot badge-over m-tot';
+        totEl.title = res.isNegative
+          ? 'ঋণাত্মক নম্বর গ্রহণযোগ্য নয়!'
+          : `প্রদত্ত নম্বর (${res.rawTot}) পূর্ণমান (${res.max})-এর চেয়ে বেশি!`;
+        grEl.innerText = 'ERR';
+        grEl.className = 'badge-gr badge-over m-gr';
+      } else {
+        totEl.innerText = res.gp;
+        totEl.className = 'badge-tot m-tot' + (res.gr === 'F' ? ' badge-fail' : '');
+        totEl.title = `৫.০০ স্কেলে জিপি: ${res.gp}`;
+        grEl.innerText = res.gr;
+        grEl.className = 'badge-gr m-gr' + (res.gr === 'F' ? ' badge-fail' : '');
+      }
     } else {
-      totEl.innerText = res.rawTot;
-      totEl.className = 'badge-tot m-tot';
-      totEl.title = '';
-      grEl.innerText = res.gr;
-      grEl.className = 'badge-gr m-gr' + (res.gr === 'F' ? ' badge-fail' : '');
+      if (!res.hasInput) {
+        totEl.innerText = '-';
+        totEl.className = 'badge-tot badge-empty m-tot';
+        totEl.title = '';
+        grEl.innerText = '-';
+        grEl.className = 'badge-gr badge-empty m-gr';
+      } else if (res.isInvalid) {
+        totEl.innerText = res.isNegative ? 'ERR' : res.rawTot;
+        totEl.className = 'badge-tot badge-over m-tot';
+        totEl.title = res.isNegative
+          ? 'ঋণাত্মক নম্বর গ্রহণযোগ্য নয়!'
+          : `হিসাবকৃত মোট (${res.rawTot}) পূর্ণমান (${res.max})-এর চেয়ে বেশি!`;
+        grEl.innerText = 'ERR';
+        grEl.className = 'badge-gr badge-over m-gr';
+      } else {
+        totEl.innerText = res.rawTot;
+        totEl.className = 'badge-tot m-tot';
+        totEl.title = '';
+        grEl.innerText = res.gr;
+        grEl.className = 'badge-gr m-gr' + (res.gr === 'F' ? ' badge-fail' : '');
+      }
     }
 
     updateProgressUI();
@@ -2785,7 +2881,9 @@
     const empty = total - filled;
     const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
     const cfg = SUBJECT_CONFIG[loadedContext.subject];
-    const formulaText = cfg.tuHalf ? 'ET×৭০% + Tu×৫০%' : 'ET×৭০% + Tu';
+    const formulaText = cfg.singleTotal
+      ? 'সরাসরি টোটাল | ৫.০০ স্কেলে GP'
+      : (cfg.tuHalf ? 'ET×৭০% + Tu×৫০%' : 'ET×৭০% + Tu');
 
     // Live Progress Bar
     document.getElementById('ctxProgressFill').style.width = pct + '%';
@@ -2877,6 +2975,7 @@
   }
 
   function handleInputKeydown(e, inputEl) {
+    const isSingle = loadedContext && isSingleTotalSubject(loadedContext.subject);
     const isEt = inputEl.classList.contains('m-et');
     const colSelector = isEt ? '.m-et' : '.m-tu';
     const currentRow = inputEl.closest('tr');
@@ -2901,6 +3000,15 @@
 
     if (e.key !== 'Enter') return;
     e.preventDefault();
+
+    if (isSingle) {
+      if (rowIdx >= 0 && rowIdx + 1 < visibleRows.length) {
+        focusAndSelect(visibleRows[rowIdx + 1].querySelector('.m-et'));
+      } else {
+        document.getElementById('saveBtn').focus();
+      }
+      return;
+    }
 
     if (enterMode === 'col') {
       // Vertical: ET -> next row ET -> ... -> first row Tu -> ... -> Save
@@ -2989,7 +3097,8 @@
         return;
       }
 
-      const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40 };
+      const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40, singleTotal: false };
+      const isSingle = !!cfg.singleTotal;
       const nextContext = { cls, sec, shift, year, subject, subjectLabel: cfg.label };
 
       if (data.isLocked) {
@@ -3017,7 +3126,7 @@
                 const cloudEt = (st.et !== undefined && st.et !== null) ? String(st.et).trim() : '';
                 const cloudTu = (st.tu !== undefined && st.tu !== null) ? String(st.tu).trim() : '';
                 const etDiff = Object.prototype.hasOwnProperty.call(d, 'et') && d.et !== cloudEt;
-                const tuDiff = Object.prototype.hasOwnProperty.call(d, 'tu') && d.tu !== cloudTu;
+                const tuDiff = !isSingle && Object.prototype.hasOwnProperty.call(d, 'tu') && d.tu !== cloudTu;
                 return etDiff || tuDiff;
               });
 
@@ -3045,6 +3154,8 @@
       }
 
       loadedContext = nextContext;
+      renderTableHeader(subject);
+      document.getElementById('enterModeWrap').style.display = isSingle ? 'none' : 'flex';
 
       // Reset table search & filter pills
       document.getElementById('studentSearchInput').value = '';
@@ -3068,25 +3179,36 @@
           const d = draftMap.get(normalizeRollKey(rollStr));
           if (d) {
             if (Object.prototype.hasOwnProperty.call(d, 'et')) etVal = d.et;
-            if (Object.prototype.hasOwnProperty.call(d, 'tu')) tuVal = d.tu;
+            if (!isSingle && Object.prototype.hasOwnProperty.call(d, 'tu')) tuVal = d.tu;
           }
         }
 
         const tr = document.createElement('tr');
         tr.dataset.roll = rollStr;
-        tr.innerHTML = `
-          <td>${escapeHtml(rollStr)}</td>
-          <td class="name-col">${escapeHtml(nameStr)}</td>
-          <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
-          <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}" data-orig="${escapeHtml(cloudTu)}"></td>
-          <td><span class="badge-tot m-tot">-</span></td>
-          <td><span class="badge-gr m-gr">-</span></td>
-        `;
+
+        if (isSingle) {
+          tr.innerHTML = `
+            <td>${escapeHtml(rollStr)}</td>
+            <td class="name-col">${escapeHtml(nameStr)}</td>
+            <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
+            <td><span class="badge-tot m-tot">-</span></td>
+            <td><span class="badge-gr m-gr">-</span></td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td>${escapeHtml(rollStr)}</td>
+            <td class="name-col">${escapeHtml(nameStr)}</td>
+            <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-et" value="${escapeHtml(etVal)}" data-orig="${escapeHtml(cloudEt)}"></td>
+            <td><input type="number" inputmode="decimal" min="0" max="${cfg.max}" step="any" class="m-tu" value="${escapeHtml(tuVal)}" data-orig="${escapeHtml(cloudTu)}"></td>
+            <td><span class="badge-tot m-tot">-</span></td>
+            <td><span class="badge-gr m-gr">-</span></td>
+          `;
+        }
 
         const etInput = tr.querySelector('.m-et');
         const tuInput = tr.querySelector('.m-tu');
 
-        [etInput, tuInput].forEach(inp => {
+        [etInput, tuInput].filter(Boolean).forEach(inp => {
           inp.addEventListener('input', () => calcPreview(tr, subject, true));
           inp.addEventListener('keydown', (e) => handleInputKeydown(e, inp));
           inp.addEventListener('wheel', () => inp.blur(), { passive: true });
@@ -3222,10 +3344,14 @@
               const tuEl = tr.querySelector('.m-tu');
               const latestEt = (latest.et !== undefined && latest.et !== null) ? String(latest.et).trim() : '';
               const latestTu = (latest.tu !== undefined && latest.tu !== null) ? String(latest.tu).trim() : '';
-              etEl.value = latestEt;
-              tuEl.value = latestTu;
-              etEl.dataset.orig = latestEt;
-              tuEl.dataset.orig = latestTu;
+              if (etEl) {
+                etEl.value = latestEt;
+                etEl.dataset.orig = latestEt;
+              }
+              if (tuEl) {
+                tuEl.value = latestTu;
+                tuEl.dataset.orig = latestTu;
+              }
               calcPreview(tr, subject, false);
             }
           });
@@ -3264,7 +3390,8 @@
     }
 
     const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
-    const cfg = SUBJECT_CONFIG[subject] || { label: subjectLabel, max: 100, pass: 40, tuHalf: false };
+    const cfg = SUBJECT_CONFIG[subject] || { label: subjectLabel, max: 100, pass: 40, tuHalf: false, singleTotal: false };
+    const isSingle = !!cfg.singleTotal;
     const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
 
     if (rows.length === 0) {
@@ -3282,9 +3409,56 @@
     rows.forEach(tr => {
       const roll = tr.dataset.roll || '';
       const name = tr.querySelector('.name-col')?.innerText.trim() || '';
-      const etRaw = tr.querySelector('.m-et').value.trim();
-      const tuRaw = tr.querySelector('.m-tu').value.trim();
+      const etEl = tr.querySelector('.m-et');
+      const tuEl = tr.querySelector('.m-tu');
+      const etRaw = etEl ? etEl.value.trim() : '';
+      const tuRaw = tuEl ? tuEl.value.trim() : '';
       const res = evaluateRowMarks(tr, subject);
+
+      if (isSingle) {
+        let totDisplay = '-';
+        let gpDisplay = '-';
+        let grDisplay = '-';
+        let totClass = 'pdf-tot-col';
+        let grClass = '';
+
+        if (res.hasInput) {
+          filledCount++;
+          if (res.isInvalid) {
+            invalidCount++;
+            totDisplay = res.isNegative ? 'ERR' : escapeHtml(etRaw);
+            gpDisplay = 'ERR';
+            grDisplay = 'ERR';
+            totClass += ' pdf-err';
+            grClass = 'pdf-err';
+          } else {
+            totDisplay = escapeHtml(etRaw);
+            gpDisplay = res.gp;
+            grDisplay = res.gr;
+            if (res.gr === 'F') {
+              failCount++;
+              totClass += ' pdf-fail';
+              grClass = 'pdf-fail';
+            } else {
+              passCount++;
+            }
+            if (highestMark === null || res.rawTot > highestMark) {
+              highestMark = res.rawTot;
+            }
+          }
+        }
+
+        rowsHtml += `
+          <tr>
+            <td>${escapeHtml(roll)}</td>
+            <td class="pdf-name-col">${escapeHtml(name)}</td>
+            <td class="${totClass}">${totDisplay}</td>
+            <td class="${grClass}">${escapeHtml(gpDisplay)}</td>
+            <td class="${grClass}">${escapeHtml(grDisplay)}</td>
+          </tr>
+        `;
+        return;
+      }
 
       const etIn = etRaw !== '' ? parseFloat(etRaw) : 0;
       const tuIn = tuRaw !== '' ? parseFloat(tuRaw) : 0;
@@ -3366,12 +3540,42 @@
     const dateStr = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
     const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
     const tuHeaderLabel = cfg.tuHalf ? 'Tutorial (50%)' : 'Tutorial';
-    const formulaLabel = cfg.tuHalf ? 'E.T (70%) + Tutorial (50%)' : 'E.T (70%) + Tutorial';
+    const formulaLabel = isSingle
+      ? 'সরাসরি টোটাল (৫০) | ৫.০০ স্কেলে GP'
+      : (cfg.tuHalf ? 'E.T (70%) + Tutorial (50%)' : 'E.T (70%) + Tutorial');
     const syncBadgeText = isSubjectLocked
       ? 'চূড়ান্ত কপি (লকড)'
       : (hasUnsavedChanges ? 'খসড়া কপি (আনসেভড)' : 'খসড়া কপি (সিঙ্কড)');
 
     const headerLogoSrc = document.getElementById('schoolLogoImg')?.currentSrc || SCHOOL_LOGO_PRIMARY;
+
+    const pdfTableHeadHtml = isSingle
+      ? `
+          <tr class="pdf-head-main">
+            <th rowspan="2" style="width:10%;">রোল</th>
+            <th rowspan="2" style="width:45%; text-align:left; padding-left:8px;">শিক্ষার্থীর নাম</th>
+            <th colspan="3">${escapeHtml(cfg.label)}</th>
+          </tr>
+          <tr class="pdf-head-sub">
+            <th style="width:15%;">টোটাল</th>
+            <th style="width:15%;">GP (5.00)</th>
+            <th style="width:15%;">Grade</th>
+          </tr>
+        `
+      : `
+          <tr class="pdf-head-main">
+            <th rowspan="2" style="width:9%;">রোল</th>
+            <th rowspan="2" style="width:35%; text-align:left; padding-left:8px;">শিক্ষার্থীর নাম</th>
+            <th colspan="5">${escapeHtml(cfg.label)}</th>
+          </tr>
+          <tr class="pdf-head-sub">
+            <th style="width:10%;">E.T</th>
+            <th style="width:12%;">E.T (70%)</th>
+            <th style="width:13%;">${tuHeaderLabel}</th>
+            <th style="width:11%;">Total</th>
+            <th style="width:10%;">Grade</th>
+          </tr>
+        `;
 
     const printSheet = document.getElementById('pdfPrintSheet');
     printSheet.innerHTML = `
@@ -3398,18 +3602,7 @@
 
       <table class="pdf-table">
         <thead>
-          <tr class="pdf-head-main">
-            <th rowspan="2" style="width:9%;">রোল</th>
-            <th rowspan="2" style="width:35%; text-align:left; padding-left:8px;">শিক্ষার্থীর নাম</th>
-            <th colspan="5">${escapeHtml(cfg.label)}</th>
-          </tr>
-          <tr class="pdf-head-sub">
-            <th style="width:10%;">E.T</th>
-            <th style="width:12%;">E.T (70%)</th>
-            <th style="width:13%;">${tuHeaderLabel}</th>
-            <th style="width:11%;">Total</th>
-            <th style="width:10%;">Grade</th>
-          </tr>
+          ${pdfTableHeadHtml}
         </thead>
         <tbody>
           ${rowsHtml}
@@ -3477,6 +3670,7 @@
   function extractMarksFromJson(parsed, subId) {
     const resultMap = new Map();
     if (!parsed || typeof parsed !== 'object') return resultMap;
+    const isSingle = isSingleTotalSubject(subId);
 
     const pickVal = (obj, keys) => {
       if (!obj || typeof obj !== 'object') return undefined;
@@ -3498,13 +3692,37 @@
 
     const parseEntry = (rollRaw, obj) => {
       if (rollRaw === undefined || rollRaw === null || String(rollRaw).trim() === '') return;
+
+      if (isSingle && (typeof obj === 'number' || typeof obj === 'string')) {
+        resultMap.set(normalizeRollKey(rollRaw), { et: toEnDigits(String(obj)).trim() });
+        return;
+      }
+
       if (!obj || typeof obj !== 'object') return;
 
       let target = obj;
-      if (subId && obj[subId] && typeof obj[subId] === 'object') {
-        target = obj[subId];
-      } else if (subId && obj.marks && typeof obj.marks === 'object' && obj.marks[subId] && typeof obj.marks[subId] === 'object') {
-        target = obj.marks[subId];
+      if (subId && obj[subId] !== undefined && obj[subId] !== null) {
+        if (typeof obj[subId] === 'object') {
+          target = obj[subId];
+        } else if (isSingle) {
+          resultMap.set(normalizeRollKey(rollRaw), { et: toEnDigits(String(obj[subId])).trim() });
+          return;
+        }
+      } else if (subId && obj.marks && typeof obj.marks === 'object' && obj.marks[subId] !== undefined && obj.marks[subId] !== null) {
+        if (typeof obj.marks[subId] === 'object') {
+          target = obj.marks[subId];
+        } else if (isSingle) {
+          resultMap.set(normalizeRollKey(rollRaw), { et: toEnDigits(String(obj.marks[subId])).trim() });
+          return;
+        }
+      }
+
+      if (isSingle) {
+        const totVal = pickVal(target, ['total', 'Total', 'tot', 'Tot', 'টোটাল', 'mark', 'marks', 'et', 'ET', `${subId}_total`, `${subId}_tot`, `${subId}_et`, `${subId}Et`]);
+        if (totVal !== undefined) {
+          resultMap.set(normalizeRollKey(rollRaw), { et: toEnDigits(String(totVal)).trim() });
+        }
+        return;
       }
 
       const etVal = pickVal(target, ['et', 'ET', 'exam', 'written', `${subId}_et`, `${subId}Et`]);
@@ -3538,7 +3756,7 @@
           : parsed);
       Object.keys(sourceObj).forEach(key => {
         const val = sourceObj[key];
-        if (val && typeof val === 'object' && !Array.isArray(val)) {
+        if ((val && typeof val === 'object' && !Array.isArray(val)) || (isSingle && (typeof val === 'number' || typeof val === 'string'))) {
           parseEntry(key, val);
         }
       });
@@ -3570,7 +3788,12 @@
         const marksMap = extractMarksFromJson(parsed, loadedContext.subject);
 
         if (marksMap.size === 0) {
-          showStatus('JSON ফাইলে কোনো বৈধ রোল ও নম্বর (et / tu) পাওয়া যায়নি। ফাইল ফরম্যাট যাচাই করুন।', 'err');
+          showStatus(
+            isSingleTotalSubject(loadedContext.subject)
+              ? 'JSON ফাইলে কোনো বৈধ রোল ও নম্বর (total / et) পাওয়া যায়নি। ফাইল ফরম্যাট যাচাই করুন।'
+              : 'JSON ফাইলে কোনো বৈধ রোল ও নম্বর (et / tu) পাওয়া যায়নি। ফাইল ফরম্যাট যাচাই করুন।',
+            'err'
+          );
           showToast('বৈধ নম্বর পাওয়া যায়নি', 'error');
           return;
         }
@@ -3586,11 +3809,11 @@
           const tuEl = tr.querySelector('.m-tu');
           let updated = false;
 
-          if (Object.prototype.hasOwnProperty.call(entry, 'et')) {
+          if (etEl && Object.prototype.hasOwnProperty.call(entry, 'et')) {
             etEl.value = entry.et;
             updated = true;
           }
-          if (Object.prototype.hasOwnProperty.call(entry, 'tu')) {
+          if (tuEl && Object.prototype.hasOwnProperty.call(entry, 'tu')) {
             tuEl.value = entry.tu;
             updated = true;
           }
