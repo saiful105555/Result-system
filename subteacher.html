@@ -1988,6 +1988,54 @@
   const SCHOOL_LOGO_PRIMARY = "https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000";
   const SCHOOL_LOGO_FALLBACK = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
 
+  // =======================================================
+  // নির্দিষ্ট শ্রেণি/শাখার ইনপুট সেকশন বন্ধ/খোলার সেটিংস
+  // বন্ধ রাখতে: true | পুনরায় চালু করতে: false করে দিন
+  // =======================================================
+  const CLOSED_INPUT_SECTIONS = [
+    { cls: 'Seven', sec: 'A', shift: 'Joba', closed: true },
+    { cls: 'Eight', sec: 'A', shift: 'Joba', closed: true }
+  ];
+
+  let isClosedStatusShown = false;
+
+  function isInputSectionClosed(cls, sec, shift) {
+    const c = String(cls || '').trim().toLowerCase();
+    const s = String(sec || '').trim().toLowerCase();
+    const sh = String(shift || '').trim().toLowerCase();
+    return CLOSED_INPUT_SECTIONS.some(item =>
+      item.closed &&
+      item.cls.toLowerCase() === c &&
+      item.sec.toLowerCase() === s &&
+      item.shift.toLowerCase() === sh
+    );
+  }
+
+  function checkClosedSectionUI(showToastMsg = false) {
+    const cls = document.getElementById('tClass').value.trim();
+    const sec = document.getElementById('tSection').value.trim();
+    const shift = document.getElementById('tShift').value.trim();
+    const loadBtn = document.getElementById('loadBtn');
+    const closed = isInputSectionClosed(cls, sec, shift);
+
+    if (closed) {
+      const msg = `${cls} (${sec}) শাখা, শিফট: ${shift}-এর নম্বর ইনপুট সেকশন বর্তমানে বন্ধ রাখা হয়েছে। বাকি শ্রেণি ও শাখার কার্যক্রম স্বাভাবিকভাবে চালু আছে।`;
+      loadBtn.disabled = true;
+      loadBtn.innerHTML = '<i class="fa-solid fa-ban"></i> এই শাখার ইনপুট সেকশন বর্তমানে বন্ধ আছে';
+      showStatus(msg, 'warn');
+      isClosedStatusShown = true;
+      if (showToastMsg) showToast('এই শাখার ইনপুট সেকশন বর্তমানে বন্ধ আছে', 'warn');
+    } else {
+      loadBtn.disabled = false;
+      loadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন';
+      if (isClosedStatusShown) {
+        showStatus('');
+        isClosedStatusShown = false;
+      }
+    }
+    return closed;
+  }
+
   const SUBJECT_CONFIG = {
     b1:     { label: 'বাংলা-১', max: 100, pass: 40, tuHalf: false },
     b2:     { label: 'বাংলা-২', max: 50,  pass: 20, tuHalf: true },
@@ -2057,6 +2105,7 @@
       document.getElementById('tPin').value = savedPin;
     }
     snapshotFilters();
+    checkClosedSectionUI(false);
 
     document.getElementById('lockPassInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
@@ -2275,6 +2324,7 @@
   }
 
   function showStatus(msg, type = 'ok') {
+    isClosedStatusShown = false;
     const box = document.getElementById('statusBox');
     if (!msg) {
       box.style.display = 'none';
@@ -2621,6 +2671,7 @@
     }
     snapshotFilters();
     savePrefs();
+    checkClosedSectionUI(false);
   }
 
   async function undoAllChanges() {
@@ -3043,6 +3094,11 @@
     const subject = document.getElementById('tSubject').value;
     const pin = document.getElementById('tPin').value.trim();
 
+    if (isInputSectionClosed(cls, sec, shift)) {
+      checkClosedSectionUI(true);
+      return;
+    }
+
     if (!cls || !sec || !shift || !year) {
       showStatus('অনুগ্রহ করে শ্রেণি, শাখা, শিফট এবং সাল সঠিকভাবে পূরণ করুন।', 'err');
       return;
@@ -3238,14 +3294,21 @@
       showStatus('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।', 'err');
     } finally {
       document.getElementById('skeletonWrap').style.display = 'none';
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন';
+      if (!checkClosedSectionUI(false)) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> শিক্ষার্থী তালিকা লোড করুন';
+      }
     }
   }
 
   async function saveMarks() {
     if (!loadedContext) {
       showToast('আগে শিক্ষার্থী তালিকা লোড করুন।', 'error');
+      return;
+    }
+
+    if (isInputSectionClosed(loadedContext.cls, loadedContext.sec, loadedContext.shift)) {
+      showToast('এই শাখার ইনপুট সেকশন বর্তমানে বন্ধ আছে।', 'error');
       return;
     }
 
