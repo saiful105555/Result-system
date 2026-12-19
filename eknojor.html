@@ -768,6 +768,7 @@
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-logo">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-principal-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8a-teacher-sign">
+<img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8b-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8c-teacher-sign">
 
 <script>
@@ -775,6 +776,7 @@
   const LOGO_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
   const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
   const CLASS_8A_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM";
+  const CLASS_8B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX";
   const CLASS_8C_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK";
 
   const subjectsConfig = [
@@ -886,12 +888,17 @@
     return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'A';
   }
 
+  function isClassEightSectionB(cls, sec) {
+    return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'B';
+  }
+
   function isClassEightSectionC(cls, sec) {
     return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'C';
   }
 
   function getClassTeacherSignUrl(cls, sec) {
     if (isClassEightSectionA(cls, sec)) return CLASS_8A_TEACHER_SIGN_URL;
+    if (isClassEightSectionB(cls, sec)) return CLASS_8B_TEACHER_SIGN_URL;
     if (isClassEightSectionC(cls, sec)) return CLASS_8C_TEACHER_SIGN_URL;
     return '';
   }
