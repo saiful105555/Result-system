@@ -1276,6 +1276,650 @@
       .matrix-table th, .matrix-table td { position: static !important; box-shadow: none !important; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
+
+    /* =======================================================
+       NEW FEATURE: PREMIUM RESULT SUMMARY MODULE (.rs-*)
+       ======================================================= */
+    .mode-tabs.mode-tabs-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tab-btn.tab-summary-btn {
+      position: relative;
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(30, 58, 138, 0.06) 100%);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.tab-summary-btn i {
+      color: #d97706;
+    }
+
+    [data-theme="dark"] .tab-btn.tab-summary-btn i {
+      color: #facc15;
+    }
+
+    .tab-btn.tab-summary-btn.active {
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 58%, #92400e 100%);
+      border-color: #facc15;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 32, 73, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.5);
+    }
+
+    .tab-btn.tab-summary-btn.active i {
+      color: #fde047;
+    }
+
+    .rs-new-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      color: #091024;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 55%, #eab308 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline-indigo {
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      border: 1.5px solid var(--indigo-border);
+    }
+
+    .btn-outline-indigo:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    /* Demo / Info Banner inside Result Summary */
+    .rs-source-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .rs-source-banner.is-demo {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .rs-source-banner.is-live {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .rs-source-banner.is-json {
+      background: var(--indigo-bg);
+      border-color: var(--indigo-border);
+      color: var(--indigo-text);
+    }
+
+    /* Executive Hero Overview Card */
+    .rs-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #070d1f 0%, #0f2049 52%, #172e6b 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 16px 34px rgba(7, 13, 31, 0.28);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .rs-hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 204, 21, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .rs-hero-left, .rs-hero-right {
+      position: relative;
+      z-index: 2;
+    }
+
+    .rs-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rs-hero-title {
+      margin: 0;
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .rs-hero-subtitle {
+      margin: 4px 0 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .rs-hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .rs-hero-stat {
+      background: rgba(7, 13, 31, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 10px 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .rs-hero-stat-lbl {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .rs-hero-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .rs-hero-stat-val.gold { color: #fde047; }
+    .rs-hero-stat-val.green { color: #6ee7b7; }
+    .rs-hero-stat-val.rose { color: #fca5a5; }
+
+    /* Multi-Segment SVG Donut Panel */
+    .rs-donut-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: rgba(7, 13, 31, 0.46);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .rs-donut-wrap {
+      position: relative;
+      width: 134px;
+      height: 134px;
+      flex-shrink: 0;
+    }
+
+    .rs-donut-wrap svg {
+      width: 134px;
+      height: 134px;
+      transform: rotate(-90deg);
+    }
+
+    .rs-donut-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 14;
+    }
+
+    .rs-donut-seg {
+      fill: none;
+      stroke-width: 14;
+      stroke-linecap: butt;
+      transition: stroke-dasharray 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rs-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .rs-donut-pct {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .rs-donut-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde047;
+      margin-top: 3px;
+    }
+
+    .rs-donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 130px;
+    }
+
+    .rs-dl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .rs-dl-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rs-dl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .rs-dl-val {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* 6-Card Result KPI Grid */
+    .rs-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card.kpi-gold { border-top-color: #eab308; }
+    .kpi-gold .kpi-icon { background: rgba(234, 179, 8, 0.16); color: #b45309; }
+    [data-theme="dark"] .kpi-gold .kpi-icon { color: #fde047; }
+
+    /* Two-Column Analytics Row: Grade Distribution + Fail & Merit Insights */
+    .rs-analytics-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .rs-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rs-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .rs-panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rs-panel-title i {
+      color: #eab308;
+    }
+
+    .rs-grade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rs-grade-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 86px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .rs-grade-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .rs-g-aplus { background: rgba(234, 179, 8, 0.18); color: #92400e; border: 1px solid rgba(234, 179, 8, 0.5); }
+    [data-theme="dark"] .rs-g-aplus { color: #fde047; }
+    .rs-g-a { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .rs-g-aminus { background: rgba(20, 184, 166, 0.14); color: #0f766e; border: 1px solid rgba(45, 212, 191, 0.4); }
+    [data-theme="dark"] .rs-g-aminus { color: #5eead4; }
+    .rs-g-b { background: rgba(59, 130, 246, 0.14); color: #1d4ed8; border: 1px solid rgba(96, 165, 250, 0.4); }
+    [data-theme="dark"] .rs-g-b { color: #93c5fd; }
+    .rs-g-c { background: var(--indigo-bg); color: var(--indigo-text); border: 1px solid var(--indigo-border); }
+    .rs-g-d { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .rs-g-f { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+
+    .rs-bar-track {
+      height: 11px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .rs-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rs-grade-count {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .rs-grade-count span {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    /* Fail Breakdown & Insights Cards */
+    .rs-insight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rs-fail-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rs-fail-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .rs-fail-tile.t-warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .rs-fail-tile.t-danger {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    .rs-fail-num {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .rs-fail-tile.t-warn .rs-fail-num { color: var(--amber-text); }
+    .rs-fail-tile.t-danger .rs-fail-num { color: var(--rose-text); }
+
+    .rs-fail-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .rs-highlight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .rs-highlight-row strong {
+      color: var(--text-primary);
+      font-size: 13.5px;
+    }
+
+    /* Subject & Section Summary Tables */
+    .rs-table-wrap {
+      overflow: auto;
+      max-height: 58vh;
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      background: var(--bg-surface);
+    }
+
+    table.rs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      min-width: 720px;
+    }
+
+    .rs-table th, .rs-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .rs-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #0f2049;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12.5px;
+      border-bottom: 2px solid #eab308;
+      white-space: nowrap;
+    }
+
+    .rs-table thead th:first-child,
+    .rs-table tbody td:first-child {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      padding-left: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rs-table thead th:first-child { z-index: 6; }
+
+    .rs-table tbody td:first-child {
+      z-index: 2;
+      background: var(--sticky-col-bg);
+      color: var(--text-primary);
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .rs-table tbody tr:hover td {
+      background: var(--bg-hover);
+    }
+
+    .rs-table tbody tr.rs-clickable {
+      cursor: pointer;
+    }
+
+    .rs-pass-bar-cell {
+      min-width: 120px;
+    }
+
+    .rs-mini-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .rs-mini-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .rs-setup-card {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .rs-setup-card h3 {
+      margin: 8px 0 6px;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .rs-setup-card p {
+      margin: 0 auto 16px;
+      max-width: 580px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .rs-setup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @media (max-width: 920px) {
+      .rs-hero-card {
+        grid-template-columns: 1fr;
+      }
+      .rs-analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .mode-tabs.mode-tabs-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tab-btn.tab-summary-btn {
+        grid-column: span 2;
+      }
+      .rs-hero-card {
+        padding: 16px 14px;
+      }
+      .rs-hero-highlights {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 7px;
+      }
+      .rs-hero-stat {
+        padding: 8px 7px;
+      }
+      .rs-hero-stat-val {
+        font-size: 16px;
+      }
+      .rs-donut-panel {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .rs-donut-legend {
+        width: 100%;
+      }
+      .rs-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rs-kpi-grid .kpi-card:last-child {
+        grid-column: auto;
+      }
+      .rs-grade-row {
+        grid-template-columns: 72px 1fr 78px;
+        gap: 7px;
+      }
+    }
+
+    @media print {
+      .rs-source-banner, #summaryFilterBar, .rs-sort-pills, .rs-setup-actions { display: none !important; }
+      .rs-table-wrap { max-height: none !important; overflow: visible !important; }
+      .rs-table th, .rs-table td { position: static !important; box-shadow: none !important; }
+      .rs-hero-card { break-inside: avoid; }
+      .rs-panel { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -1342,12 +1986,15 @@
   </header>
 
   <!-- ট্যাব সুইচার (Segmented Control) -->
-  <div class="mode-tabs">
+  <div class="mode-tabs mode-tabs-3">
     <button type="button" class="tab-btn active" id="tabAllBtn" onclick="switchMode('all')">
       <i class="fa-solid fa-table-cells"></i> সকল শাখা (Matrix)
     </button>
     <button type="button" class="tab-btn" id="tabSingleBtn" onclick="switchMode('single')">
       <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (১২ বিষয়)
+    </button>
+    <button type="button" class="tab-btn tab-summary-btn" id="tabSummaryBtn" onclick="switchMode('summary')">
+      <i class="fa-solid fa-trophy"></i> রেজাল্ট সামারি <span class="rs-new-pill">PRO</span>
     </button>
   </div>
 
@@ -1427,6 +2074,65 @@
     </div>
   </div>
 
+  <!-- ফিল্টার বার: রেজাল্ট সামারি (নতুন) -->
+  <div class="filter-bar" id="summaryFilterBar" style="display:none;">
+    <div class="field">
+      <label for="rsScope">ভিউ ধরন</label>
+      <select id="rsScope" onchange="onSummaryScopeChange()">
+        <option value="single" selected>শাখাভিত্তিক সামারি</option>
+        <option value="all">সকল শাখা (শিফট ওভারভিউ)</option>
+      </select>
+    </div>
+    <div class="field" id="rsClassWrap">
+      <label for="rsClass">শ্রেণি (Class)</label>
+      <select id="rsClass">
+        <option value="Six">Six</option>
+        <option value="Seven">Seven</option>
+        <option value="Eight" selected>Eight</option>
+      </select>
+    </div>
+    <div class="field" id="rsSecWrap">
+      <label for="rsSection">শাখা (Section)</label>
+      <select id="rsSection">
+        <option value="A" selected>A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+        <option value="F">F</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rsShift">শিফট (Shift)</label>
+      <select id="rsShift">
+        <option value="ALL">সকল শিফট</option>
+        <option value="Joba" selected>Joba</option>
+        <option value="Beli">Beli</option>
+        <option value="Bokul">Bokul</option>
+        <option value="Shapla">Shapla</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rsYear">সাল (Year)</label>
+      <input type="text" id="rsYear" value="2026">
+    </div>
+    <div class="btn-actions-wrap">
+      <button type="button" class="btn btn-gold" id="loadSummaryBtn" onclick="loadResultSummary()">
+        <i class="fa-solid fa-chart-pie"></i> সামারি দেখুন
+      </button>
+      <button type="button" class="btn btn-outline-indigo" onclick="document.getElementById('rsJsonFileInput').click()" title="ব্যাকআপ বা মার্কশিট JSON ফাইল থেকে সরাসরি সামারি দেখুন">
+        <i class="fa-solid fa-file-import"></i> JSON লোড
+      </button>
+      <input type="file" id="rsJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleSummaryJsonUpload(event)">
+      <button type="button" class="btn btn-whatsapp" onclick="copyResultSummaryWhatsApp()" title="রেজাল্ট সামারি হোয়াটসঅ্যাপে শেয়ারের জন্য কপি করুন">
+        <i class="fa-brands fa-whatsapp"></i> সামারি কপি
+      </button>
+      <button type="button" class="btn btn-print" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট
+      </button>
+    </div>
+  </div>
+
   <div id="statusBox" class="status-box"></div>
 
   <!-- সকল শাখা ভিউ -->
@@ -1466,6 +2172,11 @@
     <div id="singleCardsContainer">
       <div class="empty-state">উপরে শ্রেণি, শাখা ও শিফট নির্বাচন করে "স্ট্যাটাস দেখুন" বাটনে ক্লিক করুন।</div>
     </div>
+  </div>
+
+  <!-- রেজাল্ট সামারি ভিউ (নতুন) -->
+  <div id="resultSummaryView" style="display:none;">
+    <div id="resultSummaryContainer"></div>
   </div>
 
   <div class="footer-note">
@@ -1604,8 +2315,10 @@
           cdEl.textContent = toBnNum(autoRefreshSec) + 's';
           if (currentMode === 'all') {
             loadAllSectionsDashboard(true);
-          } else {
+          } else if (currentMode === 'single') {
             loadSingleSectionDashboard(true);
+          } else if (currentMode === 'summary') {
+            loadResultSummary(true);
           }
         } else {
           cdEl.textContent = toBnNum(autoRefreshSec) + 's';
@@ -1747,6 +2460,7 @@
 
     document.getElementById('tabAllBtn').classList.toggle('active', mode === 'all');
     document.getElementById('tabSingleBtn').classList.toggle('active', mode === 'single');
+    document.getElementById('tabSummaryBtn').classList.toggle('active', mode === 'summary');
 
     document.getElementById('allFilterBar').style.display = mode === 'all' ? 'flex' : 'none';
     document.getElementById('allSectionsView').style.display = mode === 'all' ? 'block' : 'none';
@@ -1754,10 +2468,20 @@
     document.getElementById('singleFilterBar').style.display = mode === 'single' ? 'flex' : 'none';
     document.getElementById('singleSectionView').style.display = mode === 'single' ? 'block' : 'none';
 
+    document.getElementById('summaryFilterBar').style.display = mode === 'summary' ? 'flex' : 'none';
+    document.getElementById('resultSummaryView').style.display = mode === 'summary' ? 'block' : 'none';
+
     if (mode === 'all' && allDataCache) {
       renderAllSectionsMatrix();
     } else if (mode === 'single' && singleDataCache) {
       renderSingleSectionCards();
+    } else if (mode === 'summary') {
+      syncSummaryFiltersFromCurrent();
+      if (summaryDataCache) {
+        renderResultSummary(summaryDataCache);
+      } else {
+        loadResultSummary();
+      }
     }
   }
 
@@ -2382,6 +3106,893 @@
       return ok;
     } catch (e) {
       return false;
+    }
+  }
+
+  /* =======================================================
+     NEW FEATURE: PREMIUM RESULT SUMMARY ENGINE
+     ======================================================= */
+  const RS_HALF_MARK_SUBS = new Set(['b2', 'ict', 'agri']);
+  const RS_DONUT_CIRC = 2 * Math.PI * 56; // ~351.86
+
+  let summaryDataCache = null;
+  let rsSubSortMode = 'default';
+
+  function syncSummaryFiltersFromCurrent() {
+    const sCls = document.getElementById('sClass')?.value;
+    const sSec = document.getElementById('sSection')?.value;
+    const sSh = document.getElementById('sShift')?.value || document.getElementById('allShift')?.value;
+    const sYr = document.getElementById('sYear')?.value || document.getElementById('allYear')?.value;
+    if (sCls) document.getElementById('rsClass').value = sCls;
+    if (sSec) document.getElementById('rsSection').value = sSec;
+    if (sSh) document.getElementById('rsShift').value = sSh;
+    if (sYr) document.getElementById('rsYear').value = sYr;
+    onSummaryScopeChange();
+  }
+
+  function onSummaryScopeChange() {
+    const scope = document.getElementById('rsScope').value;
+    document.getElementById('rsClassWrap').style.display = scope === 'single' ? 'flex' : 'none';
+    document.getElementById('rsSecWrap').style.display = scope === 'single' ? 'flex' : 'none';
+  }
+
+  function renderSummarySkeleton() {
+    document.getElementById('resultSummaryContainer').innerHTML = `
+      <div class="skeleton-box" style="height:175px;border-radius:18px;margin-bottom:16px;"></div>
+      <div class="sk-kpi-grid">
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+        <div class="skeleton-box sk-kpi"></div>
+      </div>
+      <div class="sk-table-wrap">
+        <div class="skeleton-box sk-row" style="height:46px;"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+        <div class="skeleton-box sk-row"></div>
+      </div>
+    `;
+  }
+
+  function rsMarksToPoint(pct) {
+    if (pct >= 80) return { grade: 'A+', gp: 5.0 };
+    if (pct >= 70) return { grade: 'A',  gp: 4.0 };
+    if (pct >= 60) return { grade: 'A-', gp: 3.5 };
+    if (pct >= 50) return { grade: 'B',  gp: 3.0 };
+    if (pct >= 40) return { grade: 'C',  gp: 2.0 };
+    if (pct >= 33) return { grade: 'D',  gp: 1.0 };
+    return { grade: 'F', gp: 0.0 };
+  }
+
+  function rsGpaToGrade(gpa, hasFail) {
+    if (hasFail || gpa <= 0) return 'F';
+    if (gpa >= 5.0) return 'A+';
+    if (gpa >= 4.0) return 'A';
+    if (gpa >= 3.5) return 'A-';
+    if (gpa >= 3.0) return 'B';
+    if (gpa >= 2.0) return 'C';
+    if (gpa >= 1.0) return 'D';
+    return 'F';
+  }
+
+  function rsParseNum(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const cleaned = String(v).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).trim();
+    if (!cleaned) return null;
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function extractStudentArray(payload) {
+    if (!payload) return null;
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload.students)) return payload.students;
+    if (Array.isArray(payload.data)) return payload.data;
+    if (Array.isArray(payload.rows)) return payload.rows;
+    if (Array.isArray(payload.records)) return payload.records;
+    if (payload.data && Array.isArray(payload.data.students)) return payload.data.students;
+    return null;
+  }
+
+  function extractSubjectScore(student, subId) {
+    const isHalf = RS_HALF_MARK_SUBS.has(subId);
+    const fullMark = isHalf ? 50 : 100;
+    const passMark = isHalf ? 17 : 33;
+
+    const bag = (student.subjects && student.subjects[subId])
+      || (student.marks && student.marks[subId])
+      || student[subId];
+
+    let et = null, tu = null, directTotal = null;
+
+    if (bag && typeof bag === 'object') {
+      et = rsParseNum(bag.et ?? bag.ET ?? bag.written ?? bag.cq);
+      tu = rsParseNum(bag.tu ?? bag.Tu ?? bag.TU ?? bag.tutorial);
+      directTotal = rsParseNum(bag.total ?? bag.gTotal ?? bag.grandTotal ?? bag.final);
+    } else if (bag !== undefined && bag !== null && bag !== '') {
+      directTotal = rsParseNum(bag);
+    }
+
+    if (et === null) et = rsParseNum(student[subId + '_et'] ?? student[subId + 'Et'] ?? student[subId + '_ET']);
+    if (tu === null) tu = rsParseNum(student[subId + '_tu'] ?? student[subId + 'Tu'] ?? student[subId + '_TU']);
+    if (directTotal === null) directTotal = rsParseNum(student[subId + '_total'] ?? student[subId + 'Total']);
+
+    if (directTotal === null && et === null && tu === null) return null;
+
+    let total = directTotal;
+    if (total === null) {
+      const etVal = et ?? 0;
+      const tuVal = tu ?? 0;
+      total = isHalf
+        ? Math.round(etVal * 0.7) + Math.round(tuVal * 0.5)
+        : Math.round(etVal * 0.7) + tuVal;
+    }
+
+    total = Math.max(0, Math.min(fullMark, total));
+    const pct = isHalf ? (total / 50) * 100 : total;
+    const isFail = total < passMark;
+    const { grade, gp } = isFail ? { grade: 'F', gp: 0 } : rsMarksToPoint(pct);
+
+    return { total, fullMark, pct, isFail, grade, gp };
+  }
+
+  function computeSummaryFromStudents(students, meta = {}) {
+    const grades = { 'A+': 0, 'A': 0, 'A-': 0, 'B': 0, 'C': 0, 'D': 0, 'F': 0 };
+    const failBreakdown = { one: 0, two: 0, threePlus: 0 };
+    const subStats = {};
+
+    SUBJECTS.forEach(s => {
+      subStats[s.id] = {
+        id: s.id,
+        name: s.name,
+        short: s.short,
+        fullMark: RS_HALF_MARK_SUBS.has(s.id) ? 50 : 100,
+        evaluated: 0,
+        aPlus: 0,
+        pass: 0,
+        fail: 0,
+        sumMarks: 0,
+        highest: 0
+      };
+    });
+
+    let totalStudents = students.length;
+    let evaluatedStudents = 0;
+    let passed = 0;
+    let failed = 0;
+    let nearAPlus = 0;
+    let gpaSumPass = 0;
+    let highestTotal = 0;
+    let highestGpa = 0;
+
+    students.forEach(st => {
+      let subCount = 0;
+      let failCount = 0;
+      let gpSum = 0;
+      let grandTotal = 0;
+
+      SUBJECTS.forEach(sub => {
+        const sc = extractSubjectScore(st, sub.id);
+        if (!sc) return;
+        subCount++;
+        grandTotal += sc.total;
+        gpSum += sc.gp;
+
+        const bucket = subStats[sub.id];
+        bucket.evaluated++;
+        bucket.sumMarks += sc.total;
+        if (sc.total > bucket.highest) bucket.highest = sc.total;
+        if (sc.isFail) {
+          failCount++;
+          bucket.fail++;
+        } else {
+          bucket.pass++;
+          if (sc.grade === 'A+') bucket.aPlus++;
+        }
+      });
+
+      // Fallback if student record only has precomputed gpa/grade/status
+      const preGrade = typeof st.grade === 'string' ? st.grade.trim().toUpperCase() : null;
+      const preGpa = rsParseNum(st.gpa ?? st.GPA);
+      const preTotal = rsParseNum(st.total ?? st.grandTotal ?? st.gTotal);
+
+      if (subCount === 0 && !preGrade && preGpa === null) return;
+
+      evaluatedStudents++;
+      let finalGpa = 0;
+      let finalGrade = 'F';
+      let isFail = false;
+
+      if (subCount > 0) {
+        isFail = failCount > 0;
+        finalGpa = isFail ? 0 : Number((gpSum / subCount).toFixed(2));
+        finalGrade = rsGpaToGrade(finalGpa, isFail);
+      } else {
+        isFail = preGrade === 'F' || preGpa === 0 || String(st.status || st.result || '').toLowerCase().includes('fail');
+        finalGpa = isFail ? 0 : (preGpa ?? 0);
+        finalGrade = preGrade && grades[preGrade] !== undefined ? preGrade : rsGpaToGrade(finalGpa, isFail);
+        if (isFail) failCount = rsParseNum(st.failCount ?? st.failedSubjects) || 1;
+      }
+
+      const effTotal = subCount > 0 ? grandTotal : (preTotal || 0);
+      if (effTotal > highestTotal) highestTotal = effTotal;
+      if (finalGpa > highestGpa) highestGpa = finalGpa;
+
+      if (grades[finalGrade] !== undefined) grades[finalGrade]++;
+
+      if (isFail || finalGrade === 'F') {
+        failed++;
+        if (failCount <= 1) failBreakdown.one++;
+        else if (failCount === 2) failBreakdown.two++;
+        else failBreakdown.threePlus++;
+      } else {
+        passed++;
+        gpaSumPass += finalGpa;
+        if (finalGpa >= 4.5 && finalGpa < 5.0) nearAPlus++;
+      }
+    });
+
+    const subjectSummary = SUBJECTS.map(s => {
+      const b = subStats[s.id];
+      return {
+        id: b.id,
+        name: b.name,
+        short: b.short,
+        fullMark: b.fullMark,
+        evaluated: b.evaluated,
+        aPlus: b.aPlus,
+        pass: b.pass,
+        fail: b.fail,
+        avg: b.evaluated > 0 ? Number((b.sumMarks / b.evaluated).toFixed(1)) : 0,
+        highest: b.highest,
+        passRate: b.evaluated > 0 ? Number(((b.pass / b.evaluated) * 100).toFixed(1)) : 0
+      };
+    });
+
+    return {
+      scope: meta.scope || 'single',
+      cls: meta.cls || '',
+      sec: meta.sec || '',
+      shift: meta.shift || '',
+      year: meta.year || '2026',
+      sourceType: meta.sourceType || 'live',
+      sourceLabel: meta.sourceLabel || 'লাইভ গুগল শিট ডেটা',
+      generatedAt: meta.generatedAt || new Date().toISOString(),
+      totalStudents,
+      evaluatedStudents,
+      incompleteStudents: Math.max(0, totalStudents - evaluatedStudents),
+      passed,
+      failed,
+      aPlus: grades['A+'],
+      nearAPlus,
+      passRate: evaluatedStudents > 0 ? Number(((passed / evaluatedStudents) * 100).toFixed(1)) : 0,
+      avgGpa: passed > 0 ? Number((gpaSumPass / passed).toFixed(2)) : 0,
+      highestGpa: Number(highestGpa.toFixed(2)),
+      highestTotal: Math.round(highestTotal),
+      grades,
+      failBreakdown,
+      subjectSummary,
+      sectionsOverview: meta.sectionsOverview || null
+    };
+  }
+
+  async function loadResultSummary(isSilent = false) {
+    const scope = document.getElementById('rsScope').value;
+    const cls = document.getElementById('rsClass').value;
+    const sec = document.getElementById('rsSection').value;
+    const shift = document.getElementById('rsShift').value;
+    const year = document.getElementById('rsYear').value.trim() || '2026';
+    const btn = document.getElementById('loadSummaryBtn');
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
+    showStatus('');
+    if (!isSilent) renderSummarySkeleton();
+
+    try {
+      // ১) প্রথমে ডেডিকেটেড getResultSummary এন্ডপয়েন্ট চেষ্টা করবে
+      const summaryUrl = scope === 'all'
+        ? `${SCRIPT_URL}?action=getResultSummary&mode=all&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`
+        : `${SCRIPT_URL}?action=getResultSummary&mode=single&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
+
+      const res = await fetch(summaryUrl);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.status === 'ok' && data.summary) {
+          summaryDataCache = {
+            ...data.summary,
+            scope,
+            cls,
+            sec,
+            shift,
+            year,
+            sourceType: 'live',
+            sourceLabel: 'লাইভ গুগল শিট থেকে সিঙ্ককৃত',
+            generatedAt: data.generatedAt || new Date().toISOString()
+          };
+          renderResultSummary(summaryDataCache);
+          resetAutoRefreshCountdown();
+          if (isSilent) showToast('রেজাল্ট সামারি স্বয়ংক্রিয়ভাবে আপডেট হয়েছে', 'success');
+          return;
+        }
+      }
+
+      // ২) সিঙ্গেল শাখায় ব্যাকএন্ডের সাধারণ মার্কস ফেচ এন্ডপয়েন্ট ফলব্যাক চেষ্টা করবে
+      if (scope === 'single') {
+        const fallbackUrls = [
+          `${SCRIPT_URL}?cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`,
+          `${SCRIPT_URL}?action=getMarks&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`
+        ];
+
+        for (const fbUrl of fallbackUrls) {
+          try {
+            const fbRes = await fetch(fbUrl);
+            if (!fbRes.ok) continue;
+            const fbData = await fbRes.json();
+            const students = extractStudentArray(fbData);
+            if (students && students.length > 0) {
+              summaryDataCache = computeSummaryFromStudents(students, {
+                scope: 'single',
+                cls,
+                sec,
+                shift,
+                year,
+                sourceType: 'live',
+                sourceLabel: 'লাইভ গুগল শিট থেকে ক্যালকুলেটেড'
+              });
+              renderResultSummary(summaryDataCache);
+              resetAutoRefreshCountdown();
+              return;
+            }
+          } catch (e) { /* try next fallback */ }
+        }
+      }
+
+      // ৩) ব্যাকএন্ডে getResultSummary এখনো যুক্ত না থাকলে সুন্দর গাইড ও JSON/ডেমো অপশন দেখাবে
+      renderSummarySetupState({ scope, cls, sec, shift, year });
+    } catch (err) {
+      console.error(err);
+      renderSummarySetupState({ scope, cls, sec, shift, year, isNetworkErr: true });
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-chart-pie"></i> সামারি দেখুন';
+    }
+  }
+
+  function renderSummarySetupState({ scope, cls, sec, shift, year, isNetworkErr = false }) {
+    const scopeText = scope === 'all'
+      ? `${shift === 'ALL' ? 'সকল শিফট' : shift + ' শিফট'} (${toBnNum(year)})`
+      : `শ্রেণি ${cls} — শাখা ${sec} (${shift}, ${toBnNum(year)})`;
+
+    document.getElementById('resultSummaryContainer').innerHTML = `
+      <div class="rs-setup-card">
+        <div style="font-size:38px;color:#eab308;"><i class="fa-solid fa-award"></i></div>
+        <h3>${isNetworkErr ? 'সার্ভারের সাথে সংযোগ পাওয়া যায়নি' : 'লাইভ রেজাল্ট সামারি প্রস্তুত করুন'}</h3>
+        <p>
+          <strong>${escapeHtml(scopeText)}</strong>-এর রেজাল্ট সামারি (কতজন A+, কতজন পাস, কতজন ফেল, বিষয়ভিত্তিক বিশ্লেষণ) সরাসরি দেখতে
+          আপনার ব্যাকএন্ড <code>code.gs</code> ফাইলে <code>action=getResultSummary</code> যুক্ত করুন — অথবা এখনই আপনার
+          মার্কশিট <strong>JSON ব্যাকআপ ফাইল</strong> আপলোড করে তাৎক্ষণিক প্রিমিয়াম সামারি দেখুন।
+        </p>
+        <div class="rs-setup-actions">
+          <button type="button" class="btn btn-outline-indigo" onclick="document.getElementById('rsJsonFileInput').click()">
+            <i class="fa-solid fa-file-import"></i> JSON ফাইল থেকে সামারি দেখুন
+          </button>
+          <button type="button" class="btn btn-gold" onclick="loadDemoResultSummary()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> প্রিমিয়াম ডেমো প্রিভিউ দেখুন
+          </button>
+          <button type="button" class="btn btn-primary" onclick="loadResultSummary()">
+            <i class="fa-solid fa-rotate"></i> পুনরায় চেষ্টা করুন
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function handleSummaryJsonUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const students = extractStudentArray(parsed);
+        if (!students || students.length === 0) {
+          showToast('JSON ফাইলে শিক্ষার্থীর সঠিক ডেটা পাওয়া যায়নি', 'error');
+          return;
+        }
+
+        const cls = parsed.cls || parsed.className || document.getElementById('rsClass').value;
+        const sec = parsed.sec || parsed.section || document.getElementById('rsSection').value;
+        const shift = parsed.shift || document.getElementById('rsShift').value;
+        const year = parsed.year || document.getElementById('rsYear').value || '2026';
+
+        summaryDataCache = computeSummaryFromStudents(students, {
+          scope: 'single',
+          cls,
+          sec,
+          shift,
+          year,
+          sourceType: 'json',
+          sourceLabel: `JSON ফাইল: ${file.name}`
+        });
+        renderResultSummary(summaryDataCache);
+        showToast(`${toBnNum(students.length)} জন শিক্ষার্থীর রেজাল্ট সামারি তৈরি হয়েছে!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('JSON ফাইলটি পড়া যায়নি — ফরম্যাট যাচাই করুন', 'error');
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function loadDemoResultSummary() {
+    const scope = document.getElementById('rsScope').value;
+    const cls = document.getElementById('rsClass').value;
+    const sec = document.getElementById('rsSection').value;
+    const shift = document.getElementById('rsShift').value;
+    const year = document.getElementById('rsYear').value.trim() || '2026';
+
+    const demoSubjects = [
+      { id: 'b1',    name: 'বাংলা-১',      short: 'বাংলা-১', fullMark: 100, evaluated: 92, aPlus: 28, pass: 88, fail: 4,  avg: 71.4, highest: 94, passRate: 95.7 },
+      { id: 'b2',    name: 'বাংলা-২',      short: 'বাংলা-২', fullMark: 50,  evaluated: 92, aPlus: 24, pass: 87, fail: 5,  avg: 35.2, highest: 47, passRate: 94.6 },
+      { id: 'e1',    name: 'ইংরেজি-১',    short: 'ইং-১',    fullMark: 100, evaluated: 92, aPlus: 19, pass: 83, fail: 9,  avg: 64.8, highest: 93, passRate: 90.2 },
+      { id: 'e2',    name: 'ইংরেজি-২',    short: 'ইং-২',    fullMark: 100, evaluated: 92, aPlus: 17, pass: 81, fail: 11, avg: 62.5, highest: 91, passRate: 88.0 },
+      { id: 'math',  name: 'গণিত',         short: 'গণিত',    fullMark: 100, evaluated: 92, aPlus: 21, pass: 79, fail: 13, avg: 63.1, highest: 98, passRate: 85.9 },
+      { id: 'rel',   name: 'ধর্ম শিক্ষা',  short: 'ধর্ম',    fullMark: 100, evaluated: 92, aPlus: 42, pass: 92, fail: 0,  avg: 78.9, highest: 97, passRate: 100.0 },
+      { id: 'arab',  name: 'আরবী',         short: 'আরবী',    fullMark: 100, evaluated: 92, aPlus: 26, pass: 86, fail: 6,  avg: 68.7, highest: 95, passRate: 93.5 },
+      { id: 'bgs',   name: 'BGS',          short: 'BGS',     fullMark: 100, evaluated: 92, aPlus: 31, pass: 90, fail: 2,  avg: 74.2, highest: 94, passRate: 97.8 },
+      { id: 'sci',   name: 'বিজ্ঞান',      short: 'বিজ্ঞান', fullMark: 100, evaluated: 92, aPlus: 25, pass: 85, fail: 7,  avg: 69.3, highest: 96, passRate: 92.4 },
+      { id: 'ict',   name: 'ICT',          short: 'ICT',     fullMark: 50,  evaluated: 92, aPlus: 37, pass: 91, fail: 1,  avg: 39.6, highest: 49, passRate: 98.9 },
+      { id: 'agri',  name: 'Agri / Home',  short: 'Agri',    fullMark: 50,  evaluated: 92, aPlus: 34, pass: 91, fail: 1,  avg: 38.4, highest: 48, passRate: 98.9 },
+      { id: 'moral', name: 'Moral Activ',  short: 'Moral',   fullMark: 100, evaluated: 92, aPlus: 46, pass: 92, fail: 0,  avg: 81.5, highest: 96, passRate: 100.0 }
+    ];
+
+    const demoSections = scope === 'all' ? [
+      { cls: 'Six',   sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 88, passed: 81, aPlus: 22, failed: 7,  oneSubFail: 4, passRate: 92.0, avgGpa: 4.18 },
+      { cls: 'Six',   sec: 'B', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 84, passed: 75, aPlus: 17, failed: 9,  oneSubFail: 5, passRate: 89.3, avgGpa: 3.96 },
+      { cls: 'Seven', sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 95, passed: 86, aPlus: 24, failed: 9,  oneSubFail: 6, passRate: 90.5, avgGpa: 4.12 },
+      { cls: 'Seven', sec: 'B', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 90, passed: 79, aPlus: 16, failed: 11, oneSubFail: 5, passRate: 87.8, avgGpa: 3.88 },
+      { cls: 'Eight', sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 92, passed: 78, aPlus: 18, failed: 14, oneSubFail: 8, passRate: 84.8, avgGpa: 4.08 }
+    ] : null;
+
+    summaryDataCache = {
+      scope,
+      cls,
+      sec,
+      shift,
+      year,
+      sourceType: 'demo',
+      sourceLabel: 'ডেমো প্রিভিউ মোড (নমুনা ডেটা)',
+      generatedAt: new Date().toISOString(),
+      totalStudents: scope === 'all' ? 449 : 92,
+      evaluatedStudents: scope === 'all' ? 449 : 92,
+      incompleteStudents: 0,
+      passed: scope === 'all' ? 399 : 78,
+      failed: scope === 'all' ? 50 : 14,
+      aPlus: scope === 'all' ? 97 : 18,
+      nearAPlus: scope === 'all' ? 31 : 6,
+      passRate: scope === 'all' ? 88.9 : 84.8,
+      avgGpa: scope === 'all' ? 4.05 : 4.08,
+      highestGpa: 5.0,
+      highestTotal: 1014,
+      grades: scope === 'all'
+        ? { 'A+': 97, 'A': 124, 'A-': 82, 'B': 54, 'C': 28, 'D': 14, 'F': 50 }
+        : { 'A+': 18, 'A': 24,  'A-': 16, 'B': 11, 'C': 6,  'D': 3,  'F': 14 },
+      failBreakdown: scope === 'all'
+        ? { one: 28, two: 13, threePlus: 9 }
+        : { one: 8,  two: 4,  threePlus: 2 },
+      subjectSummary: demoSubjects,
+      sectionsOverview: demoSections
+    };
+
+    renderResultSummary(summaryDataCache);
+    showToast('ডেমো রেজাল্ট সামারি প্রিভিউ লোড হয়েছে', 'warn');
+  }
+
+  function setRsSubSort(mode) {
+    rsSubSortMode = mode;
+    if (summaryDataCache) renderResultSummary(summaryDataCache);
+  }
+
+  function openSectionSummaryFromOverview(cls, sec, shift, year) {
+    document.getElementById('rsScope').value = 'single';
+    document.getElementById('rsClass').value = cls;
+    document.getElementById('rsSection').value = sec;
+    document.getElementById('rsShift').value = shift;
+    document.getElementById('rsYear').value = year;
+    onSummaryScopeChange();
+    loadResultSummary();
+  }
+
+  function renderResultSummary(s) {
+    const container = document.getElementById('resultSummaryContainer');
+    const evalTotal = s.evaluatedStudents || s.totalStudents || 0;
+    const otherPass = Math.max(0, (s.passed || 0) - (s.aPlus || 0));
+    const failCount = s.failed || 0;
+    const aPlusCount = s.aPlus || 0;
+
+    const aPlusPct = evalTotal > 0 ? ((aPlusCount / evalTotal) * 100).toFixed(1) : '0.0';
+    const failPct = evalTotal > 0 ? ((failCount / evalTotal) * 100).toFixed(1) : '0.0';
+    const passPct = evalTotal > 0 ? Number(s.passRate || ((s.passed / evalTotal) * 100)).toFixed(1) : '0.0';
+
+    // Donut segment lengths
+    const segAPlus = evalTotal > 0 ? (aPlusCount / evalTotal) * RS_DONUT_CIRC : 0;
+    const segOtherPass = evalTotal > 0 ? (otherPass / evalTotal) * RS_DONUT_CIRC : 0;
+    const segFail = evalTotal > 0 ? (failCount / evalTotal) * RS_DONUT_CIRC : 0;
+
+    const offAPlus = 0;
+    const offOtherPass = -segAPlus;
+    const offFail = -(segAPlus + segOtherPass);
+
+    const scopeHeading = s.scope === 'all'
+      ? `${s.shift === 'ALL' ? 'সকল শিফট' : s.shift + ' শিফট'} — সামগ্রিক রেজাল্ট সামারি (${toBnNum(s.year)})`
+      : `শ্রেণি ${s.cls} — শাখা ${s.sec} (${s.shift}, ${toBnNum(s.year)})`;
+
+    const bannerCls = s.sourceType === 'demo' ? 'is-demo' : (s.sourceType === 'json' ? 'is-json' : 'is-live');
+    const bannerIcon = s.sourceType === 'demo'
+      ? 'fa-flask'
+      : (s.sourceType === 'json' ? 'fa-file-code' : 'fa-circle-check');
+
+    const timeStr = s.generatedAt
+      ? new Date(s.generatedAt).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+      : '';
+
+    const gradeMeta = [
+      { key: 'A+', label: 'A+ (৫.০০)', cls: 'rs-g-aplus',  color: 'linear-gradient(90deg, #ca8a04, #facc15)' },
+      { key: 'A',  label: 'A  (৪.০০)', cls: 'rs-g-a',      color: 'linear-gradient(90deg, #059669, #10b981)' },
+      { key: 'A-', label: 'A- (৩.৫০)', cls: 'rs-g-aminus', color: 'linear-gradient(90deg, #0d9488, #2dd4bf)' },
+      { key: 'B',  label: 'B  (৩.০০)', cls: 'rs-g-b',      color: 'linear-gradient(90deg, #2563eb, #60a5fa)' },
+      { key: 'C',  label: 'C  (২.০০)', cls: 'rs-g-c',      color: 'linear-gradient(90deg, #4f46e5, #818cf8)' },
+      { key: 'D',  label: 'D  (১.০০)', cls: 'rs-g-d',      color: 'linear-gradient(90deg, #d97706, #fbbf24)' },
+      { key: 'F',  label: 'F  (০.০০)', cls: 'rs-g-f',      color: 'linear-gradient(90deg, #dc2626, #f87171)' }
+    ];
+
+    const gradesObj = s.grades || {};
+    const gradeRowsHtml = gradeMeta.map(g => {
+      const cnt = gradesObj[g.key] || 0;
+      const pct = evalTotal > 0 ? ((cnt / evalTotal) * 100).toFixed(1) : '0.0';
+      return `
+        <div class="rs-grade-row">
+          <span class="rs-grade-pill ${g.cls}">${g.label}</span>
+          <div class="rs-bar-track">
+            <div class="rs-bar-fill" style="width:${Math.min(100, Number(pct))}%;background:${g.color};"></div>
+          </div>
+          <div class="rs-grade-count">${toBnNum(cnt)} জন <span>(${toBnNum(pct)}%)</span></div>
+        </div>
+      `;
+    }).join('');
+
+    // Subject summary table sorting
+    const subs = [...(s.subjectSummary || [])];
+    if (rsSubSortMode === 'fail') {
+      subs.sort((a, b) => (b.fail - a.fail) || (a.passRate - b.passRate));
+    } else if (rsSubSortMode === 'aplus') {
+      subs.sort((a, b) => (b.aPlus - a.aPlus) || (b.avg - a.avg));
+    }
+
+    const worstSub = subs.length > 0
+      ? [...subs].sort((a, b) => b.fail - a.fail)[0]
+      : null;
+    const bestSub = subs.length > 0
+      ? [...subs].sort((a, b) => (b.aPlus - a.aPlus) || (b.passRate - a.passRate))[0]
+      : null;
+
+    const subjectRowsHtml = subs.map(sub => {
+      const aPct = sub.evaluated > 0 ? Math.round((sub.aPlus / sub.evaluated) * 100) : 0;
+      const barCol = sub.passRate >= 90 ? '#10b981' : (sub.passRate >= 75 ? '#f59e0b' : '#ef4444');
+      return `
+        <tr>
+          <td>${escapeHtml(sub.name)} <span class="sec-submeta">পূর্ণমান ${toBnNum(sub.fullMark)}</span></td>
+          <td>${toBnNum(sub.evaluated)}</td>
+          <td><span class="badge b-lock" style="font-size:11.5px;">${toBnNum(sub.aPlus)} (${toBnNum(aPct)}%)</span></td>
+          <td><span class="badge b-done" style="font-size:11.5px;">${toBnNum(sub.pass)}</span></td>
+          <td>${sub.fail > 0 ? `<span class="badge b-empty" style="font-size:11.5px;">${toBnNum(sub.fail)}</span>` : '<span style="color:var(--emerald-text);font-weight:700;">০</span>'}</td>
+          <td><strong>${toBnNum(sub.highest)}</strong></td>
+          <td>${toBnNum(sub.avg)}</td>
+          <td class="rs-pass-bar-cell">
+            <strong>${toBnNum(sub.passRate)}%</strong>
+            <div class="rs-mini-track"><div class="rs-mini-fill" style="width:${Math.min(100, sub.passRate)}%;background:${barCol};"></div></div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    // Optional Section Comparison Table (for All Sections mode)
+    const sectionOverviewHtml = (s.sectionsOverview && s.sectionsOverview.length > 0) ? `
+      <div class="rs-panel" style="margin-bottom:16px;">
+        <div class="rs-panel-head">
+          <h3 class="rs-panel-title"><i class="fa-solid fa-ranking-star"></i> শাখাভিত্তিক ফলাফল তুলনা</h3>
+          <span class="sync-time"><i class="fa-regular fa-hand-pointer"></i> শাখায় ক্লিক করলে বিস্তারিত সামারি খুলবে</span>
+        </div>
+        <div class="rs-table-wrap">
+          <table class="rs-table">
+            <thead>
+              <tr>
+                <th>শ্রেণি ও শাখা</th>
+                <th>পরীক্ষার্থী</th>
+                <th>পাস</th>
+                <th>A+ (৫.০০)</th>
+                <th>ফেল</th>
+                <th>১ বিষয়ে ফেল</th>
+                <th>গড় GPA</th>
+                <th>পাসের হার</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${s.sectionsOverview.map(secRow => {
+                const barCol = secRow.passRate >= 90 ? '#10b981' : (secRow.passRate >= 75 ? '#f59e0b' : '#ef4444');
+                return `
+                  <tr class="rs-clickable" onclick="openSectionSummaryFromOverview('${escapeHtml(secRow.cls)}','${escapeHtml(secRow.sec)}','${escapeHtml(secRow.shift)}','${escapeHtml(s.year)}')">
+                    <td>${escapeHtml(secRow.cls)} — শাখা ${escapeHtml(secRow.sec)} <span class="sec-submeta">${escapeHtml(secRow.shift)}</span></td>
+                    <td>${toBnNum(secRow.totalStudents)}</td>
+                    <td><span class="badge b-done">${toBnNum(secRow.passed)}</span></td>
+                    <td><span class="badge b-lock">${toBnNum(secRow.aPlus)}</span></td>
+                    <td><span class="badge ${secRow.failed > 0 ? 'b-empty' : 'b-done'}">${toBnNum(secRow.failed)}</span></td>
+                    <td>${toBnNum(secRow.oneSubFail || 0)}</td>
+                    <td><strong>${toBnNum(Number(secRow.avgGpa || 0).toFixed(2))}</strong></td>
+                    <td class="rs-pass-bar-cell">
+                      <strong>${toBnNum(secRow.passRate)}%</strong>
+                      <div class="rs-mini-track"><div class="rs-mini-fill" style="width:${Math.min(100, secRow.passRate)}%;background:${barCol};"></div></div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : '';
+
+    const fb = s.failBreakdown || { one: 0, two: 0, threePlus: 0 };
+
+    container.innerHTML = `
+      <div class="rs-source-banner ${bannerCls}">
+        <span><i class="fa-solid ${bannerIcon}"></i> ${escapeHtml(s.sourceLabel)} ${timeStr ? `• আপডেট: ${escapeHtml(timeStr)}` : ''}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <i class="fa-solid fa-user-shield"></i> ব্যক্তিগত নাম/নম্বর গোপন রেখে শুধু সামগ্রিক পরিসংখ্যান প্রদর্শিত হচ্ছে
+        </span>
+      </div>
+
+      <!-- EXECUTIVE HERO OVERVIEW CARD -->
+      <div class="rs-hero-card">
+        <div class="rs-hero-left">
+          <div class="rs-hero-badge"><i class="fa-solid fa-trophy"></i> এক্সিকিউটিভ রেজাল্ট ওভারভিউ</div>
+          <h2 class="rs-hero-title">${escapeHtml(scopeHeading)}</h2>
+          <p class="rs-hero-subtitle">ইবনে তাইমিয়া স্কুল এন্ড কলেজ — মূল ১২ বিষয়ের সমন্বিত ফলাফল বিশ্লেষণ</p>
+          <div class="rs-hero-highlights">
+            <div class="rs-hero-stat">
+              <div class="rs-hero-stat-lbl">পাসের হার</div>
+              <div class="rs-hero-stat-val green">${toBnNum(passPct)}%</div>
+            </div>
+            <div class="rs-hero-stat">
+              <div class="rs-hero-stat-lbl">জিপিএ ৫.০০ (A+)</div>
+              <div class="rs-hero-stat-val gold">${toBnNum(aPlusCount)} জন</div>
+            </div>
+            <div class="rs-hero-stat">
+              <div class="rs-hero-stat-lbl">অকৃতকার্য (Fail)</div>
+              <div class="rs-hero-stat-val rose">${toBnNum(failCount)} জন</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-hero-right">
+          <div class="rs-donut-panel">
+            <div class="rs-donut-wrap">
+              <svg viewBox="0 0 134 134" aria-label="ফলাফলের ডোনাট চার্ট">
+                <circle class="rs-donut-track" cx="67" cy="67" r="56"></circle>
+                <circle class="rs-donut-seg" cx="67" cy="67" r="56" stroke="#facc15"
+                  stroke-dasharray="${segAPlus.toFixed(2)} ${RS_DONUT_CIRC.toFixed(2)}"
+                  stroke-dashoffset="${offAPlus.toFixed(2)}"></circle>
+                <circle class="rs-donut-seg" cx="67" cy="67" r="56" stroke="#10b981"
+                  stroke-dasharray="${segOtherPass.toFixed(2)} ${RS_DONUT_CIRC.toFixed(2)}"
+                  stroke-dashoffset="${offOtherPass.toFixed(2)}"></circle>
+                <circle class="rs-donut-seg" cx="67" cy="67" r="56" stroke="#ef4444"
+                  stroke-dasharray="${segFail.toFixed(2)} ${RS_DONUT_CIRC.toFixed(2)}"
+                  stroke-dashoffset="${offFail.toFixed(2)}"></circle>
+              </svg>
+              <div class="rs-donut-center">
+                <span class="rs-donut-pct">${toBnNum(passPct)}%</span>
+                <span class="rs-donut-lbl">পাসের হার</span>
+              </div>
+            </div>
+
+            <div class="rs-donut-legend">
+              <div class="rs-dl-row">
+                <span class="rs-dl-left"><span class="rs-dl-dot" style="background:#facc15;"></span> A+ (৫.০০)</span>
+                <span class="rs-dl-val">${toBnNum(aPlusCount)} (${toBnNum(aPlusPct)}%)</span>
+              </div>
+              <div class="rs-dl-row">
+                <span class="rs-dl-left"><span class="rs-dl-dot" style="background:#10b981;"></span> অন্যান্য পাস</span>
+                <span class="rs-dl-val">${toBnNum(otherPass)}</span>
+              </div>
+              <div class="rs-dl-row">
+                <span class="rs-dl-left"><span class="rs-dl-dot" style="background:#ef4444;"></span> অকৃতকার্য</span>
+                <span class="rs-dl-val">${toBnNum(failCount)} (${toBnNum(failPct)}%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 ELEVATED RESULT KPI CARDS -->
+      <div class="rs-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-head"><span class="kpi-lbl">মোট পরীক্ষার্থী</span><span class="kpi-icon"><i class="fa-solid fa-users"></i></span></div>
+          <div class="kpi-num">${toBnNum(s.totalStudents)}</div>
+          <div class="kpi-sub">মূল্যায়িত: ${toBnNum(evalTotal)} জন</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-head"><span class="kpi-lbl">মোট কৃতকার্য (Pass)</span><span class="kpi-icon"><i class="fa-solid fa-circle-check"></i></span></div>
+          <div class="kpi-num">${toBnNum(s.passed)}</div>
+          <div class="kpi-sub">পাসের হার ${toBnNum(passPct)}%</div>
+        </div>
+        <div class="kpi-card kpi-gold">
+          <div class="kpi-head"><span class="kpi-lbl">জিপিএ ৫.০০ (A+)</span><span class="kpi-icon"><i class="fa-solid fa-crown"></i></span></div>
+          <div class="kpi-num">${toBnNum(aPlusCount)}</div>
+          <div class="kpi-sub">মোট পরীক্ষার্থীর ${toBnNum(aPlusPct)}%</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-head"><span class="kpi-lbl">মোট অকৃতকার্য (Fail)</span><span class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></span></div>
+          <div class="kpi-num">${toBnNum(failCount)}</div>
+          <div class="kpi-sub">ফেলের হার ${toBnNum(failPct)}%</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-head"><span class="kpi-lbl">১ বিষয়ে ফেল</span><span class="kpi-icon"><i class="fa-solid fa-bolt"></i></span></div>
+          <div class="kpi-num">${toBnNum(fb.one)}</div>
+          <div class="kpi-sub">একাধিক বিষয়ে ফেল: ${toBnNum((fb.two || 0) + (fb.threePlus || 0))} জন</div>
+        </div>
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-head"><span class="kpi-lbl">গড় জিপিএ (Avg GPA)</span><span class="kpi-icon"><i class="fa-solid fa-graduation-cap"></i></span></div>
+          <div class="kpi-num">${toBnNum(Number(s.avgGpa || 0).toFixed(2))}</div>
+          <div class="kpi-sub">সর্বোচ্চ GPA: ${toBnNum(Number(s.highestGpa || 0).toFixed(2))}${s.highestTotal ? ` • সর্বোচ্চ: ${toBnNum(s.highestTotal)}` : ''}</div>
+        </div>
+      </div>
+
+      <!-- GRADE DISTRIBUTION + FAIL & MERIT INSIGHTS -->
+      <div class="rs-analytics-grid">
+        <div class="rs-panel">
+          <div class="rs-panel-head">
+            <h3 class="rs-panel-title"><i class="fa-solid fa-chart-bar"></i> গ্রেডভিত্তিক ফলাফল বিশ্লেষণ (A+ থেকে F)</h3>
+            <span class="sync-time">মোট ${toBnNum(evalTotal)} জন</span>
+          </div>
+          <div class="rs-grade-list">
+            ${gradeRowsHtml}
+          </div>
+        </div>
+
+        <div class="rs-panel">
+          <div class="rs-panel-head">
+            <h3 class="rs-panel-title"><i class="fa-solid fa-magnifying-glass-chart"></i> অকৃতকার্য ও মেধা বিশ্লেষণ</h3>
+          </div>
+          <div class="rs-insight-stack">
+            <div class="rs-fail-box">
+              <div class="rs-fail-tile t-warn">
+                <div class="rs-fail-num">${toBnNum(fb.one)}</div>
+                <div class="rs-fail-lbl">১ বিষয়ে ফেল</div>
+              </div>
+              <div class="rs-fail-tile t-danger">
+                <div class="rs-fail-num">${toBnNum(fb.two)}</div>
+                <div class="rs-fail-lbl">২ বিষয়ে ফেল</div>
+              </div>
+              <div class="rs-fail-tile t-danger">
+                <div class="rs-fail-num">${toBnNum(fb.threePlus)}</div>
+                <div class="rs-fail-lbl">৩+ বিষয়ে ফেল</div>
+              </div>
+            </div>
+
+            <div class="rs-highlight-row">
+              <span><i class="fa-solid fa-star-half-stroke" style="color:#eab308;"></i> A+ এর খুব কাছাকাছি (GPA ৪.৫০–৪.৯৯)</span>
+              <strong>${toBnNum(s.nearAPlus || 0)} জন</strong>
+            </div>
+
+            ${bestSub ? `
+              <div class="rs-highlight-row">
+                <span><i class="fa-solid fa-medal" style="color:#10b981;"></i> সর্বোচ্চ A+ প্রাপ্ত বিষয়</span>
+                <strong>${escapeHtml(bestSub.name)} (${toBnNum(bestSub.aPlus)} জন)</strong>
+              </div>
+            ` : ''}
+
+            ${worstSub ? `
+              <div class="rs-highlight-row">
+                <span><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> সবচেয়ে বেশি ফেল যে বিষয়ে</span>
+                <strong>${escapeHtml(worstSub.name)} (${toBnNum(worstSub.fail)} জন)</strong>
+              </div>
+            ` : ''}
+
+            ${s.incompleteStudents > 0 ? `
+              <div class="rs-highlight-row">
+                <span><i class="fa-regular fa-clock" style="color:#64748b;"></i> অসম্পূর্ণ / অনুপস্থিত শিক্ষার্থী</span>
+                <strong>${toBnNum(s.incompleteStudents)} জন</strong>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+
+      ${sectionOverviewHtml}
+
+      <!-- SUBJECT-WISE PERFORMANCE TABLE -->
+      <div class="rs-panel">
+        <div class="rs-panel-head">
+          <h3 class="rs-panel-title"><i class="fa-solid fa-book-open-reader"></i> বিষয়ভিত্তিক ফলাফল ওভারভিউ (মূল ১২ বিষয়)</h3>
+          <div class="pill-group rs-sort-pills">
+            <button type="button" class="filter-pill ${rsSubSortMode === 'default' ? 'active' : ''}" onclick="setRsSubSort('default')">ক্রম অনুযায়ী</button>
+            <button type="button" class="filter-pill ${rsSubSortMode === 'fail' ? 'active' : ''}" onclick="setRsSubSort('fail')">🔴 বেশি ফেল</button>
+            <button type="button" class="filter-pill ${rsSubSortMode === 'aplus' ? 'active' : ''}" onclick="setRsSubSort('aplus')">🏆 সেরা A+</button>
+          </div>
+        </div>
+        <div class="rs-table-wrap">
+          <table class="rs-table">
+            <thead>
+              <tr>
+                <th>বিষয়ের নাম</th>
+                <th>পরীক্ষার্থী</th>
+                <th>A+ (৮০%+)</th>
+                <th>পাস</th>
+                <th>ফেল</th>
+                <th>সর্বোচ্চ</th>
+                <th>গড় নম্বর</th>
+                <th>পাসের হার</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${subjectRowsHtml || '<tr><td colspan="8">কোনো বিষয়ভিত্তিক ডেটা পাওয়া যায়নি।</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  async function copyResultSummaryWhatsApp() {
+    if (!summaryDataCache) {
+      showToast('কপি করার জন্য আগে রেজাল্ট সামারি লোড করুন', 'warn');
+      return;
+    }
+
+    const s = summaryDataCache;
+    const g = s.grades || {};
+    const fb = s.failBreakdown || { one: 0, two: 0, threePlus: 0 };
+    const evalTotal = s.evaluatedStudents || s.totalStudents || 0;
+    const aPlusPct = evalTotal > 0 ? ((s.aPlus / evalTotal) * 100).toFixed(1) : '0.0';
+    const scopeLine = s.scope === 'all'
+      ? `${s.shift === 'ALL' ? 'সকল শিফট' : s.shift + ' শিফট'} (${toBnNum(s.year)})`
+      : `শ্রেণি ${s.cls} — শাখা ${s.sec} (${s.shift}, ${toBnNum(s.year)})`;
+
+    const worstSubs = [...(s.subjectSummary || [])]
+      .filter(x => x.fail > 0)
+      .sort((a, b) => b.fail - a.fail)
+      .slice(0, 3);
+
+    const lines = [
+      `🏆 *রেজাল্ট সামারি ওভারভিউ*`,
+      `🏫 ইবনে তাইমিয়া স্কুল এন্ড কলেজ`,
+      `📌 ${scopeLine}`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `👥 মোট পরীক্ষার্থী: *${toBnNum(s.totalStudents)} জন*`,
+      `✅ মোট পাস: *${toBnNum(s.passed)} জন* (${toBnNum(s.passRate)}%)`,
+      `🌟 জিপিএ ৫.০০ (A+): *${toBnNum(s.aPlus)} জন* (${toBnNum(aPlusPct)}%)`,
+      `❌ মোট ফেল: *${toBnNum(s.failed)} জন*`,
+      `   ↳ ১ বিষয়ে ফেল: ${toBnNum(fb.one)} | ২ বিষয়ে: ${toBnNum(fb.two)} | ৩+ বিষয়ে: ${toBnNum(fb.threePlus)}`,
+      `📈 গড় জিপিএ: *${toBnNum(Number(s.avgGpa || 0).toFixed(2))}*`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `📊 *গ্রেড বণ্টন:* A+: ${toBnNum(g['A+'] || 0)}, A: ${toBnNum(g['A'] || 0)}, A-: ${toBnNum(g['A-'] || 0)}, B: ${toBnNum(g['B'] || 0)}, C: ${toBnNum(g['C'] || 0)}, D: ${toBnNum(g['D'] || 0)}, F: ${toBnNum(g['F'] || 0)}`
+    ];
+
+    if (worstSubs.length > 0) {
+      lines.push(`⚠️ *বেশি ফেল যে বিষয়গুলোতে:* ${worstSubs.map(x => `${x.short} (${toBnNum(x.fail)})`).join(', ')}`);
+    }
+
+    const copied = await copyToClipboard(lines.join('\n'));
+    if (copied) {
+      showToast('রেজাল্ট সামারি হোয়াটসঅ্যাপের জন্য কপি হয়েছে!', 'success');
+    } else {
+      showToast('ক্লিপবোর্ডে কপি করা যায়নি', 'error');
     }
   }
 </script>
