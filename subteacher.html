@@ -1696,6 +1696,13 @@
             <option value="Six">Six</option>
             <option value="Seven">Seven</option>
             <option value="Eight" selected>Eight</option>
+            <option value="Nine">Nine (Business Studies)</option>
+          </select>
+        </div>
+        <div class="field" id="tGroupField" style="display:none;">
+          <label for="tGroup">বিভাগ (Group)</label>
+          <select id="tGroup" onchange="handleFilterChange(this)">
+            <option value="Business Studies" selected>Business Studies</option>
           </select>
         </div>
         <div class="field">
@@ -2054,6 +2061,108 @@
     drill:  { label: 'ড্রীল', max: 25, pass: 15, tuHalf: false }
   };
 
+  // Class Nine (Section C - Business Studies) Subject Config
+  const NINE_BS_SUBJECT_CONFIG = {
+    b1:     { label: 'বাংলা-১', max: 100, pass: 40, tuHalf: false },
+    b2:     { label: 'বাংলা-২', max: 100, pass: 40, tuHalf: false },
+    e1:     { label: 'ইংরেজি-১', max: 100, pass: 40, tuHalf: false },
+    e2:     { label: 'ইংরেজি-২', max: 100, pass: 40, tuHalf: false },
+    math:   { label: 'গণিত', max: 100, pass: 40, tuHalf: false },
+    rel:    { label: 'ধর্ম শিক্ষা', max: 100, pass: 40, tuHalf: false },
+    sci:    { label: 'সাধারণ বিজ্ঞান', max: 100, pass: 40, tuHalf: false },
+    ict:    { label: 'ICT', max: 50,  pass: 20, tuHalf: true },
+    acc:    { label: 'হিসাববিজ্ঞান', max: 100, pass: 40, tuHalf: false },
+    fin:    { label: 'ফিন্যান্স ও ব্যাংকিং', max: 100, pass: 40, tuHalf: false },
+    bus:    { label: 'ব্যবসায় উদ্যোগ', max: 100, pass: 40, tuHalf: false },
+    agri:   { label: 'ঐচ্ছিক কৃষি শিক্ষা', max: 100, pass: 40, tuHalf: false },
+    art:    { label: 'Art & Craft', max: 50, pass: 20, tuHalf: false },
+    spoken: { label: 'Spoken English', max: 25, pass: 15, tuHalf: false },
+    moral:  { label: 'Moral Activities', max: 50, pass: 20, tuHalf: false, singleTotal: true },
+    drill:  { label: 'ড্রীল', max: 25, pass: 15, tuHalf: false }
+  };
+
+  const DEFAULT_SUBJECT_OPTIONS = [
+    { value: 'b1', text: 'বাংলা-১ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'b2', text: 'বাংলা-২ (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'e1', text: 'ইংরেজি-১ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'e2', text: 'ইংরেজি-২ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'math', text: 'গণিত (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'rel', text: 'ধর্ম শিক্ষা (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'arab', text: 'আরবী (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'bgs', text: 'BGS (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'sci', text: 'বিজ্ঞান (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'ict', text: 'ICT (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'agri', text: 'Agriculture / Home Science (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'art', text: 'Art & Craft (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'spoken', text: 'Spoken English (পূর্ণমান ২৫ | পাস ১৫)' },
+    { value: 'moral', text: 'Moral Activities (পূর্ণমান ৫০ | পাস ২০ | ৫.০০ স্কেল GP)' },
+    { value: 'drill', text: 'ড্রীল (পূর্ণমান ২৫ | পাস ১৫)' }
+  ];
+
+  const NINE_BS_SUBJECT_OPTIONS = [
+    { value: 'b1', text: 'বাংলা-১ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'b2', text: 'বাংলা-২ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'e1', text: 'ইংরেজি-১ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'e2', text: 'ইংরেজি-২ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'math', text: 'গণিত (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'rel', text: 'ধর্ম শিক্ষা (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'sci', text: 'সাধারণ বিজ্ঞান (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'ict', text: 'ICT (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'acc', text: 'হিসাববিজ্ঞান (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'fin', text: 'ফিন্যান্স ও ব্যাংকিং (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'bus', text: 'ব্যবসায় উদ্যোগ (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'agri', text: 'ঐচ্ছিক কৃষি শিক্ষা (পূর্ণমান ১০০ | পাস ৪০)' },
+    { value: 'art', text: 'Art & Craft (পূর্ণমান ৫০ | পাস ২০)' },
+    { value: 'spoken', text: 'Spoken English (পূর্ণমান ২৫ | পাস ১৫)' },
+    { value: 'moral', text: 'Moral Activities (পূর্ণমান ৫০ | পাস ২০ | ৫.০০ স্কেল GP)' },
+    { value: 'drill', text: 'ড্রীল (পূর্ণমান ২৫ | পাস ১৫)' }
+  ];
+
+  function isNineBusinessClass(cls) {
+    return String(cls || '').trim().toLowerCase() === 'nine';
+  }
+
+  function getSubjectConfig(subId, cls = null) {
+    const activeCls = cls !== null ? cls : (loadedContext ? loadedContext.cls : document.getElementById('tClass').value);
+    const map = isNineBusinessClass(activeCls) ? NINE_BS_SUBJECT_CONFIG : SUBJECT_CONFIG;
+    return map[subId];
+  }
+
+  function syncClassDependentFields(preserveValues = true) {
+    const cls = document.getElementById('tClass').value;
+    const isNine = isNineBusinessClass(cls);
+    const groupField = document.getElementById('tGroupField');
+    const secSelect = document.getElementById('tSection');
+    const subSelect = document.getElementById('tSubject');
+
+    const prevSec = secSelect.value;
+    const prevSub = subSelect.value;
+
+    if (groupField) {
+      groupField.style.display = isNine ? 'flex' : 'none';
+    }
+
+    const secOptions = isNine ? ['C'] : ['A', 'B', 'C', 'D', 'E', 'F'];
+    secSelect.innerHTML = secOptions
+      .map(s => `<option value="${s}">${s}</option>`)
+      .join('');
+    if (preserveValues && secOptions.includes(prevSec)) {
+      secSelect.value = prevSec;
+    } else {
+      secSelect.value = secOptions[0];
+    }
+
+    const subOptions = isNine ? NINE_BS_SUBJECT_OPTIONS : DEFAULT_SUBJECT_OPTIONS;
+    subSelect.innerHTML = subOptions
+      .map(o => `<option value="${o.value}">${escapeHtml(o.text)}</option>`)
+      .join('');
+    if (preserveValues && subOptions.some(o => o.value === prevSub)) {
+      subSelect.value = prevSub;
+    } else {
+      subSelect.value = subOptions[0].value;
+    }
+  }
+
   let loadedContext = null;
   let hasUnsavedChanges = false;
   let isSubjectLocked = false;
@@ -2065,8 +2174,9 @@
   let activeTableFilter = 'all';
   let confirmResolver = null;
 
-  function isSingleTotalSubject(subId) {
-    return !!(SUBJECT_CONFIG[subId] && SUBJECT_CONFIG[subId].singleTotal);
+  function isSingleTotalSubject(subId, cls = null) {
+    const cfg = getSubjectConfig(subId, cls);
+    return !!(cfg && cfg.singleTotal);
   }
 
   function renderTableHeader(subId) {
@@ -2142,11 +2252,18 @@
         setEnterMode(saved.enterMode, false);
       }
       if (saved.tClass) document.getElementById('tClass').value = saved.tClass;
-      if (saved.tSection) document.getElementById('tSection').value = saved.tSection;
+      syncClassDependentFields(false);
+      if (saved.tSection && Array.from(document.getElementById('tSection').options).some(o => o.value === saved.tSection)) {
+        document.getElementById('tSection').value = saved.tSection;
+      }
       if (saved.tShift) document.getElementById('tShift').value = saved.tShift;
       if (saved.tYear) document.getElementById('tYear').value = saved.tYear;
-      if (saved.tSubject) document.getElementById('tSubject').value = saved.tSubject;
-    } catch (e) {}
+      if (saved.tSubject && Array.from(document.getElementById('tSubject').options).some(o => o.value === saved.tSubject)) {
+        document.getElementById('tSubject').value = saved.tSubject;
+      }
+    } catch (e) {
+      syncClassDependentFields(false);
+    }
   }
 
   function savePrefs(partial = {}) {
@@ -2198,9 +2315,9 @@
     if (loadedContext) {
       card.classList.add('has-strip');
       strip.classList.add('visible');
-      const { cls, sec, shift, year, subjectLabel } = loadedContext;
+      const { cls, group, sec, shift, year, subjectLabel } = loadedContext;
       document.getElementById('filterSummaryText').innerHTML = `
-        <span class="summary-chip">${escapeHtml(cls)} — শাখা ${escapeHtml(sec)}</span>
+        <span class="summary-chip">${escapeHtml(cls)}${group ? ` (${escapeHtml(group)})` : ''} — শাখা ${escapeHtml(sec)}</span>
         <span class="summary-chip">${escapeHtml(shift)} (${escapeHtml(year)})</span>
         <span>${escapeHtml(subjectLabel)}</span>
       `;
@@ -2300,7 +2417,12 @@
   }
 
   function restoreFilters() {
+    if (lastFilterValues.tClass) {
+      document.getElementById('tClass').value = lastFilterValues.tClass;
+      syncClassDependentFields(false);
+    }
     Object.keys(lastFilterValues).forEach(id => {
+      if (id === 'tClass') return;
       const el = document.getElementById(id);
       if (el) el.value = lastFilterValues[id];
     });
@@ -2342,6 +2464,9 @@
   }
 
   function getDraftKey(ctx) {
+    if (ctx.group) {
+      return `itsc_teacher_draft_v3_${ctx.cls}_${ctx.group}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
+    }
     return `itsc_teacher_draft_v3_${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}_${ctx.subject}`;
   }
 
@@ -2525,9 +2650,9 @@
     }
 
     modalMode = 'lock';
-    const { cls, sec, shift, year, subjectLabel } = loadedContext;
+    const { cls, group, sec, shift, year, subjectLabel } = loadedContext;
     document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-lock"></i> নিজের পিন দিয়ে লক করুন';
-    document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
+    document.getElementById('modalContextInfo').innerText = `${cls}${group ? ` (${group})` : ''} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
     document.getElementById('modalNoteText').innerText =
       'আপনার নিজের পছন্দমতো একটি গোপন পিন সেট করুন এবং মনে রাখুন। এই পিন ছাড়া আর কেউ বিষয়টি আনলক করতে পারবে না।';
     document.getElementById('lockPassLabel').innerText = 'আপনার নতুন লক পিন দিন (কমপক্ষে ৪ অক্ষর/সংখ্যা)';
@@ -2545,9 +2670,9 @@
   function openUnlockModal() {
     if (!loadedContext) return;
     modalMode = 'unlock';
-    const { cls, sec, shift, year, subjectLabel } = loadedContext;
+    const { cls, group, sec, shift, year, subjectLabel } = loadedContext;
     document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-key"></i> বিষয়টি আনলক করুন';
-    document.getElementById('modalContextInfo').innerText = `${cls} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
+    document.getElementById('modalContextInfo').innerText = `${cls}${group ? ` (${group})` : ''} | শাখা: ${sec} | শিফট: ${shift} (${year}) — ${subjectLabel}`;
     document.getElementById('modalNoteText').innerText =
       'লক করার সময় আপনি যে গোপন পিনটি দিয়েছিলেন তা লিখুন (অথবা অ্যাডমিনের মাস্টার পিন ব্যবহার করুন)।';
     document.getElementById('lockPassLabel').innerText = 'আপনার লক পিন লিখুন';
@@ -2589,7 +2714,7 @@
       return;
     }
 
-    const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
+    const { cls, group, sec, shift, year, subject, subjectLabel } = loadedContext;
 
     btn.disabled = true;
     btn.innerHTML = isLocking
@@ -2602,7 +2727,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: isLocking ? 'lockSubject' : 'unlockSubject',
-          cls, sec, shift, year, subject, pin,
+          cls, ...(group ? { group } : {}), sec, shift, year, subject, pin,
           lockPassword: pass
         })
       });
@@ -2649,7 +2774,7 @@
       if (hasUnsavedChanges && !isSubjectLocked) {
         const proceed = await showConfirmModal({
           title: '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> আনসেভড নম্বর রয়েছে',
-          bodyHtml: `বর্তমান তালিকা (<b>${escapeHtml(loadedContext.cls)} | শাখা ${escapeHtml(loadedContext.sec)} | ${escapeHtml(loadedContext.subjectLabel)}</b>)-এ আনসেভড নম্বর রয়েছে।<br><br>ফিল্টার পরিবর্তন করলে বর্তমান টেবিল বন্ধ হয়ে যাবে (খসড়া ডিভাইসে সংরক্ষিত থাকবে)। এগিয়ে যেতে চান?`,
+          bodyHtml: `বর্তমান তালিকা (<b>${escapeHtml(loadedContext.cls)}${loadedContext.group ? ` - ${escapeHtml(loadedContext.group)}` : ''} | শাখা ${escapeHtml(loadedContext.sec)} | ${escapeHtml(loadedContext.subjectLabel)}</b>)-এ আনসেভড নম্বর রয়েছে।<br><br>ফিল্টার পরিবর্তন করলে বর্তমান টেবিল বন্ধ হয়ে যাবে (খসড়া ডিভাইসে সংরক্ষিত থাকবে)। এগিয়ে যেতে চান?`,
           confirmText: 'হ্যাঁ, পরিবর্তন করুন',
           confirmClass: 'btn-lock'
         });
@@ -2668,6 +2793,9 @@
       document.getElementById('actionDock').classList.remove('visible');
       setFilterCollapsed(false);
       showStatus('শ্রেণি/শাখা বা বিষয় পরিবর্তন করা হয়েছে। নতুন তালিকা দেখতে "শিক্ষার্থী তালিকা লোড করুন" চাপুন।', 'warn');
+    }
+    if (changedEl && changedEl.id === 'tClass') {
+      syncClassDependentFields(true);
     }
     snapshotFilters();
     savePrefs();
@@ -2756,7 +2884,7 @@
      CALCULATION & VALIDATION
      ======================================================= */
   function evaluateRowMarks(tr, subId) {
-    const cfg = SUBJECT_CONFIG[subId] || { max: 100, pass: 40, tuHalf: false, singleTotal: false };
+    const cfg = getSubjectConfig(subId) || { max: 100, pass: 40, tuHalf: false, singleTotal: false };
     const etEl = tr.querySelector('.m-et');
     const tuEl = tr.querySelector('.m-tu');
     const etRaw = etEl ? etEl.value.trim() : '';
@@ -2931,7 +3059,7 @@
 
     const empty = total - filled;
     const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
-    const cfg = SUBJECT_CONFIG[loadedContext.subject];
+    const cfg = getSubjectConfig(loadedContext.subject, loadedContext.cls);
     const formulaText = cfg.singleTotal
       ? 'সরাসরি টোটাল | ৫.০০ স্কেলে GP'
       : (cfg.tuHalf ? 'ET×৭০% + Tu×৫০%' : 'ET×৭০% + Tu');
@@ -3088,6 +3216,7 @@
      ======================================================= */
   async function loadStudents() {
     const cls = document.getElementById('tClass').value.trim();
+    const group = isNineBusinessClass(cls) ? document.getElementById('tGroup').value.trim() : '';
     const sec = document.getElementById('tSection').value.trim();
     const shift = document.getElementById('tShift').value.trim();
     const year = document.getElementById('tYear').value.trim();
@@ -3133,7 +3262,8 @@
     document.getElementById('skeletonWrap').style.display = 'block';
 
     try {
-      const url = `${SCRIPT_URL}?action=getSubject&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}&subject=${encodeURIComponent(subject)}&pin=${encodeURIComponent(pin)}`;
+      const groupParam = group ? `&group=${encodeURIComponent(group)}` : '';
+      const url = `${SCRIPT_URL}?action=getSubject&cls=${encodeURIComponent(cls)}${groupParam}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}&subject=${encodeURIComponent(subject)}&pin=${encodeURIComponent(pin)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -3153,9 +3283,9 @@
         return;
       }
 
-      const cfg = SUBJECT_CONFIG[subject] || { label: subject, max: 100, pass: 40, singleTotal: false };
+      const cfg = getSubjectConfig(subject, cls) || { label: subject, max: 100, pass: 40, singleTotal: false };
       const isSingle = !!cfg.singleTotal;
-      const nextContext = { cls, sec, shift, year, subject, subjectLabel: cfg.label };
+      const nextContext = { cls, group, sec, shift, year, subject, subjectLabel: cfg.label };
 
       if (data.isLocked) {
         isSubjectLocked = true;
@@ -3190,7 +3320,7 @@
                 document.getElementById('skeletonWrap').style.display = 'none';
                 const useDraft = await showConfirmModal({
                   title: '<i class="fa-solid fa-floppy-disk" style="color:#eab308;"></i> আনসেভড খসড়া পাওয়া গেছে',
-                  bodyHtml: `<b>${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | ${escapeHtml(cfg.label)}</b>-এর আগে এন্ট্রি করা কিছু আনসেভড নম্বর আপনার ডিভাইসে সংরক্ষিত আছে।<br><br>• <b>খসড়া ফিরিয়ে আনুন</b> চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো বসবে।<br>• <b>অনলাইন ডেটা নিন</b> চাপলে ক্লাউডের সর্বশেষ নম্বর লোড হবে।`,
+                  bodyHtml: `<b>${escapeHtml(cls)}${group ? ` (${escapeHtml(group)})` : ''} | শাখা: ${escapeHtml(sec)} | ${escapeHtml(cfg.label)}</b>-এর আগে এন্ট্রি করা কিছু আনসেভড নম্বর আপনার ডিভাইসে সংরক্ষিত আছে।<br><br>• <b>খসড়া ফিরিয়ে আনুন</b> চাপলে শুধু আপনার পরিবর্তিত ঘরগুলো বসবে।<br>• <b>অনলাইন ডেটা নিন</b> চাপলে ক্লাউডের সর্বশেষ নম্বর লোড হবে।`,
                   confirmText: 'খসড়া ফিরিয়ে আনুন',
                   cancelText: 'অনলাইন ডেটা নিন',
                   confirmClass: 'btn-lock'
@@ -3275,7 +3405,7 @@
       });
 
       document.getElementById('activeContextTitle').innerHTML =
-        `<i class="fa-solid fa-book-open" style="color:#eab308;"></i> ${escapeHtml(cls)} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
+        `<i class="fa-solid fa-book-open" style="color:#eab308;"></i> ${escapeHtml(cls)}${group ? ` (${escapeHtml(group)})` : ''} | শাখা: ${escapeHtml(sec)} | শিফট: ${escapeHtml(shift)} (${escapeHtml(year)}) — ${escapeHtml(cfg.label)}`;
 
       document.getElementById('marksSection').style.display = 'block';
       document.getElementById('actionDock').classList.add('visible');
@@ -3361,12 +3491,12 @@
       return;
     }
 
-    const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
+    const { cls, group, sec, shift, year, subject, subjectLabel } = loadedContext;
     const ok = await showConfirmModal({
       title: '<i class="fa-solid fa-cloud-arrow-up" style="color:#10b981;"></i> নম্বর অনলাইনে সেভ করুন',
       bodyHtml: `
         শুধুমাত্র আপনার পরিবর্তিত নম্বরগুলো অনলাইনে আপডেট হবে:<br><br>
-        • <b>শ্রেণি ও শাখা:</b> ${escapeHtml(cls)} — শাখা ${escapeHtml(sec)} (${escapeHtml(shift)}, ${escapeHtml(year)})<br>
+        • <b>শ্রেণি ও শাখা:</b> ${escapeHtml(cls)}${group ? ` (${escapeHtml(group)})` : ''} — শাখা ${escapeHtml(sec)} (${escapeHtml(shift)}, ${escapeHtml(year)})<br>
         • <b>বিষয়:</b> ${escapeHtml(subjectLabel)}<br>
         • <b>পরিবর্তিত শিক্ষার্থী:</b> ${toBnNum(changedMarks.length)} জন (${toBnNum(changedCells)} টি ঘর)<br><br>
         <span style="font-size:12px;opacity:0.85;">(বাকি অপরিবর্তিত ঘরগুলোতে অন্য শিক্ষকের বসানো নম্বর সম্পূর্ণ অক্ষত থাকবে)</span>
@@ -3387,7 +3517,7 @@
         body: JSON.stringify({
           action: 'saveSubjectMarks',
           partialUpdate: true,
-          cls, sec, shift, year, subject, pin,
+          cls, ...(group ? { group } : {}), sec, shift, year, subject, pin,
           marks: changedMarks
         })
       });
@@ -3452,8 +3582,8 @@
       return;
     }
 
-    const { cls, sec, shift, year, subject, subjectLabel } = loadedContext;
-    const cfg = SUBJECT_CONFIG[subject] || { label: subjectLabel, max: 100, pass: 40, tuHalf: false, singleTotal: false };
+    const { cls, group, sec, shift, year, subject, subjectLabel } = loadedContext;
+    const cfg = getSubjectConfig(subject, cls) || { label: subjectLabel, max: 100, pass: 40, tuHalf: false, singleTotal: false };
     const isSingle = !!cfg.singleTotal;
     const rows = Array.from(document.querySelectorAll('#marksBody tr[data-roll]'));
 
@@ -3655,7 +3785,7 @@
       <div class="pdf-meta-box">
         <div class="pdf-meta-row">
           <span class="pdf-meta-item"><b>বিষয়ের নাম:</b> ${escapeHtml(cfg.label)}</span>
-          <span class="pdf-meta-item"><b>শ্রেণি:</b> ${escapeHtml(cls)} &nbsp;|&nbsp; <b>শাখা:</b> ${escapeHtml(sec)} &nbsp;|&nbsp; <b>শিফট:</b> ${escapeHtml(shift)} &nbsp;|&nbsp; <b>সাল:</b> ${escapeHtml(year)}</span>
+          <span class="pdf-meta-item"><b>শ্রেণি:</b> ${escapeHtml(cls)}${group ? ` &nbsp;|&nbsp; <b>বিভাগ:</b> ${escapeHtml(group)}` : ''} &nbsp;|&nbsp; <b>শাখা:</b> ${escapeHtml(sec)} &nbsp;|&nbsp; <b>শিফট:</b> ${escapeHtml(shift)} &nbsp;|&nbsp; <b>সাল:</b> ${escapeHtml(year)}</span>
         </div>
         <div class="pdf-meta-row">
           <span class="pdf-meta-item"><b>পূর্ণমান:</b> ${toBnNum(cfg.max)} &nbsp;|&nbsp; <b>পাস নম্বর:</b> ${toBnNum(cfg.pass)} &nbsp;|&nbsp; <b>পদ্ধতি:</b> ${formulaLabel}</span>
@@ -3695,7 +3825,7 @@
     `;
 
     const originalTitle = document.title;
-    const safeFileName = `${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'}_নম্বরপত্র_${cls}_${sec}_${shift}_${cfg.label}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
+    const safeFileName = `${isSubjectLocked ? 'চূড়ান্ত' : 'খসড়া'}_নম্বরপত্র_${cls}${group ? '_' + group : ''}_${sec}_${shift}_${cfg.label}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
     document.title = safeFileName;
 
     const restoreTitle = () => {
@@ -3914,7 +4044,6 @@
     reader.onerror = function() {
       showStatus('JSON ফাইলটি পড়া সম্ভব হয়নি। আবার চেষ্টা করুন।', 'err');
       showToast('ফাইল পড়তে ব্যর্থ হয়েছে', 'error');
-      event.target.value = '';
     };
 
     reader.readAsText(file, 'UTF-8');
