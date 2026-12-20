@@ -2073,7 +2073,7 @@
                 <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(results.b1)}</td>
                 <td class="pr-mark-val" style="color:${getLgColor(b1Lg)} !important;">${b1Lg}</td>
                 <td class="pr-mark-val">${fmtGp(results.b1)}</td>
-                <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : finalGPA}</td>
+                <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : finalGPA)}</td>
                 <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78;">${meritPosition}</td>
               </tr>
               ${renderRow('b2', 'Bangla-II', 100, 40)}
@@ -2281,7 +2281,7 @@
               <td style="text-align: left; padding-left: 10px;">${escapeHtml(st.fname || '-')}</td>
               <td style="font-weight: 700;">${st.isAbsent ? '-' : toBnNum(st.grandTotalMarks)}</td>
               <td style="font-weight: 700; color: ${st.isAbsent ? '#b45309' : (st.failedCount > 0 ? '#b91c1c' : '#047857')};">${escapeHtml(st.overallLG)}</td>
-              <td style="font-weight: 700;">${st.isAbsent ? '-' : toBnNum(st.finalGPA.toFixed(2))}</td>
+              <td style="font-weight: 700;">${st.isAbsent ? '-' : (st.failedCount > 0 ? `F${st.failedCount}` : toBnNum(st.finalGPA.toFixed(2)))}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -3359,7 +3359,7 @@
           <td class="name-col subject-divider">${escapeHtml(st.fname || '-')}</td>
           ${subCellsHTML}
           <td class="subject-divider total-col"><b>${st.isAbsent ? '-' : st.coreTotalMarks}</b></td>
-          <td class="gpa-col"><b style="color: ${gpaColor};">${st.isAbsent ? 'AB' : st.finalGPA.toFixed(2)}</b></td>
+          <td class="gpa-col"><b style="color: ${gpaColor};">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : st.finalGPA.toFixed(2))}</b></td>
         </tr>
       `;
     });
