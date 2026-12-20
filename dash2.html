@@ -142,7 +142,6 @@
       box-shadow: 0 16px 36px rgba(7, 13, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Subtle architectural dot grid */
     .header::before {
       content: '';
       position: absolute;
@@ -153,7 +152,6 @@
       pointer-events: none;
     }
 
-    /* Warm gold ambient glow */
     .header::after {
       content: '';
       position: absolute;
@@ -341,7 +339,6 @@
       backdrop-filter: blur(6px);
     }
 
-    /* Live SVG Progress Ring Card inside Header */
     .header-ring-box {
       flex-shrink: 0;
       display: flex;
@@ -589,7 +586,6 @@
       border-color: #eab308;
     }
 
-    /* Inline Error Banner (Only for critical load failures) */
     .status-box {
       padding: 11px 15px;
       border-radius: 12px;
@@ -856,7 +852,6 @@
       color: var(--text-secondary);
     }
 
-    /* Dual ET & Tu Mini Progress Bars */
     .dual-bars {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -902,7 +897,7 @@
     }
 
     /* =======================================================
-       MATRIX TABLE WITH SUMMARY COLUMN & FOOTER ROW
+       MATRIX TABLE WITH SEPARATE CLASS GROUPS
        ======================================================= */
     .matrix-legend {
       display: flex;
@@ -926,6 +921,37 @@
       height: 11px;
       border-radius: 3px;
       display: inline-block;
+    }
+
+    .matrix-group-block {
+      margin-bottom: 18px;
+    }
+
+    .matrix-group-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .matrix-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #eab308;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .matrix-group-head span.mg-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .table-wrap {
@@ -1057,7 +1083,6 @@
     .cell-empty { background: var(--rose-bg); color: var(--rose-text); font-weight: 600; }
     .cell-lock-icon { display: block; font-size: 10.5px; margin-top: 2px; opacity: 0.9; }
 
-    /* Matrix Footer Summary Row */
     .matrix-table tfoot td {
       position: sticky;
       bottom: 0;
@@ -1278,7 +1303,7 @@
     }
 
     /* =======================================================
-       NEW FEATURE: PREMIUM RESULT SUMMARY MODULE (.rs-*)
+       PREMIUM RESULT SUMMARY MODULE (.rs-*)
        ======================================================= */
     .mode-tabs.mode-tabs-3 {
       grid-template-columns: repeat(3, 1fr);
@@ -1320,6 +1345,28 @@
       letter-spacing: 0.3px;
     }
 
+    .rs-scope-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .rs-scope-nine {
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      border: 1px solid var(--indigo-border);
+    }
+
+    .rs-scope-junior {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, #b45309 0%, #d97706 55%, #eab308 100%);
       color: #ffffff;
@@ -1342,7 +1389,6 @@
       transform: translateY(-1px);
     }
 
-    /* Demo / Info Banner inside Result Summary */
     .rs-source-banner {
       display: flex;
       align-items: center;
@@ -1377,7 +1423,6 @@
       color: var(--indigo-text);
     }
 
-    /* Executive Hero Overview Card */
     .rs-hero-card {
       position: relative;
       overflow: hidden;
@@ -1471,7 +1516,6 @@
     .rs-hero-stat-val.green { color: #6ee7b7; }
     .rs-hero-stat-val.rose { color: #fca5a5; }
 
-    /* Multi-Segment SVG Donut Panel */
     .rs-donut-panel {
       display: flex;
       align-items: center;
@@ -1569,7 +1613,6 @@
       color: #ffffff;
     }
 
-    /* 6-Card Result KPI Grid */
     .rs-kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -1581,7 +1624,6 @@
     .kpi-gold .kpi-icon { background: rgba(234, 179, 8, 0.16); color: #b45309; }
     [data-theme="dark"] .kpi-gold .kpi-icon { color: #fde047; }
 
-    /* Two-Column Analytics Row: Grade Distribution + Fail & Merit Insights */
     .rs-analytics-grid {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -1686,7 +1728,6 @@
       font-size: 11.5px;
     }
 
-    /* Fail Breakdown & Insights Cards */
     .rs-insight-stack {
       display: flex;
       flex-direction: column;
@@ -1753,7 +1794,6 @@
       font-size: 13.5px;
     }
 
-    /* Subject & Section Summary Tables */
     .rs-table-wrap {
       overflow: auto;
       max-height: 58vh;
@@ -1917,8 +1957,7 @@
       .rs-source-banner, #summaryFilterBar, .rs-sort-pills, .rs-setup-actions { display: none !important; }
       .rs-table-wrap { max-height: none !important; overflow: visible !important; }
       .rs-table th, .rs-table td { position: static !important; box-shadow: none !important; }
-      .rs-hero-card { break-inside: avoid; }
-      .rs-panel { break-inside: avoid; }
+      .rs-hero-card, .rs-panel, .matrix-group-block { break-inside: avoid; }
     }
   </style>
 </head>
@@ -1930,7 +1969,7 @@
     <div class="header-top-utility">
       <div class="header-top-tags">
         <span class="live-badge"><span class="live-dot"></span> LIVE SYNC</span>
-        <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল ১২ বিষয় মনিটরিং</span>
+        <span class="portal-tag"><i class="fa-solid fa-chart-column"></i> মূল বিষয় মনিটরিং (৬ষ্ঠ–৯ম)</span>
       </div>
       <div class="header-controls">
         <button type="button" class="glass-btn" id="autoRefreshBtn" onclick="toggleAutoRefresh()" title="প্রতি ৬০ সেকেন্ডে স্বয়ংক্রিয়ভাবে ডেটা আপডেট হবে">
@@ -1991,7 +2030,7 @@
       <i class="fa-solid fa-table-cells"></i> সকল শাখা (Matrix)
     </button>
     <button type="button" class="tab-btn" id="tabSingleBtn" onclick="switchMode('single')">
-      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (১২ বিষয়)
+      <i class="fa-solid fa-layer-group"></i> শাখাভিত্তিক (বিষয়সমূহ)
     </button>
     <button type="button" class="tab-btn tab-summary-btn" id="tabSummaryBtn" onclick="switchMode('summary')">
       <i class="fa-solid fa-trophy"></i> রেজাল্ট সামারি <span class="rs-new-pill">PRO</span>
@@ -2035,6 +2074,7 @@
         <option value="Six">Six</option>
         <option value="Seven">Seven</option>
         <option value="Eight" selected>Eight</option>
+        <option value="Nine">Nine</option>
       </select>
     </div>
     <div class="field">
@@ -2074,26 +2114,27 @@
     </div>
   </div>
 
-  <!-- ফিল্টার বার: রেজাল্ট সামারি (নতুন) -->
+  <!-- ফিল্টার বার: রেজাল্ট সামারি -->
   <div class="filter-bar" id="summaryFilterBar" style="display:none;">
     <div class="field">
       <label for="rsScope">ভিউ ধরন</label>
-      <select id="rsScope" onchange="onSummaryScopeChange()">
+      <select id="rsScope" onchange="onSummaryScopeChange(); saveFilterPrefs();">
         <option value="single" selected>শাখাভিত্তিক সামারি</option>
         <option value="all">সকল শাখা (শিফট ওভারভিউ)</option>
       </select>
     </div>
     <div class="field" id="rsClassWrap">
       <label for="rsClass">শ্রেণি (Class)</label>
-      <select id="rsClass">
+      <select id="rsClass" onchange="saveFilterPrefs()">
         <option value="Six">Six</option>
         <option value="Seven">Seven</option>
         <option value="Eight" selected>Eight</option>
+        <option value="Nine">Nine</option>
       </select>
     </div>
     <div class="field" id="rsSecWrap">
       <label for="rsSection">শাখা (Section)</label>
-      <select id="rsSection">
+      <select id="rsSection" onchange="saveFilterPrefs()">
         <option value="A" selected>A</option>
         <option value="B">B</option>
         <option value="C">C</option>
@@ -2104,7 +2145,7 @@
     </div>
     <div class="field">
       <label for="rsShift">শিফট (Shift)</label>
-      <select id="rsShift">
+      <select id="rsShift" onchange="saveFilterPrefs()">
         <option value="ALL">সকল শিফট</option>
         <option value="Joba" selected>Joba</option>
         <option value="Beli">Beli</option>
@@ -2114,7 +2155,7 @@
     </div>
     <div class="field">
       <label for="rsYear">সাল (Year)</label>
-      <input type="text" id="rsYear" value="2026">
+      <input type="text" id="rsYear" value="2026" onchange="saveFilterPrefs()">
     </div>
     <div class="btn-actions-wrap">
       <button type="button" class="btn btn-gold" id="loadSummaryBtn" onclick="loadResultSummary()">
@@ -2159,7 +2200,7 @@
 
     <div class="pill-row" id="singleFilterRow" style="display:none;">
       <div class="pill-group" id="singleFilterPills">
-        <button type="button" class="filter-pill active" onclick="setSingleStatusFilter('all', this)">সব (১২)</button>
+        <button type="button" class="filter-pill active" id="singleAllPill" onclick="setSingleStatusFilter('all', this)">সব (১২)</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('done', this)">🟢 সম্পূর্ণ</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('partial', this)">🟡 চলমান</button>
         <button type="button" class="filter-pill" onclick="setSingleStatusFilter('empty', this)">🔴 বাকি</button>
@@ -2174,7 +2215,7 @@
     </div>
   </div>
 
-  <!-- রেজাল্ট সামারি ভিউ (নতুন) -->
+  <!-- রেজাল্ট সামারি ভিউ -->
   <div id="resultSummaryView" style="display:none;">
     <div id="resultSummaryContainer"></div>
   </div>
@@ -2193,21 +2234,92 @@
   const STORAGE_KEY = "itsc_live_dashboard_prefs_v2";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // ~213.63
 
-  // মূল ১২টি বিষয় (Moral Activ যুক্ত করা হয়েছে; Art & Craft, Spoken Eng ও ড্রীল বাদ)
+  // ৬ষ্ঠ–৮ম শ্রেণির মূল ১২টি বিষয়
   const SUBJECTS = [
-    { id: 'b1',    name: 'বাংলা-১',      short: 'বাংলা-১' },
-    { id: 'b2',    name: 'বাংলা-২',      short: 'বাংলা-২' },
-    { id: 'e1',    name: 'ইংরেজি-১',    short: 'ইং-১' },
-    { id: 'e2',    name: 'ইংরেজি-২',    short: 'ইং-২' },
-    { id: 'math',  name: 'গণিত',         short: 'গণিত' },
-    { id: 'rel',   name: 'ধর্ম শিক্ষা',  short: 'ধর্ম' },
-    { id: 'arab',  name: 'আরবী',         short: 'আরবী' },
-    { id: 'bgs',   name: 'BGS',          short: 'BGS' },
-    { id: 'sci',   name: 'বিজ্ঞান',      short: 'বিজ্ঞান' },
-    { id: 'ict',   name: 'ICT',          short: 'ICT' },
-    { id: 'agri',  name: 'Agri / Home',  short: 'Agri' },
-    { id: 'moral', name: 'Moral Activ',  short: 'Moral' }
+    { id: 'b1',    name: 'বাংলা-১',      short: 'বাংলা-১',  fullMark: 100 },
+    { id: 'b2',    name: 'বাংলা-২',      short: 'বাংলা-২',  fullMark: 50  },
+    { id: 'e1',    name: 'ইংরেজি-১',    short: 'ইং-১',     fullMark: 100 },
+    { id: 'e2',    name: 'ইংরেজি-২',    short: 'ইং-২',     fullMark: 100 },
+    { id: 'math',  name: 'গণিত',         short: 'গণিত',     fullMark: 100 },
+    { id: 'rel',   name: 'ধর্ম শিক্ষা',  short: 'ধর্ম',     fullMark: 100 },
+    { id: 'arab',  name: 'আরবী',         short: 'আরবী',     fullMark: 100 },
+    { id: 'bgs',   name: 'BGS',          short: 'BGS',      fullMark: 100 },
+    { id: 'sci',   name: 'বিজ্ঞান',      short: 'বিজ্ঞান',  fullMark: 100 },
+    { id: 'ict',   name: 'ICT',          short: 'ICT',      fullMark: 50  },
+    { id: 'agri',  name: 'Agri / Home',  short: 'Agri',     fullMark: 50  },
+    { id: 'moral', name: 'Moral Activ',  short: 'Moral',    fullMark: 100 }
   ];
+
+  // নবম শ্রেণি (শাখা C — ব্যবসায় শিক্ষা)-এর বিষয়সমূহ
+  const SUBJECTS_NINE_C = [
+    { id: 'b1',    name: 'বাংলা-১',                short: 'বাংলা-১',    fullMark: 100 },
+    { id: 'b2',    name: 'বাংলা-২',                short: 'বাংলা-২',    fullMark: 100 },
+    { id: 'e1',    name: 'ইংরেজি-১',              short: 'ইং-১',       fullMark: 100 },
+    { id: 'e2',    name: 'ইংরেজি-২',              short: 'ইং-২',       fullMark: 100 },
+    { id: 'math',  name: 'গণিত',                   short: 'গণিত',       fullMark: 100 },
+    { id: 'rel',   name: 'ধর্ম শিক্ষা',            short: 'ধর্ম',       fullMark: 100 },
+    { id: 'sci',   name: 'বিজ্ঞান',                short: 'বিজ্ঞান',    fullMark: 100 },
+    { id: 'ict',   name: 'ICT',                    short: 'ICT',        fullMark: 50  },
+    { id: 'acc',   name: 'হিসাববিজ্ঞান',           short: 'হিসাব',      fullMark: 100 },
+    { id: 'fin',   name: 'ফিন্যান্স ও ব্যাংকিং',   short: 'ফিন্যান্স',  fullMark: 100 },
+    { id: 'bus',   name: 'ব্যবসায় উদ্যোগ',         short: 'ব্যা.উদ্যোগ', fullMark: 100 },
+    { id: 'agri',  name: 'কৃষি শিক্ষা (ঐচ্ছিক)',   short: 'কৃষি',       fullMark: 100, isOptional: true },
+    { id: 'moral', name: 'Moral Activ',            short: 'Moral',      fullMark: 100 }
+  ];
+
+  const NINE_ONLY_SUB_IDS = new Set(['acc', 'fin', 'bus']);
+  const JUNIOR_ONLY_SUB_IDS = new Set(['arab', 'bgs']);
+
+  const JUNIOR_META_MAP = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
+  const NINE_META_MAP = Object.fromEntries(SUBJECTS_NINE_C.map(s => [s.id, s]));
+
+  function getSubjectMeta(subId, isNineBus = false) {
+    if (isNineBus) {
+      return NINE_META_MAP[subId] || JUNIOR_META_MAP[subId] || {};
+    }
+    return JUNIOR_META_MAP[subId] || NINE_META_MAP[subId] || {};
+  }
+
+  function isJuniorClass(cls) {
+    const c = String(cls || '').trim().toLowerCase();
+    return c === 'six' || c === 'seven' || c === 'eight' || c === '6' || c === '7' || c === '8';
+  }
+
+  function isNineClass(cls) {
+    const c = String(cls || '').trim().toLowerCase();
+    return c === 'nine' || c === '9' || c.startsWith('9(') || c.startsWith('nine');
+  }
+
+  // শুধুমাত্র শ্রেণি ও শাখা দেখে ৯ম (ব্যবসায় শিক্ষা) নির্ধারণ করবে — ৬ষ্ঠ–৮ম কখনোই ৯ম হবে না
+  function isNineBusiness(cls, sec) {
+    if (isJuniorClass(cls)) return false;
+    const s = String(sec || '').trim().toUpperCase();
+    return isNineClass(cls) && s === 'C';
+  }
+
+  function getSubjectsForSection(cls, sec, subjectsObj = null) {
+    if (isNineBusiness(cls, sec)) {
+      return SUBJECTS_NINE_C.filter(sub => {
+        if (sub.id === 'moral' && (!subjectsObj || subjectsObj.moral === undefined)) return false;
+        return true;
+      });
+    }
+    return SUBJECTS;
+  }
+
+  function ensureSelectOption(selectId, value) {
+    const el = document.getElementById(selectId);
+    if (!el || value === null || value === undefined || value === '') return;
+    const strVal = String(value);
+    const exists = Array.from(el.options).some(opt => opt.value === strVal);
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = strVal;
+      opt.textContent = strVal;
+      el.appendChild(opt);
+    }
+    el.value = strVal;
+  }
 
   let currentMode = 'all';
   let allDataCache = null;         // { sections, generatedAt, shift, year }
@@ -2238,12 +2350,19 @@
       if (saved.theme === 'dark') {
         applyTheme('dark', false);
       }
-      if (saved.allShift) document.getElementById('allShift').value = saved.allShift;
+      if (saved.allShift) ensureSelectOption('allShift', saved.allShift);
       if (saved.allYear) document.getElementById('allYear').value = saved.allYear;
-      if (saved.sClass) document.getElementById('sClass').value = saved.sClass;
-      if (saved.sSection) document.getElementById('sSection').value = saved.sSection;
-      if (saved.sShift) document.getElementById('sShift').value = saved.sShift;
+      if (saved.sClass) ensureSelectOption('sClass', saved.sClass);
+      if (saved.sSection) ensureSelectOption('sSection', saved.sSection);
+      if (saved.sShift) ensureSelectOption('sShift', saved.sShift);
       if (saved.sYear) document.getElementById('sYear').value = saved.sYear;
+
+      if (saved.rsScope) ensureSelectOption('rsScope', saved.rsScope);
+      if (saved.rsClass) ensureSelectOption('rsClass', saved.rsClass);
+      if (saved.rsSection) ensureSelectOption('rsSection', saved.rsSection);
+      if (saved.rsShift) ensureSelectOption('rsShift', saved.rsShift);
+      if (saved.rsYear) document.getElementById('rsYear').value = saved.rsYear;
+      onSummaryScopeChange();
     } catch (e) { /* ignore storage errors */ }
   }
 
@@ -2257,7 +2376,12 @@
         sClass: document.getElementById('sClass').value,
         sSection: document.getElementById('sSection').value,
         sShift: document.getElementById('sShift').value,
-        sYear: document.getElementById('sYear').value.trim() || '2026'
+        sYear: document.getElementById('sYear').value.trim() || '2026',
+        rsScope: document.getElementById('rsScope').value,
+        rsClass: document.getElementById('rsClass').value,
+        rsSection: document.getElementById('rsSection').value,
+        rsShift: document.getElementById('rsShift').value,
+        rsYear: document.getElementById('rsYear').value.trim() || '2026'
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch (e) { /* ignore */ }
@@ -2476,17 +2600,17 @@
     } else if (mode === 'single' && singleDataCache) {
       renderSingleSectionCards();
     } else if (mode === 'summary') {
-      syncSummaryFiltersFromCurrent();
       if (summaryDataCache) {
         renderResultSummary(summaryDataCache);
       } else {
+        syncSummaryFiltersFromCurrent();
         loadResultSummary();
       }
     }
   }
 
   /* =======================================================
-     ALL SECTIONS MATRIX VIEW
+     ALL SECTIONS MATRIX VIEW (৬ষ্ঠ–৮ম ও ৯ম আলাদা টেবিল)
      ======================================================= */
   async function loadAllSectionsDashboard(isSilent = false) {
     saveFilterPrefs();
@@ -2569,7 +2693,8 @@
     return allDataCache.sections.filter(sec => {
       if (matrixClassFilter !== 'ALL' && sec.cls !== matrixClassFilter) return false;
       if (matrixOnlyPending) {
-        const hasIncomplete = SUBJECTS.some(sub => {
+        const secSubs = getSubjectsForSection(sec.cls, sec.sec, sec.subjects);
+        const hasIncomplete = secSubs.some(sub => {
           const st = (sec.subjects && sec.subjects[sub.id]) || { anyCount: 0, isLocked: false };
           return classifySubjectStatus(st, sec.totalStudents) !== 'done';
         });
@@ -2577,6 +2702,106 @@
       }
       return true;
     });
+  }
+
+  function buildMatrixGroupTableHtml(groupSections, groupSubjects, titleText, showHeading) {
+    const subDoneTotals = {};
+    groupSubjects.forEach(s => { subDoneTotals[s.id] = 0; });
+
+    let groupProgressSlots = 0;
+    const groupTotalSlots = groupSections.length * groupSubjects.length;
+    let rowsHtml = '';
+
+    groupSections.forEach(sec => {
+      let secDoneCount = 0;
+      let cellsHtml = '';
+
+      groupSubjects.forEach(sub => {
+        const st = (sec.subjects && sec.subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, isLocked: false };
+        const status = classifySubjectStatus(st, sec.totalStudents);
+
+        if (status === 'done') subDoneTotals[sub.id]++;
+        if (status === 'done' || st.isLocked) {
+          secDoneCount++;
+          groupProgressSlots++;
+        }
+
+        const pct = sec.totalStudents > 0 ? Math.round((st.anyCount / sec.totalStudents) * 100) : 0;
+        const cellCls = status === 'done' ? 'cell-done' : (status === 'partial' ? 'cell-partial' : 'cell-empty');
+        const label = status === 'empty'
+          ? '০%'
+          : `${toBnNum(st.anyCount)}/${toBnNum(sec.totalStudents)}`;
+        const titleTip = `${sec.cls}-${sec.sec} | ${sub.name}: এন্ট্রি ${st.anyCount}/${sec.totalStudents} (ET: ${st.etCount}, Tu: ${st.tuCount})${st.isLocked ? ' — লকড' : ''} (বিস্তারিত দেখতে ক্লিক করুন)`;
+
+        cellsHtml += `
+          <td class="${cellCls} matrix-cell-clickable"
+              onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}','${escapeHtml(sub.id)}')"
+              title="${escapeHtml(titleTip)}">
+            ${label}
+            ${st.isLocked ? '<span class="cell-lock-icon"><i class="fa-solid fa-lock"></i> লকড</span>' : `<span class="cell-lock-icon" style="opacity:0.78;">${toBnNum(pct)}%</span>`}
+          </td>
+        `;
+      });
+
+      const secPct = groupSubjects.length > 0 ? Math.round((secDoneCount / groupSubjects.length) * 100) : 0;
+      const barColor = secPct === 100 ? '#10b981' : (secPct >= 50 ? '#f59e0b' : '#ef4444');
+      const streamTag = isNineBusiness(sec.cls, sec.sec) ? ' • ব্যবসায় শিক্ষা' : '';
+
+      rowsHtml += `
+        <tr>
+          <td onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}')" title="এই শাখার বিস্তারিত দেখতে ক্লিক করুন">
+            ${escapeHtml(sec.cls)} — শাখা ${escapeHtml(sec.sec)}
+            <span class="sec-submeta">${escapeHtml(sec.shift)}${streamTag} | ${toBnNum(sec.totalStudents)} জন</span>
+          </td>
+          ${cellsHtml}
+          <td class="summary-cell">
+            ${toBnNum(secDoneCount)}/${toBnNum(groupSubjects.length)}
+            <div class="row-mini-bar"><div class="row-mini-fill" style="width:${secPct}%;background:${barColor};"></div></div>
+          </td>
+        </tr>
+      `;
+    });
+
+    const groupProgressPct = groupTotalSlots > 0 ? Math.round((groupProgressSlots / groupTotalSlots) * 100) : 0;
+    const footerCellsHtml = groupSubjects.map(sub => {
+      const cnt = subDoneTotals[sub.id];
+      const pct = groupSections.length > 0 ? Math.round((cnt / groupSections.length) * 100) : 0;
+      return `<td>${toBnNum(cnt)}/${toBnNum(groupSections.length)}<span class="foot-subpct">${toBnNum(pct)}%</span></td>`;
+    }).join('');
+
+    const headHtml = showHeading
+      ? `<div class="matrix-group-head">
+           <span><i class="fa-solid fa-layer-group" style="color:#eab308;margin-right:6px;"></i>${escapeHtml(titleText)}</span>
+           <span class="mg-sub">${toBnNum(groupSections.length)}টি শাখা • ${toBnNum(groupSubjects.length)}টি বিষয়</span>
+         </div>`
+      : '';
+
+    return `
+      <div class="matrix-group-block">
+        ${headHtml}
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>শ্রেণি ও শাখা</th>
+                ${groupSubjects.map(s => `<th>${escapeHtml(s.short)}</th>`).join('')}
+                <th class="summary-col-head">মোট অগ্রগতি</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>বিষয়ভিত্তিক সম্পন্ন</td>
+                ${footerCellsHtml}
+                <td class="summary-cell">${toBnNum(groupProgressPct)}%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    `;
   }
 
   function renderAllSectionsMatrix() {
@@ -2605,85 +2830,32 @@
       return;
     }
 
+    // সামগ্রিক KPI হিসাব (প্রতিটি শাখার নিজস্ব বিষয় অনুযায়ী)
     let totalStudentsAll = 0;
-    const totalSlots = sections.length * SUBJECTS.length;
+    let totalSlots = 0;
     let doneSlots = 0;
     let partialSlots = 0;
     let emptySlots = 0;
     let lockedSlots = 0;
-    let totalProgressSlots = 0;
-
-    // Subject-wise totals for footer row
-    const subDoneTotals = {};
-    SUBJECTS.forEach(s => { subDoneTotals[s.id] = 0; });
-
-    let rowsHtml = '';
 
     sections.forEach(sec => {
       totalStudentsAll += sec.totalStudents;
-      let secDoneCount = 0;
-      let cellsHtml = '';
-
-      SUBJECTS.forEach(sub => {
-        const st = (sec.subjects && sec.subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, isLocked: false };
+      const secSubList = getSubjectsForSection(sec.cls, sec.sec, sec.subjects);
+      secSubList.forEach(sub => {
+        totalSlots++;
+        const st = (sec.subjects && sec.subjects[sub.id]) || { anyCount: 0, isLocked: false };
         const status = classifySubjectStatus(st, sec.totalStudents);
-
-        if (status === 'done') {
-          doneSlots++;
-          subDoneTotals[sub.id]++;
-        } else if (status === 'partial') {
-          partialSlots++;
-        } else {
-          emptySlots++;
-        }
+        if (status === 'done') doneSlots++;
+        else if (status === 'partial') partialSlots++;
+        else emptySlots++;
         if (st.isLocked) lockedSlots++;
-
-        if (status === 'done' || st.isLocked) {
-          secDoneCount++;
-          totalProgressSlots++;
-        }
-
-        const pct = sec.totalStudents > 0 ? Math.round((st.anyCount / sec.totalStudents) * 100) : 0;
-        const cellCls = status === 'done' ? 'cell-done' : (status === 'partial' ? 'cell-partial' : 'cell-empty');
-        const label = status === 'empty'
-          ? '০%'
-          : `${toBnNum(st.anyCount)}/${toBnNum(sec.totalStudents)}`;
-        const titleTip = `${sec.cls}-${sec.sec} | ${sub.name}: এন্ট্রি ${st.anyCount}/${sec.totalStudents} (ET: ${st.etCount}, Tu: ${st.tuCount})${st.isLocked ? ' — লকড' : ''} (বিস্তারিত দেখতে ক্লিক করুন)`;
-
-        cellsHtml += `
-          <td class="${cellCls} matrix-cell-clickable"
-              onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}','${escapeHtml(sub.id)}')"
-              title="${escapeHtml(titleTip)}">
-            ${label}
-            ${st.isLocked ? '<span class="cell-lock-icon"><i class="fa-solid fa-lock"></i> লকড</span>' : `<span class="cell-lock-icon" style="opacity:0.78;">${toBnNum(pct)}%</span>`}
-          </td>
-        `;
       });
-
-      const secPct = Math.round((secDoneCount / SUBJECTS.length) * 100);
-      const barColor = secPct === 100 ? '#10b981' : (secPct >= 50 ? '#f59e0b' : '#ef4444');
-
-      rowsHtml += `
-        <tr>
-          <td onclick="openSectionDetail('${escapeHtml(sec.cls)}','${escapeHtml(sec.sec)}','${escapeHtml(sec.shift)}','${escapeHtml(sec.year)}')" title="এই শাখার বিস্তারিত দেখতে ক্লিক করুন">
-            ${escapeHtml(sec.cls)} — শাখা ${escapeHtml(sec.sec)}
-            <span class="sec-submeta">${escapeHtml(sec.shift)} | ${toBnNum(sec.totalStudents)} জন</span>
-          </td>
-          ${cellsHtml}
-          <td class="summary-cell">
-            ${toBnNum(secDoneCount)}/${toBnNum(SUBJECTS.length)}
-            <div class="row-mini-bar"><div class="row-mini-fill" style="width:${secPct}%;background:${barColor};"></div></div>
-          </td>
-        </tr>
-      `;
     });
 
-    // Update Header Live Progress Ring
     const scopeText = `${allDataCache.shift === 'ALL' ? 'সকল শিফট' : allDataCache.shift} • ${matrixClassFilter === 'ALL' ? 'সব শ্রেণি' : matrixClassFilter}`;
     updateHeaderRing({ done: doneSlots, total: totalSlots, locked: lockedSlots, scopeLabel: scopeText });
 
     const donePct = totalSlots > 0 ? Math.round((doneSlots / totalSlots) * 100) : 0;
-    const progressPct = totalSlots > 0 ? Math.round((totalProgressSlots / totalSlots) * 100) : 0;
     const partialPct = totalSlots > 0 ? Math.round((partialSlots / totalSlots) * 100) : 0;
     const emptyPct = totalSlots > 0 ? Math.round((emptySlots / totalSlots) * 100) : 0;
     const lockPct = totalSlots > 0 ? Math.round((lockedSlots / totalSlots) * 100) : 0;
@@ -2717,12 +2889,20 @@
       </div>
     `;
 
-    // Footer subject-wise summary row
-    const footerCellsHtml = SUBJECTS.map(sub => {
-      const cnt = subDoneTotals[sub.id];
-      const pct = Math.round((cnt / sections.length) * 100);
-      return `<td>${toBnNum(cnt)}/${toBnNum(sections.length)}<span class="foot-subpct">${toBnNum(pct)}%</span></td>`;
-    }).join('');
+    // ৬ষ্ঠ–৮ম এবং ৯ম (ব্যবসায় শিক্ষা) আলাদা আলাদা টেবিলে রেন্ডার হবে
+    const juniorSections = sections.filter(sec => !isNineBusiness(sec.cls, sec.sec));
+    const nineBusSections = sections.filter(sec => isNineBusiness(sec.cls, sec.sec));
+    const showGroupHeadings = juniorSections.length > 0 && nineBusSections.length > 0;
+
+    let tablesHtml = '';
+    if (juniorSections.length > 0) {
+      tablesHtml += buildMatrixGroupTableHtml(juniorSections, SUBJECTS, '৬ষ্ঠ – ৮ম শ্রেণি (মূল ১২ বিষয়)', showGroupHeadings);
+    }
+    if (nineBusSections.length > 0) {
+      const hasMoral = nineBusSections.some(sec => sec.subjects && sec.subjects.moral !== undefined);
+      const nineSubs = SUBJECTS_NINE_C.filter(sub => sub.id !== 'moral' || hasMoral);
+      tablesHtml += buildMatrixGroupTableHtml(nineBusSections, nineSubs, '৯ম শ্রেণি — ব্যবসায় শিক্ষা (শাখা C)', true);
+    }
 
     container.innerHTML = `
       <div class="matrix-legend">
@@ -2734,34 +2914,14 @@
           <i class="fa-regular fa-hand-pointer"></i> যেকোনো শাখা বা বিষয়ের ঘরে ক্লিক করলে সরাসরি বিস্তারিত খুলবে
         </span>
       </div>
-      <div class="table-wrap">
-        <table class="matrix-table">
-          <thead>
-            <tr>
-              <th>শ্রেণি ও শাখা</th>
-              ${SUBJECTS.map(s => `<th>${escapeHtml(s.short)}</th>`).join('')}
-              <th class="summary-col-head">মোট অগ্রগতি</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td>বিষয়ভিত্তিক সম্পন্ন</td>
-              ${footerCellsHtml}
-              <td class="summary-cell">${toBnNum(progressPct)}%</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+      ${tablesHtml}
     `;
   }
 
   function openSectionDetail(cls, sec, shift, year, subId = null) {
-    document.getElementById('sClass').value = cls;
-    document.getElementById('sSection').value = sec;
-    document.getElementById('sShift').value = shift;
+    ensureSelectOption('sClass', cls);
+    ensureSelectOption('sSection', sec);
+    ensureSelectOption('sShift', shift);
     document.getElementById('sYear').value = year;
     saveFilterPrefs();
     pendingHighlightSubId = subId;
@@ -2829,11 +2989,15 @@
   function renderSingleSectionCards() {
     if (!singleDataCache) return;
     const { cls, sec, shift, totalStudents, subjects, generatedAt } = singleDataCache;
-    const totalSubCount = SUBJECTS.length;
+    const activeSubjects = getSubjectsForSection(cls, sec, subjects);
+    const totalSubCount = activeSubjects.length;
+
+    const allPillEl = document.getElementById('singleAllPill');
+    if (allPillEl) allPillEl.textContent = `সব (${toBnNum(totalSubCount)})`;
 
     let doneCnt = 0, partialCnt = 0, emptyCnt = 0, lockedCnt = 0;
 
-    const enriched = SUBJECTS.map(sub => {
+    const enriched = activeSubjects.map(sub => {
       const st = (subjects && subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, bothCount: 0, isLocked: false, lockedAt: null };
       const status = classifySubjectStatus(st, totalStudents);
       if (status === 'done') doneCnt++;
@@ -2861,7 +3025,7 @@
       <div class="kpi-card kpi-green">
         <div class="kpi-head"><span class="kpi-lbl">সম্পূর্ণ (১০০%)</span><span class="kpi-icon"><i class="fa-solid fa-circle-check"></i></span></div>
         <div class="kpi-num">${toBnNum(doneCnt)} / ${toBnNum(totalSubCount)}</div>
-        <div class="kpi-sub">${toBnNum(Math.round((doneCnt / totalSubCount) * 100))}% বিষয় সম্পন্ন</div>
+        <div class="kpi-sub">${toBnNum(totalSubCount > 0 ? Math.round((doneCnt / totalSubCount) * 100) : 0)}% বিষয় সম্পন্ন</div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-head"><span class="kpi-lbl">চলমান (আংশিক)</span><span class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></span></div>
@@ -2954,7 +3118,6 @@
       </div>
     `;
 
-    // Direct cell click scroll & pulse highlight
     if (pendingHighlightSubId) {
       const targetEl = document.getElementById('sub-card-' + pendingHighlightSubId);
       pendingHighlightSubId = null;
@@ -3003,8 +3166,9 @@
         const emptyList = [];
         const partialList = [];
         const unlockedDoneList = [];
+        const secSubs = getSubjectsForSection(sec.cls, sec.sec, sec.subjects);
 
-        SUBJECTS.forEach(sub => {
+        secSubs.forEach(sub => {
           const st = (sec.subjects && sec.subjects[sub.id]) || { anyCount: 0, isLocked: false };
           const status = classifySubjectStatus(st, sec.totalStudents);
           if (status === 'empty') {
@@ -3026,7 +3190,7 @@
       });
 
       if (pendingSectionCount === 0) {
-        lines.push(`\n✅ আলহামদুলিল্লাহ! নির্বাচিত সকল শাখার ১২টি বিষয়ের নম্বর ১০০% আপলোড ও লক সম্পন্ন হয়েছে।`);
+        lines.push(`\n✅ আলহামদুলিল্লাহ! নির্বাচিত সকল শাখার সব বিষয়ের নম্বর ১০০% আপলোড ও লক সম্পন্ন হয়েছে।`);
       } else {
         lines.push(`\n━━━━━━━━━━━━━━━━━━`);
         lines.push(`অনুগ্রহ করে বাকি নম্বরগুলো দ্রুত আপলোড ও ফাইনাল লক করার অনুরোধ করা হলো।`);
@@ -3040,11 +3204,12 @@
       }
 
       const { cls, sec, shift, year, totalStudents, subjects } = singleDataCache;
+      const activeSubjects = getSubjectsForSection(cls, sec, subjects);
       const emptyList = [];
       const partialList = [];
       const unlockedDoneList = [];
 
-      SUBJECTS.forEach(sub => {
+      activeSubjects.forEach(sub => {
         const st = (subjects && subjects[sub.id]) || { etCount: 0, tuCount: 0, anyCount: 0, isLocked: false };
         const status = classifySubjectStatus(st, totalStudents);
         if (status === 'empty') {
@@ -3065,7 +3230,7 @@
       ];
 
       if (!emptyList.length && !partialList.length && !unlockedDoneList.length) {
-        lines.push(`✅ এই শাখার সকল ১২টি বিষয়ের নম্বর ১০০% আপলোড ও ফাইনাল লক সম্পন্ন হয়েছে।`);
+        lines.push(`✅ এই শাখার সকল বিষয়ের নম্বর ১০০% আপলোড ও ফাইনাল লক সম্পন্ন হয়েছে।`);
       } else {
         if (emptyList.length) lines.push(`🔴 *বাকি (০%):* ${emptyList.join(', ')}`);
         if (partialList.length) lines.push(`🟡 *চলমান:* ${partialList.join(', ')}`);
@@ -3110,7 +3275,7 @@
   }
 
   /* =======================================================
-     NEW FEATURE: PREMIUM RESULT SUMMARY ENGINE
+     PREMIUM RESULT SUMMARY ENGINE (CLASSES 6–9)
      ======================================================= */
   const RS_HALF_MARK_SUBS = new Set(['b2', 'ict', 'agri']);
   const RS_DONUT_CIRC = 2 * Math.PI * 56; // ~351.86
@@ -3123,9 +3288,9 @@
     const sSec = document.getElementById('sSection')?.value;
     const sSh = document.getElementById('sShift')?.value || document.getElementById('allShift')?.value;
     const sYr = document.getElementById('sYear')?.value || document.getElementById('allYear')?.value;
-    if (sCls) document.getElementById('rsClass').value = sCls;
-    if (sSec) document.getElementById('rsSection').value = sSec;
-    if (sSh) document.getElementById('rsShift').value = sSh;
+    if (sCls) ensureSelectOption('rsClass', sCls);
+    if (sSec) ensureSelectOption('rsSection', sSec);
+    if (sSh) ensureSelectOption('rsShift', sSh);
     if (sYr) document.getElementById('rsYear').value = sYr;
     onSummaryScopeChange();
   }
@@ -3196,9 +3361,9 @@
     return null;
   }
 
-  function extractSubjectScore(student, subId) {
-    const isHalf = RS_HALF_MARK_SUBS.has(subId);
-    const fullMark = isHalf ? 50 : 100;
+  function extractSubjectScore(student, subId, customFullMark = null) {
+    const fullMark = customFullMark || (RS_HALF_MARK_SUBS.has(subId) ? 50 : 100);
+    const isHalf = fullMark === 50;
     const passMark = isHalf ? 17 : 33;
 
     const bag = (student.subjects && student.subjects[subId])
@@ -3238,17 +3403,39 @@
     return { total, fullMark, pct, isFail, grade, gp };
   }
 
+  function detectNineBusinessFromStudents(students, meta) {
+    if (isJuniorClass(meta.cls)) return false;
+    if (isNineBusiness(meta.cls, meta.sec)) return true;
+    // JSON ফাইলে শ্রেণি উল্লেখ না থাকলে শুধু আসল নম্বর থাকলেই ৯ম ধরবে
+    return (students || []).some(st =>
+      st && (
+        extractSubjectScore(st, 'acc', 100) !== null ||
+        extractSubjectScore(st, 'fin', 100) !== null ||
+        extractSubjectScore(st, 'bus', 100) !== null
+      )
+    );
+  }
+
   function computeSummaryFromStudents(students, meta = {}) {
+    const isNineBus = detectNineBusinessFromStudents(students, meta);
+    const hasMoralInStudents = (students || []).some(st =>
+      st && extractSubjectScore(st, 'moral', 100) !== null
+    );
+
+    const activeSubjects = isNineBus
+      ? SUBJECTS_NINE_C.filter(s => s.id !== 'moral' || hasMoralInStudents)
+      : SUBJECTS;
+
     const grades = { 'A+': 0, 'A': 0, 'A-': 0, 'B': 0, 'C': 0, 'D': 0, 'F': 0 };
     const failBreakdown = { one: 0, two: 0, threePlus: 0 };
     const subStats = {};
 
-    SUBJECTS.forEach(s => {
+    activeSubjects.forEach(s => {
       subStats[s.id] = {
         id: s.id,
         name: s.name,
         short: s.short,
-        fullMark: RS_HALF_MARK_SUBS.has(s.id) ? 50 : 100,
+        fullMark: s.fullMark || (RS_HALF_MARK_SUBS.has(s.id) ? 50 : 100),
         evaluated: 0,
         aPlus: 0,
         pass: 0,
@@ -3268,46 +3455,54 @@
     let highestGpa = 0;
 
     students.forEach(st => {
-      let subCount = 0;
+      let compSubCount = 0;
+      let anySubCount = 0;
       let failCount = 0;
       let gpSum = 0;
+      let optionalBonusGp = 0;
       let grandTotal = 0;
 
-      SUBJECTS.forEach(sub => {
-        const sc = extractSubjectScore(st, sub.id);
+      activeSubjects.forEach(sub => {
+        const sc = extractSubjectScore(st, sub.id, sub.fullMark);
         if (!sc) return;
-        subCount++;
+        anySubCount++;
         grandTotal += sc.total;
-        gpSum += sc.gp;
 
         const bucket = subStats[sub.id];
         bucket.evaluated++;
         bucket.sumMarks += sc.total;
         if (sc.total > bucket.highest) bucket.highest = sc.total;
         if (sc.isFail) {
-          failCount++;
           bucket.fail++;
         } else {
           bucket.pass++;
           if (sc.grade === 'A+') bucket.aPlus++;
         }
+
+        if (isNineBus && sub.isOptional) {
+          optionalBonusGp += Math.max(0, sc.gp - 2.0);
+        } else {
+          compSubCount++;
+          gpSum += sc.gp;
+          if (sc.isFail) failCount++;
+        }
       });
 
-      // Fallback if student record only has precomputed gpa/grade/status
       const preGrade = typeof st.grade === 'string' ? st.grade.trim().toUpperCase() : null;
       const preGpa = rsParseNum(st.gpa ?? st.GPA);
       const preTotal = rsParseNum(st.total ?? st.grandTotal ?? st.gTotal);
 
-      if (subCount === 0 && !preGrade && preGpa === null) return;
+      if (anySubCount === 0 && !preGrade && preGpa === null) return;
 
       evaluatedStudents++;
       let finalGpa = 0;
       let finalGrade = 'F';
       let isFail = false;
 
-      if (subCount > 0) {
+      if (compSubCount > 0) {
         isFail = failCount > 0;
-        finalGpa = isFail ? 0 : Number((gpSum / subCount).toFixed(2));
+        const rawGpa = (gpSum + optionalBonusGp) / compSubCount;
+        finalGpa = isFail ? 0 : Number(Math.min(5.0, rawGpa).toFixed(2));
         finalGrade = rsGpaToGrade(finalGpa, isFail);
       } else {
         isFail = preGrade === 'F' || preGpa === 0 || String(st.status || st.result || '').toLowerCase().includes('fail');
@@ -3316,7 +3511,7 @@
         if (isFail) failCount = rsParseNum(st.failCount ?? st.failedSubjects) || 1;
       }
 
-      const effTotal = subCount > 0 ? grandTotal : (preTotal || 0);
+      const effTotal = anySubCount > 0 ? grandTotal : (preTotal || 0);
       if (effTotal > highestTotal) highestTotal = effTotal;
       if (finalGpa > highestGpa) highestGpa = finalGpa;
 
@@ -3334,7 +3529,7 @@
       }
     });
 
-    const subjectSummary = SUBJECTS.map(s => {
+    const subjectSummary = activeSubjects.map(s => {
       const b = subStats[s.id];
       return {
         id: b.id,
@@ -3379,6 +3574,7 @@
   }
 
   async function loadResultSummary(isSilent = false) {
+    saveFilterPrefs();
     const scope = document.getElementById('rsScope').value;
     const cls = document.getElementById('rsClass').value;
     const sec = document.getElementById('rsSection').value;
@@ -3392,7 +3588,6 @@
     if (!isSilent) renderSummarySkeleton();
 
     try {
-      // ১) প্রথমে ডেডিকেটেড getResultSummary এন্ডপয়েন্ট চেষ্টা করবে
       const summaryUrl = scope === 'all'
         ? `${SCRIPT_URL}?action=getResultSummary&mode=all&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`
         : `${SCRIPT_URL}?action=getResultSummary&mode=single&cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
@@ -3419,7 +3614,6 @@
         }
       }
 
-      // ২) সিঙ্গেল শাখায় ব্যাকএন্ডের সাধারণ মার্কস ফেচ এন্ডপয়েন্ট ফলব্যাক চেষ্টা করবে
       if (scope === 'single') {
         const fallbackUrls = [
           `${SCRIPT_URL}?cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`,
@@ -3450,7 +3644,6 @@
         }
       }
 
-      // ৩) ব্যাকএন্ডে getResultSummary এখনো যুক্ত না থাকলে সুন্দর গাইড ও JSON/ডেমো অপশন দেখাবে
       renderSummarySetupState({ scope, cls, sec, shift, year });
     } catch (err) {
       console.error(err);
@@ -3469,11 +3662,10 @@
     document.getElementById('resultSummaryContainer').innerHTML = `
       <div class="rs-setup-card">
         <div style="font-size:38px;color:#eab308;"><i class="fa-solid fa-award"></i></div>
-        <h3>${isNetworkErr ? 'সার্ভারের সাথে সংযোগ পাওয়া যায়নি' : 'লাইভ রেজাল্ট সামারি প্রস্তুত করুন'}</h3>
+        <h3>${isNetworkErr ? 'সার্ভারের সাথে সংযোগ পাওয়া যায়নি' : 'লাইভ রেজাল্ট সামারি পাওয়া যায়নি'}</h3>
         <p>
-          <strong>${escapeHtml(scopeText)}</strong>-এর রেজাল্ট সামারি (কতজন A+, কতজন পাস, কতজন ফেল, বিষয়ভিত্তিক বিশ্লেষণ) সরাসরি দেখতে
-          আপনার ব্যাকএন্ড <code>code.gs</code> ফাইলে <code>action=getResultSummary</code> যুক্ত করুন — অথবা এখনই আপনার
-          মার্কশিট <strong>JSON ব্যাকআপ ফাইল</strong> আপলোড করে তাৎক্ষণিক প্রিমিয়াম সামারি দেখুন।
+          <strong>${escapeHtml(scopeText)}</strong>-এর রেজাল্ট সামারি পাওয়া যায়নি। শিটটির নাম (<code>${escapeHtml(cls)}_${escapeHtml(sec)}_${escapeHtml(shift)}_${escapeHtml(year)}</code>)
+          ও আপনার <code>Code.gs</code> ডিপ্লয়মেন্ট যাচাই করুন — অথবা এখনই মার্কশিট <strong>JSON ফাইল</strong> আপলোড করে তাৎক্ষণিক সামারি দেখুন।
         </p>
         <div class="rs-setup-actions">
           <button type="button" class="btn btn-outline-indigo" onclick="document.getElementById('rsJsonFileInput').click()">
@@ -3537,7 +3729,22 @@
     const shift = document.getElementById('rsShift').value;
     const year = document.getElementById('rsYear').value.trim() || '2026';
 
-    const demoSubjects = [
+    const isNineCDemo = scope === 'single' && isNineBusiness(cls, sec);
+
+    const demoSubjects = isNineCDemo ? [
+      { id: 'b1',   name: 'বাংলা-১',               short: 'বাংলা-১',    fullMark: 100, evaluated: 60, aPlus: 16, pass: 57, fail: 3, avg: 69.5, highest: 92, passRate: 95.0 },
+      { id: 'b2',   name: 'বাংলা-২',               short: 'বাংলা-২',    fullMark: 100, evaluated: 60, aPlus: 14, pass: 56, fail: 4, avg: 67.2, highest: 90, passRate: 93.3 },
+      { id: 'e1',   name: 'ইংরেজি-১',             short: 'ইং-১',       fullMark: 100, evaluated: 60, aPlus: 11, pass: 53, fail: 7, avg: 63.1, highest: 89, passRate: 88.3 },
+      { id: 'e2',   name: 'ইংরেজি-২',             short: 'ইং-২',       fullMark: 100, evaluated: 60, aPlus: 10, pass: 52, fail: 8, avg: 61.4, highest: 88, passRate: 86.7 },
+      { id: 'math', name: 'গণিত',                  short: 'গণিত',       fullMark: 100, evaluated: 60, aPlus: 12, pass: 51, fail: 9, avg: 62.0, highest: 96, passRate: 85.0 },
+      { id: 'rel',  name: 'ধর্ম শিক্ষা',           short: 'ধর্ম',       fullMark: 100, evaluated: 60, aPlus: 28, pass: 60, fail: 0, avg: 78.4, highest: 95, passRate: 100.0 },
+      { id: 'sci',  name: 'বিজ্ঞান',               short: 'বিজ্ঞান',    fullMark: 100, evaluated: 60, aPlus: 18, pass: 56, fail: 4, avg: 70.1, highest: 93, passRate: 93.3 },
+      { id: 'ict',  name: 'ICT',                   short: 'ICT',        fullMark: 50,  evaluated: 60, aPlus: 25, pass: 59, fail: 1, avg: 39.2, highest: 49, passRate: 98.3 },
+      { id: 'acc',  name: 'হিসাববিজ্ঞান',          short: 'হিসাব',      fullMark: 100, evaluated: 60, aPlus: 15, pass: 54, fail: 6, avg: 66.8, highest: 94, passRate: 90.0 },
+      { id: 'fin',  name: 'ফিন্যান্স ও ব্যাংকিং',  short: 'ফিন্যান্স',  fullMark: 100, evaluated: 60, aPlus: 17, pass: 55, fail: 5, avg: 68.3, highest: 92, passRate: 91.7 },
+      { id: 'bus',  name: 'ব্যবসায় উদ্যোগ',        short: 'ব্যা.উদ্যোগ', fullMark: 100, evaluated: 60, aPlus: 22, pass: 58, fail: 2, avg: 73.6, highest: 94, passRate: 96.7 },
+      { id: 'agri', name: 'কৃষি শিক্ষা (ঐচ্ছিক)',  short: 'কৃষি',       fullMark: 100, evaluated: 60, aPlus: 29, pass: 59, fail: 1, avg: 77.9, highest: 96, passRate: 98.3 }
+    ] : [
       { id: 'b1',    name: 'বাংলা-১',      short: 'বাংলা-১', fullMark: 100, evaluated: 92, aPlus: 28, pass: 88, fail: 4,  avg: 71.4, highest: 94, passRate: 95.7 },
       { id: 'b2',    name: 'বাংলা-২',      short: 'বাংলা-২', fullMark: 50,  evaluated: 92, aPlus: 24, pass: 87, fail: 5,  avg: 35.2, highest: 47, passRate: 94.6 },
       { id: 'e1',    name: 'ইংরেজি-১',    short: 'ইং-১',    fullMark: 100, evaluated: 92, aPlus: 19, pass: 83, fail: 9,  avg: 64.8, highest: 93, passRate: 90.2 },
@@ -3557,7 +3764,8 @@
       { cls: 'Six',   sec: 'B', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 84, passed: 75, aPlus: 17, failed: 9,  oneSubFail: 5, passRate: 89.3, avgGpa: 3.96 },
       { cls: 'Seven', sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 95, passed: 86, aPlus: 24, failed: 9,  oneSubFail: 6, passRate: 90.5, avgGpa: 4.12 },
       { cls: 'Seven', sec: 'B', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 90, passed: 79, aPlus: 16, failed: 11, oneSubFail: 5, passRate: 87.8, avgGpa: 3.88 },
-      { cls: 'Eight', sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 92, passed: 78, aPlus: 18, failed: 14, oneSubFail: 8, passRate: 84.8, avgGpa: 4.08 }
+      { cls: 'Eight', sec: 'A', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 92, passed: 78, aPlus: 18, failed: 14, oneSubFail: 8, passRate: 84.8, avgGpa: 4.08 },
+      { cls: 'Nine',  sec: 'C', shift: shift === 'ALL' ? 'Joba' : shift, totalStudents: 60, passed: 51, aPlus: 12, failed: 9,  oneSubFail: 5, passRate: 85.0, avgGpa: 4.02 }
     ] : null;
 
     summaryDataCache = {
@@ -3569,23 +3777,27 @@
       sourceType: 'demo',
       sourceLabel: 'ডেমো প্রিভিউ মোড (নমুনা ডেটা)',
       generatedAt: new Date().toISOString(),
-      totalStudents: scope === 'all' ? 449 : 92,
-      evaluatedStudents: scope === 'all' ? 449 : 92,
+      totalStudents: scope === 'all' ? 509 : (isNineCDemo ? 60 : 92),
+      evaluatedStudents: scope === 'all' ? 509 : (isNineCDemo ? 60 : 92),
       incompleteStudents: 0,
-      passed: scope === 'all' ? 399 : 78,
-      failed: scope === 'all' ? 50 : 14,
-      aPlus: scope === 'all' ? 97 : 18,
-      nearAPlus: scope === 'all' ? 31 : 6,
-      passRate: scope === 'all' ? 88.9 : 84.8,
-      avgGpa: scope === 'all' ? 4.05 : 4.08,
+      passed: scope === 'all' ? 450 : (isNineCDemo ? 51 : 78),
+      failed: scope === 'all' ? 59 : (isNineCDemo ? 9 : 14),
+      aPlus: scope === 'all' ? 109 : (isNineCDemo ? 12 : 18),
+      nearAPlus: scope === 'all' ? 35 : (isNineCDemo ? 4 : 6),
+      passRate: scope === 'all' ? 88.4 : (isNineCDemo ? 85.0 : 84.8),
+      avgGpa: scope === 'all' ? 4.04 : (isNineCDemo ? 4.02 : 4.08),
       highestGpa: 5.0,
-      highestTotal: 1014,
+      highestTotal: isNineCDemo ? 1042 : 1014,
       grades: scope === 'all'
-        ? { 'A+': 97, 'A': 124, 'A-': 82, 'B': 54, 'C': 28, 'D': 14, 'F': 50 }
-        : { 'A+': 18, 'A': 24,  'A-': 16, 'B': 11, 'C': 6,  'D': 3,  'F': 14 },
+        ? { 'A+': 109, 'A': 140, 'A-': 92, 'B': 62, 'C': 31, 'D': 16, 'F': 59 }
+        : (isNineCDemo
+          ? { 'A+': 12, 'A': 16, 'A-': 10, 'B': 8, 'C': 3, 'D': 2, 'F': 9 }
+          : { 'A+': 18, 'A': 24, 'A-': 16, 'B': 11, 'C': 6, 'D': 3, 'F': 14 }),
       failBreakdown: scope === 'all'
-        ? { one: 28, two: 13, threePlus: 9 }
-        : { one: 8,  two: 4,  threePlus: 2 },
+        ? { one: 33, two: 16, threePlus: 10 }
+        : (isNineCDemo
+          ? { one: 5, two: 3, threePlus: 1 }
+          : { one: 8, two: 4, threePlus: 2 }),
       subjectSummary: demoSubjects,
       sectionsOverview: demoSections
     };
@@ -3600,10 +3812,10 @@
   }
 
   function openSectionSummaryFromOverview(cls, sec, shift, year) {
-    document.getElementById('rsScope').value = 'single';
-    document.getElementById('rsClass').value = cls;
-    document.getElementById('rsSection').value = sec;
-    document.getElementById('rsShift').value = shift;
+    ensureSelectOption('rsScope', 'single');
+    ensureSelectOption('rsClass', cls);
+    ensureSelectOption('rsSection', sec);
+    ensureSelectOption('rsShift', shift);
     document.getElementById('rsYear').value = year;
     onSummaryScopeChange();
     loadResultSummary();
@@ -3620,7 +3832,6 @@
     const failPct = evalTotal > 0 ? ((failCount / evalTotal) * 100).toFixed(1) : '0.0';
     const passPct = evalTotal > 0 ? Number(s.passRate || ((s.passed / evalTotal) * 100)).toFixed(1) : '0.0';
 
-    // Donut segment lengths
     const segAPlus = evalTotal > 0 ? (aPlusCount / evalTotal) * RS_DONUT_CIRC : 0;
     const segOtherPass = evalTotal > 0 ? (otherPass / evalTotal) * RS_DONUT_CIRC : 0;
     const segFail = evalTotal > 0 ? (failCount / evalTotal) * RS_DONUT_CIRC : 0;
@@ -3629,9 +3840,15 @@
     const offOtherPass = -segAPlus;
     const offFail = -(segAPlus + segOtherPass);
 
+    const isNineBusSingle = s.scope === 'single' && isNineBusiness(s.cls, s.sec);
+    const isJuniorSingle = s.scope === 'single' && isJuniorClass(s.cls);
+    const hasMixedInAll = s.scope === 'all' && Array.isArray(s.sectionsOverview)
+      && s.sectionsOverview.some(r => isNineBusiness(r.cls, r.sec))
+      && s.sectionsOverview.some(r => !isNineBusiness(r.cls, r.sec));
+
     const scopeHeading = s.scope === 'all'
       ? `${s.shift === 'ALL' ? 'সকল শিফট' : s.shift + ' শিফট'} — সামগ্রিক রেজাল্ট সামারি (${toBnNum(s.year)})`
-      : `শ্রেণি ${s.cls} — শাখা ${s.sec} (${s.shift}, ${toBnNum(s.year)})`;
+      : `শ্রেণি ${s.cls} — শাখা ${s.sec}${isNineBusSingle ? ' (ব্যবসায় শিক্ষা)' : ''} (${s.shift}, ${toBnNum(s.year)})`;
 
     const bannerCls = s.sourceType === 'demo' ? 'is-demo' : (s.sourceType === 'json' ? 'is-json' : 'is-live');
     const bannerIcon = s.sourceType === 'demo'
@@ -3667,8 +3884,24 @@
       `;
     }).join('');
 
-    // Subject summary table sorting
-    const subs = [...(s.subjectSummary || [])];
+    // শ্রেণি অনুযায়ী অপ্রাসঙ্গিক বিষয় বাদ দেওয়া (৬ষ্ঠ–৮ম এ হিসাব/ফিন্যান্স/ব্যা.উদ্যোগ কখনো আসবে না)
+    const subs = (s.subjectSummary || [])
+      .filter(sub => {
+        if (isJuniorSingle && NINE_ONLY_SUB_IDS.has(sub.id)) return false;
+        if (isNineBusSingle && JUNIOR_ONLY_SUB_IDS.has(sub.id)) return false;
+        if (s.scope === 'all' && NINE_ONLY_SUB_IDS.has(sub.id) && (!sub.evaluated || sub.evaluated <= 0)) return false;
+        return true;
+      })
+      .map(sub => {
+        const meta = getSubjectMeta(sub.id, isNineBusSingle);
+        return {
+          ...sub,
+          name: sub.name || meta.name || sub.id,
+          short: sub.short || meta.short || sub.name || sub.id,
+          fullMark: sub.fullMark || meta.fullMark || 100
+        };
+      });
+
     if (rsSubSortMode === 'fail') {
       subs.sort((a, b) => (b.fail - a.fail) || (a.passRate - b.passRate));
     } else if (rsSubSortMode === 'aplus') {
@@ -3685,9 +3918,17 @@
     const subjectRowsHtml = subs.map(sub => {
       const aPct = sub.evaluated > 0 ? Math.round((sub.aPlus / sub.evaluated) * 100) : 0;
       const barCol = sub.passRate >= 90 ? '#10b981' : (sub.passRate >= 75 ? '#f59e0b' : '#ef4444');
+      let groupTagHtml = '';
+      if (s.scope === 'all') {
+        if (NINE_ONLY_SUB_IDS.has(sub.id)) {
+          groupTagHtml = '<span class="rs-scope-tag rs-scope-nine">শুধু ৯ম</span>';
+        } else if (hasMixedInAll && JUNIOR_ONLY_SUB_IDS.has(sub.id)) {
+          groupTagHtml = '<span class="rs-scope-tag rs-scope-junior">৬ষ্ঠ–৮ম</span>';
+        }
+      }
       return `
         <tr>
-          <td>${escapeHtml(sub.name)} <span class="sec-submeta">পূর্ণমান ${toBnNum(sub.fullMark)}</span></td>
+          <td>${escapeHtml(sub.name)}${groupTagHtml} <span class="sec-submeta">পূর্ণমান ${toBnNum(sub.fullMark)}</span></td>
           <td>${toBnNum(sub.evaluated)}</td>
           <td><span class="badge b-lock" style="font-size:11.5px;">${toBnNum(sub.aPlus)} (${toBnNum(aPct)}%)</span></td>
           <td><span class="badge b-done" style="font-size:11.5px;">${toBnNum(sub.pass)}</span></td>
@@ -3702,7 +3943,6 @@
       `;
     }).join('');
 
-    // Optional Section Comparison Table (for All Sections mode)
     const sectionOverviewHtml = (s.sectionsOverview && s.sectionsOverview.length > 0) ? `
       <div class="rs-panel" style="margin-bottom:16px;">
         <div class="rs-panel-head">
@@ -3726,9 +3966,10 @@
             <tbody>
               ${s.sectionsOverview.map(secRow => {
                 const barCol = secRow.passRate >= 90 ? '#10b981' : (secRow.passRate >= 75 ? '#f59e0b' : '#ef4444');
+                const rowStream = isNineBusiness(secRow.cls, secRow.sec) ? ' • ব্যবসায় শিক্ষা' : '';
                 return `
                   <tr class="rs-clickable" onclick="openSectionSummaryFromOverview('${escapeHtml(secRow.cls)}','${escapeHtml(secRow.sec)}','${escapeHtml(secRow.shift)}','${escapeHtml(s.year)}')">
-                    <td>${escapeHtml(secRow.cls)} — শাখা ${escapeHtml(secRow.sec)} <span class="sec-submeta">${escapeHtml(secRow.shift)}</span></td>
+                    <td>${escapeHtml(secRow.cls)} — শাখা ${escapeHtml(secRow.sec)} <span class="sec-submeta">${escapeHtml(secRow.shift)}${rowStream}</span></td>
                     <td>${toBnNum(secRow.totalStudents)}</td>
                     <td><span class="badge b-done">${toBnNum(secRow.passed)}</span></td>
                     <td><span class="badge b-lock">${toBnNum(secRow.aPlus)}</span></td>
@@ -3749,6 +3990,7 @@
     ` : '';
 
     const fb = s.failBreakdown || { one: 0, two: 0, threePlus: 0 };
+    const subCountLabel = subs.length > 0 ? `${toBnNum(subs.length)} বিষয়` : 'মূল বিষয়সমূহ';
 
     container.innerHTML = `
       <div class="rs-source-banner ${bannerCls}">
@@ -3763,7 +4005,7 @@
         <div class="rs-hero-left">
           <div class="rs-hero-badge"><i class="fa-solid fa-trophy"></i> এক্সিকিউটিভ রেজাল্ট ওভারভিউ</div>
           <h2 class="rs-hero-title">${escapeHtml(scopeHeading)}</h2>
-          <p class="rs-hero-subtitle">ইবনে তাইমিয়া স্কুল এন্ড কলেজ — মূল ১২ বিষয়ের সমন্বিত ফলাফল বিশ্লেষণ</p>
+          <p class="rs-hero-subtitle">ইবনে তাইমিয়া স্কুল এন্ড কলেজ — ${subCountLabel}-এর সমন্বিত ফলাফল বিশ্লেষণ</p>
           <div class="rs-hero-highlights">
             <div class="rs-hero-stat">
               <div class="rs-hero-stat-lbl">পাসের হার</div>
@@ -3919,7 +4161,7 @@
       <!-- SUBJECT-WISE PERFORMANCE TABLE -->
       <div class="rs-panel">
         <div class="rs-panel-head">
-          <h3 class="rs-panel-title"><i class="fa-solid fa-book-open-reader"></i> বিষয়ভিত্তিক ফলাফল ওভারভিউ (মূল ১২ বিষয়)</h3>
+          <h3 class="rs-panel-title"><i class="fa-solid fa-book-open-reader"></i> বিষয়ভিত্তিক ফলাফল ওভারভিউ (${subCountLabel})</h3>
           <div class="pill-group rs-sort-pills">
             <button type="button" class="filter-pill ${rsSubSortMode === 'default' ? 'active' : ''}" onclick="setRsSubSort('default')">ক্রম অনুযায়ী</button>
             <button type="button" class="filter-pill ${rsSubSortMode === 'fail' ? 'active' : ''}" onclick="setRsSubSort('fail')">🔴 বেশি ফেল</button>
@@ -3960,14 +4202,24 @@
     const fb = s.failBreakdown || { one: 0, two: 0, threePlus: 0 };
     const evalTotal = s.evaluatedStudents || s.totalStudents || 0;
     const aPlusPct = evalTotal > 0 ? ((s.aPlus / evalTotal) * 100).toFixed(1) : '0.0';
+    const isNineBusSingle = s.scope === 'single' && isNineBusiness(s.cls, s.sec);
+    const isJuniorSingle = s.scope === 'single' && isJuniorClass(s.cls);
     const scopeLine = s.scope === 'all'
       ? `${s.shift === 'ALL' ? 'সকল শিফট' : s.shift + ' শিফট'} (${toBnNum(s.year)})`
       : `শ্রেণি ${s.cls} — শাখা ${s.sec} (${s.shift}, ${toBnNum(s.year)})`;
 
     const worstSubs = [...(s.subjectSummary || [])]
-      .filter(x => x.fail > 0)
+      .filter(x => {
+        if (isJuniorSingle && NINE_ONLY_SUB_IDS.has(x.id)) return false;
+        if (isNineBusSingle && JUNIOR_ONLY_SUB_IDS.has(x.id)) return false;
+        return x.fail > 0;
+      })
       .sort((a, b) => b.fail - a.fail)
-      .slice(0, 3);
+      .slice(0, 3)
+      .map(x => {
+        const meta = getSubjectMeta(x.id, isNineBusSingle);
+        return `${x.short || meta.short || x.name || x.id} (${toBnNum(x.fail)})`;
+      });
 
     const lines = [
       `🏆 *রেজাল্ট সামারি ওভারভিউ*`,
@@ -3985,7 +4237,7 @@
     ];
 
     if (worstSubs.length > 0) {
-      lines.push(`⚠️ *বেশি ফেল যে বিষয়গুলোতে:* ${worstSubs.map(x => `${x.short} (${toBnNum(x.fail)})`).join(', ')}`);
+      lines.push(`⚠️ *বেশি ফেল যে বিষয়গুলোতে:* ${worstSubs.join(', ')}`);
     }
 
     const copied = await copyToClipboard(lines.join('\n'));
