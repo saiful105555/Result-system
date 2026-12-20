@@ -523,6 +523,11 @@
       pointer-events: none;
       mix-blend-mode: multiply;
     }
+    .pr-principal-sign-img.pr-sign-img-6b {
+      bottom: calc(100% + 1px);
+      max-width: 195px;
+      max-height: 75px;
+    }
 
     @media print {
       @page { size: A4 portrait; margin: 4mm; }
@@ -770,6 +775,7 @@
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8a-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8b-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8c-teacher-sign">
+<img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1RH4YOui2IOTZVAViAq3v1pi-ubS98sMa&trim=25" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-6b-teacher-sign">
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
@@ -778,6 +784,7 @@
   const CLASS_8A_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM";
   const CLASS_8B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX";
   const CLASS_8C_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK";
+  const CLASS_6B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1RH4YOui2IOTZVAViAq3v1pi-ubS98sMa&trim=25";
 
   const subjectsConfig = [
     { id: 'b1', name: 'Bangla-I', bnName: 'বাংলা ১ম পত্র (Bangla-I)', max: 100, pass: 40 },
@@ -896,10 +903,15 @@
     return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'C';
   }
 
+  function isClassSixSectionB(cls, sec) {
+    return String(cls || '').trim().toLowerCase() === 'six' && String(sec || '').trim().toUpperCase() === 'B';
+  }
+
   function getClassTeacherSignUrl(cls, sec) {
     if (isClassEightSectionA(cls, sec)) return CLASS_8A_TEACHER_SIGN_URL;
     if (isClassEightSectionB(cls, sec)) return CLASS_8B_TEACHER_SIGN_URL;
     if (isClassEightSectionC(cls, sec)) return CLASS_8C_TEACHER_SIGN_URL;
+    if (isClassSixSectionB(cls, sec)) return CLASS_6B_TEACHER_SIGN_URL;
     return '';
   }
 
@@ -1943,6 +1955,7 @@
   function generateReportHTML(st, meritMap) {
     const { cls: className, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
+    const classTeacherSignExtraClass = isClassSixSectionB(className, section) ? ' pr-sign-img-6b' : '';
     const totalWorkingDays = document.getElementById('globalWorkingDays').value || '';
     const highestAttendance = document.getElementById('globalHighestAtt').value || '';
 
@@ -2161,7 +2174,7 @@
             </div>
             <div class="pr-signatures">
               <div class="pr-sign-box">Guardian's Signature</div>
-              <div class="pr-sign-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" alt="Class Teacher's Signature" class="pr-principal-sign-img" crossorigin="anonymous">` : ''}Class Teacher's Signature</div>
+              <div class="pr-sign-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" alt="Class Teacher's Signature" class="pr-principal-sign-img${classTeacherSignExtraClass}" crossorigin="anonymous">` : ''}Class Teacher's Signature</div>
               <div class="pr-sign-box"><img src="${PRINCIPAL_SIGN_URL}" alt="Principal's Signature" class="pr-principal-sign-img" crossorigin="anonymous">Principal's Signature</div>
             </div>
           </div>
@@ -2218,6 +2231,7 @@
 
     const { cls: className, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
+    const classTeacherSignExtraClass = isClassSixSectionB(className, section) ? ' sign-img-6b' : '';
     const todayStr = toBnNum(new Date().toLocaleDateString('en-GB'));
 
     const sorted = [...studentsList].sort((a, b) => {
@@ -2364,7 +2378,7 @@
             ${isLastPage ? `
               <div class="footer-wrap">
                 <div class="sig-grid">
-                  <div class="sig-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="principal-sign-img" alt="শ্রেণি শিক্ষকের স্বাক্ষর" crossorigin="anonymous">` : ''}<span contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
+                  <div class="sig-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="principal-sign-img${classTeacherSignExtraClass}" alt="শ্রেণি শিক্ষকের স্বাক্ষর" crossorigin="anonymous">` : ''}<span contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
                   <div class="sig-box" contenteditable="true">শিফট ইনচার্জের স্বাক্ষর</div>
                   <div class="sig-box"><img src="${PRINCIPAL_SIGN_URL}" class="principal-sign-img" alt="অধ্যক্ষের স্বাক্ষর" crossorigin="anonymous"><span contenteditable="true">অধ্যক্ষের স্বাক্ষর</span></div>
                 </div>
@@ -2558,6 +2572,11 @@
             pointer-events: none;
             mix-blend-mode: multiply;
           }
+          .principal-sign-img.sign-img-6b {
+            bottom: calc(100% + 1px);
+            max-width: 185px;
+            max-height: 58px;
+          }
           .footer-note {
             display: flex;
             justify-content: space-between;
@@ -2620,6 +2639,7 @@
 
     const { cls: className, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
+    const classTeacherSignExtraClass = isClassSixSectionB(className, section) ? ' sign-img-6b' : '';
     const todayStr = toBnNum(new Date().toLocaleDateString('en-GB'));
 
     const corePaperIds = ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'arab', 'bgs', 'sci', 'ict', 'agri'];
@@ -2988,6 +3008,11 @@
             pointer-events: none;
             mix-blend-mode: multiply;
           }
+          .principal-sign-img.sign-img-6b {
+            bottom: calc(100% + 1px);
+            max-width: 175px;
+            max-height: 55px;
+          }
           .sheet-footer-note {
             display: flex; justify-content: space-between; font-size: 11px;
             color: var(--text-muted); border-top: 1px solid #cbd5e1; padding-top: 4px; margin-top: 8px; font-weight: 700;
@@ -3247,7 +3272,7 @@
 
               <div class="bottom-footer-wrap">
                 <div class="signature-grid">
-                  <div class="sig-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="principal-sign-img" alt="শ্রেণি শিক্ষকের স্বাক্ষর" crossorigin="anonymous">` : ''}<span contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
+                  <div class="sig-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="principal-sign-img${classTeacherSignExtraClass}" alt="শ্রেণি শিক্ষকের স্বাক্ষর" crossorigin="anonymous">` : ''}<span contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
                   <div class="sig-box" contenteditable="true">শিফট ইনচার্জের স্বাক্ষর</div>
                   <div class="sig-box"><img src="${PRINCIPAL_SIGN_URL}" class="principal-sign-img" alt="অধ্যক্ষের স্বাক্ষর" crossorigin="anonymous"><span contenteditable="true">অধ্যক্ষের স্বাক্ষর</span></div>
                 </div>
