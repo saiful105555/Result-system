@@ -83,6 +83,65 @@
         }
         .theme-toggle:hover { background: rgba(255, 255, 255, 0.4); }
 
+        /* Cute Sparkling Corner Admin Button */
+        .corner-admin-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, #ff4d8d, #9333ea, #06b6d4, #ffb703);
+            background-size: 300% 300%;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 4px 15px rgba(255, 77, 141, 0.45), 0 0 12px rgba(255, 183, 3, 0.4);
+            backdrop-filter: blur(6px);
+            z-index: 20;
+            overflow: hidden;
+            animation: adminGradientShift 4s ease infinite, adminGlowPulse 2.2s ease-in-out infinite alternate;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .corner-admin-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: adminShineSweep 3s ease-in-out infinite;
+        }
+        .corner-admin-btn:hover {
+            transform: translateY(-2px) scale(1.07);
+            box-shadow: 0 6px 22px rgba(255, 77, 141, 0.7), 0 0 20px rgba(255, 255, 255, 0.7);
+        }
+        .corner-admin-btn i {
+            font-size: 0.9rem;
+            color: #fff3b0;
+            filter: drop-shadow(0 0 4px rgba(255, 243, 176, 0.9));
+        }
+        @keyframes adminGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes adminGlowPulse {
+            0% { box-shadow: 0 4px 12px rgba(147, 51, 234, 0.45), 0 0 8px rgba(255, 183, 3, 0.35); }
+            100% { box-shadow: 0 4px 20px rgba(255, 77, 141, 0.75), 0 0 18px rgba(255, 255, 255, 0.65); }
+        }
+        @keyframes adminShineSweep {
+            0% { left: -75%; }
+            55%, 100% { left: 135%; }
+        }
+
         /* Top Header */
         .top-header-wrapper {
             width: 100%; max-width: 850px; display: flex; align-items: center;
@@ -257,20 +316,13 @@
         .btn-text h3 { font-size: 1.15rem; color: var(--heading-color); margin-bottom: 4px; }
         .btn-text p { font-size: 0.85rem; color: var(--sub-text); }
 
-        /* Support & Admin & Developer */
+        /* Support & Developer */
         .support-section { width: 100%; max-width: 850px; background: var(--card-bg); padding: 22px; border-radius: 15px; margin-bottom: 25px; text-align: center; border: 1px solid rgba(255, 183, 3, 0.4); }
         .support-title { font-size: 1.25rem; color: var(--heading-color); margin-bottom: 8px; font-weight: 700; }
         .support-desc { color: var(--sub-text); margin-bottom: 18px; font-size: 0.95rem; }
         .support-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .support-btn { padding: 10px 22px; border-radius: 30px; text-decoration: none; color: white; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
         .support-btn.email { background: #ea4335; } .support-btn.whatsapp { background: #25d366; }
-
-        .admin-panel-container { width: 100%; max-width: 850px; margin-bottom: 25px; text-align: center; }
-        .admin-toggle-btn { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); color: #ffffff; padding: 10px 24px; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-        .notice-control-box { display: none; width: 100%; background: var(--card-bg); padding: 20px; border-radius: 15px; margin-top: 12px; text-align: left; }
-        .notice-input-group { display: flex; gap: 10px; }
-        .notice-input-group input { flex-grow: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: var(--nav-bg); color: var(--text-color); }
-        .notice-input-group button { background: #0077b6; color: white; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
 
         .developer-card { background: var(--card-bg); width: 100%; max-width: 850px; border-radius: 20px; padding: 30px 25px; text-align: center; margin-bottom: 20px; }
         .supervisor-title { font-size: 1rem; font-weight: 700; color: #0077b6; text-transform: uppercase; margin-bottom: 20px; display: inline-block; }
@@ -286,6 +338,7 @@
         .copyright-footer { width: 100%; max-width: 850px; text-align: center; padding: 15px 10px; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 10px; }
 
         @media (max-width: 768px) {
+            .corner-admin-btn { top: 18px; left: 15px; padding: 6px 12px; font-size: 0.78rem; }
             .top-header-wrapper { flex-direction: column; text-align: center; gap: 15px; }
             .header { text-align: center; }
             .header h1 { font-size: 1.5rem; }
@@ -302,6 +355,10 @@
         <div class="spinner"></div>
         <h3>লোড হচ্ছে...</h3>
     </div>
+
+    <a href="admin.html" class="corner-admin-btn" title="এডমিন প্যানেলে যান">
+        <i class="fa-solid fa-crown"></i> এডমিন প্যানেল
+    </a>
 
     <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক/লাইট মোড পরিবর্তন করুন">
         <i class="fa-solid fa-moon" id="themeIcon"></i>
@@ -450,20 +507,6 @@
             </a>
         </main>
 
-        <div class="admin-panel-container">
-            <button class="admin-toggle-btn" onclick="openAdminPanel()">
-                <i class="fa-solid fa-lock"></i> Admin Panel
-            </button>
-
-            <div class="notice-control-box" id="adminControlBox">
-                <h4><i class="fa-solid fa-pen-to-square"></i> নোটিশ আপডেট প্যানেল</h4>
-                <div class="notice-input-group">
-                    <input type="text" id="noticeInput" placeholder="নতুন নোটিশ এখানে লিখুন...">
-                    <button onclick="updateNotice()"><i class="fa-solid fa-floppy-disk"></i> সেভ করুন</button>
-                </div>
-            </div>
-        </div>
-
         <section class="support-section">
             <h3 class="support-title"><i class="fa-solid fa-headset"></i> টেকনিক্যাল সাপোর্ট ও যোগাযোগ</h3>
             <p class="support-desc">সিস্টেম ব্যবহারে কোনো সমস্যা হলে বা নতুন ফিচার প্রয়োজন হলে সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
@@ -538,7 +581,6 @@
                 const noticeText = data.record ? data.record.notice : data.notice;
                 if (noticeText) {
                     document.getElementById('noticeDisplay').innerText = noticeText;
-                    document.getElementById('noticeInput').value = noticeText;
                 }
             })
             .catch(error => console.log('Error fetching notice:', error));
@@ -600,36 +642,6 @@
             dots[n].classList.add('active');
         }
         setTimeout(showSlides, 3500);
-
-        function openAdminPanel() {
-            const password = prompt("অ্যাডমিন প্যানেল খুলতে পাসওয়ার্ড দিন:");
-            if (password === null) return;
-            if (password === "Saiful007") {
-                const controlBox = document.getElementById('adminControlBox');
-                controlBox.style.display = controlBox.style.display === 'block' ? 'none' : 'block';
-            } else {
-                alert('ভুল পাসওয়ার্ড! প্যানেল খোলা সম্ভব হয়নি।');
-            }
-        }
-
-        function updateNotice() {
-            const noticeInput = document.getElementById('noticeInput').value;
-            if (noticeInput.trim() === "") {
-                alert('দয়া করে কিছু লিখে তারপর আপডেট করুন।');
-                return;
-            }
-            fetch(API_URL, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', 'X-Master-Key': MASTER_KEY },
-                body: JSON.stringify({ notice: noticeInput })
-            }).then(res => {
-                if (res.ok) {
-                    alert('নোটিশ সফলভাবে আপডেট করা হয়েছে!');
-                    document.getElementById('noticeDisplay').innerText = noticeInput;
-                    document.getElementById('adminControlBox').style.display = 'none';
-                }
-            });
-        }
     </script>
 
 </body>
