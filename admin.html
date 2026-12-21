@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>এডমিন কন্ট্রোল প্যানেল - ইবনে তাইমিয়া স্কুল এন্ড কলেজ</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-page: radial-gradient(circle at top left, #172554 0%, #0f172a 50%, #020617 100%);
+      --bg-shell: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy-900: #0f2049;
+      --navy-700: #1e3a8a;
+      --gold-500: #eab308;
+
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+
+      --shadow-shell: 0 25px 60px rgba(2, 6, 23, 0.5);
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-shell: #0b1220;
+      --bg-surface: #111c32;
+      --bg-subtle: #16233d;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1f2e4d;
+      --border-strong: #2d4066;
+
+      --green-bg: rgba(16, 185, 129, 0.15);
+      --green-border: rgba(52, 211, 153, 0.4);
+      --green-text: #6ee7b7;
+
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --red-border: rgba(248, 113, 113, 0.4);
+      --red-text: #fca5a5;
+
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.4);
+      --amber-text: #fcd34d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
+    button, input, select, textarea { transition: all 0.2s ease; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      padding: 16px 12px 96px;
+    }
+
+    /* ==================== LOGIN VIEW ==================== */
+    #loginScreen {
+      min-height: calc(100vh - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border-radius: 22px;
+      padding: 30px 26px;
+      border: 1.5px solid rgba(234, 179, 8, 0.45);
+      box-shadow: var(--shadow-shell);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, #fde047, #ca8a04);
+      margin: 0 auto 14px;
+    }
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      display: block;
+    }
+
+    .login-card h1 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 22px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .login-card p.sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .login-err {
+      display: none;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-shell);
+      color: var(--text-primary);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .pass-wrap .form-input { padding-right: 42px; }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0f2049 0%, #1e40af 100%);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      box-shadow: 0 6px 18px rgba(15, 32, 73, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-success { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .btn-danger  { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); }
+    .btn-warn    { background: linear-gradient(135deg, #d97706 0%, #eab308 100%); color: #070d1f; }
+    .btn-subtle  { background: var(--bg-subtle); color: var(--text-primary); border: 1.5px solid var(--border-strong); }
+    .btn-subtle:hover:not(:disabled) { border-color: var(--gold-500); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* ==================== ADMIN DASHBOARD ==================== */
+    #adminApp { display: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      box-shadow: var(--shadow-shell);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #070d1f 0%, #0f2049 52%, #172e6b 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(145deg, #fde047, #ca8a04);
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .header h1 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #fde047;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .glass-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: #facc15; }
+    .glass-btn.logout { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kpi-card.k-green { border-top-color: #10b981; }
+    .kpi-card.k-red   { border-top-color: #ef4444; }
+    .kpi-card.k-gold  { border-top-color: #eab308; }
+
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--bg-subtle);
+      color: var(--navy-700);
+      flex-shrink: 0;
+    }
+
+    .k-green .kpi-icon { background: var(--green-bg); color: var(--green-text); }
+    .k-red .kpi-icon   { background: var(--red-bg); color: var(--red-text); }
+    .k-gold .kpi-icon  { background: var(--amber-bg); color: var(--amber-text); }
+
+    .kpi-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0f2049 0%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 32, 73, 0.25);
+    }
+    .tab-btn.active i { color: #fde047; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Toggle Switch */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card.danger-card {
+      border: 2px solid var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .control-row:last-child { margin-bottom: 0; }
+    .control-info h4 { font-size: 14.5px; color: var(--text-primary); margin-bottom: 2px; }
+    .control-info p  { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+
+    /* Modern Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 54px;
+      height: 29px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      border-radius: 99px;
+      transition: 0.25s;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 23px;
+      width: 23px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .switch input:checked + .slider { background-color: #10b981; }
+    .switch.danger-switch input:checked + .slider { background-color: #dc2626; }
+    .switch input:checked + .slider::before { transform: translateX(25px); }
+
+    /* Shift Selector Pills */
+    .shift-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .shift-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .shift-pill {
+      padding: 7px 15px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-shell);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shift-pill.active {
+      background: #0f2049;
+      border-color: #eab308;
+      color: #fde047;
+    }
+
+    /* Class-Section Matrix Grid */
+    .class-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-shell);
+    }
+
+    .class-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .class-block-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .sec-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--green-border);
+      background: var(--green-bg);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sec-tile.is-off {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .sec-tile-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sec-tile-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sec-tile-state {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    .sec-tile.is-off .sec-tile-state { color: var(--red-text); }
+
+    /* Password Strength Meter */
+    .strength-track {
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .strength-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Audit Log List */
+    .log-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 12px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .log-time { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+
+    /* Sticky Save Dock */
+    .save-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      display: none;
+      justify-content: center;
+      padding: 10px 12px;
+      pointer-events: none;
+    }
+
+    .save-dock.visible { display: flex; }
+
+    .save-dock-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(15, 32, 73, 0.96);
+      color: #ffffff;
+      border: 1.5px solid #eab308;
+      border-radius: 16px;
+      padding: 11px 16px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dock-msg {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(15, 32, 73, 0.96);
+      color: #fff;
+      border: 1px solid #eab308;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px; }
+      .header { padding: 14px; }
+      .tab-btn { min-width: 125px; font-size: 12.5px; padding: 9px 8px; }
+      .sec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" alt="ITSC Logo">
+      </div>
+      <h1>এডমিন কন্ট্রোল প্যানেল</h1>
+      <p class="sub">ইবনে তাইমিয়া স্কুল এন্ড কলেজ — রেজাল্ট সিস্টেম</p>
+
+      <div class="login-err" id="loginErr"></div>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="input-group">
+          <label for="adminPasswordInput"><i class="fa-solid fa-shield-halved"></i> এডমিন পাসওয়ার্ড</label>
+          <div class="pass-wrap">
+            <input type="password" id="adminPasswordInput" class="form-input" placeholder="শক্তিশালী পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
+            <button type="button" class="eye-btn" onclick="togglePass('adminPasswordInput', 'loginEye')">
+              <i class="fa-solid fa-eye" id="loginEye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;">
+          <i class="fa-solid fa-right-to-bracket"></i> নিরাপদ লগইন করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN ADMIN APP ==================== -->
+  <div id="adminApp">
+    <div class="container">
+      <header class="header">
+        <div class="header-left">
+          <div class="header-logo">
+            <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" alt="ITSC Logo">
+          </div>
+          <div>
+            <h1>এডমিন কন্ট্রোল প্যানেল</h1>
+            <p><i class="fa-solid fa-server"></i> ইবনে তাইমিয়া স্কুল এন্ড কলেজ — লাইভ পোর্টাল কন্ট্রোল</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="glass-btn" onclick="reloadFromServer()">
+            <i class="fa-solid fa-rotate"></i> রিফ্রেশ
+          </button>
+          <button type="button" class="glass-btn" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeLabel">ডার্ক</span>
+          </button>
+          <button type="button" class="glass-btn logout" onclick="handleLogout()">
+            <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+          </button>
+        </div>
+      </header>
+
+      <!-- লাইভ স্ট্যাটাস KPI -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- নেভিগেশন ট্যাব -->
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchTab('pages', this)">
+          <i class="fa-solid fa-power-off"></i> পেইজ ও স্থগিত কন্ট্রোল
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('entry', this)">
+          <i class="fa-solid fa-pen-to-square"></i> নম্বর এন্ট্রি (২য় কোড)
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('result', this)">
+          <i class="fa-solid fa-square-poll-vertical"></i> ব্যক্তিগত রেজাল্ট (৩য় কোড)
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('notice', this)">
+          <i class="fa-solid fa-bullhorn"></i> লাইভ নোটিশ
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('security', this)">
+          <i class="fa-solid fa-key"></i> পাসওয়ার্ড ও লগ
+        </button>
+      </div>
+
+      <!-- ট্যাব ১: পেইজ ও সাময়িক স্থগিত কন্ট্রোল -->
+      <section id="tab-pages" class="tab-panel active">
+        <div class="card danger-card">
+          <div class="control-row" style="background:transparent;border:none;padding:0;">
+            <div class="control-info">
+              <h4 style="color:var(--red-text);font-size:16px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> পুরো সিস্টেম সাময়িক স্থগিত (Global Maintenance Mode)
+              </h4>
+              <p>এটি চালু করলে আপনার ৩টি পেইজই একসাথে সাময়িকভাবে বন্ধ হয়ে যাবে এবং নিচের মেইনটেন্যান্স বার্তাটি দেখাবে।</p>
+            </div>
+            <label class="switch danger-switch">
+              <input type="checkbox" id="toggleGlobalMaint" onchange="onGlobalMaintChange()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;">
+            <div class="input-group" style="margin:0;">
+              <label for="maintTitleInput">স্থগিত স্ক্রিনের শিরোনাম</label>
+              <input type="text" id="maintTitleInput" class="form-input" oninput="onTextConfigChange()">
+            </div>
+            <div class="input-group" style="margin:0;">
+              <label for="maintMsgInput">স্থগিত অবস্থায় যে বার্তা দেখাবে</label>
+              <textarea id="maintMsgInput" rows="2" class="form-textarea" oninput="onTextConfigChange()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-sliders"></i> আলাদা আলাদা পেইজ চালু / সাময়িক স্থগিত</h3>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <h4>১. মাস্টার রেজাল্ট ও প্রিন্ট জেনারেটর (১ম কোড)</h4>
+              <p>মার্কশীট প্রিন্ট, ট্যাবুলেশন ও সামারি শীট পেইজ চালু বা সাময়িক স্থগিত করুন।</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="togglePageGenerator" onchange="onPageToggleChange('generator', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="input-group">
+            <label for="msgPageGenerator">১ম কোড স্থগিত থাকলে যে বার্তা দেখাবে</label>
+            <input type="text" id="msgPageGenerator" class="form-input" oninput="onTextConfigChange()">
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <h4>২. বিষয় শিক্ষক নম্বর এন্ট্রি পোর্টাল (২য় কোড — subteacher.html)</h4>
+              <p>সকল শিক্ষকের নম্বর এন্ট্রি পোর্টাল এক ক্লিকে চালু বা সাময়িক স্থগিত করুন।</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="togglePageSubteacher" onchange="onPageToggleChange('subteacher', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="input-group">
+            <label for="msgPageSubteacher">২য় কোড স্থগিত থাকলে যে বার্তা দেখাবে</label>
+            <input type="text" id="msgPageSubteacher" class="form-input" oninput="onTextConfigChange()">
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <h4>৩. অনলাইন ব্যক্তিগত রেজাল্ট পোর্টাল (৩য় কোড — presult.html)</h4>
+              <p>শিক্ষার্থীদের ব্যক্তিগত রেজাল্ট দেখার পোর্টাল চালু বা সাময়িক স্থগিত করুন।</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="togglePagePresult" onchange="onPageToggleChange('presult', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label for="msgPagePresult">৩য় কোড স্থগিত থাকলে যে বার্তা দেখাবে</label>
+            <input type="text" id="msgPagePresult" class="form-input" oninput="onTextConfigChange()">
+          </div>
+        </div>
+      </section>
+
+      <!-- ট্যাব ২: শ্রেণি ও শাখাভিত্তিক নম্বর এন্ট্রি কন্ট্রোল -->
+      <section id="tab-entry" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-pen-nib"></i> শ্রেণি ও শাখাভিত্তিক নম্বর এন্ট্রি অন / অফ</h3>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-success btn-sm" onclick="bulkToggleShift('entry', true)">
+                <i class="fa-solid fa-check-double"></i> এই শিফটের সব চালু
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="bulkToggleShift('entry', false)">
+                <i class="fa-solid fa-ban"></i> এই শিফটের সব বন্ধ
+              </button>
+            </div>
+          </div>
+
+          <div class="shift-bar">
+            <div class="shift-pills" id="entryShiftPills"></div>
+          </div>
+
+          <div id="entryMatrixContainer"></div>
+
+          <div class="input-group" style="margin-top:12px;margin-bottom:0;">
+            <label for="entryClosedMsgInput">কোনো শাখার নম্বর এন্ট্রি বন্ধ থাকলে শিক্ষকদের যে বার্তা দেখাবে</label>
+            <input type="text" id="entryClosedMsgInput" class="form-input" oninput="onTextConfigChange()">
+          </div>
+        </div>
+      </section>
+
+      <!-- ট্যাব ৩: শ্রেণি ও শাখাভিত্তিক ব্যক্তিগত রেজাল্ট কন্ট্রোল -->
+      <section id="tab-result" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-eye"></i> শ্রেণি ও শাখাভিত্তিক ব্যক্তিগত রেজাল্ট প্রকাশ কন্ট্রোল</h3>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-success btn-sm" onclick="bulkToggleShift('result', true)">
+                <i class="fa-solid fa-eye"></i> এই শিফটের সব পাবলিশ
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="bulkToggleShift('result', false)">
+                <i class="fa-solid fa-eye-slash"></i> এই শিফটের সব হাইড
+              </button>
+            </div>
+          </div>
+
+          <div class="shift-bar">
+            <div class="shift-pills" id="resultShiftPills"></div>
+          </div>
+
+          <div id="resultMatrixContainer"></div>
+
+          <div class="input-group" style="margin-top:12px;margin-bottom:0;">
+            <label for="resultHiddenMsgInput">কোনো শাখার রেজাল্ট বন্ধ থাকলে শিক্ষার্থীদের যে বার্তা দেখাবে</label>
+            <input type="text" id="resultHiddenMsgInput" class="form-input" oninput="onTextConfigChange()">
+          </div>
+        </div>
+      </section>
+
+      <!-- ট্যাব ৪: লাইভ নোটিশ ব্যানার -->
+      <section id="tab-notice" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-bullhorn"></i> লাইভ জরুরি নোটিশ ব্যানার</h3>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <h4>নোটিশ ব্যানার প্রদর্শন করুন</h4>
+              <p>চালু থাকলে নির্বাচিত পেইজগুলোর একদম উপরে জরুরি বার্তাটি দেখাবে।</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleNoticeEnabled" onchange="onNoticeChange()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;">
+            <div class="input-group">
+              <label for="noticeTargetSelect">কোন পেইজে দেখাবে?</label>
+              <select id="noticeTargetSelect" class="form-select" onchange="onNoticeChange()">
+                <option value="all">সব পেইজে (৩টি পেইজেই)</option>
+                <option value="subteacher">শুধু নম্বর এন্ট্রি পোর্টাল (২য় কোড)</option>
+                <option value="presult">শুধু ব্যক্তিগত রেজাল্ট পোর্টাল (৩য় কোড)</option>
+                <option value="generator">শুধু মাস্টার জেনারেটর (১ম কোড)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="noticeTypeSelect">নোটিশের ধরন / রঙ</label>
+              <select id="noticeTypeSelect" class="form-select" onchange="onNoticeChange()">
+                <option value="info">সাধারণ তথ্য (নীল)</option>
+                <option value="warn">সতর্কতা / ডেডলাইন (হলুদ)</option>
+                <option value="danger">অতি জরুরি (লাল)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom:0;">
+            <label for="noticeTextInput">নোটিশের লেখা</label>
+            <textarea id="noticeTextInput" rows="3" class="form-textarea" placeholder="যেমন: আজ রাত ১০টার মধ্যে সকল বিষয় শিক্ষককে নম্বর এন্ট্রি সম্পন্ন করার অনুরোধ করা হলো।" oninput="onNoticeChange()"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ট্যাব ৫: নিরাপত্তা, পাসওয়ার্ড পরিবর্তন ও লগ -->
+      <section id="tab-security" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-lock"></i> শক্তিশালী এডমিন পাসওয়ার্ড পরিবর্তন</h3>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="generateStrongPassword()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> শক্তিশালী পাসওয়ার্ড তৈরি করুন
+            </button>
+          </div>
+
+          <form onsubmit="handleChangePassword(event)">
+            <div class="input-group">
+              <label for="curPassInput">বর্তমান পাসওয়ার্ড</label>
+              <div class="pass-wrap">
+                <input type="password" id="curPassInput" class="form-input" required>
+                <button type="button" class="eye-btn" onclick="togglePass('curPassInput', 'eyeCur')"><i class="fa-solid fa-eye" id="eyeCur"></i></button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="newPassInput">নতুন শক্তিশালী পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর: A-Z, a-z, 0-9, @#$!)</label>
+              <div class="pass-wrap">
+                <input type="password" id="newPassInput" class="form-input" oninput="updateStrengthMeter()" required>
+                <button type="button" class="eye-btn" onclick="togglePass('newPassInput', 'eyeNew')"><i class="fa-solid fa-eye" id="eyeNew"></i></button>
+              </div>
+              <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+              <div class="strength-text" id="strengthText">পাসওয়ার্ডের শক্তি যাচাই</div>
+            </div>
+
+            <div class="input-group">
+              <label for="confirmPassInput">নতুন পাসওয়ার্ড পুনরায় লিখুন</label>
+              <div class="pass-wrap">
+                <input type="password" id="confirmPassInput" class="form-input" required>
+                <button type="button" class="eye-btn" onclick="togglePass('confirmPassInput', 'eyeConf')"><i class="fa-solid fa-eye" id="eyeConf"></i></button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="changePassBtn">
+              <i class="fa-solid fa-shield-check"></i> পাসওয়ার্ড আপডেট করুন
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> সাম্প্রতিক এডমিন অ্যাক্টিভিটি লগ</h3>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="exportConfigJson()">
+              <i class="fa-solid fa-download"></i> সেটিংস ব্যাকআপ (JSON)
+            </button>
+          </div>
+          <ul class="log-list" id="auditLogList"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- স্টিকি সেভ বার -->
+  <div class="save-dock" id="saveDock">
+    <div class="save-dock-inner">
+      <div class="dock-msg">
+        <i class="fa-solid fa-circle-dot"></i> আপনার সেটিংসে আনসেভড পরিবর্তন রয়েছে — লাইভ করতে সেভ করুন
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-subtle btn-sm" onclick="reloadFromServer()">বাতিল</button>
+        <button type="button" class="btn btn-warn btn-sm" id="saveConfigBtn" onclick="saveConfigToServer()">
+          <i class="fa-solid fa-cloud-arrow-up"></i> পরিবর্তন সেভ ও লাইভ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+    const TOKEN_STORAGE_KEY = "itsc_admin_session_token_v1";
+
+    const SHIFTS = ['Joba', 'Beli', 'Bokul', 'Shapla'];
+    const CLASS_LABELS = {
+      Six:   '৬ষ্ঠ শ্রেণি (Six)',
+      Seven: '৭ম শ্রেণি (Seven)',
+      Eight: '৮ম শ্রেণি (Eight)',
+      Nine:  '৯ম শ্রেণি — Business Studies (Nine)'
+    };
+
+    let adminToken = sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    let siteConfig = null;
+    let adminLogs = [];
+    let hasUnsaved = false;
+    let activeEntryShift = 'Joba';
+    let activeResultShift = 'Joba';
+
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('itsc_admin_theme');
+      if (savedTheme === 'dark') applyTheme('dark');
+
+      if (adminToken) {
+        verifyExistingSession();
+      } else {
+        document.getElementById('adminPasswordInput').focus();
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toBn(n) {
+      return String(n ?? '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const color = type === 'error' ? '#f87171' : (type === 'warn' ? '#fde047' : '#34d399');
+      const icon  = type === 'error' ? 'fa-circle-xmark' : (type === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-check');
+      div.className = 'toast';
+      div.innerHTML = `<i class="fa-solid ${icon}" style="color:${color};font-size:16px;"></i><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(div);
+      setTimeout(() => div.remove(), 3400);
+    }
+
+    function togglePass(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ic  = document.getElementById(iconId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        ic.className = 'fa-solid fa-eye-slash';
+      } else {
+        inp.type = 'password';
+        ic.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const ic = document.getElementById('themeIcon');
+      const lb = document.getElementById('themeLabel');
+      if (ic) ic.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      if (lb) lb.textContent = theme === 'dark' ? 'লাইট' : 'ডার্ক';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('itsc_admin_theme', next);
+    }
+
+    function markUnsaved(flag = true) {
+      hasUnsaved = flag;
+      document.getElementById('saveDock').classList.toggle('visible', flag);
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    /* ==================== AUTHENTICATION ==================== */
+    async function postApi(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasswordInput').value;
+      const errBox = document.getElementById('loginErr');
+      const btn = document.getElementById('loginBtn');
+
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> যাচাই হচ্ছে...';
+
+      try {
+        const data = await postApi({ action: 'adminLogin', password: pass });
+        if (data.status !== 'ok') {
+          errBox.textContent = data.message || 'লগইন ব্যর্থ হয়েছে।';
+          errBox.style.display = 'block';
+          return;
+        }
+        adminToken = data.token;
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, adminToken);
+        siteConfig = data.config;
+        adminLogs = data.logs || [];
+        openDashboard();
+        showToast('এডমিন প্যানেলে স্বাগতম!', 'success');
+      } catch (err) {
+        errBox.textContent = 'সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট ও Apps Script ডিপ্লয়মেন্ট যাচাই করুন।';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> নিরাপদ লগইন করুন';
+      }
+    }
+
+    async function verifyExistingSession() {
+      try {
+        const data = await postApi({ action: 'adminVerifySession', token: adminToken });
+        if (data.status === 'ok') {
+          siteConfig = data.config;
+          adminLogs = data.logs || [];
+          openDashboard();
+        } else {
+          sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+          adminToken = '';
+        }
+      } catch (e) {}
+    }
+
+    async function handleLogout() {
+      if (hasUnsaved && !confirm('আপনার আনসেভড পরিবর্তন রয়েছে। তবুও লগআউট করতে চান?')) return;
+      try { await postApi({ action: 'adminLogout', token: adminToken }); } catch (e) {}
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      adminToken = '';
+      markUnsaved(false);
+      document.getElementById('adminApp').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('adminPasswordInput').value = '';
+      showToast('লগআউট সম্পন্ন হয়েছে', 'warn');
+    }
+
+    async function reloadFromServer() {
+      try {
+        const data = await postApi({ action: 'adminVerifySession', token: adminToken });
+        if (data.status !== 'ok') {
+          showToast(data.message || 'আবার লগইন করুন', 'error');
+          handleLogout();
+          return;
+        }
+        siteConfig = data.config;
+        adminLogs = data.logs || [];
+        markUnsaved(false);
+        renderAllUI();
+        showToast('সার্ভার থেকে সর্বশেষ সেটিংস লোড হয়েছে', 'success');
+      } catch (e) {
+        showToast('রিফ্রেশ ব্যর্থ হয়েছে', 'error');
+      }
+    }
+
+    function openDashboard() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      markUnsaved(false);
+      renderAllUI();
+    }
+
+    /* ==================== RENDER UI ==================== */
+    function renderAllUI() {
+      if (!siteConfig) return;
+
+      // Global & Page toggles
+      document.getElementById('toggleGlobalMaint').checked = Boolean(siteConfig.globalMaintenance);
+      document.getElementById('maintTitleInput').value = siteConfig.maintenanceTitle || '';
+      document.getElementById('maintMsgInput').value = siteConfig.maintenanceMessage || '';
+
+      document.getElementById('togglePageGenerator').checked  = siteConfig.pages.generator !== false;
+      document.getElementById('togglePageSubteacher').checked = siteConfig.pages.subteacher !== false;
+      document.getElementById('togglePagePresult').checked    = siteConfig.pages.presult !== false;
+
+      document.getElementById('msgPageGenerator').value  = siteConfig.pageMessages.generator || '';
+      document.getElementById('msgPageSubteacher').value = siteConfig.pageMessages.subteacher || '';
+      document.getElementById('msgPagePresult').value    = siteConfig.pageMessages.presult || '';
+
+      document.getElementById('entryClosedMsgInput').value  = siteConfig.entryClosedMessage || '';
+      document.getElementById('resultHiddenMsgInput').value = siteConfig.resultHiddenMessage || '';
+
+      // Notice
+      document.getElementById('toggleNoticeEnabled').checked = Boolean(siteConfig.announcement.enabled);
+      document.getElementById('noticeTargetSelect').value    = siteConfig.announcement.target || 'all';
+      document.getElementById('noticeTypeSelect').value      = siteConfig.announcement.type || 'info';
+      document.getElementById('noticeTextInput').value       = siteConfig.announcement.text || '';
+
+      renderKpis();
+      renderShiftPills('entry');
+      renderShiftPills('result');
+      renderMatrix('entry');
+      renderMatrix('result');
+      renderLogs();
+    }
+
+    function renderKpis() {
+      let entryOn = 0, entryTotal = 0;
+      SHIFTS.forEach(s => {
+        const clsObj = siteConfig.entryRules[s] || {};
+        Object.values(clsObj).forEach(secObj => {
+          Object.values(secObj).forEach(val => { entryTotal++; if (val) entryOn++; });
+        });
+      });
+
+      let resOn = 0, resTotal = 0;
+      SHIFTS.forEach(s => {
+        const clsObj = siteConfig.resultRules[s] || {};
+        Object.values(clsObj).forEach(secObj => {
+          Object.values(secObj).forEach(val => { resTotal++; if (val) resOn++; });
+        });
+      });
+
+      const activePages = ['generator', 'subteacher', 'presult'].filter(k => siteConfig.pages[k] !== false).length;
+      const isMaint = Boolean(siteConfig.globalMaintenance);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card ${isMaint ? 'k-red' : 'k-green'}">
+          <div class="kpi-icon"><i class="fa-solid ${isMaint ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i></div>
+          <div>
+            <div class="kpi-lbl">সিস্টেম স্ট্যাটাস</div>
+            <div class="kpi-val">${isMaint ? 'পুরো সিস্টেম স্থগিত' : 'স্বাভাবিক (সচল)'}</div>
+          </div>
+        </div>
+        <div class="kpi-card k-gold">
+          <div class="kpi-icon"><i class="fa-solid fa-window-restore"></i></div>
+          <div>
+            <div class="kpi-lbl">সচল পেইজ</div>
+            <div class="kpi-val">${toBn(activePages)} / ৩ টি পেইজ</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+          <div>
+            <div class="kpi-lbl">নম্বর এন্ট্রি চালু</div>
+            <div class="kpi-val">${toBn(entryOn)} / ${toBn(entryTotal)} টি শাখা</div>
+          </div>
+        </div>
+        <div class="kpi-card k-green">
+          <div class="kpi-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <div>
+            <div class="kpi-lbl">ব্যক্তিগত রেজাল্ট পাবলিশড</div>
+            <div class="kpi-val">${toBn(resOn)} / ${toBn(resTotal)} টি শাখা</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShiftPills(mode) {
+      const activeShift = mode === 'entry' ? activeEntryShift : activeResultShift;
+      const el = document.getElementById(mode === 'entry' ? 'entryShiftPills' : 'resultShiftPills');
+      el.innerHTML = SHIFTS.map(s => `
+        <button type="button" class="shift-pill ${s === activeShift ? 'active' : ''}" onclick="selectShift('${mode}', '${s}')">
+          <i class="fa-solid fa-sun"></i> ${s} শিফট
+        </button>
+      `).join('');
+    }
+
+    function selectShift(mode, shift) {
+      if (mode === 'entry') activeEntryShift = shift;
+      else activeResultShift = shift;
+      renderShiftPills(mode);
+      renderMatrix(mode);
+    }
+
+    function renderMatrix(mode) {
+      const isEntry = mode === 'entry';
+      const shift = isEntry ? activeEntryShift : activeResultShift;
+      const rules = isEntry ? siteConfig.entryRules[shift] : siteConfig.resultRules[shift];
+      const container = document.getElementById(isEntry ? 'entryMatrixContainer' : 'resultMatrixContainer');
+
+      const onText  = isEntry ? 'এন্ট্রি চালু' : 'পাবলিশড';
+      const offText = isEntry ? 'এন্ট্রি বন্ধ' : 'লুকানো (অফ)';
+
+      let html = '';
+      Object.keys(rules).forEach(cls => {
+        const secs = rules[cls];
+        html += `
+          <div class="class-block">
+            <div class="class-block-head">
+              <div class="class-block-title">
+                <i class="fa-solid fa-graduation-cap" style="color:#eab308;"></i> ${escapeHtml(CLASS_LABELS[cls] || cls)}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="bulkToggleClass('${mode}', '${cls}', true)">সব চালু</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="bulkToggleClass('${mode}', '${cls}', false)">সব বন্ধ</button>
+              </div>
+            </div>
+            <div class="sec-grid">
+              ${Object.keys(secs).map(sec => {
+                const isOn = secs[sec] !== false;
+                return `
+                  <div class="sec-tile ${isOn ? '' : 'is-off'}" onclick="toggleSection('${mode}', '${shift}', '${cls}', '${sec}')">
+                    <div class="sec-tile-label">
+                      <span class="sec-tile-name">শাখা ${escapeHtml(sec)}</span>
+                      <span class="sec-tile-state">${isOn ? onText : offText}</span>
+                    </div>
+                    <i class="fa-solid ${isOn ? 'fa-toggle-on' : 'fa-toggle-off'}" style="font-size:24px;color:${isOn ? '#10b981' : '#dc2626'};"></i>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderLogs() {
+      const ul = document.getElementById('auditLogList');
+      if (!adminLogs.length) {
+        ul.innerHTML = '<li class="log-item">এখনো কোনো লগ রেকর্ড হয়নি।</li>';
+        return;
+      }
+      ul.innerHTML = adminLogs.map(item => `
+        <li class="log-item">
+          <span><i class="fa-solid fa-circle-dot" style="color:#eab308;margin-right:6px;"></i>${escapeHtml(item.action)}</span>
+          <span class="log-time">${new Date(item.time).toLocaleString('bn-BD')}</span>
+        </li>
+      `).join('');
+    }
+
+    /* ==================== STATE HANDLERS ==================== */
+    function onGlobalMaintChange() {
+      siteConfig.globalMaintenance = document.getElementById('toggleGlobalMaint').checked;
+      renderKpis();
+      markUnsaved(true);
+    }
+
+    function onPageToggleChange(pageKey, checked) {
+      siteConfig.pages[pageKey] = checked;
+      renderKpis();
+      markUnsaved(true);
+    }
+
+    function onTextConfigChange() {
+      siteConfig.maintenanceTitle   = document.getElementById('maintTitleInput').value.trim();
+      siteConfig.maintenanceMessage = document.getElementById('maintMsgInput').value.trim();
+      siteConfig.pageMessages.generator  = document.getElementById('msgPageGenerator').value.trim();
+      siteConfig.pageMessages.subteacher = document.getElementById('msgPageSubteacher').value.trim();
+      siteConfig.pageMessages.presult    = document.getElementById('msgPagePresult').value.trim();
+      siteConfig.entryClosedMessage  = document.getElementById('entryClosedMsgInput').value.trim();
+      siteConfig.resultHiddenMessage = document.getElementById('resultHiddenMsgInput').value.trim();
+      markUnsaved(true);
+    }
+
+    function onNoticeChange() {
+      siteConfig.announcement.enabled = document.getElementById('toggleNoticeEnabled').checked;
+      siteConfig.announcement.target  = document.getElementById('noticeTargetSelect').value;
+      siteConfig.announcement.type    = document.getElementById('noticeTypeSelect').value;
+      siteConfig.announcement.text    = document.getElementById('noticeTextInput').value.trim();
+      markUnsaved(true);
+    }
+
+    function toggleSection(mode, shift, cls, sec) {
+      const target = mode === 'entry' ? siteConfig.entryRules : siteConfig.resultRules;
+      target[shift][cls][sec] = !target[shift][cls][sec];
+      renderMatrix(mode);
+      renderKpis();
+      markUnsaved(true);
+    }
+
+    function bulkToggleClass(mode, cls, value) {
+      const shift = mode === 'entry' ? activeEntryShift : activeResultShift;
+      const target = mode === 'entry' ? siteConfig.entryRules : siteConfig.resultRules;
+      Object.keys(target[shift][cls]).forEach(sec => { target[shift][cls][sec] = value; });
+      renderMatrix(mode);
+      renderKpis();
+      markUnsaved(true);
+    }
+
+    function bulkToggleShift(mode, value) {
+      const shift = mode === 'entry' ? activeEntryShift : activeResultShift;
+      const target = mode === 'entry' ? siteConfig.entryRules : siteConfig.resultRules;
+      Object.keys(target[shift]).forEach(cls => {
+        Object.keys(target[shift][cls]).forEach(sec => { target[shift][cls][sec] = value; });
+      });
+      renderMatrix(mode);
+      renderKpis();
+      markUnsaved(true);
+    }
+
+    async function saveConfigToServer() {
+      const btn = document.getElementById('saveConfigBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...';
+
+      const summary = siteConfig.globalMaintenance
+        ? 'গ্লোবাল স্থগিত (Maintenance) চালু রেখে সেটিংস সেভ করা হয়েছে'
+        : 'পেইজ, এন্ট্রি ও রেজাল্ট কন্ট্রোল সেটিংস হালনাগাদ করা হয়েছে';
+
+      try {
+        const data = await postApi({
+          action: 'adminSaveConfig',
+          token: adminToken,
+          config: siteConfig,
+          changeSummary: summary
+        });
+        if (data.status !== 'ok') {
+          showToast(data.message || 'সেভ ব্যর্থ হয়েছে', 'error');
+          if (data.code === 'UNAUTHORIZED') handleLogout();
+          return;
+        }
+        siteConfig = data.config;
+        adminLogs = data.logs || adminLogs;
+        markUnsaved(false);
+        renderAllUI();
+        showToast('সকল পরিবর্তন সফলভাবে লাইভ হয়েছে!', 'success');
+      } catch (err) {
+        showToast('সার্ভারে সেভ করতে সমস্যা হয়েছে', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> পরিবর্তন সেভ ও লাইভ করুন';
+      }
+    }
+
+    /* ==================== PASSWORD STRENGTH & CHANGE ==================== */
+    function updateStrengthMeter() {
+      const pw = document.getElementById('newPassInput').value;
+      const fill = document.getElementById('strengthFill');
+      const text = document.getElementById('strengthText');
+
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+      const widths = ['0%', '20%', '40%', '60%', '80%', '100%'];
+      const colors = ['#cbd5e1', '#ef4444', '#f97316', '#eab308', '#3b82f6', '#10b981'];
+      const labels = [
+        'পাসওয়ার্ডের শক্তি যাচাই',
+        'খুব দুর্বল',
+        'দুর্বল',
+        'মোটামুটি',
+        'ভালো (সব শর্ত পূর্ণ নয়)',
+        'অত্যন্ত শক্তিশালী (নিরাপদ)'
+      ];
+
+      fill.style.width = widths[score];
+      fill.style.background = colors[score];
+      text.textContent = labels[score];
+      text.style.color = colors[score];
+    }
+
+    function generateStrongPassword() {
+      const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      const lower = 'abcdefghijkmnopqrstuvwxyz';
+      const nums  = '23456789';
+      const syms  = '@#$!%&*';
+      const all   = upper + lower + nums + syms;
+
+      const chars = [
+        upper[Math.floor(Math.random() * upper.length)],
+        lower[Math.floor(Math.random() * lower.length)],
+        nums[Math.floor(Math.random() * nums.length)],
+        syms[Math.floor(Math.random() * syms.length)]
+      ];
+      for (let i = 0; i < 8; i++) {
+        chars.push(all[Math.floor(Math.random() * all.length)]);
+      }
+      const pw = chars.sort(() => Math.random() - 0.5).join('');
+      const inp = document.getElementById('newPassInput');
+      const cnf = document.getElementById('confirmPassInput');
+      inp.value = pw;
+      cnf.value = pw;
+      inp.type = 'text';
+      cnf.type = 'text';
+      updateStrengthMeter();
+      showToast('১২ অক্ষরের শক্তিশালী পাসওয়ার্ড তৈরি হয়েছে — কোথাও নিরাপদে লিখে রাখুন', 'warn');
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const cur = document.getElementById('curPassInput').value;
+      const npw = document.getElementById('newPassInput').value;
+      const cnf = document.getElementById('confirmPassInput').value;
+
+      if (npw !== cnf) {
+        showToast('নতুন পাসওয়ার্ড দুটি মেলেনি!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('changePassBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> আপডেট হচ্ছে...';
+
+      try {
+        const data = await postApi({
+          action: 'adminChangePassword',
+          token: adminToken,
+          currentPassword: cur,
+          newPassword: npw
+        });
+        if (data.status !== 'ok') {
+          showToast(data.message || 'পাসওয়ার্ড পরিবর্তন করা যায়নি', 'error');
+          return;
+        }
+        document.getElementById('curPassInput').value = '';
+        document.getElementById('newPassInput').value = '';
+        document.getElementById('confirmPassInput').value = '';
+        updateStrengthMeter();
+        showToast(data.message, 'success');
+        reloadFromServer();
+      } catch (err) {
+        showToast('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> পাসওয়ার্ড আপডেট করুন';
+      }
+    }
+
+    function exportConfigJson() {
+      const blob = new Blob([JSON.stringify(siteConfig, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ITSC_Admin_Config_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
