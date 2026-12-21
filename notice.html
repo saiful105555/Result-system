@@ -647,7 +647,7 @@
           <option value="agri">ঐচ্ছিক কৃষি শিক্ষা</option>
           <option value="art">Art &amp; Craft</option>
           <option value="spoken">Spoken Eng</option>
-          <option value="moral">Moral Activ</option>
+          <option value="moral">আমল-আখলাক</option>
           <option value="drill">ড্রীল</option>
         </select>
         <button type="button" class="btn-quick-unlock" onclick="quickUnlockSelectedSubject()">
@@ -683,7 +683,7 @@
             <th colspan="4" class="border-right-thick opt-header"><div class="sub-th-inner"><span>ঐচ্ছিক কৃষি শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-agri" onclick="handleSubjectLockClick('agri')"></button></div></th>
             <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Art &amp; Craft (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-art" onclick="handleSubjectLockClick('art')"></button></div></th>
             <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Spoken Eng (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-spoken" onclick="handleSubjectLockClick('spoken')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Moral Activ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
+            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>আমল-আখলাক (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
             <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ড্রীল (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-drill" onclick="handleSubjectLockClick('drill')"></button></div></th>
             <th rowspan="2" style="width: 65px;">ডিলিট</th>
           </tr>
@@ -797,7 +797,7 @@
     { id: 'agri',   name: 'Agriculture Studies (Optional)',         bnName: 'ঐচ্ছিক কৃষি শিক্ষা (Agriculture Studies)',         max: 100, pass: 40, isOptional: true },
     { id: 'art',    name: 'Art & Craft',                            bnName: 'চারু ও কারুকলা (Art & Craft)',                     max: 50,  pass: 20 },
     { id: 'spoken', name: 'Spoken English',                         bnName: 'স্পোকেন ইংলিশ (Spoken English)',                   max: 25,  pass: 15 },
-    { id: 'moral',  name: 'Moral Activities',                       bnName: 'মোরাল অ্যাক্টিভিটিজ (Moral Activ.)',              max: 50,  pass: 20 },
+    { id: 'moral',  name: 'Amal-Akhlaq',                            bnName: 'আমল-আখলাক (Amal-Akhlaq)',                          max: 50,  pass: 20 },
     { id: 'drill',  name: 'Drill',                                  bnName: 'ড্রীল (Drill)',                                    max: 25,  pass: 15 }
   ];
 
@@ -2107,7 +2107,7 @@
               ${renderRow('agri', 'Agriculture Studies (Optional)', 100, 40, 'color: #1c3c78 !important;', true)}
               ${renderRow('art', 'Art & Craft', 50, 20)}
               ${renderRow('spoken', 'Spoken English', 25, 15)}
-              ${renderRow('moral', 'Moral Activities', 50, 20)}
+              ${renderRow('moral', 'Amal-Akhlaq', 50, 20)}
               ${renderRow('drill', 'Drill', 25, 15)}
 
               <tr>
@@ -3293,7 +3293,7 @@
   }
 
   /* =====================================================================
-     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস — 100% Landscape Fit)
+     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস — 100% Landscape Fit, Clear Fonts)
      ===================================================================== */
   function openPosterSummaryView() {
     saveDataToCache();
@@ -3306,33 +3306,16 @@
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
     const totalStudents = evaluatedList.length;
 
-    let printFontPx = 8.0;
-    let printNameFontPx = 7.8;
-    let printPadV = 1.5;
-    if (totalStudents <= 30) {
-      printFontPx = 8.6;
-      printNameFontPx = 8.4;
-      printPadV = 2.2;
-    } else if (totalStudents <= 40) {
-      printFontPx = 7.9;
-      printNameFontPx = 7.6;
-      printPadV = 1.4;
-    } else {
-      printFontPx = 7.6;
-      printNameFontPx = 7.4;
-      printPadV = 1.2;
-    }
-
     let tableRowsHTML = '';
 
     evaluatedList.forEach((st, index) => {
       let subCellsHTML = '';
-      const gpaColor = st.isAbsent ? '#b45309' : (st.failedCount > 0 ? '#ef4444' : '#16a34a');
+      const gpaColor = st.isAbsent ? '#b45309' : (st.failedCount > 0 ? '#dc2626' : '#15803d');
 
       subjectsConfig.forEach(sub => {
         if (EXTRA_SUBJECT_IDS.includes(sub.id)) return;
         const res = st.results[sub.id];
-        const gradeColor = res.lg === 'F' ? '#ef4444' : (res.lg === 'A+' ? '#16a34a' : '#1e293b');
+        const gradeColor = res.lg === 'F' ? '#dc2626' : (res.lg === 'A+' ? '#15803d' : '#0f172a');
 
         subCellsHTML += `
           <td>${res.hasEtInput ? res.et70 : '-'}</td>
@@ -3342,51 +3325,54 @@
         `;
 
         if (sub.id === 'b2') {
-          const bTotalColor = st.banglaRes.lg === 'F' ? '#ef4444' : (st.banglaRes.lg === 'A+' ? '#16a34a' : '#1e3a8a');
+          const bTotalColor = st.banglaRes.lg === 'F' ? '#dc2626' : (st.banglaRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
           subCellsHTML += `<td class="subject-divider comb-cell"><b style="color: #1e3a8a;">${st.banglaTotal}</b><span class="comb-gr" style="color:${bTotalColor};">(${st.banglaRes.lg})</span></td>`;
         }
         if (sub.id === 'e2') {
-          const eTotalColor = st.englishRes.lg === 'F' ? '#ef4444' : (st.englishRes.lg === 'A+' ? '#16a34a' : '#1e3a8a');
+          const eTotalColor = st.englishRes.lg === 'F' ? '#dc2626' : (st.englishRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
           subCellsHTML += `<td class="subject-divider comb-cell"><b style="color: #1e3a8a;">${st.englishTotal}</b><span class="comb-gr" style="color:${eTotalColor};">(${st.englishRes.lg})</span></td>`;
         }
       });
+
+      const moralRes = st.results.moral;
 
       tableRowsHTML += `
         <tr>
           <td>${index + 1}</td>
           <td><b>${escapeHtml(st.rollStr)}</b></td>
-          <td class="name-col">${escapeHtml(st.name || '-')}</td>
-          <td class="name-col subject-divider">${escapeHtml(st.fname || '-')}</td>
+          <td class="name-col subject-divider">${escapeHtml(st.name || '-')}</td>
           ${subCellsHTML}
-          <td class="subject-divider total-col"><b>${st.isAbsent ? '-' : st.coreTotalMarks}</b></td>
+          <td class="subject-divider moral-col"><b>${moralRes && moralRes.hasInput ? moralRes.tot : '-'}</b></td>
+          <td class="subject-divider total-col"><b>${st.isAbsent ? '-' : st.grandTotalMarks}</b></td>
           <td class="gpa-col"><b style="color: ${gpaColor};">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : st.finalGPA.toFixed(2))}</b></td>
         </tr>
       `;
     });
 
-    const subColGroup4 = '<col style="width:1.47%"><col style="width:1.47%"><col style="width:1.47%"><col style="width:1.47%">';
+    // মোট কলামের প্রস্থ নিখুঁত ১০০.০০%
+    const subColGroup4 = '<col style="width:1.50%"><col style="width:1.45%"><col style="width:1.65%"><col style="width:1.50%">';
     const colGroupHTML = `
       <colgroup>
-        <col style="width:1.5%">
-        <col style="width:2.1%">
-        <col style="width:8.6%">
-        <col style="width:7.4%">
+        <col style="width:1.60%">
+        <col style="width:2.20%">
+        <col style="width:9.40%">
         ${subColGroup4}
         ${subColGroup4}
-        <col style="width:2.35%">
+        <col style="width:2.65%">
         ${subColGroup4}
         ${subColGroup4}
-        <col style="width:2.35%">
-        ${subColGroup4}
-        ${subColGroup4}
+        <col style="width:2.65%">
         ${subColGroup4}
         ${subColGroup4}
         ${subColGroup4}
         ${subColGroup4}
         ${subColGroup4}
         ${subColGroup4}
-        <col style="width:2.64%">
-        <col style="width:2.5%">
+        ${subColGroup4}
+        ${subColGroup4}
+        <col style="width:2.80%">
+        <col style="width:2.90%">
+        <col style="width:2.60%">
       </colgroup>
     `;
 
@@ -3400,6 +3386,7 @@
         <meta charset="UTF-8">
         <title>এক নজরে সকল শিক্ষার্থীর ফলাফল - Smart Tabulation (${escapeHtml(groupName)})</title>
         <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <style>
           @page { size: landscape; margin: 4mm; }
           * {
@@ -3411,8 +3398,8 @@
             width: 100%;
             margin: 0;
             padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
-            color: #1e293b;
+            font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
+            color: #0f172a;
             background: #f8fafc;
           }
           body { padding: 12px; }
@@ -3430,20 +3417,20 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             padding-bottom: 6px;
             border-bottom: 2px solid #1e3a8a;
           }
           .header-left { text-align: left; }
-          .header h1 { margin: 0; font-size: 19px; color: #1e3a8a; font-weight: 800; line-height: 1.15; }
-          .header h2 { margin: 2px 0 0 0; font-size: 12px; color: #475569; font-weight: 600; line-height: 1.15; }
+          .header h1 { margin: 0; font-size: 20px; color: #1e3a8a; font-weight: 700; line-height: 1.2; }
+          .header h2 { margin: 2px 0 0 0; font-size: 13px; color: #334155; font-weight: 600; line-height: 1.2; }
           .info-badges { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
           .badge {
             background: #e0e7ff;
             color: #1e3a8a;
-            padding: 2px 10px;
+            padding: 3px 10px;
             border-radius: 14px;
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             border: 1px solid #c7d2fe;
           }
@@ -3451,51 +3438,53 @@
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 10px;
+            font-size: 11px;
             text-align: center;
             margin-bottom: 12px;
           }
           .poster-table thead { display: table-header-group; }
           .poster-table tr { page-break-inside: avoid; break-inside: avoid; }
           .poster-table th, .poster-table td {
-            border: 1px solid #94a3b8;
-            padding: 3px 1px;
+            border: 1px solid #64748b;
+            padding: 4.5px 1px;
             vertical-align: middle;
-            line-height: 1.1;
+            line-height: 1.18;
             overflow: hidden;
           }
           .poster-table thead th {
             background: #1e293b;
             color: #f8fafc;
             font-weight: 700;
-            font-size: 10px;
-            padding: 4px 1px;
+            font-size: 11px;
+            padding: 5px 1px;
             border: 1px solid #475569;
           }
           .poster-table thead tr:nth-child(2) th {
             background: #334155;
-            font-size: 9px;
+            font-size: 9.5px;
             color: #e2e8f0;
-            padding: 2.5px 0.5px;
+            padding: 3px 0.5px;
           }
           .poster-table tbody tr:nth-child(even) { background-color: #f1f5f9; }
           .poster-table tbody tr:hover { background-color: #e2e8f0; }
           .poster-table td.name-col {
             text-align: left;
-            padding-left: 3px;
-            padding-right: 2px;
-            font-size: 9.5px;
-            line-height: 1.08;
+            padding-left: 4px;
+            padding-right: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.15;
             word-break: break-word;
             overflow-wrap: anywhere;
           }
-          .poster-table td.comb-cell { background: #e0e7ff; line-height: 1.02; }
-          .comb-gr { display: block; font-size: 8px; font-weight: 700; line-height: 1; }
-          .total-col b { font-size: 10px; }
-          .gpa-col b { font-size: 10.5px; }
+          .poster-table td.comb-cell { background: #e0e7ff; line-height: 1.08; }
+          .comb-gr { display: block; font-size: 9px; font-weight: 700; line-height: 1.05; }
+          .poster-table td.moral-col { background: #f5f3ff; color: #4c1d95; }
+          .total-col b { font-size: 11.5px; }
+          .gpa-col b { font-size: 11.5px; }
           .subject-divider { border-right: 2px solid #334155 !important; }
           .print-btn-container { text-align: center; margin: 14px 0 4px 0; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-          .print-hint { font-size: 12.5px; font-weight: 600; color: #334155; }
+          .print-hint { font-size: 13px; font-weight: 600; color: #334155; }
           .print-btn {
             background: #4f46e5;
             color: white;
@@ -3524,55 +3513,59 @@
               border-radius: 0 !important;
             }
             .header {
-              margin-bottom: 4px !important;
-              padding-bottom: 3px !important;
+              margin-bottom: 5px !important;
+              padding-bottom: 4px !important;
               border-bottom: 1.5px solid #000 !important;
             }
-            .header h1 { font-size: 14px !important; color: #000 !important; }
-            .header h2 { font-size: 9.5px !important; color: #111 !important; }
+            .header h1 { font-size: 16px !important; color: #000 !important; }
+            .header h2 { font-size: 10.5px !important; color: #111 !important; }
             .badge {
-              font-size: 9px !important;
-              padding: 1px 7px !important;
+              font-size: 10px !important;
+              padding: 1.5px 8px !important;
               background: #e2e8f0 !important;
               color: #000 !important;
-              border: 1px solid #475569 !important;
+              border: 1px solid #334155 !important;
             }
             .print-btn-container { display: none !important; }
             .poster-table {
               width: 100% !important;
               table-layout: fixed !important;
-              font-size: ${printFontPx}px !important;
+              font-size: 9.5px !important;
               margin-bottom: 0 !important;
+              color: #000 !important;
             }
             .poster-table th, .poster-table td {
-              border: 0.8px solid #000 !important;
-              padding: ${printPadV}px 0.5px !important;
-              line-height: 1.05 !important;
+              border: 0.9px solid #000 !important;
+              padding: 4.5px 0.5px !important;
+              line-height: 1.18 !important;
             }
             .poster-table thead th {
               background: #e2e8f0 !important;
               color: #000 !important;
-              font-size: ${Math.max(printFontPx, 7.8)}px !important;
-              padding: 2.5px 0.5px !important;
-              border: 0.8px solid #000 !important;
+              font-size: 9.5px !important;
+              padding: 4px 1px !important;
+              border: 0.9px solid #000 !important;
             }
             .poster-table thead tr:nth-child(2) th {
               background: #f1f5f9 !important;
               color: #000 !important;
-              font-size: ${Math.max(printFontPx - 0.8, 7.0)}px !important;
-              padding: 1.5px 0.5px !important;
+              font-size: 8.2px !important;
+              padding: 2.5px 0.5px !important;
             }
             .poster-table td.name-col {
-              font-size: ${printNameFontPx}px !important;
-              padding-left: 2px !important;
-              padding-right: 1.5px !important;
-              line-height: 1.04 !important;
+              font-size: 9.5px !important;
+              font-weight: 600 !important;
+              color: #000 !important;
+              padding-left: 3px !important;
+              padding-right: 2px !important;
+              line-height: 1.15 !important;
             }
             .poster-table td.comb-cell { background: #e0e7ff !important; }
-            .comb-gr { font-size: ${Math.max(printFontPx - 1.2, 6.6)}px !important; }
-            .total-col b { font-size: ${printFontPx}px !important; }
-            .gpa-col b { font-size: ${printFontPx + 0.4}px !important; }
-            .subject-divider { border-right: 1.6px solid #000 !important; }
+            .poster-table td.moral-col { background: #f3e8ff !important; color: #000 !important; }
+            .comb-gr { font-size: 8.2px !important; }
+            .total-col b { font-size: 9.8px !important; color: #000 !important; }
+            .gpa-col b { font-size: 10px !important; }
+            .subject-divider { border-right: 1.8px solid #000 !important; }
           }
         </style>
       </head>
@@ -3581,7 +3574,7 @@
           <div class="header">
             <div class="header-left">
               <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</h1>
-              <h2>এক নজরে সকল শিক্ষার্থীর বিষয়ভিত্তিক নম্বর ও গ্রেড (Tabulation Sheet - মূল ১২ পত্র | ET = E.T. 70%)</h2>
+              <h2>এক নজরে সকল শিক্ষার্থীর বিষয়ভিত্তিক নম্বর ও গ্রেড (Tabulation Sheet - মূল ১২ পত্র ও আমল-আখলাক | ET = E.T. 70%)</h2>
             </div>
             <div class="info-badges">
               <span class="badge">বার্ষিক পরীক্ষা - ${escapeHtml(examYear)}</span>
@@ -3599,8 +3592,7 @@
               <tr>
                 <th rowspan="2">ক্রঃ</th>
                 <th rowspan="2">রোল</th>
-                <th rowspan="2">শিক্ষার্থীর নাম</th>
-                <th rowspan="2" class="subject-divider">পিতার নাম</th>
+                <th rowspan="2" class="subject-divider">শিক্ষার্থীর নাম</th>
                 <th colspan="4" class="subject-divider">বাংলা-১</th>
                 <th colspan="4" class="subject-divider">বাংলা-২</th>
                 <th rowspan="2" class="subject-divider" style="background: #3b82f6;">বাংলা<br>(১+২)</th>
@@ -3615,7 +3607,8 @@
                 <th colspan="4" class="subject-divider">ফিন্যান্স</th>
                 <th colspan="4" class="subject-divider">ব্যব.উদ্যোগ</th>
                 <th colspan="4" class="subject-divider" style="background:#065f46;">কৃষি(ঐ.)</th>
-                <th rowspan="2" class="subject-divider" style="background:#059669;">মোট<br>(মূল)</th>
+                <th rowspan="2" class="subject-divider" style="background:#7c3aed;">আমল-<br>আখলাক</th>
+                <th rowspan="2" class="subject-divider" style="background:#059669;">মোট</th>
                 <th rowspan="2" style="background:#ea580c;">GPA</th>
               </tr>
               <tr>
@@ -3639,7 +3632,7 @@
           </table>
 
           <div class="print-btn-container">
-            <span class="print-hint">✅ Landscape (A4 / Legal) পেইজে ১০০% প্রস্থে অটো-ফিট ও সর্বনিম্ন পেইজে প্রিন্টের জন্য প্রস্তুত</span>
+            <span class="print-hint">✅ Landscape (A4 / Legal) পেইজে ১০০% প্রস্থে স্পষ্ট ফন্টে প্রিন্টের জন্য প্রস্তুত (প্রয়োজনীয় সংখ্যক পেইজে স্বয়ংক্রিয়ভাবে বিভক্ত হবে)</span>
             <button class="print-btn" onclick="window.print()">🖨️ পেজটি প্রিন্ট / PDF সেভ করুন (Landscape)</button>
           </div>
         </div>
