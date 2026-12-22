@@ -7,6 +7,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
   <style>
     /* =======================================================
@@ -98,7 +99,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
     }
 
     button, input, select {
@@ -1068,7 +1069,7 @@
     }
 
     /* =========================================================
-       OFFICIAL 1-PAGE A4 MARKSHEET VIEW (SCREEN PREVIEW)
+       OFFICIAL A4 MARKSHEET VIEW (EXACT MATCH TO GENERATOR CODE)
        ========================================================= */
     .a4-sheet-panel {
       width: 100%;
@@ -1092,173 +1093,165 @@
     .a4-scale-wrapper {
       position: relative;
       width: 1050px;
-      height: 1485px;
       flex-shrink: 0;
     }
 
-    .a4-marksheet-page {
+    .print-report-wrapper {
       position: relative;
       width: 1050px;
-      height: 1485px;
       background-color: #ffffff !important;
-      color: #000000 !important;
-      padding: 28px 34px;
+      padding: 28px 36px;
+      font-family: 'Times New Roman', Times, serif;
       box-sizing: border-box;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-      border-radius: 4px;
-      overflow: hidden;
+      margin: 0 auto;
+      color: #000000 !important;
       z-index: 1;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      border-radius: 4px;
       transform-origin: top left;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    .a4-inner-border {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 3px solid #1c3c78;
-      padding: 22px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
-    }
-
-    .a4-inner-border::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      right: 4px;
-      bottom: 4px;
-      border: 1px solid #be1e2d;
-      pointer-events: none;
-    }
-
     .pr-watermark {
       position: absolute;
-      top: 56%;
+      top: 640px;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translateX(-50%);
       width: 460px;
       height: auto;
-      opacity: 0.10 !important;
+      opacity: 0.12 !important;
       z-index: 0;
       pointer-events: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .pr-content-layer {
       position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      justify-content: space-between;
     }
 
-    /* A4 Header */
     .pr-header-section {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding-bottom: 12px;
-      border-bottom: 3px double #1c3c78;
+      margin-bottom: 10px;
     }
 
     .pr-header-left {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      width: 155px;
+      gap: 10px;
     }
 
     .pr-progress-badge {
       background-color: #1e5f3b !important;
       color: #fff !important;
-      padding: 6px 10px;
-      font-size: 16.5px;
-      font-weight: 700;
-      border-radius: 5px;
+      padding: 8px 12px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 4px;
       text-align: center;
-      width: 145px;
-      font-family: 'Times New Roman', serif;
+      width: 140px;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .pr-class-badge {
       background-color: #be1e2d !important;
       color: #fff !important;
-      padding: 4px 8px;
-      font-size: 14.5px;
-      font-weight: 700;
-      border-radius: 5px;
+      padding: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 4px;
       text-align: center;
-      width: 145px;
-      font-family: 'Times New Roman', serif;
+      width: 140px;
+      margin-top: -5px;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .pr-logo {
-      width: 88px;
-      height: 88px;
+      width: 95px;
+      height: 95px;
+      margin-top: 5px;
       object-fit: contain;
     }
 
     .pr-header-center {
       text-align: center;
       flex-grow: 1;
-      padding: 0 12px;
+      padding: 2px 10px 0 10px;
     }
 
     .pr-bismillah {
-      font-family: 'Amiri', serif;
+      font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
       font-size: 22px;
       font-weight: 700;
       color: #065f46 !important;
-      margin-bottom: 2px;
-    }
-
-    .pr-school-name-bn {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #1c3c78 !important;
-      line-height: 1.15;
+      margin-bottom: 4px;
+      line-height: 1.1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .pr-school-name {
-      font-family: 'Cinzel', Georgia, serif;
-      color: #be1e2d !important;
-      font-size: 21.5px;
+      font-family: 'Cinzel', 'Times New Roman', Georgia, serif;
+      color: #1c3c78 !important;
+      font-size: 32px;
       font-weight: 900;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
       letter-spacing: 0.5px;
+      line-height: 1.15;
+      text-shadow: 1.5px 1.5px 0px rgba(28, 60, 120, 0.12);
+      border-bottom: 2.5px solid #be1e2d;
+      display: inline-block;
+      padding-bottom: 3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .pr-school-address {
-      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1e293b !important;
-      margin-bottom: 2px;
-    }
-
-    .pr-school-contact {
       font-family: 'Poppins', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #0369a1 !important;
-    }
-
-    .pr-exam-banner {
-      display: inline-block;
-      margin-top: 8px;
-      background: #1c3c78 !important;
-      color: #ffffff !important;
-      padding: 4px 22px;
-      border-radius: 20px;
       font-size: 15px;
       font-weight: 700;
+      color: #991b1b !important;
+      margin-bottom: 3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-school-email {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0369a1 !important;
+      margin-bottom: 2px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-school-website {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4338ca !important;
+      margin-bottom: 2px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-header-divider {
+      width: 100%;
+      height: 4px;
+      border-top: 2px solid #1c3c78;
+      border-bottom: 1px solid #1c3c78;
+      margin-bottom: 18px;
     }
 
     .pr-grading-table {
@@ -1266,193 +1259,240 @@
       font-size: 12px;
       text-align: center;
       border: 1.5px solid #000;
-      width: 175px;
-      font-family: 'Times New Roman', serif;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+      background: #fff !important;
+      color: #000 !important;
     }
 
     .pr-grading-table th, .pr-grading-table td {
       border: 1px solid #000;
-      padding: 2px 5px;
+      padding: 2px 6px;
       font-weight: bold;
-      color: #000;
+      color: #000 !important;
     }
 
-    /* Student Info, KPI Strip & Verification QR Code */
-    .pr-student-box {
+    .pr-student-info-box {
       border: 2px solid #1c3c78;
+      padding: 12px 20px;
       border-radius: 8px;
+      margin-bottom: 18px;
       background-color: #f8fbff !important;
-      padding: 11px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-student-info {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pr-student-top-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      border-bottom: 1px dashed #cbd5e1;
-      padding-bottom: 8px;
-    }
-
-    .pr-info-grid-top {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      gap: 12px;
-    }
-
-    .pr-qr-box {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff !important;
-      border: 1.5px solid #1c3c78;
-      border-radius: 6px;
-      padding: 4px;
-      width: 82px;
-    }
-
-    .pr-qr-box img {
-      width: 66px;
-      height: 66px;
-      display: block;
-    }
-
-    .pr-qr-caption {
-      font-size: 9px;
-      font-weight: 700;
-      color: #1c3c78 !important;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin-top: 2px;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    .pr-info-grid-bottom {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-    }
-
-    .pr-field { display: flex; flex-direction: column; }
-    .pr-field-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #475569 !important;
-      text-transform: uppercase;
-    }
-    .pr-field-val {
+      flex-wrap: wrap;
+      gap: 15px;
       font-size: 15px;
-      font-weight: 700;
-      color: #0f172a !important;
+      font-weight: bold;
+      margin-bottom: 8px;
     }
 
-    .pr-kpi-pill {
-      background: #ffffff !important;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 5px 8px;
-      text-align: center;
+    .pr-student-info:last-child {
+      margin-bottom: 0;
     }
 
-    .pr-kpi-pill.highlight-pass { background: #ecfdf5 !important; border-color: #10b981; }
-    .pr-kpi-pill.highlight-fail { background: #fef2f2 !important; border-color: #ef4444; }
-    .pr-kpi-pill.highlight-absent { background: #fffbeb !important; border-color: #f59e0b; }
+    .pr-info-item {
+      display: flex;
+      align-items: flex-end;
+    }
 
-    /* Marks Table */
+    .pr-info-label {
+      margin-right: 5px;
+      color: #111 !important;
+      white-space: nowrap;
+    }
+
+    .pr-info-line {
+      border-bottom: 1px dashed #555;
+      min-width: 150px;
+      display: inline-block;
+      height: 20px;
+      font-weight: bold;
+      padding-left: 5px;
+      color: #000 !important;
+    }
+
     .pr-marks-table {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
+      margin-bottom: 18px;
       border: 2px solid #1c3c78 !important;
-      font-family: 'Times New Roman', 'Hind Siliguri', serif;
+      position: relative;
+      z-index: 2;
+      color: #000 !important;
     }
 
     .pr-marks-table th, .pr-marks-table td {
-      border: 1px solid #334155 !important;
-      padding: 4.2px 6px;
+      border: 1px solid #444 !important;
+      padding: 5px;
+      background-clip: padding-box;
       color: #000 !important;
     }
 
     .pr-marks-table thead th {
       border: 1px solid #1c3c78 !important;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
     }
 
-    .pr-bg-yellow { background-color: rgba(228, 221, 159, 0.92) !important; }
-    .pr-bg-grey { background-color: rgba(226, 226, 226, 0.92) !important; }
-    .pr-bg-blue { background-color: rgba(184, 204, 228, 0.92) !important; }
+    .pr-mark-val {
+      font-size: 16px !important;
+      font-weight: bold !important;
+      color: #111 !important;
+      background-color: transparent !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
 
-    .pr-text-green { color: #006633 !important; font-weight: 700; text-align: left; padding-left: 10px !important; font-size: 14px; }
-    .pr-text-blue { color: #1c3c78 !important; font-weight: 700; text-align: center; font-size: 14px; }
-    .pr-text-red { color: #c00000 !important; font-weight: 700; }
-    .pr-mark-val { font-size: 15px !important; font-weight: 700 !important; color: #111 !important; }
+    .pr-bg-yellow {
+      background-color: rgba(228, 221, 159, 0.9) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-bg-grey {
+      background-color: rgba(226, 226, 226, 0.9) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-bg-blue {
+      background-color: rgba(184, 204, 228, 0.9) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-text-green {
+      color: #006633 !important;
+      font-weight: bold;
+      text-align: left;
+      padding-left: 10px !important;
+      font-size: 15px;
+    }
+
+    .pr-text-blue {
+      color: #1c3c78 !important;
+      font-weight: bold;
+      text-align: center;
+      padding-left: 0 !important;
+      font-size: 15px;
+    }
+
+    .pr-text-red {
+      color: #c00000 !important;
+      font-weight: bold;
+    }
 
     .pr-vertical-text {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
       text-align: center;
-      padding: 7px 4px !important;
+      padding: 10px 5px !important;
       white-space: nowrap;
-      font-weight: 700;
+      font-weight: bold;
     }
 
-    .pr-marks-col { width: 52px; }
+    .pr-marks-col {
+      width: 50px;
+    }
 
-    /* Footer & Signatures */
     .pr-footer-section {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 8px;
+      gap: 12px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 2;
     }
 
     .pr-attendance-table {
       border-collapse: collapse;
       text-align: center;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: bold;
       border: 1.5px solid #000;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.05);
       background: #fff !important;
+      color: #000 !important;
     }
 
     .pr-attendance-table th, .pr-attendance-table td {
       border: 1px solid #000 !important;
-      padding: 5px 9px;
+      padding: 5px 6px;
       color: #000 !important;
+    }
+
+    .pr-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #1c3c78;
+      border-radius: 6px;
+      padding: 4px;
+      background: #ffffff !important;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-qr-img {
+      width: 72px;
+      height: 72px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .pr-qr-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      color: #1c3c78 !important;
+      margin-top: 2px;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
     .pr-signatures {
       display: flex;
-      gap: 20px;
-      font-weight: 700;
-      font-size: 13.5px;
-      font-family: 'Times New Roman', serif;
+      gap: 14px;
+      font-weight: bold;
+      font-size: 14px;
     }
 
     .pr-sign-box {
+      position: relative;
       text-align: center;
       border-top: 1.5px dashed #000;
-      padding-top: 6px;
-      width: 168px;
+      padding-top: 5px;
+      width: 165px;
       color: #111 !important;
       white-space: nowrap;
     }
 
-    .pr-bottom-bar {
-      border-top: 1px solid #cbd5e1;
-      padding-top: 5px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: #475569 !important;
-      font-weight: 600;
+    .pr-principal-sign-img {
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 160px;
+      max-height: 60px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .pr-principal-sign-img.pr-sign-img-6b {
+      bottom: calc(100% + 1px);
+      max-width: 168px;
+      max-height: 62px;
     }
 
     /* =======================================================
@@ -1517,20 +1557,20 @@
     }
 
     /* =======================================================
-       CROSS-BROWSER STRICT 1-PAGE A4 PRINT FIX (NATIVE A4)
+       EXACT 1-PAGE A4 PRINT (MATCHING 1ST CODE)
        ======================================================= */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 0mm;
+        margin: 4mm;
       }
 
       html, body {
-        width: 210mm !important;
-        height: auto !important;
+        background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #ffffff !important;
+        width: 100% !important;
+        height: auto !important;
         overflow: visible !important;
       }
 
@@ -1549,11 +1589,12 @@
       #resultViewSection,
       .a4-sheet-panel,
       .a4-preview-outer,
-      .a4-scale-wrapper {
+      .a4-scale-wrapper,
+      #a4MarksheetContainer {
         display: block !important;
         position: static !important;
         max-width: none !important;
-        width: 210mm !important;
+        width: 100% !important;
         height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -1564,87 +1605,19 @@
         overflow: visible !important;
       }
 
-      /* Native A4 dimensions (No transform scale, No clipping, Strictly 1 Page) */
-      .a4-marksheet-page {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
+      .print-report-wrapper {
+        width: 1050px !important;
+        zoom: 0.72;
         margin: 0 auto !important;
-        width: 210mm !important;
-        height: 294mm !important;
-        padding: 6mm 7mm !important;
-        transform: none !important;
+        padding: 20px 26px !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        overflow: hidden !important;
+        transform: none !important;
         page-break-after: avoid !important;
+        break-after: avoid !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
-
-      .a4-inner-border {
-        padding: 5mm 6mm !important;
-        border-width: 2.5px !important;
-      }
-
-      .pr-watermark {
-        width: 92mm !important;
-      }
-
-      /* Header scaled natively for A4 */
-      .pr-header-section {
-        padding-bottom: 6px !important;
-        border-bottom-width: 2px !important;
-      }
-      .pr-header-left { width: 112px !important; gap: 4px !important; }
-      .pr-progress-badge { width: 108px !important; font-size: 12px !important; padding: 4px 6px !important; }
-      .pr-class-badge { width: 108px !important; font-size: 10.5px !important; padding: 3px 6px !important; }
-      .pr-logo { width: 64px !important; height: 64px !important; }
-      .pr-header-center { padding: 0 8px !important; }
-      .pr-bismillah { font-size: 16px !important; margin-bottom: 1px !important; }
-      .pr-school-name-bn { font-size: 21px !important; }
-      .pr-school-name { font-size: 16px !important; margin-bottom: 3px !important; }
-      .pr-school-address { font-size: 10px !important; }
-      .pr-school-contact { font-size: 9.5px !important; }
-      .pr-exam-banner { font-size: 11.5px !important; padding: 3px 16px !important; margin-top: 5px !important; }
-
-      .pr-grading-table { width: 132px !important; font-size: 9.5px !important; }
-      .pr-grading-table th, .pr-grading-table td { padding: 1.5px 3px !important; }
-
-      /* Student Box & QR Code */
-      .pr-student-box {
-        padding: 7px 11px !important;
-        gap: 6px !important;
-        border-width: 1.5px !important;
-      }
-      .pr-student-top-flex { padding-bottom: 6px !important; gap: 10px !important; }
-      .pr-info-grid-top { gap: 8px !important; }
-      .pr-info-grid-bottom { gap: 6px !important; }
-      .pr-field-label { font-size: 8.5px !important; }
-      .pr-field-val { font-size: 11.5px !important; }
-      .pr-kpi-pill { padding: 3px 5px !important; }
-      .pr-qr-box { width: 60px !important; padding: 3px !important; }
-      .pr-qr-box img { width: 50px !important; height: 50px !important; }
-      .pr-qr-caption { font-size: 7px !important; }
-
-      /* Marks Table */
-      .pr-marks-table { border-width: 1.5px !important; }
-      .pr-marks-table thead th { font-size: 10.5px !important; padding: 4px 3px !important; }
-      .pr-marks-table tbody td { font-size: 11px !important; padding: 3.2px 4px !important; }
-      .pr-text-green, .pr-text-blue { font-size: 11px !important; padding-left: 7px !important; }
-      .pr-text-red { font-size: 12px !important; }
-      .pr-mark-val { font-size: 11.5px !important; }
-      .pr-marks-table td[rowspan="17"] { font-size: 19px !important; }
-      .pr-vertical-text { padding: 5px 2px !important; }
-      .pr-marks-col { width: 38px !important; }
-
-      /* Footer & Signatures */
-      .pr-footer-section { margin-top: 6px !important; }
-      .pr-attendance-table { font-size: 9.5px !important; }
-      .pr-attendance-table th, .pr-attendance-table td { padding: 3.5px 6px !important; }
-      .pr-signatures { gap: 14px !important; font-size: 10.5px !important; }
-      .pr-sign-box { width: 126px !important; padding-top: 4px !important; }
-      .pr-bottom-bar { font-size: 9px !important; margin-top: 6px !important; padding-top: 4px !important; }
 
       * {
         -webkit-print-color-adjust: exact !important;
@@ -1697,8 +1670,13 @@
   <!-- কনফেত্তি সেলিব্রেশন ক্যানভাস -->
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- ব্যাকগ্রাউন্ড লোগো প্রিলোড -->
-  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="">
+  <!-- ব্যাকগ্রাউন্ড লোগো ও স্বাক্ষরসমূহ প্রিলোড -->
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-logo">
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-principal-sign">
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-class-8a-teacher-sign">
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-class-8b-teacher-sign">
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-class-8c-teacher-sign">
+  <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1RH4YOui2IOTZVAViAq3v1pi-ubS98sMa&trim=25" crossorigin="anonymous" style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none;" alt="preload-class-6b-teacher-sign">
 
   <div class="container">
     <!-- PREMIUM NAVY-GOLD HEADER -->
@@ -1854,7 +1832,7 @@
       <!-- ট্যাব ১: মোবাইল-ফ্রেন্ডলি স্মার্ট রেজাল্ট কার্ড + অ্যানালিটিক্স -->
       <div id="smartCardPanel" class="smart-card-panel"></div>
 
-      <!-- ট্যাব ২: অফিশিয়াল ১-পেজ A4 মার্কশীট (প্রিন্টে সবসময় এটিই প্রিন্ট হবে) -->
+      <!-- ট্যাব ২: অফিশিয়াল ১-পেজ A4 মার্কশীট (১ম কোডের হুবহু সংস্করণ) -->
       <div id="a4SheetPanel" class="a4-sheet-panel">
         <div class="a4-preview-outer" id="a4PreviewOuter">
           <div class="a4-scale-wrapper" id="a4ScaleWrapper">
@@ -1877,13 +1855,21 @@
     const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
     const LOGO_PRIMARY_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
     const LOGO_FALLBACK_URL = "https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000";
+    const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
+    const CLASS_8A_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM";
+    const CLASS_8B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX";
+    const CLASS_8C_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK";
+    const CLASS_6B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1RH4YOui2IOTZVAViAq3v1pi-ubS98sMa&trim=25";
     const RECENT_STORAGE_KEY = "itsc_recent_result_searches_v1";
 
     const PORTAL_DEFAULTS = {
       shift: "Joba",
       year: "2026",
-      workingDays: "-"
+      workingDays: ""
     };
+
+    const EXTRA_SUBJECT_IDS = ['art', 'spoken', 'moral', 'drill'];
+    const TOTAL_INCLUDED_EXTRA_IDS = ['moral'];
 
     const classDataCache = {};
     let currentViewTab = 'smart';
@@ -1899,13 +1885,61 @@
       { id: 'arab',   name: 'Arabic', max: 100, pass: 40, tuHalf: false },
       { id: 'bgs',    name: 'Bangladesh & Global Studies', max: 100, pass: 40, tuHalf: false },
       { id: 'sci',    name: 'Science', max: 100, pass: 40, tuHalf: false },
-      { id: 'ict',    name: 'Information & Communication Technology (ICT)', max: 50, pass: 20, tuHalf: true },
-      { id: 'agri',   name: 'Agriculture Studies / Home Science', max: 50, pass: 20, tuHalf: true },
+      { id: 'ict',    name: 'Information & Communication Technology', max: 50, pass: 20, tuHalf: true },
+      { id: 'agri',   name: 'Agriculture Studies/Home Science', max: 50, pass: 20, tuHalf: true },
       { id: 'art',    name: 'Art & Craft', max: 50, pass: 20, tuHalf: false },
       { id: 'spoken', name: 'Spoken English', max: 25, pass: 15, tuHalf: false },
       { id: 'moral',  name: 'Moral Activities', max: 50, pass: 20, tuHalf: false },
       { id: 'drill',  name: 'Drill', max: 25, pass: 15, tuHalf: false }
     ];
+
+    /* =======================================================
+       CLASS-BASED SIGNATURE & QR HELPERS (EXACT FROM 1ST CODE)
+       ======================================================= */
+    function isClassEightSectionA(cls, sec) {
+      return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'A';
+    }
+
+    function isClassEightSectionB(cls, sec) {
+      return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'B';
+    }
+
+    function isClassEightSectionC(cls, sec) {
+      return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'C';
+    }
+
+    function isClassSixSectionB(cls, sec) {
+      return String(cls || '').trim().toLowerCase() === 'six' && String(sec || '').trim().toUpperCase() === 'B';
+    }
+
+    function getClassTeacherSignUrl(cls, sec) {
+      if (isClassEightSectionA(cls, sec)) return CLASS_8A_TEACHER_SIGN_URL;
+      if (isClassEightSectionB(cls, sec)) return CLASS_8B_TEACHER_SIGN_URL;
+      if (isClassEightSectionC(cls, sec)) return CLASS_8C_TEACHER_SIGN_URL;
+      if (isClassSixSectionB(cls, sec)) return CLASS_6B_TEACHER_SIGN_URL;
+      return '';
+    }
+
+    function toUtf8ByteString(str) {
+      const bytes = new TextEncoder().encode(str);
+      let out = '';
+      for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+      return out;
+    }
+
+    function generateMarksheetQrDataUrl(text) {
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'L');
+          qr.addData(toUtf8ByteString(text), 'Byte');
+          qr.make();
+          return qr.createDataURL(4, 1);
+        }
+      } catch (e) {
+        console.warn('Local QR generation failed, using fallback:', e);
+      }
+      return `https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=1&data=${encodeURIComponent(text)}`;
+    }
 
     /* =======================================================
        UTILITIES, TOAST & THEME PERSISTENCE
@@ -2221,15 +2255,17 @@
 
       const containerW = outer.clientWidth || (window.innerWidth - 32);
       const availableWidth = Math.min(containerW, 1050);
+      const naturalHeight = sheet.offsetHeight || 1380;
+
       if (availableWidth < 1050 && availableWidth > 100) {
         const scale = availableWidth / 1050;
         sheet.style.transform = `scale(${scale})`;
         wrapper.style.width = `${Math.floor(1050 * scale)}px`;
-        wrapper.style.height = `${Math.ceil(1485 * scale)}px`;
+        wrapper.style.height = `${Math.ceil(naturalHeight * scale)}px`;
       } else {
         sheet.style.transform = 'none';
         wrapper.style.width = '1050px';
-        wrapper.style.height = '1485px';
+        wrapper.style.height = `${naturalHeight}px`;
       }
     }
 
@@ -2303,10 +2339,8 @@
     }
 
     /* =======================================================
-       UNIFIED GRADING & MERIT ENGINE
+       UNIFIED GRADING & MERIT ENGINE (EXACT MATCH TO 1ST CODE)
        ======================================================= */
-    const NA_SUBJECT_IDS = ['art', 'drill', 'spoken'];
-
     function getPortalGrading(percentage) {
       if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
       if (percentage >= 70) return { lg: 'A',  gp: 4.00 };
@@ -2326,20 +2360,6 @@
     }
 
     function calculatePortalSubject(studentObj, sub) {
-      if (NA_SUBJECT_IDS.includes(sub.id)) {
-        return {
-          hasEtInput: false,
-          hasTuInput: false,
-          hasInput: false,
-          et70: 'N/A',
-          tu: 'N/A',
-          tot: 'N/A',
-          lg: 'N/A',
-          gp: 'N/A',
-          isNA: true
-        };
-      }
-
       const rawEt = studentObj[`${sub.id}et`];
       const rawTu = studentObj[`${sub.id}tu`];
       const etStr = (rawEt !== undefined && rawEt !== null) ? String(rawEt).trim() : '';
@@ -2361,11 +2381,15 @@
       let tot = et70 + tuVal;
       if (tot > sub.max) tot = sub.max;
 
-      const grading = isMoral
-        ? { lg: '', gp: '' }
-        : ((tot < sub.pass)
-          ? { lg: 'F', gp: 0.00 }
-          : getPortalGrading((tot / sub.max) * 100));
+      let grading;
+      if (tot < sub.pass) {
+        grading = { lg: 'F', gp: 0.00 };
+      } else {
+        const percentage = (tot / sub.max) * 100;
+        grading = getPortalGrading(percentage);
+      }
+
+      const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(sub.id) && (!hasInput || tot === 0);
 
       return {
         hasEtInput,
@@ -2376,7 +2400,7 @@
         tot,
         lg: grading.lg,
         gp: grading.gp,
-        isNA: false
+        isExtraEmpty
       };
     }
 
@@ -2391,7 +2415,7 @@
 
       portalSubjectsConfig.forEach(sub => {
         subRes[sub.id] = calculatePortalSubject(st, sub);
-        if (!subRes[sub.id].isNA && subRes[sub.id].hasInput) anyMarkEntered = true;
+        if (subRes[sub.id].hasInput) anyMarkEntered = true;
       });
 
       const isAbsent = !anyMarkEntered;
@@ -2415,7 +2439,9 @@
 
       let grandTotalMarks = 0;
       portalSubjectsConfig.forEach(sub => {
-        if (!subRes[sub.id].isNA) grandTotalMarks += subRes[sub.id].tot;
+        if (!EXTRA_SUBJECT_IDS.includes(sub.id) || TOTAL_INCLUDED_EXTRA_IDS.includes(sub.id)) {
+          grandTotalMarks += subRes[sub.id].tot;
+        }
       });
 
       let totalGP = gpaSubjects.reduce((acc, sub) => acc + sub.gp, 0);
@@ -2536,13 +2562,13 @@
 
       const ev = evaluateStudentStats(student);
       const meritPos = calculateMeritPosition(resultsData, student, ev);
-      const overallGrade = ev.isAbsent ? 'AB' : getLetterGradeFromGPA(ev.finalGPA);
+      const overallGrade = ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? 'F' : getLetterGradeFromGPA(ev.finalGPA));
       const isFail = !ev.isAbsent && ev.failedCount > 0;
 
       const attList = resultsData
         .map(s => parseInt(toEnDigits(s.att), 10))
         .filter(n => !Number.isNaN(n) && n > 0);
-      const autoHighestAtt = attList.length > 0 ? Math.max(...attList) : '-';
+      const autoHighestAtt = attList.length > 0 ? String(Math.max(...attList)) : '';
 
       const clsName = globalPortalInfo.cls || selectedClass;
       const secName = globalPortalInfo.sec || selectedSection;
@@ -2632,10 +2658,10 @@
           return {
             ...sub,
             r,
-            pct: (!r.isNA && r.hasInput && sub.max > 0) ? Math.round((r.tot / sub.max) * 100) : 0
+            pct: (!r.isExtraEmpty && r.hasInput && sub.max > 0) ? Math.round((r.tot / sub.max) * 100) : 0
           };
         })
-        .filter(item => !item.r.isNA && item.r.hasInput);
+        .filter(item => !item.r.isExtraEmpty && item.r.hasInput);
 
       let bestSub = null;
       let weakSub = null;
@@ -2648,7 +2674,7 @@
       const statusChipHtml = ev.isAbsent
         ? '<i class="fa-solid fa-user-clock"></i> অনুপস্থিত (ABSENT)'
         : (isFail
-          ? `<i class="fa-solid fa-circle-xmark"></i> অকৃতকার্য (${toBnNum(ev.failedCount)} বিষয়ে ফেল)`
+          ? `<i class="fa-solid fa-circle-xmark"></i> অকৃতকার্য (F${ev.failedCount} — ${toBnNum(ev.failedCount)} বিষয়ে ফেল)`
           : (ev.finalGPA >= 5.00
             ? '<i class="fa-solid fa-trophy"></i> অভিনন্দন! কৃতকার্য — GPA 5.00 (A+)'
             : '<i class="fa-solid fa-circle-check"></i> অভিনন্দন! কৃতকার্য (PASSED)'));
@@ -2657,24 +2683,25 @@
       const ringCirc = 2 * Math.PI * 40;
       const ringOffset = ringCirc - gpaRatio * ringCirc;
       const ringStroke = ev.isAbsent ? '#fbbf24' : (isFail ? '#f87171' : (ev.finalGPA >= 5.00 ? '#34d399' : '#facc15'));
+      const gpaDisplayText = ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? `F${ev.failedCount}` : ev.finalGPA.toFixed(2));
 
       const banglaHas = ev.subRes.b1.hasInput || ev.subRes.b2.hasInput;
       const englishHas = ev.subRes.e1.hasInput || ev.subRes.e2.hasInput;
 
-      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false, isMoral = false, isNA = false) => {
-        if (isNA) {
+      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false, isMoral = false, isExtraEmpty = false) => {
+        if (isExtraEmpty) {
           return `
             <div class="smart-sub-card">
               <div class="smart-sub-top">
                 <div class="smart-sub-title">${escapeHtml(title)}</div>
-                <span class="smart-grade-pill">N/A</span>
+                ${isMoral ? '' : '<span class="smart-grade-pill">N/A</span>'}
               </div>
               <div class="smart-bar-track">
                 <div class="smart-bar-fill" style="width:0%;"></div>
               </div>
               <div class="smart-sub-bottom">
-                <span>N/A</span>
-                <span class="smart-sub-score">N/A</span>
+                <span>-</span>
+                <span class="smart-sub-score">-</span>
               </div>
             </div>
           `;
@@ -2716,7 +2743,7 @@
         buildSubCard('ইংরেজি সমন্বিত (১ম + ২য়)', 200, ev.englishTotal, ev.englishRes.lg, ev.englishRes.gp, englishHas, 0, 0, true),
         ...portalSubjectsConfig.map(sub => {
           const r = ev.subRes[sub.id];
-          return buildSubCard(sub.name, sub.max, r.tot, r.lg, r.gp, r.hasInput, r.et70, r.tu, false, sub.id === 'moral', !!r.isNA);
+          return buildSubCard(sub.name, sub.max, r.tot, r.lg, r.gp, r.hasInput, r.et70, r.tu, false, sub.id === 'moral', r.isExtraEmpty);
         })
       ].join('');
 
@@ -2743,7 +2770,7 @@
                 <circle class="gpa-ring-fill" id="smartGpaCircle" cx="48" cy="48" r="40" style="stroke:${ringStroke};"></circle>
               </svg>
               <div class="gpa-ring-center">
-                <span class="gpa-big-num">${ev.isAbsent ? 'AB' : ev.finalGPA.toFixed(2)}</span>
+                <span class="gpa-big-num">${gpaDisplayText}</span>
                 <span class="gpa-small-lbl">গ্রেড: ${escapeHtml(overallGrade)}</span>
               </div>
             </div>
@@ -2766,7 +2793,7 @@
             <div class="analytic-body">
               <div class="analytic-lbl">মোট নম্বর ও GPA</div>
               <div class="analytic-val">${ev.isAbsent ? 'অনুপস্থিত' : `${toBnNum(ev.grandTotalMarks)} নম্বর`}</div>
-              <div class="analytic-sub">GPA ${ev.isAbsent ? '-' : ev.finalGPA.toFixed(2)} (${escapeHtml(overallGrade)})</div>
+              <div class="analytic-sub">GPA ${ev.isAbsent ? '-' : gpaDisplayText} (${escapeHtml(overallGrade)})</div>
             </div>
           </div>
 
@@ -2793,7 +2820,7 @@
             <div class="analytic-body">
               <div class="analytic-lbl">উপস্থিতি (Attendance)</div>
               <div class="analytic-val">${student.att ? `${toBnNum(student.att)} দিন` : '-'}</div>
-              <div class="analytic-sub">মোট কর্মদিবস: ${escapeHtml(workingDays)}</div>
+              <div class="analytic-sub">মোট কর্মদিবস: ${escapeHtml(workingDays || '-')}</div>
             </div>
           </div>
         </div>
@@ -2815,257 +2842,234 @@
     }
 
     /* =======================================================
-       RENDER TAB 2: OFFICIAL 1-PAGE A4 MARKSHEET + QR CODE
+       RENDER TAB 2: OFFICIAL A4 MARKSHEET (EXACT MATCH TO 1ST CODE)
        ======================================================= */
     function renderOfficialA4Marksheet(state) {
-      const { cls, sec, shift, year, workingDays, highestAtt, student, ev, meritPos, overallGrade, isFail, verifyUrl } = state;
+      const { cls, sec, shift, year, workingDays, highestAtt, student, ev, meritPos } = state;
 
-      const fmtEt = (r) => r.isNA ? 'N/A' : (r.hasEtInput ? r.et70 : '');
-      const fmtTu = (r) => r.isNA ? 'N/A' : (r.hasTuInput ? r.tu : '');
-      const fmtTot = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.tot : '');
-      const fmtLg = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.lg : (ev.isAbsent ? 'AB' : 'F'));
-      const fmtGp = (r) => r.isNA ? 'N/A' : (r.hasInput ? r.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00'));
-      const gradeColor = (lg) => (lg === 'F' || lg === 'AB') ? '#c00000' : '#1c3c78';
+      const classTeacherSignUrl = getClassTeacherSignUrl(cls, sec);
+      const classTeacherSignExtraClass = isClassSixSectionB(cls, sec) ? ' pr-sign-img-6b' : '';
 
-      const banglaHasInput = ev.subRes.b1.hasInput || ev.subRes.b2.hasInput;
-      const englishHasInput = ev.subRes.e1.hasInput || ev.subRes.e2.hasInput;
+      const totalWorkingDays = workingDays || '';
+      const highestAttendance = highestAtt || '';
 
-      const renderSubjectRow = (id, label, max, pass) => {
-        const r = ev.subRes[id];
+      const workingDaysNum = parseFloat(toEnDigits(totalWorkingDays).trim());
+      const studentAttNum = parseFloat(toEnDigits(student.att || '').trim());
+      let attendancePercentage = '';
+      if (!Number.isNaN(workingDaysNum) && workingDaysNum > 0 && !Number.isNaN(studentAttNum) && studentAttNum >= 0) {
+        const pct = (studentAttNum / workingDaysNum) * 100;
+        attendancePercentage = `${Number(pct.toFixed(1))}%`;
+      }
+
+      const results = ev.subRes;
+      const finalGPA = ev.finalGPA.toFixed(2);
+      const meritPosition = meritPos || '-';
+
+      const qrPayload = 'https://itscresult.xyz/presult.html';
+      const qrImgSrc = generateMarksheetQrDataUrl(qrPayload);
+
+      const fmtEt = (r) => r.hasEtInput ? r.et70 : '';
+      const fmtTu = (r) => r.hasTuInput ? r.tu : '';
+      const fmtTot = (r) => r.hasInput ? r.tot : '';
+      const fmtLg = (r) => r.hasInput ? r.lg : (ev.isAbsent ? 'AB' : 'F');
+      const fmtGp = (r) => r.hasInput ? r.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00');
+      const getLgColor = (lg) => {
+        if (lg === 'F') return '#b91c1c';
+        if (lg === 'A+') return '#006633';
+        if (lg === 'N/A' || lg === 'AB') return '#475569';
+        return '#1c3c78';
+      };
+
+      const renderRow = (id, label, max, pass, customStyle = '') => {
+        const r = results[id];
+        const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(id) && (!r.hasInput || r.tot === 0);
         const isMoral = id === 'moral';
-        const lgText = isMoral ? '' : fmtLg(r);
-        const gpText = isMoral ? '' : fmtGp(r);
+        const displayLg = isMoral ? '' : (isExtraEmpty ? 'N/A' : fmtLg(r));
+        const displayGp = isMoral ? '' : (isExtraEmpty ? '-' : fmtGp(r));
         return `
           <tr>
-            <td class="pr-text-green">${escapeHtml(label)}</td>
-            <td style="font-weight:bold;">${max}</td>
-            <td style="font-weight:bold;">${pass}</td>
-            <td class="pr-mark-val">${fmtEt(r)}</td>
-            <td class="pr-mark-val">${fmtTu(r)}</td>
-            <td class="pr-mark-val">${fmtTot(r)}</td>
-            <td class="pr-mark-val" style="color:${gradeColor(lgText)} !important;">${lgText}</td>
-            <td class="pr-mark-val">${gpText}</td>
+            <td class="pr-text-green" ${customStyle ? `style="${customStyle}"` : ''}>${escapeHtml(label)}</td>
+            <td style="font-weight:bold;">${max}</td><td style="font-weight:bold;">${pass}</td>
+            <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtEt(r)}</td>
+            <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtTu(r)}</td>
+            <td class="pr-mark-val" style="color:#0f172a !important;">${isExtraEmpty ? '-' : fmtTot(r)}</td>
+            <td class="pr-mark-val" style="color:${getLgColor(displayLg)} !important;">${displayLg}</td>
+            <td class="pr-mark-val">${displayGp}</td>
           </tr>
         `;
       };
 
-      const b1Lg = fmtLg(ev.subRes.b1);
-      const banglaLg = banglaHasInput ? ev.banglaRes.lg : (ev.isAbsent ? 'AB' : 'F');
-      const englishLg = englishHasInput ? ev.englishRes.lg : (ev.isAbsent ? 'AB' : 'F');
-
-      const statusPillClass = ev.isAbsent ? 'highlight-absent' : (isFail ? 'highlight-fail' : 'highlight-pass');
-      const statusTextColor = ev.isAbsent ? '#b45309' : (isFail ? '#b91c1c' : '#047857');
-      const resultStatusLabel = ev.isAbsent
-        ? 'ABSENT (অনুপস্থিত)'
-        : (isFail ? 'FAILED (অকৃতকার্য)' : 'PASSED (কৃতকার্য)');
-
-      const qrPrimary = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&color=0f2049&data=${encodeURIComponent(verifyUrl)}`;
-      const qrFallback = `https://quickchart.io/qr?size=160&margin=1&text=${encodeURIComponent(verifyUrl)}`;
+      const banglaHasInput = results.b1.hasInput || results.b2.hasInput;
+      const englishHasInput = results.e1.hasInput || results.e2.hasInput;
+      const b1Lg = fmtLg(results.b1);
+      const banglaCombLg = banglaHasInput ? ev.banglaRes.lg : (ev.isAbsent ? 'AB' : 'F');
+      const englishCombLg = englishHasInput ? ev.englishRes.lg : (ev.isAbsent ? 'AB' : 'F');
 
       const marksheetHTML = `
-        <div class="a4-marksheet-page" id="a4MarksheetArea">
-          <div class="a4-inner-border">
-            <img
-              src="${LOGO_PRIMARY_URL}"
-              onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';"
-              class="pr-watermark"
-              alt="Watermark"
-              crossorigin="anonymous">
-
-            <div class="pr-content-layer">
-              <!-- Header -->
-              <div class="pr-header-section">
-                <div class="pr-header-left">
-                  <div class="pr-progress-badge">Progress Report</div>
-                  <div class="pr-class-badge">(Six - Eight)</div>
-                  <img
-                    src="${LOGO_PRIMARY_URL}"
-                    onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';"
-                    alt="Logo"
-                    class="pr-logo"
-                    crossorigin="anonymous">
-                </div>
-
-                <div class="pr-header-center">
-                  <div class="pr-bismillah">بسم الله الرحمن الرحيم</div>
-                  <div class="pr-school-name-bn">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
-                  <div class="pr-school-name">IBNE TAIMIYA SCHOOL &amp; COLLEGE</div>
-                  <div class="pr-school-address">১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা | ফোন: ০২৩৩৪৪০৫৭৪৪</div>
-                  <div class="pr-school-contact">E-mail: ibntaimia1979@gmail.com | Website: www.itsc.edu.bd</div>
-                  <div class="pr-exam-banner">বার্ষিক পরীক্ষা ফলাফল - ${escapeHtml(year)}</div>
-                </div>
-
-                <div class="pr-header-right">
-                  <table class="pr-grading-table">
-                    <tr><th class="pr-bg-yellow">Letter<br>Grade</th><th class="pr-bg-yellow">Interval<br>(%)</th><th class="pr-bg-yellow">Grade<br>Point</th></tr>
-                    <tr><td>A+</td><td>80-100</td><td>5.00</td></tr>
-                    <tr><td>A</td><td>70-79</td><td>4.00</td></tr>
-                    <tr><td>A-</td><td>60-69</td><td>3.50</td></tr>
-                    <tr><td>B</td><td>50-59</td><td>3.00</td></tr>
-                    <tr><td>C</td><td>40-49</td><td>2.00</td></tr>
-                    <tr><td>F</td><td>00-39</td><td>0.00</td></tr>
-                  </table>
-                </div>
+        <div class="print-report-wrapper" id="a4MarksheetArea">
+          <img src="${LOGO_PRIMARY_URL}" onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';" class="pr-watermark" alt="Watermark" crossorigin="anonymous">
+          <div class="pr-content-layer">
+            <div class="pr-header-section">
+              <div class="pr-header-left">
+                <div class="pr-progress-badge">Progress Report</div>
+                <div class="pr-class-badge">(Six - Eight)</div>
+                <img src="${LOGO_PRIMARY_URL}" onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';" alt="Logo" class="pr-logo" crossorigin="anonymous">
               </div>
 
-              <!-- Student Profile, Verification QR & KPI Box -->
-              <div class="pr-student-box">
-                <div class="pr-student-top-flex">
-                  <div class="pr-info-grid-top">
-                    <div class="pr-field">
-                      <span class="pr-field-label">Student's Name (শিক্ষার্থীর নাম)</span>
-                      <span class="pr-field-val">${escapeHtml(student.name || '-')}</span>
-                    </div>
-                    <div class="pr-field">
-                      <span class="pr-field-label">Father's Name (পিতার নাম)</span>
-                      <span class="pr-field-val">${escapeHtml(student.fname || '-')}</span>
-                    </div>
-                    <div class="pr-field">
-                      <span class="pr-field-label">Mother's Name (মাতার নাম)</span>
-                      <span class="pr-field-val">${escapeHtml(student.mname || '-')}</span>
-                    </div>
-                  </div>
-                  <div class="pr-qr-box" title="অনলাইনে ফলাফল যাচাই করতে QR কোড স্ক্যান করুন">
-                    <img src="${qrPrimary}" onerror="this.onerror=null; this.src='${qrFallback}';" alt="Verification QR" crossorigin="anonymous">
-                    <span class="pr-qr-caption">Verify QR</span>
-                  </div>
-                </div>
-
-                <div class="pr-info-grid-bottom">
-                  <div class="pr-kpi-pill">
-                    <div class="pr-field-label">Class &amp; Sec</div>
-                    <div class="pr-field-val">${escapeHtml(cls)} (${escapeHtml(sec)})</div>
-                  </div>
-                  <div class="pr-kpi-pill">
-                    <div class="pr-field-label">Roll No</div>
-                    <div class="pr-field-val" style="color:#b91c1c !important;">${escapeHtml(student.roll || '-')}</div>
-                  </div>
-                  <div class="pr-kpi-pill">
-                    <div class="pr-field-label">Shift</div>
-                    <div class="pr-field-val">${escapeHtml(shift)}</div>
-                  </div>
-                  <div class="pr-kpi-pill">
-                    <div class="pr-field-label">Grand Total</div>
-                    <div class="pr-field-val">${ev.isAbsent ? '-' : ev.grandTotalMarks}</div>
-                  </div>
-                  <div class="pr-kpi-pill ${statusPillClass}">
-                    <div class="pr-field-label">GPA &amp; Grade</div>
-                    <div class="pr-field-val" style="color:${statusTextColor} !important;">${ev.isAbsent ? 'AB' : `${ev.finalGPA.toFixed(2)} (${overallGrade})`}</div>
-                  </div>
-                  <div class="pr-kpi-pill">
-                    <div class="pr-field-label">Merit Position</div>
-                    <div class="pr-field-val" style="color:#1c3c78 !important;">${meritPos}</div>
-                  </div>
-                </div>
+              <div class="pr-header-center">
+                <div class="pr-bismillah">بسم الله الرحمن الرحيم</div>
+                <div class="pr-school-name">IBNE TAIMIYA SCHOOL &amp; COLLEGE</div>
+                <div class="pr-school-address">Address: Tomchom Bridge, Cumilla, Bangladesh.</div>
+                <div class="pr-school-email">E-mail: ibntaimia1979@gmail.com</div>
+                <div class="pr-school-website">Website: www.itsc.edu.bd</div>
               </div>
 
-              <!-- Marks Table -->
-              <table class="pr-marks-table">
-                <thead>
-                  <tr>
-                    <th rowspan="3" class="pr-bg-yellow pr-text-green" style="font-size: 17.5px;">Subject Name</th>
-                    <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Total<br>Marks</th>
-                    <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Pass<br>Marks</th>
-                    <th colspan="5" class="pr-bg-yellow pr-text-green">Annual Examination Marks &amp; Grades</th>
-                    <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">GPA</th>
-                    <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">Merit<br>Position</th>
-                  </tr>
-                  <tr>
-                    <th colspan="2" class="pr-bg-yellow pr-text-green">Obtained Marks</th>
-                    <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Total Marks</th>
-                    <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Letter Grade</th>
-                    <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Grade Point</th>
-                  </tr>
-                  <tr>
-                    <th class="pr-vertical-text pr-bg-grey pr-marks-col">E.T. 70%</th>
-                    <th class="pr-vertical-text pr-bg-grey pr-marks-col">Tuto</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="pr-text-green">Bangla-I</td>
-                    <td style="font-weight:bold;">100</td><td style="font-weight:bold;">40</td>
-                    <td class="pr-mark-val">${fmtEt(ev.subRes.b1)}</td>
-                    <td class="pr-mark-val">${fmtTu(ev.subRes.b1)}</td>
-                    <td class="pr-mark-val">${fmtTot(ev.subRes.b1)}</td>
-                    <td class="pr-mark-val" style="color:${gradeColor(b1Lg)} !important;">${b1Lg}</td>
-                    <td class="pr-mark-val">${fmtGp(ev.subRes.b1)}</td>
-                    <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 27px; font-weight: 900; color: ${statusTextColor} !important;">${ev.isAbsent ? 'AB' : ev.finalGPA.toFixed(2)}</td>
-                    <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 24px; font-weight: 900; color: #1c3c78 !important;">${meritPos}</td>
-                  </tr>
-                  ${renderSubjectRow('b2', 'Bangla-II', 50, 20)}
-                  <tr>
-                    <td class="pr-text-blue">Bangla Total (I + II)</td>
-                    <td class="pr-bg-blue" style="font-weight:bold;">150</td><td class="pr-bg-blue" style="font-weight:bold;">60</td>
-                    <td class="pr-bg-blue">-</td><td class="pr-bg-blue">-</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold;">${banglaHasInput ? ev.banglaTotal : ''}</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold; color:${gradeColor(banglaLg)} !important;">${banglaLg}</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold;">${banglaHasInput ? ev.banglaRes.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00')}</td>
-                  </tr>
+              <div class="pr-header-right">
+                <table class="pr-grading-table">
+                  <tr><th class="pr-bg-yellow">Letter<br>Grade</th><th class="pr-bg-yellow">Class Interval (%)</th><th class="pr-bg-yellow">Grade<br>Point</th></tr>
+                  <tr><td>A+</td><td>80-100</td><td>5.00</td></tr>
+                  <tr><td>A</td><td>70-79</td><td>4.00</td></tr>
+                  <tr><td>A-</td><td>60-69</td><td>3.50</td></tr>
+                  <tr><td>B</td><td>50-59</td><td>3.00</td></tr>
+                  <tr><td>C</td><td>40-49</td><td>2.00</td></tr>
+                  <tr><td>F</td><td>00-39</td><td>0.00</td></tr>
+                </table>
+              </div>
+            </div>
 
-                  ${renderSubjectRow('e1', 'English-I', 100, 40)}
-                  ${renderSubjectRow('e2', 'English-II', 100, 40)}
-                  <tr>
-                    <td class="pr-text-blue">English Total (I + II)</td>
-                    <td class="pr-bg-blue" style="font-weight:bold;">200</td><td class="pr-bg-blue" style="font-weight:bold;">80</td>
-                    <td class="pr-bg-blue">-</td><td class="pr-bg-blue">-</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold;">${englishHasInput ? ev.englishTotal : ''}</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold; color:${gradeColor(englishLg)} !important;">${englishLg}</td>
-                    <td class="pr-bg-blue" style="font-size:15px; font-weight:bold;">${englishHasInput ? ev.englishRes.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00')}</td>
-                  </tr>
+            <div class="pr-header-divider"></div>
 
-                  ${renderSubjectRow('math', 'Mathematics', 100, 40)}
-                  ${renderSubjectRow('rel', 'Religion Studies', 100, 40)}
-                  ${renderSubjectRow('arab', 'Arabic', 100, 40)}
-                  ${renderSubjectRow('bgs', 'Bangladesh & Global Studies', 100, 40)}
-                  ${renderSubjectRow('sci', 'Science', 100, 40)}
-                  ${renderSubjectRow('ict', 'Information & Communication Technology (ICT)', 50, 20)}
-                  ${renderSubjectRow('agri', 'Agriculture Studies / Home Science', 50, 20)}
-                  ${renderSubjectRow('art', 'Art & Craft', 50, 20)}
-                  ${renderSubjectRow('spoken', 'Spoken English', 25, 15)}
-                  ${renderSubjectRow('moral', 'Moral Activities', 50, 20)}
-                  ${renderSubjectRow('drill', 'Drill', 25, 15)}
+            <div class="pr-student-info-box">
+              <div class="pr-student-info">
+                <div class="pr-info-item" style="flex-grow: 1;">
+                  <span class="pr-info-label">Name:</span> <span class="pr-info-line" style="width: 100%;">${escapeHtml(student.name || '')}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Father's Name:</span> <span class="pr-info-line" style="width: 250px;">${escapeHtml(student.fname || '')}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Mother's Name:</span> <span class="pr-info-line" style="width: 250px;">${escapeHtml(student.mname || '')}</span>
+                </div>
+              </div>
+              <div class="pr-student-info">
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Class:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(cls)}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Section:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(sec)}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Roll No:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(student.roll || '')}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Shift:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(shift)}</span>
+                </div>
+                <div class="pr-info-item">
+                  <span class="pr-info-label">Examination Year:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(year)}</span>
+                </div>
+              </div>
+            </div>
 
-                  <tr>
-                    <td class="pr-text-red" style="font-size: 16px; text-align: left; padding-left: 10px;">GRAND TOTAL</td>
-                    <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>
-                    <td class="pr-bg-grey" style="font-weight:900; font-size:16.5px;">${ev.isAbsent ? '-' : ev.grandTotalMarks}</td>
-                    <td class="pr-bg-grey" colspan="4" style="font-weight:700; font-size:13.5px; color:${statusTextColor} !important;">
-                      Result Status: ${resultStatusLabel}
-                    </td>
-                  </tr>
-                </tbody>
+            <table class="pr-marks-table">
+              <thead>
+                <tr>
+                  <th rowspan="3" class="pr-bg-yellow pr-text-green" style="font-size: 20px;">Subject</th>
+                  <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Total<br>Marks</th>
+                  <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Pass<br>Marks</th>
+                  <th colspan="5" class="pr-bg-yellow pr-text-green">Annual Examination</th>
+                  <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">GPA</th>
+                  <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">Merit<br>Position</th>
+                </tr>
+                <tr>
+                  <th colspan="2" class="pr-bg-yellow pr-text-green">Obtained Marks</th>
+                  <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Total Marks</th>
+                  <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Letter Grade</th>
+                  <th rowspan="2" class="pr-vertical-text pr-bg-grey pr-marks-col">Grade Point</th>
+                </tr>
+                <tr>
+                  <th class="pr-vertical-text pr-bg-grey pr-marks-col">E.T. 70%</th>
+                  <th class="pr-vertical-text pr-bg-grey pr-marks-col">Tuto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="pr-text-green">Bangla-I</td>
+                  <td style="font-weight:bold;">100</td><td style="font-weight:bold;">40</td>
+                  <td class="pr-mark-val">${fmtEt(results.b1)}</td>
+                  <td class="pr-mark-val">${fmtTu(results.b1)}</td>
+                  <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(results.b1)}</td>
+                  <td class="pr-mark-val" style="color:${getLgColor(b1Lg)} !important;">${b1Lg}</td>
+                  <td class="pr-mark-val">${fmtGp(results.b1)}</td>
+                  <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c !important;">${ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? `F${ev.failedCount}` : finalGPA)}</td>
+                  <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78 !important;">${meritPosition}</td>
+                </tr>
+                ${renderRow('b2', 'Bangla-II', 50, 20)}
+                <tr>
+                  <td class="pr-text-blue">Total</td>
+                  <td class="pr-bg-blue" style="font-weight:bold;">150</td><td class="pr-bg-blue" style="font-weight:bold;">60</td>
+                  <td class="pr-bg-blue"></td><td class="pr-bg-blue"></td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#0f172a !important;">${banglaHasInput ? ev.banglaTotal : ''}</td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:${getLgColor(banglaCombLg)} !important;">${banglaCombLg}</td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${banglaHasInput ? ev.banglaRes.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00')}</td>
+                </tr>
+
+                ${renderRow('e1', 'English-I', 100, 40)}
+                ${renderRow('e2', 'English-II', 100, 40)}
+                <tr>
+                  <td class="pr-text-blue">Total</td>
+                  <td class="pr-bg-blue" style="font-weight:bold;">200</td><td class="pr-bg-blue" style="font-weight:bold;">80</td>
+                  <td class="pr-bg-blue"></td><td class="pr-bg-blue"></td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#0f172a !important;">${englishHasInput ? ev.englishTotal : ''}</td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:${getLgColor(englishCombLg)} !important;">${englishCombLg}</td>
+                  <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${englishHasInput ? ev.englishRes.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00')}</td>
+                </tr>
+
+                ${renderRow('math', 'Mathematics', 100, 40)}
+                ${renderRow('rel', 'Religion Studies', 100, 40)}
+                ${renderRow('arab', 'Arabic', 100, 40)}
+                ${renderRow('bgs', 'Bangladesh & Global Studies', 100, 40)}
+                ${renderRow('sci', 'Science', 100, 40)}
+                ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
+                ${renderRow('agri', 'Agriculture Studies/Home Science', 50, 20)}
+                ${renderRow('art', 'Art & Craft', 50, 20)}
+                ${renderRow('spoken', 'Spoken English', 25, 15)}
+                ${renderRow('moral', 'Moral Activities', 50, 20)}
+                ${renderRow('drill', 'Drill', 25, 15)}
+
+                <tr>
+                  <td class="pr-text-red" style="font-size: 18px; text-align: left; padding-left: 10px;">GRAND TOTAL</td>
+                  <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>
+                  <td class="pr-bg-grey" style="font-weight:900; font-size:18px; color:#111 !important;">${ev.isAbsent ? '' : ev.grandTotalMarks}</td>
+                  <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="pr-footer-section">
+              <table class="pr-attendance-table">
+                <tr>
+                  <th class="pr-bg-blue">Name of Exam.</th>
+                  <th class="pr-bg-blue">Total Working Days</th>
+                  <th class="pr-bg-blue">Attendance</th>
+                  <th class="pr-bg-blue">Percentage</th>
+                  <th class="pr-bg-blue">Highest Attendance</th>
+                </tr>
+                <tr>
+                  <td class="pr-bg-yellow">Annual</td>
+                  <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(totalWorkingDays)}</td>
+                  <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(student.att || '')}</td>
+                  <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(attendancePercentage)}</td>
+                  <td class="pr-mark-val" style="border:1px solid #000 !important;">${escapeHtml(highestAttendance)}</td>
+                </tr>
               </table>
-
-              <!-- Footer & Signatures -->
-              <div>
-                <div class="pr-footer-section">
-                  <table class="pr-attendance-table">
-                    <tr>
-                      <th class="pr-bg-blue">Name of Exam.</th>
-                      <th class="pr-bg-blue">Total Working Days</th>
-                      <th class="pr-bg-blue">Student's Attendance</th>
-                      <th class="pr-bg-blue">Highest Attendance</th>
-                    </tr>
-                    <tr>
-                      <td class="pr-bg-yellow">Annual</td>
-                      <td>${escapeHtml(workingDays)}</td>
-                      <td>${escapeHtml(student.att || '-')}</td>
-                      <td>${escapeHtml(highestAtt)}</td>
-                    </tr>
-                  </table>
-
-                  <div class="pr-signatures">
-                    <div class="pr-sign-box">Guardian's Signature</div>
-                    <div class="pr-sign-box">Class Teacher's Signature</div>
-                    <div class="pr-sign-box">Principal's Signature</div>
-                  </div>
-                </div>
-
-                <div class="pr-bottom-bar" style="margin-top: 9px;">
-                  <span>ইবনে তাইমিয়া স্কুল এন্ড কলেজ — অনলাইন ভেরিফায়েড রেজাল্ট সিস্টেম</span>
-                  <span>প্রিন্ট তারিখ: ${new Date().toLocaleDateString('bn-BD')}</span>
-                </div>
+              <div class="pr-qr-box">
+                <img src="${qrImgSrc}" alt="Result Verification QR Code" class="pr-qr-img" crossorigin="anonymous">
+                <span class="pr-qr-label">Scan to Verify</span>
+              </div>
+              <div class="pr-signatures">
+                <div class="pr-sign-box">Guardian's Signature</div>
+                <div class="pr-sign-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" alt="Class Teacher's Signature" class="pr-principal-sign-img${classTeacherSignExtraClass}" crossorigin="anonymous">` : ''}Class Teacher's Signature</div>
+                <div class="pr-sign-box"><img src="${PRINCIPAL_SIGN_URL}" alt="Principal's Signature" class="pr-principal-sign-img" crossorigin="anonymous">Principal's Signature</div>
               </div>
             </div>
           </div>
@@ -3084,7 +3088,11 @@
 
       const statusLine = ev.isAbsent
         ? '⚠️ ফলাফল: অনুপস্থিত (ABSENT)'
-        : (isFail ? `❌ ফলাফল: অকৃতকার্য (${toBnNum(ev.failedCount)} বিষয়ে ফেল)` : '✅ ফলাফল: কৃতকার্য (PASSED)');
+        : (isFail ? `❌ ফলাফল: অকৃতকার্য (F${ev.failedCount} — ${toBnNum(ev.failedCount)} বিষয়ে ফেল)` : '✅ ফলাফল: কৃতকার্য (PASSED)');
+
+      const gpaLine = ev.isAbsent
+        ? 'AB'
+        : (isFail ? `F${ev.failedCount} (Fail)` : `${ev.finalGPA.toFixed(2)} (${overallGrade})`);
 
       const text = [
         `🎓 *বার্ষিক পরীক্ষা ফলাফল - ${toBnNum(year)}*`,
@@ -3094,7 +3102,7 @@
         `📌 *শ্রেণি:* ${cls} | *শাখা:* ${sec} | *শিফট:* ${shift}`,
         `🆔 *রোল নম্বর:* ${student.roll || '-'}`,
         `📊 *মোট নম্বর:* ${ev.isAbsent ? '-' : toBnNum(ev.grandTotalMarks)}`,
-        `⭐ *GPA:* ${ev.isAbsent ? 'AB' : `${ev.finalGPA.toFixed(2)} (${overallGrade})`}`,
+        `⭐ *GPA:* ${gpaLine}`,
         `🏆 *মেধাক্রম:* ${meritPos}`,
         statusLine,
         `━━━━━━━━━━━━━━━━━━`,
@@ -3150,7 +3158,7 @@
       // Clear mobile inline scale before print dialog opens
       resetA4InlineStylesForPrint();
 
-      // Ensure logo & QR code images are loaded before opening print dialog
+      // Ensure logo, signatures & QR code images are loaded before opening print dialog
       const images = Array.from(area.querySelectorAll('img'));
       await Promise.all(images.map(img => {
         if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
@@ -3164,7 +3172,7 @@
       setTimeout(() => {
         window.print();
         setTimeout(cleanupAfterPrint, 1500);
-      }, 120);
+      }, 150);
     }
   </script>
 
