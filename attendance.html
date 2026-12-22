@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Input Portal - Ibn Taimiya School &amp; College</title>
+
+  <!-- Google Fonts, Kalpurush & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
+    button, input, select { transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      margin: 0;
+      padding: 15px 10px;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 24px 20px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Header */
+    .input-header-custom {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #0369a1, #4338ca, #6d28d9);
+      border-radius: 14px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(67, 56, 202, 0.3);
+    }
+    .css-logo {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #4f46e5;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      border: 3px solid #facc15;
+    }
+    .css-logo span { font-size: 10px; color: #1e293b; line-height: 1; }
+    .css-logo i { font-size: 24px; margin-bottom: 2px; }
+
+    .header-text-container { flex-grow: 1; overflow: hidden; text-align: left; }
+    .input-header-custom h1 { margin: 0; font-size: 23px; font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+    .input-header-custom h2 { margin: 4px 0; color: #e0f2fe; font-size: 15.5px; font-weight: 600; }
+
+    .running-text-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 5px 0;
+    }
+    .running-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeText 12s linear infinite;
+      color: #dc2626;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    @keyframes marqueeText {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+
+    /* Filter & Global Attendance Info Bar */
+    .global-info-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      background: #f1f5f9;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+    .global-info-bar > div { display: flex; flex-direction: column; gap: 5px; }
+    .global-info-bar label {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .global-info-bar input,
+    .global-info-bar select {
+      padding: 9px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      width: 100%;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .global-info-bar select { cursor: pointer; }
+    .global-info-bar input:focus,
+    .global-info-bar select:focus {
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    .field-highlight input {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+    .auto-pill {
+      font-size: 10.5px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    /* Mini KPI Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .stat-icon.blue { background: #e0e7ff; color: #4338ca; }
+    .stat-icon.green { background: #dcfce7; color: #15803d; }
+    .stat-icon.amber { background: #fef3c7; color: #b45309; }
+    .stat-icon.cyan { background: #e0f2fe; color: #0369a1; }
+    .stat-val { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .stat-lbl { font-size: 12.5px; font-weight: 600; color: #64748b; margin-top: 2px; }
+
+    /* Section Card */
+    .section-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #3730a3;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 11px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-badge.loading {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .status-badge.warn {
+      color: #b45309;
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    /* Search & Helper Bar */
+    .table-tools-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .hint-text {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Attendance Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 540px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .att-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14.5px;
+      min-width: 640px;
+    }
+    .att-table th, .att-table td {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .att-table th:last-child, .att-table td:last-child { border-right: none; }
+    .att-table thead th {
+      background: #1e1b4b;
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 10px;
+      white-space: nowrap;
+    }
+    .att-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .att-table tbody tr:hover { background: #eef2ff; }
+    .att-table tbody tr.row-highest { background: #ecfdf5 !important; }
+
+    .roll-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .name-cell {
+      text-align: left !important;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 15px;
+    }
+    .fname-cell {
+      text-align: left !important;
+      color: #475569;
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+    .att-input {
+      width: 115px;
+      padding: 8px 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .att-input:focus {
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    .att-input.input-error {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    .pct-badge {
+      display: inline-block;
+      min-width: 68px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .pct-badge.pct-high { background: #dcfce7; color: #15803d; }
+    .pct-badge.pct-mid { background: #e0f2fe; color: #0369a1; }
+    .pct-badge.pct-low { background: #fee2e2; color: #b91c1c; }
+    .pct-badge.pct-err { background: #fecaca; color: #991b1b; border: 1px solid #ef4444; }
+
+    .empty-state {
+      padding: 36px 16px !important;
+      text-align: center;
+      color: #64748b;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .empty-state i {
+      font-size: 30px;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn-action-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-custom {
+      padding: 12px 17px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+    }
+    .btn-custom:disabled { opacity: 0.65; cursor: not-allowed; transform: none !important; }
+    .btn-reload { background: #0284c7; }
+    .btn-reload:hover { background: #0369a1; transform: translateY(-2px); }
+    .btn-save-cloud {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      flex: 1;
+      min-width: 220px;
+      font-size: 15.5px;
+    }
+    .btn-save-cloud:hover { background: linear-gradient(135deg, #047857 0%, #059669 100%); transform: translateY(-2px); }
+    .btn-export { background: #0891b2; }
+    .btn-export:hover { background: #0e7490; transform: translateY(-2px); }
+    .btn-import { background: #0d9488; }
+    .btn-import:hover { background: #0f766e; transform: translateY(-2px); }
+    .btn-print { background: #d97706; }
+    .btn-print:hover { background: #b45309; transform: translateY(-2px); }
+    .btn-reset { background: #ef4444; margin-left: auto; }
+    .btn-reset:hover { background: #dc2626; transform: translateY(-2px); }
+
+    /* Print Styles */
+    .print-only-header { display: none; }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .input-header-custom { padding: 15px 16px; }
+      .input-header-custom h1 { font-size: 19px; }
+      .input-header-custom h2 { font-size: 13.5px; }
+      .css-logo { width: 56px; height: 56px; }
+      .css-logo i { font-size: 20px; }
+      .container { padding: 16px 12px; }
+      .btn-reset { margin-left: 0; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; padding: 0 !important; }
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .input-header-custom,
+      .global-info-bar,
+      .stats-grid,
+      .table-tools-bar,
+      .btn-action-group,
+      .section-title .status-group {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+        text-align: center;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-only-header h1 { margin: 0; font-size: 22px; font-family: 'Kalpurush', sans-serif; color: #000; }
+      .print-only-header p { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: #111; }
+      .section-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .section-title { display: none !important; }
+      .table-wrap { max-height: none !important; overflow: visible !important; border: 1px solid #000 !important; border-radius: 0 !important; }
+      .att-table { min-width: 100% !important; font-size: 13px !important; }
+      .att-table th, .att-table td { border: 1px solid #000 !important; padding: 5px 6px !important; color: #000 !important; }
+      .att-table thead th { background: #e2e8f0 !important; color: #000 !important; position: static !important; }
+      .att-input { border: none !important; background: transparent !important; width: auto !important; padding: 0 !important; font-size: 13.5px !important; }
+      .roll-pill, .pct-badge { background: transparent !important; color: #000 !important; padding: 0 !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Print Header -->
+  <div class="print-only-header" id="printHeader">
+    <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</h1>
+    <p id="printMetaText">শিক্ষার্থী উপস্থিতি (হাজিরা) বিবরণী</p>
+  </div>
+
+  <!-- App Header -->
+  <div class="input-header-custom">
+    <div class="css-logo">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>ITS&amp;C</span>
+    </div>
+    <div class="header-text-container">
+      <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+      <h2>শ্রেণিভিত্তিক শিক্ষার্থী হাজিরা (Attendance) ইনপুট পোর্টাল</h2>
+      <div class="running-text-wrapper">
+        <div class="running-text">
+          <i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Class / Section / Shift / Year + Working Days + Highest Attendance -->
+  <div class="global-info-bar">
+    <div>
+      <label for="attClass">শ্রেণি (Class)</label>
+      <select id="attClass" onchange="handleContextChange()">
+        <option value="Six">Six</option>
+        <option value="Seven">Seven</option>
+        <option value="Eight" selected>Eight</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="attSection">শাখা (Section)</label>
+      <select id="attSection" onchange="handleContextChange()">
+        <option value="A" selected>A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+        <option value="F">F</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="attShift">শিফট (Shift)</label>
+      <select id="attShift" onchange="handleContextChange()">
+        <option value="Joba" selected>Joba</option>
+        <option value="Beli">Beli</option>
+        <option value="Bokul">Bokul</option>
+        <option value="Shapla">Shapla</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="attYear">পরীক্ষার সাল</label>
+      <input type="text" id="attYear" value="2026" onchange="handleContextChange()">
+    </div>
+
+    <div class="field-highlight">
+      <label for="totalWorkingDays">মোট কার্যদিবস (Days)</label>
+      <input type="number" id="totalWorkingDays" min="1" inputmode="numeric" placeholder="যেমন: 210" oninput="handleWorkingDaysInput()">
+    </div>
+
+    <div class="field-highlight">
+      <label for="highestAttendance">
+        <span>সর্বোচ্চ উপস্থিতি</span>
+        <span class="auto-pill" id="highestModeBadge">অটো</span>
+      </label>
+      <input type="number" id="highestAttendance" min="0" inputmode="numeric" placeholder="অটো হিসাব হবে" oninput="handleManualHighestInput()">
+    </div>
+  </div>
+
+  <!-- Live Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+      <div>
+        <div class="stat-val" id="statTotalStudents">০</div>
+        <div class="stat-lbl">মোট শিক্ষার্থী</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+      <div>
+        <div class="stat-val" id="statEnteredCount">০</div>
+        <div class="stat-lbl">হাজিরা এন্ট্রি হয়েছে</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><i class="fa-solid fa-trophy"></i></div>
+      <div>
+        <div class="stat-val" id="statHighestVal">-</div>
+        <div class="stat-lbl" id="statHighestLbl">সর্বোচ্চ উপস্থিতি</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon cyan"><i class="fa-solid fa-percent"></i></div>
+      <div>
+        <div class="stat-val" id="statAvgPct">-</div>
+        <div class="stat-lbl">গড় উপস্থিতির হার</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="section-card">
+    <div class="section-title">
+      <span><i class="fa-solid fa-clipboard-user"></i> রোল অনুযায়ী শিক্ষার্থীদের হাজিরা তালিকা</span>
+      <div class="status-group">
+        <span class="status-badge" id="loadStatusBadge"><i class="fa-solid fa-circle-check"></i> প্রস্তুত</span>
+      </div>
+    </div>
+
+    <div class="table-tools-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="studentSearch" placeholder="রোল বা নাম দিয়ে খুঁজুন..." oninput="filterTableRows()">
+      </div>
+      <div class="hint-text">
+        <i class="fa-solid fa-keyboard"></i> টিপস: হাজিরা লিখে <b>Enter</b> চাপলে পরের রোলে চলে যাবে।
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="att-table" id="attendanceTable">
+        <thead>
+          <tr>
+            <th style="width: 90px;">রোল নং</th>
+            <th style="text-align: left;">শিক্ষার্থীর নাম</th>
+            <th style="text-align: left;">পিতার নাম</th>
+            <th style="width: 160px;">উপস্থিতি (দিন)</th>
+            <th style="width: 120px;">শতকরা (%)</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTableBody">
+          <tr>
+            <td colspan="5" class="empty-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              ক্লাউড থেকে শিক্ষার্থীদের তালিকা লোড হচ্ছে...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-action-group">
+      <button type="button" class="btn-custom btn-save-cloud" id="saveCloudBtn" onclick="saveAttendanceToCloud()">
+        <i class="fa-solid fa-cloud-arrow-up"></i> অনলাইনে হাজিরা সেভ করুন (Save to Cloud)
+      </button>
+      <button type="button" class="btn-custom btn-reload" id="reloadBtn" onclick="loadStudentsForCurrentContext(true)">
+        <i class="fa-solid fa-rotate"></i> নাম ও হাজিরা রিলোড
+      </button>
+      <button type="button" class="btn-custom btn-export" onclick="exportAttendanceJson()">
+        <i class="fa-solid fa-file-export"></i> JSON ব্যাকআপ
+      </button>
+      <input type="file" id="jsonImportInput" accept=".json" style="display:none;" onchange="importAttendanceJson(event)">
+      <button type="button" class="btn-custom btn-import" onclick="document.getElementById('jsonImportInput').click()">
+        <i class="fa-solid fa-file-import"></i> JSON লোড
+      </button>
+      <button type="button" class="btn-custom btn-print" onclick="printAttendanceSheet()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট (A4)
+      </button>
+      <button type="button" class="btn-custom btn-reset" onclick="resetCurrentAttendance()">
+        <i class="fa-solid fa-trash-can"></i> হাজিরা ক্লিয়ার
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+
+  let currentStudents = [];
+  let currentContextKey = '';
+  let activeFetchId = 0;
+  let saveTimer = null;
+  let isHighestManual = false;
+
+  /* =======================================================
+     HELPER UTILITIES
+     ======================================================= */
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toEnDigits(val) {
+    return String(val ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  }
+
+  function toBnNum(val) {
+    return String(val ?? '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  }
+
+  function normalizeRollKey(val) {
+    const cleaned = toEnDigits(val).trim();
+    if (/^\d+$/.test(cleaned)) return String(parseInt(cleaned, 10));
+    return cleaned.toLowerCase();
+  }
+
+  function parseRollNumber(val, fallback = 999999) {
+    const num = parseInt(toEnDigits(val).trim(), 10);
+    return Number.isNaN(num) ? fallback : num;
+  }
+
+  function getContextParams() {
+    return {
+      cls: (document.getElementById('attClass').value || 'Eight').trim(),
+      sec: (document.getElementById('attSection').value || 'A').trim(),
+      shift: (document.getElementById('attShift').value || 'Joba').trim(),
+      year: (document.getElementById('attYear').value || '2026').trim()
+    };
+  }
+
+  function buildStorageKey(p) {
+    return `itsc_attendance_v1_${p.cls}_${p.sec}_${p.shift}_${p.year}`;
+  }
+
+  function setStatus(text, type = 'ok') {
+    const badge = document.getElementById('loadStatusBadge');
+    if (!badge) return;
+    badge.className = 'status-badge' + (type === 'loading' ? ' loading' : (type === 'warn' ? ' warn' : ''));
+    const icon = type === 'loading'
+      ? '<i class="fa-solid fa-spinner fa-spin"></i>'
+      : (type === 'warn' ? '<i class="fa-solid fa-triangle-exclamation"></i>' : '<i class="fa-solid fa-circle-check"></i>');
+    badge.innerHTML = `${icon} ${escapeHtml(text)}`;
+  }
+
+  /* =======================================================
+     INITIALIZATION & CONTEXT SWITCHING
+     ======================================================= */
+  window.onload = function() {
+    const lastSelRaw = localStorage.getItem('itsc_att_last_selection_v1');
+    if (lastSelRaw) {
+      try {
+        const sel = JSON.parse(lastSelRaw);
+        if (sel.cls) document.getElementById('attClass').value = sel.cls;
+        if (sel.sec) document.getElementById('attSection').value = sel.sec;
+        if (sel.shift) document.getElementById('attShift').value = sel.shift;
+        if (sel.year) document.getElementById('attYear').value = sel.year;
+      } catch (e) {}
+    }
+    loadStudentsForCurrentContext(false);
+  };
+
+  window.addEventListener('beforeunload', function() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveLocalCache();
+    }
+  });
+
+  function handleContextChange() {
+    if (currentContextKey) saveLocalCache(currentContextKey);
+    document.getElementById('studentSearch').value = '';
+    loadStudentsForCurrentContext(false);
+  }
+
+  function readLocalCache(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveLocalCache(targetKey = null) {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    const params = getContextParams();
+    const key = targetKey || currentContextKey || buildStorageKey(params);
+    const payload = {
+      workingDays: document.getElementById('totalWorkingDays').value.trim(),
+      highestAtt: document.getElementById('highestAttendance').value.trim(),
+      isHighestManual: isHighestManual,
+      students: currentStudents
+    };
+    try {
+      localStorage.setItem(key, JSON.stringify(payload));
+      localStorage.setItem('itsc_att_last_selection_v1', JSON.stringify(params));
+    } catch (e) {
+      console.error('Cache save failed:', e);
+    }
+  }
+
+  function saveLocalCacheDebounced() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveLocalCache(), 300);
+  }
+
+  /* =======================================================
+     AUTO-LOAD STUDENTS BY CLASS & SECTION FROM CLOUD
+     ======================================================= */
+  async function loadStudentsForCurrentContext(forceCloudPriority = false) {
+    const params = getContextParams();
+    currentContextKey = buildStorageKey(params);
+    localStorage.setItem('itsc_att_last_selection_v1', JSON.stringify(params));
+
+    const fetchId = ++activeFetchId;
+    const cached = readLocalCache(currentContextKey);
+
+    isHighestManual = Boolean(cached && cached.isHighestManual);
+    document.getElementById('totalWorkingDays').value = (cached && cached.workingDays) ? cached.workingDays : '';
+    document.getElementById('highestAttendance').value = (cached && cached.highestAtt) ? cached.highestAtt : '';
+    updateHighestModeBadge();
+
+    const localAttByRoll = new Map();
+    if (cached && Array.isArray(cached.students) && cached.students.length > 0) {
+      cached.students.forEach(st => {
+        const k = normalizeRollKey(st.roll);
+        if (k && st.att !== undefined && st.att !== null && String(st.att).trim() !== '') {
+          localAttByRoll.set(k, String(st.att).trim());
+        }
+      });
+      currentStudents = sortStudentsByRoll(cached.students);
+      renderAttendanceTable();
+      recalcAllMetrics(false);
+    } else {
+      currentStudents = [];
+      document.getElementById('attendanceTableBody').innerHTML = `
+        <tr>
+          <td colspan="5" class="empty-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            ${escapeHtml(params.cls)} (শাখা: ${escapeHtml(params.sec)}, শিফট: ${escapeHtml(params.shift)})-এর শিক্ষার্থীদের নাম লোড হচ্ছে...
+          </td>
+        </tr>
+      `;
+      recalcAllMetrics(false);
+    }
+
+    setStatus('ক্লাউড থেকে নাম লোড হচ্ছে...', 'loading');
+    const reloadBtn = document.getElementById('reloadBtn');
+    if (reloadBtn) reloadBtn.disabled = true;
+
+    try {
+      const qs = `cls=${encodeURIComponent(params.cls)}&sec=${encodeURIComponent(params.sec)}&shift=${encodeURIComponent(params.shift)}&year=${encodeURIComponent(params.year)}`;
+
+      const [allRes, attRes] = await Promise.all([
+        fetch(`${SCRIPT_URL}?action=getAll&${qs}`).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch(`${SCRIPT_URL}?action=getAttendance&${qs}`).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+
+      if (fetchId !== activeFetchId) return; // নতুন শাখা সিলেক্ট হয়ে গেলে পুরনো রেসপন্স বাদ
+
+      const cloudAttMap = new Map();
+      let cloudWorkingDays = '';
+      let cloudHighestAtt = '';
+
+      if (attRes && attRes.status === 'ok') {
+        if (attRes.workingDays !== undefined && attRes.workingDays !== null && String(attRes.workingDays).trim() !== '') {
+          cloudWorkingDays = String(attRes.workingDays).trim();
+        }
+        if (attRes.highestAtt !== undefined && attRes.highestAtt !== null && String(attRes.highestAtt).trim() !== '') {
+          cloudHighestAtt = String(attRes.highestAtt).trim();
+        }
+        const attRows = Array.isArray(attRes.attendance)
+          ? attRes.attendance
+          : (Array.isArray(attRes.students) ? attRes.students : []);
+        attRows.forEach(item => {
+          const k = normalizeRollKey(item.roll ?? item.rollNo ?? '');
+          const val = item.att ?? item.attendance ?? item.days ?? '';
+          if (k && String(val).trim() !== '') cloudAttMap.set(k, String(val).trim());
+        });
+      }
+
+      if (allRes && allRes.status === 'ok') {
+        if (!cloudWorkingDays && allRes.workingDays) cloudWorkingDays = String(allRes.workingDays).trim();
+        if (!cloudHighestAtt && allRes.highestAtt) cloudHighestAtt = String(allRes.highestAtt).trim();
+      }
+
+      const cloudStudentsRaw = (allRes && allRes.status === 'ok' && Array.isArray(allRes.students))
+        ? allRes.students
+        : [];
+
+      if (cloudStudentsRaw.length === 0) {
+        if (currentStudents.length === 0) {
+          document.getElementById('attendanceTableBody').innerHTML = `
+            <tr>
+              <td colspan="5" class="empty-state">
+                <i class="fa-solid fa-folder-open"></i>
+                ${escapeHtml(params.cls)} (শাখা: ${escapeHtml(params.sec)} - ${escapeHtml(params.shift)}, ${escapeHtml(params.year)})-এ ক্লাউডে কোনো শিক্ষার্থীর তালিকা পাওয়া যায়নি।
+              </td>
+            </tr>
+          `;
+          setStatus('এই শাখায় শিক্ষার্থী পাওয়া যায়নি', 'warn');
+        } else {
+          setStatus(`ক্যাশ থেকে ${toBnNum(currentStudents.length)} জন লোড আছে`, 'warn');
+        }
+        return;
+      }
+
+      if (cloudWorkingDays && (forceCloudPriority || !document.getElementById('totalWorkingDays').value.trim())) {
+        document.getElementById('totalWorkingDays').value = cloudWorkingDays;
+      }
+      if (cloudHighestAtt && (forceCloudPriority || !document.getElementById('highestAttendance').value.trim())) {
+        document.getElementById('highestAttendance').value = cloudHighestAtt;
+      }
+
+      const merged = cloudStudentsRaw.map((st, idx) => {
+        const rollStr = (st.roll !== undefined && st.roll !== null && String(st.roll).trim() !== '')
+          ? String(st.roll).trim()
+          : String(idx + 1);
+        const normKey = normalizeRollKey(rollStr);
+        const fromGetAtt = cloudAttMap.get(normKey) || '';
+        const fromGetAll = (st.att !== undefined && st.att !== null) ? String(st.att).trim() : '';
+        const fromLocal = localAttByRoll.get(normKey) || '';
+
+        let finalAtt = '';
+        if (forceCloudPriority) {
+          finalAtt = fromGetAtt || fromGetAll || fromLocal;
+        } else {
+          finalAtt = fromLocal || fromGetAtt || fromGetAll;
+        }
+
+        return {
+          roll: rollStr,
+          name: (st.name ?? '').trim(),
+          fname: (st.fname ?? '').trim(),
+          att: finalAtt
+        };
+      });
+
+      currentStudents = sortStudentsByRoll(merged);
+      renderAttendanceTable();
+      recalcAllMetrics(true);
+      saveLocalCache();
+      setStatus(`${params.cls} (${params.sec}) — ${toBnNum(currentStudents.length)} জন লোড হয়েছে`, 'ok');
+    } catch (err) {
+      console.error(err);
+      if (fetchId !== activeFetchId) return;
+      if (currentStudents.length > 0) {
+        setStatus(`অফলাইন ক্যাশ (${toBnNum(currentStudents.length)} জন)`, 'warn');
+      } else {
+        document.getElementById('attendanceTableBody').innerHTML = `
+          <tr>
+            <td colspan="5" class="empty-state">
+              <i class="fa-solid fa-wifi"></i>
+              ক্লাউড থেকে নাম আনা যায়নি! ইন্টারনেট সংযোগ যাচাই করে "নাম ও হাজিরা রিলোড" বাটনে ক্লিক করুন।
+            </td>
+          </tr>
+        `;
+        setStatus('ক্লাউড সংযোগ ব্যর্থ', 'warn');
+      }
+    } finally {
+      if (reloadBtn) reloadBtn.disabled = false;
+    }
+  }
+
+  function sortStudentsByRoll(list) {
+    return [...list].sort((a, b) => {
+      const ra = parseRollNumber(a.roll, 999999);
+      const rb = parseRollNumber(b.roll, 999999);
+      if (ra !== rb) return ra - rb;
+      return String(a.roll).localeCompare(String(b.roll));
+    });
+  }
+
+  /* =======================================================
+     TABLE RENDERING & LIVE ATTENDANCE CALCULATION
+     ======================================================= */
+  function renderAttendanceTable() {
+    const tbody = document.getElementById('attendanceTableBody');
+    if (currentStudents.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty-state">
+            <i class="fa-solid fa-users-slash"></i>
+            কোনো শিক্ষার্থী নেই।
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = currentStudents.map((st, idx) => `
+      <tr data-index="${idx}" data-roll="${escapeHtml(st.roll)}" data-name="${escapeHtml(st.name.toLowerCase())}">
+        <td><span class="roll-pill">${escapeHtml(st.roll)}</span></td>
+        <td class="name-cell">${escapeHtml(st.name || '(নাম নেই)')}</td>
+        <td class="fname-cell">${escapeHtml(st.fname || '-')}</td>
+        <td>
+          <input
+            type="number"
+            min="0"
+            inputmode="numeric"
+            class="att-input"
+            id="attInput-${idx}"
+            data-index="${idx}"
+            value="${escapeHtml(st.att)}"
+            placeholder="দিন"
+            oninput="handleStudentAttInput(${idx}, this)"
+            onkeydown="handleAttKeydown(event, ${idx})"
+          >
+        </td>
+        <td><span class="pct-badge" id="pctBadge-${idx}">-</span></td>
+      </tr>
+    `).join('');
+
+    filterTableRows();
+  }
+
+  function handleStudentAttInput(idx, inputEl) {
+    const val = inputEl.value.trim();
+    if (currentStudents[idx]) {
+      currentStudents[idx].att = val;
+    }
+    // নতুন হাজিরা ইনপুট দিলে সর্বোচ্চ উপস্থিতি অটো মোডে আপডেট হবে
+    isHighestManual = false;
+    updateHighestModeBadge();
+    recalcAllMetrics(true);
+    saveLocalCacheDebounced();
+  }
+
+  function handleAttKeydown(event, idx) {
+    if (event.key === 'Enter' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      focusAdjacentVisibleInput(idx, 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      focusAdjacentVisibleInput(idx, -1);
+    }
+  }
+
+  function focusAdjacentVisibleInput(currentIdx, step) {
+    const rows = Array.from(document.querySelectorAll('#attendanceTableBody tr[data-index]'))
+      .filter(tr => tr.style.display !== 'none');
+    const pos = rows.findIndex(tr => Number(tr.dataset.index) === currentIdx);
+    const nextRow = rows[pos + step];
+    if (nextRow) {
+      const inp = nextRow.querySelector('.att-input');
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+  }
+
+  function handleWorkingDaysInput() {
+    recalcAllMetrics(false);
+    saveLocalCacheDebounced();
+  }
+
+  function handleManualHighestInput() {
+    const val = document.getElementById('highestAttendance').value.trim();
+    isHighestManual = val !== '';
+    updateHighestModeBadge();
+    recalcAllMetrics(false);
+    saveLocalCacheDebounced();
+  }
+
+  function updateHighestModeBadge() {
+    const pill = document.getElementById('highestModeBadge');
+    if (!pill) return;
+    if (isHighestManual) {
+      pill.textContent = 'ম্যানুয়াল';
+      pill.style.background = '#fef3c7';
+      pill.style.color = '#b45309';
+    } else {
+      pill.textContent = 'অটো';
+      pill.style.background = '#dbeafe';
+      pill.style.color = '#1d4ed8';
+    }
+  }
+
+  function recalcAllMetrics(autoUpdateHighestField = true) {
+    const workingDaysRaw = document.getElementById('totalWorkingDays').value.trim();
+    const workingDaysNum = parseFloat(toEnDigits(workingDaysRaw));
+    const validWorkingDays = !Number.isNaN(workingDaysNum) && workingDaysNum > 0;
+
+    let enteredCount = 0;
+    let maxAtt = -1;
+    let maxRoll = '';
+    let pctSum = 0;
+    let pctCount = 0;
+
+    currentStudents.forEach((st, idx) => {
+      const num = parseFloat(toEnDigits(st.att).trim());
+      const hasVal = st.att !== '' && !Number.isNaN(num) && num >= 0;
+
+      if (hasVal) {
+        enteredCount++;
+        if (num > maxAtt) {
+          maxAtt = num;
+          maxRoll = st.roll;
+        }
+      }
+
+      const inpEl = document.getElementById(`attInput-${idx}`);
+      const badgeEl = document.getElementById(`pctBadge-${idx}`);
+      const isOver = hasVal && validWorkingDays && num > workingDaysNum;
+
+      if (inpEl) {
+        inpEl.classList.toggle('input-error', isOver);
+        inpEl.title = isOver ? `মোট কার্যদিবস (${workingDaysNum})-এর চেয়ে বেশি হতে পারবে না!` : '';
+      }
+
+      if (badgeEl) {
+        badgeEl.className = 'pct-badge';
+        if (!hasVal) {
+          badgeEl.textContent = '-';
+        } else if (!validWorkingDays) {
+          badgeEl.textContent = 'কার্যদিবস দিন';
+        } else if (isOver) {
+          badgeEl.textContent = 'বেশি!';
+          badgeEl.classList.add('pct-err');
+        } else {
+          const pct = (num / workingDaysNum) * 100;
+          pctSum += pct;
+          pctCount++;
+          badgeEl.textContent = `${Number(pct.toFixed(1))}%`;
+          if (pct >= 80) badgeEl.classList.add('pct-high');
+          else if (pct >= 60) badgeEl.classList.add('pct-mid');
+          else badgeEl.classList.add('pct-low');
+        }
+      }
+    });
+
+    if (autoUpdateHighestField && !isHighestManual) {
+      document.getElementById('highestAttendance').value = maxAtt >= 0 ? String(maxAtt) : '';
+    }
+
+    // সর্বোচ্চ উপস্থিতি পাওয়া সারি হাইলাইট করা
+    document.querySelectorAll('#attendanceTableBody tr[data-index]').forEach(tr => {
+      const idx = Number(tr.dataset.index);
+      const num = parseFloat(toEnDigits(currentStudents[idx]?.att).trim());
+      const isTop = maxAtt > 0 && !Number.isNaN(num) && num === maxAtt;
+      tr.classList.toggle('row-highest', isTop);
+    });
+
+    const displayedHighest = document.getElementById('highestAttendance').value.trim();
+
+    document.getElementById('statTotalStudents').textContent = toBnNum(currentStudents.length);
+    document.getElementById('statEnteredCount').textContent = toBnNum(enteredCount);
+    document.getElementById('statHighestVal').textContent = displayedHighest ? `${toBnNum(displayedHighest)} দিন` : '-';
+    document.getElementById('statHighestLbl').textContent = (maxAtt > 0 && !isHighestManual)
+      ? `সর্বোচ্চ উপস্থিতি (রোল ${toBnNum(maxRoll)})`
+      : 'সর্বোচ্চ উপস্থিতি';
+    document.getElementById('statAvgPct').textContent = pctCount > 0
+      ? `${toBnNum((pctSum / pctCount).toFixed(1))}%`
+      : '-';
+  }
+
+  function filterTableRows() {
+    const q = toEnDigits(document.getElementById('studentSearch').value || '').trim().toLowerCase();
+    document.querySelectorAll('#attendanceTableBody tr[data-index]').forEach(tr => {
+      if (!q) {
+        tr.style.display = '';
+        return;
+      }
+      const roll = toEnDigits(tr.dataset.roll || '').toLowerCase();
+      const name = (tr.dataset.name || '').toLowerCase();
+      tr.style.display = (roll.includes(q) || name.includes(q)) ? '' : 'none';
+    });
+  }
+
+  /* =======================================================
+     SAVE ATTENDANCE TO GOOGLE SHEET (CLOUD)
+     ======================================================= */
+  async function saveAttendanceToCloud() {
+    saveLocalCache();
+
+    const params = getContextParams();
+    const workingDays = document.getElementById('totalWorkingDays').value.trim();
+    const highestAtt = document.getElementById('highestAttendance').value.trim();
+
+    if (currentStudents.length === 0) {
+      alert('সেভ করার মতো কোনো শিক্ষার্থী নেই!');
+      return;
+    }
+
+    if (!workingDays) {
+      alert('⚠️ অনুগ্রহ করে "মোট কার্যদিবস (Days)" পূরণ করুন!');
+      document.getElementById('totalWorkingDays').focus();
+      return;
+    }
+
+    const workingDaysNum = parseFloat(toEnDigits(workingDays));
+    const overLimitStudents = currentStudents.filter(st => {
+      const n = parseFloat(toEnDigits(st.att).trim());
+      return !Number.isNaN(n) && n > workingDaysNum;
+    });
+
+    if (overLimitStudents.length > 0) {
+      const rolls = overLimitStudents.map(s => s.roll).join(', ');
+      alert(`❌ রোল ${rolls}-এর উপস্থিতি মোট কার্যদিবস (${workingDays})-এর চেয়ে বেশি দেওয়া হয়েছে! আগে সেটি সংশোধন করুন।`);
+      return;
+    }
+
+    const enteredPin = prompt(
+      `🔒 নিরাপত্তা যাচাই (${params.cls} | শাখা: ${params.sec} | শিফট: ${params.shift} | ${params.year})\n\n` +
+      `অনলাইনে হাজিরা সেভ করতে "${params.sec}" শাখার পিন নম্বর (অথবা মাস্টার পিন) দিন:`
+    );
+    if (enteredPin === null) return;
+    const cleanPin = enteredPin.trim();
+    if (!cleanPin) {
+      alert('❌ পিন নম্বর দেওয়া আবশ্যক!');
+      return;
+    }
+
+    const btn = document.getElementById('saveCloudBtn');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউডে সেভ হচ্ছে...';
+
+    try {
+      const payload = {
+        action: 'saveAttendance',
+        pin: cleanPin,
+        cls: params.cls,
+        sec: params.sec,
+        shift: params.shift,
+        year: params.year,
+        workingDays: workingDays,
+        highestAtt: highestAtt,
+        attendance: currentStudents.map(st => ({
+          roll: st.roll,
+          name: st.name,
+          att: st.att
+        }))
+      };
+
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      if (data.status === 'ok') {
+        setStatus('অনলাইনে হাজিরা সেভ হয়েছে', 'ok');
+        alert(data.message || '✅ অনলাইনে হাজিরা সফলভাবে সেভ হয়েছে!');
+      } else {
+        alert('❌ ' + (data.message || 'হাজিরা সেভ করা যায়নি!'));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('⚠️ ক্লাউডে হাজিরা সেভ করতে সমস্যা হয়েছে! ইন্টারনেট সংযোগ ও Apps Script (saveAttendance) যাচাই করুন।');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+    }
+  }
+
+  /* =======================================================
+     JSON EXPORT / IMPORT / PRINT / RESET
+     ======================================================= */
+  function exportAttendanceJson() {
+    saveLocalCache();
+    const params = getContextParams();
+    const payload = {
+      type: 'itsc_attendance',
+      ...params,
+      workingDays: document.getElementById('totalWorkingDays').value.trim(),
+      highestAtt: document.getElementById('highestAttendance').value.trim(),
+      students: currentStudents,
+      exportedAt: new Date().toISOString()
+    };
+
+    const fileName = `ITSC_Attendance_${params.cls}_${params.sec}_${params.year}.json`;
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function importAttendanceJson(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = JSON.parse(e.target.result);
+        const list = Array.isArray(data.students) ? data.students : (Array.isArray(data.attendance) ? data.attendance : null);
+        if (!list) {
+          alert('❌ সঠিক হাজিরা JSON ফাইল নয়!');
+          return;
+        }
+
+        if (data.workingDays !== undefined) document.getElementById('totalWorkingDays').value = data.workingDays;
+        if (data.highestAtt !== undefined) document.getElementById('highestAttendance').value = data.highestAtt;
+
+        const attMap = new Map();
+        list.forEach(st => {
+          const k = normalizeRollKey(st.roll);
+          if (k) attMap.set(k, st.att ?? '');
+        });
+
+        if (currentStudents.length > 0) {
+          currentStudents = currentStudents.map(st => {
+            const k = normalizeRollKey(st.roll);
+            return attMap.has(k) ? { ...st, att: String(attMap.get(k)).trim() } : st;
+          });
+        } else {
+          currentStudents = sortStudentsByRoll(list.map(st => ({
+            roll: String(st.roll ?? '').trim(),
+            name: String(st.name ?? '').trim(),
+            fname: String(st.fname ?? '').trim(),
+            att: String(st.att ?? '').trim()
+          })));
+        }
+
+        isHighestManual = false;
+        updateHighestModeBadge();
+        renderAttendanceTable();
+        recalcAllMetrics(true);
+        saveLocalCache();
+        alert('✅ JSON ফাইল থেকে হাজিরা সফলভাবে লোড হয়েছে!');
+      } catch (err) {
+        console.error(err);
+        alert('❌ JSON ফাইলটি পড়া যায়নি!');
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function printAttendanceSheet() {
+    const params = getContextParams();
+    const workingDays = document.getElementById('totalWorkingDays').value.trim() || '-';
+    const highestAtt = document.getElementById('highestAttendance').value.trim() || '-';
+    document.getElementById('printMetaText').textContent =
+      `শ্রেণি: ${params.cls} | শাখা: ${params.sec} | শিফট: ${params.shift} | সাল: ${params.year} | মোট কার্যদিবস: ${workingDays} | সর্বোচ্চ উপস্থিতি: ${highestAtt}`;
+    window.print();
+  }
+
+  function resetCurrentAttendance() {
+    const params = getContextParams();
+    if (!confirm(`${params.cls} (${params.sec} - ${params.shift}, ${params.year})-এর সব হাজিরার ঘর কি খালি করতে চান?\n(শিক্ষার্থীদের নাম অক্ষত থাকবে)`)) return;
+
+    document.getElementById('totalWorkingDays').value = '';
+    document.getElementById('highestAttendance').value = '';
+    isHighestManual = false;
+    updateHighestModeBadge();
+    currentStudents = currentStudents.map(st => ({ ...st, att: '' }));
+    renderAttendanceTable();
+    recalcAllMetrics(true);
+    saveLocalCache();
+  }
+</script>
+
+<script src="portal-control.js" data-page="attendance"></script>
+</body>
+</html>
