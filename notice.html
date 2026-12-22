@@ -2590,7 +2590,7 @@
   }
 
   /* =====================================================================
-     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (FIXED & PRINT-READY)
+     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (পরীক্ষার ফলাফল ও তথ্য বিবরণী — স্পষ্ট ফন্ট ও ঘর)
      ===================================================================== */
   function openResultSummarySheet() {
     saveDataToCache();
@@ -2602,147 +2602,152 @@
 
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
-    const todayStr = toBnNum(new Date().toLocaleDateString('en-GB'));
 
-    const corePaperIds = ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'sci', 'ict', 'acc', 'fin', 'bus', 'agri'];
+    const classBnMap = { Six: '৬ষ্ঠ', Seven: '৭ম', Eight: '৮ম', Nine: '৯ম', Ten: '১০ম' };
+    const shiftBnMap = { Joba: 'জবা', Beli: 'বেলি', Bokul: 'বকুল', Shapla: 'শাপলা' };
+    const classBn = classBnMap[className] || className;
+    const shiftBn = shiftBnMap[shift] || shift;
 
-    const summarySubjectsList = [
-      { key: 'b1',           label: 'বাংলা ১ম পত্র (Bangla-I)',                        max: 100, isCombined: false },
-      { key: 'b2',           label: 'বাংলা ২য় পত্র (Bangla-II)',                       max: 100, isCombined: false },
-      { key: 'bangla_comb',  label: 'বাংলা ১ম ও ২য় পত্র (একত্রে - GPA)',              max: 200, isCombined: true },
-      { key: 'e1',           label: 'ইংরেজি ১ম পত্র (English-I)',                      max: 100, isCombined: false },
-      { key: 'e2',           label: 'ইংরেজি ২য় পত্র (English-II)',                     max: 100, isCombined: false },
-      { key: 'english_comb', label: 'ইংরেজি ১ম ও ২য় পত্র (একত্রে - GPA)',             max: 200, isCombined: true },
-      { key: 'math',         label: 'সাধারণ গণিত (Mathematics)',                       max: 100, isCombined: false },
-      { key: 'rel',          label: 'ধর্ম ও নৈতিক শিক্ষা (Religion Studies)',          max: 100, isCombined: false },
-      { key: 'sci',          label: 'সাধারণ বিজ্ঞান (General Science)',                max: 100, isCombined: false },
-      { key: 'ict',          label: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',                 max: 50,  isCombined: false },
-      { key: 'acc',          label: 'হিসাববিজ্ঞান (Accounting)',                        max: 100, isCombined: false },
-      { key: 'fin',          label: 'ফিন্যান্স ও ব্যাংকিং (Finance & Banking)',        max: 100, isCombined: false },
-      { key: 'bus',          label: 'ব্যবসায় উদ্যোগ (Business Entrepreneurship)',      max: 100, isCombined: false },
-      { key: 'agri',         label: 'কৃষি শিক্ষা - ঐচ্ছিক (Agriculture - Optional)',   max: 100, isCombined: false, isOptional: true }
+    const corePaperMeta = [
+      { id: 'b1', label: 'বাংলা ১ম' },
+      { id: 'b2', label: 'বাংলা ২য়' },
+      { id: 'e1', label: 'ইংরেজী ১ম' },
+      { id: 'e2', label: 'ইংরেজী ২য়' },
+      { id: 'math', label: 'গণিত' },
+      { id: 'rel', label: 'ধর্ম শিক্ষা' },
+      { id: 'sci', label: 'সা. বিজ্ঞান' },
+      { id: 'ict', label: 'আইসিটি' },
+      { id: 'acc', label: 'হিসাববিজ্ঞান' },
+      { id: 'fin', label: 'ফিন্যান্স' },
+      { id: 'bus', label: 'ব্যব. উদ্যোগ' },
+      { id: 'agri', label: 'কৃষি শিক্ষা', isOptional: true }
     ];
+    const corePaperIds = corePaperMeta.map(p => p.id);
 
-    const subStats = {};
-    summarySubjectsList.forEach(s => {
-      subStats[s.key] = {
-        examinees: 0, pass: 0, fail: 0, highest: 0,
-        grades: { 'A+': 0, 'A': 0, 'A-': 0, 'B': 0, 'C': 0, 'F': 0 }
-      };
-    });
+    const subFailMap = {};
+    corePaperMeta.forEach(p => { subFailMap[p.id] = 0; });
 
     const totalStudents = evaluatedList.length;
     let totalExaminees = 0;
-    let totalAbsent = 0;
     let overallPassCount = 0;
     let overallFailCount = 0;
 
-    const gpaDist = { 'A+': 0, 'A': 0, 'A-': 0, 'B': 0, 'C': 0, 'F': 0 };
-    const failBySubCount = { 1: [], 2: [], 3: [], 4: [] };
-    let topStudent = null;
+    const failBucket = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, all: 0 };
+    const gpaDist = { '5.00': 0, '4.00': 0, '3.50': 0, '3.00': 0, '2.00': 0 };
+    const passedList = [];
 
     evaluatedList.forEach(st => {
       const hasCoreMark = corePaperIds.some(id => st.results[id] && st.results[id].hasInput);
-      if (st.isAbsent || !hasCoreMark) {
-        totalAbsent++;
-        return;
-      }
+      if (st.isAbsent || !hasCoreMark) return;
 
       totalExaminees++;
 
-      const allMap = { ...st.results, bangla_comb: st.banglaRes, english_comb: st.englishRes };
-      summarySubjectsList.forEach(s => {
-        const r = allMap[s.key];
-        if (s.isOptional && !r.hasInput) return;
-        const stat = subStats[s.key];
-        stat.examinees++;
-        if (r.tot > stat.highest) stat.highest = r.tot;
-        stat.grades[r.lg] = (stat.grades[r.lg] || 0) + 1;
-        if (r.lg === 'F') stat.fail++;
-        else stat.pass++;
+      corePaperMeta.forEach(p => {
+        const r = st.results[p.id];
+        if (!r) return;
+        if (p.isOptional && !r.hasInput) return;
+        if (r.lg === 'F') {
+          subFailMap[p.id]++;
+        }
       });
 
       if (st.failedCount > 0) {
         overallFailCount++;
-        gpaDist['F']++;
-        const rollEntry = { str: st.rollStr, num: st.rollNum };
-        if (st.failedCount === 1) failBySubCount[1].push(rollEntry);
-        else if (st.failedCount === 2) failBySubCount[2].push(rollEntry);
-        else if (st.failedCount === 3) failBySubCount[3].push(rollEntry);
-        else failBySubCount[4].push(rollEntry);
+        if (st.failedCount >= 1 && st.failedCount <= 6) {
+          failBucket[st.failedCount]++;
+        } else {
+          failBucket.all++;
+        }
       } else {
         overallPassCount++;
-        if (st.finalGPA === 5.00) gpaDist['A+']++;
-        else if (st.finalGPA >= 4.00) gpaDist['A']++;
-        else if (st.finalGPA >= 3.50) gpaDist['A-']++;
-        else if (st.finalGPA >= 3.00) gpaDist['B']++;
-        else gpaDist['C']++;
-
-        if (
-          !topStudent ||
-          st.finalGPA > topStudent.gpa ||
-          (st.finalGPA === topStudent.gpa && st.grandTotalMarks > topStudent.total) ||
-          (st.finalGPA === topStudent.gpa && st.grandTotalMarks === topStudent.total && st.rollNum < topStudent.rollNum)
-        ) {
-          topStudent = {
-            roll: st.rollStr,
-            rollNum: st.rollNum,
-            name: st.name,
-            gpa: st.finalGPA,
-            total: st.grandTotalMarks
-          };
-        }
+        passedList.push(st);
+        if (st.finalGPA >= 5.00) gpaDist['5.00']++;
+        else if (st.finalGPA >= 4.00) gpaDist['4.00']++;
+        else if (st.finalGPA >= 3.50) gpaDist['3.50']++;
+        else if (st.finalGPA >= 3.00) gpaDist['3.00']++;
+        else gpaDist['2.00']++;
       }
     });
 
-    [1, 2, 3, 4].forEach(k => {
-      failBySubCount[k].sort((a, b) => a.num - b.num);
-    });
+    // ০৮. বিষয় ভিত্তিক সর্বাধিক ফেলকৃত ৩টি বিষয়
+    const topFailSubjects = corePaperMeta
+      .map(p => ({ label: p.label, fail: subFailMap[p.id] }))
+      .filter(item => item.fail > 0)
+      .sort((a, b) => b.fail - a.fail)
+      .slice(0, 3);
 
-    const formatFailRolls = (arr) => arr.length
-      ? escapeHtml(toBnNum(arr.map(x => x.str).join(', ')))
-      : '-';
+    // ০৯. মেধা ভিত্তিক ১ম, ২য়, ৩য় স্থান
+    const meritTop3 = [...passedList]
+      .sort((a, b) => {
+        if (b.finalGPA !== a.finalGPA) return b.finalGPA - a.finalGPA;
+        if (b.grandTotalMarks !== a.grandTotalMarks) return b.grandTotalMarks - a.grandTotalMarks;
+        return a.rollNum - b.rollNum;
+      })
+      .slice(0, 3);
 
-    const maxFailBucket = Math.max(
-      failBySubCount[1].length,
-      failBySubCount[2].length,
-      failBySubCount[3].length,
-      failBySubCount[4].length
-    );
-    const failRollsFontSize = maxFailBucket > 24 ? '9.5px' : (maxFailBucket > 14 ? '10.5px' : '11.5px');
+    // ১০. উপস্থিতির ভিত্তিতে ১ম, ২য়, ৩য় স্থান
+    const attendanceTop3 = evaluatedList
+      .map(st => ({
+        ...st,
+        attNum: parseFloat(toEnDigits(st.att).trim())
+      }))
+      .filter(st => !Number.isNaN(st.attNum) && st.attNum > 0)
+      .sort((a, b) => {
+        if (b.attNum !== a.attNum) return b.attNum - a.attNum;
+        return a.rollNum - b.rollNum;
+      })
+      .slice(0, 3);
 
-    const overallPassRate = totalExaminees > 0 ? ((overallPassCount / totalExaminees) * 100).toFixed(2) : '0.00';
-    const overallFailRate = totalExaminees > 0 ? ((overallFailCount / totalExaminees) * 100).toFixed(2) : '0.00';
-
-    let subjectRowsHTML = '';
-    summarySubjectsList.forEach((s, index) => {
-      const st = subStats[s.key];
-      const pRate = st.examinees > 0 ? ((st.pass / st.examinees) * 100).toFixed(1) : '0.0';
-      const rowBg = s.isCombined
-        ? 'background:#eff6ff;font-weight:700;'
-        : (s.isOptional ? 'background:#fefce8;font-weight:700;' : '');
-      subjectRowsHTML += `
-        <tr style="${rowBg}">
-          <td>${toBnNum(String(index + 1).padStart(2, '0'))}</td>
-          <td class="subj-name">${escapeHtml(s.label)}</td>
-          <td>${toBnNum(s.max)}</td>
-          <td>${toBnNum(st.examinees)}</td>
-          <td class="col-pass">${toBnNum(st.pass)}</td>
-          <td class="col-fail">${toBnNum(st.fail)}</td>
-          <td>${toBnNum(pRate)}%</td>
-          <td>${toBnNum(st.highest)}</td>
-          <td>${toBnNum(st.grades['A+'])}</td>
-          <td>${toBnNum(st.grades['A'])}</td>
-          <td>${toBnNum(st.grades['A-'])}</td>
-          <td>${toBnNum(st.grades['B'])}</td>
-          <td>${toBnNum(st.grades['C'])}</td>
-          <td class="col-fail">${toBnNum(st.grades['F'])}</td>
-        </tr>
-      `;
-    });
-
-    const pct = (cnt) => totalExaminees > 0 ? toBnNum(((cnt / totalExaminees) * 100).toFixed(2)) + '%' : '০.০০%';
+    const bn2 = (n) => toBnNum(String(n).padStart(2, '0'));
+    const formatRollBn = (rollStr) => {
+      const cleaned = toEnDigits(rollStr).trim();
+      if (/^\d+$/.test(cleaned)) return toBnNum(cleaned.padStart(2, '0'));
+      return toBnNum(rollStr || '');
+    };
     const safeFilePart = (str) => String(str || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    const failSubRow = (idx, labelText) => {
+      const item = topFailSubjects[idx];
+      return `
+        <div class="subfail-row">
+          <span class="subfail-ord">${labelText}</span>
+          <div class="box subfail-name" contenteditable="true">${item ? escapeHtml(item.label) : ''}</div>
+          <span class="inline-lbl">সংখ্যা</span>
+          <div class="box subfail-cnt" contenteditable="true">${item ? bn2(item.fail) : ''}</div>
+          <span class="inline-lbl">বিষয় শিক্ষক</span>
+          <div class="box subfail-teacher" contenteditable="true"></div>
+        </div>
+      `;
+    };
+
+    const meritRow = (idx, rankLabel) => {
+      const st = meritTop3[idx];
+      return `
+        <div class="merit-row">
+          <span class="rank-lbl">${rankLabel}</span>
+          <div class="box merit-name" contenteditable="true">${st ? escapeHtml(st.name || '') : ''}</div>
+          <span class="inline-lbl">ক্রমিক নং</span>
+          <div class="box merit-roll" contenteditable="true">${st ? escapeHtml(formatRollBn(st.rollStr)) : ''}</div>
+          <span class="inline-lbl">প্রাপ্ত নম্বর</span>
+          <div class="box merit-marks" contenteditable="true">${st ? toBnNum(st.grandTotalMarks) : ''}</div>
+          <span class="inline-lbl">জিপিএ</span>
+          <div class="box merit-gpa" contenteditable="true">${st ? toBnNum(st.finalGPA.toFixed(2)) : ''}</div>
+        </div>
+      `;
+    };
+
+    const attRow = (idx, rankLabel) => {
+      const st = attendanceTop3[idx];
+      return `
+        <div class="att-row">
+          <span class="rank-lbl">${rankLabel}</span>
+          <div class="box att-name" contenteditable="true">${st ? escapeHtml(st.name || '') : ''}</div>
+          <span class="att-days-lbl">উপস্থিত দিবস</span>
+          <div class="box att-days" contenteditable="true">${st ? escapeHtml(toBnNum(st.att)) : ''}</div>
+          <span class="unit-lbl">দিন</span>
+        </div>
+      `;
+    };
 
     const summaryWin = openPopupSafely();
     if (!summaryWin) return;
@@ -2753,35 +2758,23 @@
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ফলাফল সারসংক্ষেপ (Result Summary) - ${escapeHtml(className)} (${escapeHtml(groupName)} - ${escapeHtml(section)})</title>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+        <title>পরীক্ষার ফলাফল ও তথ্য বিবরণী - ${escapeHtml(className)} (${escapeHtml(groupName)} - ${escapeHtml(section)})</title>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
         <style>
-          :root {
-            --primary: #1e3a8a;
-            --primary-light: #eff6ff;
-            --border-color: #64748b;
-            --table-header: #1e293b;
-            --success-bg: #ecfdf5;
-            --success-text: #047857;
-            --danger-bg: #fef2f2;
-            --danger-text: #b91c1c;
-            --warning-text: #b45309;
-            --text-dark: #0f172a;
-            --text-muted: #475569;
-          }
           * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Kalpurush', sans-serif;
+            font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            -webkit-font-smoothing: antialiased;
           }
           body {
             background: #cbd5e1;
-            color: var(--text-dark);
+            color: #0f172a;
             padding: 14px 10px 24px;
           }
 
@@ -2799,14 +2792,14 @@
             flex-wrap: wrap;
             gap: 10px;
           }
-          .toolbar-info { font-size: 13.5px; color: var(--text-muted); font-weight: 700; }
+          .toolbar-info { font-size: 13.5px; color: #334155; font-weight: 700; }
           .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
           .btn {
             padding: 9px 16px; border-radius: 8px; border: none; font-size: 14px;
             font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff;
           }
           .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-          .btn-print { background: var(--primary); }
+          .btn-print { background: #1e3a8a; }
           .btn-print:hover { background: #172554; }
           .btn-pdf { background: #dc2626; }
           .btn-pdf:hover { background: #b91c1c; }
@@ -2822,171 +2815,484 @@
             min-height: 297mm;
             margin: 0 auto;
             background: #ffffff;
-            padding: 6mm;
+            padding: 11mm 13mm 10mm 13mm;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-          }
-          .sheet-border {
-            border: 2.5px solid var(--primary);
-            padding: 11px 13px;
-            min-height: 285mm;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 7px;
+            color: #0f172a;
           }
 
-          .top-content-flex {
+          .form-main {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+          }
+
+          /* Header */
+          .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0f172a;
+          }
+          .form-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            flex-shrink: 0;
+          }
+          .form-title-block {
+            text-align: center;
+            line-height: 1.2;
+          }
+          .form-inst-name {
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.2px;
+          }
+          .form-subtitle {
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 19.5px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 3px;
+          }
+
+          /* Class / Section / Shift dotted line */
+          .meta-line {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 22px;
+            margin: 2px 0 6px 0;
+          }
+          .meta-field {
+            display: flex;
+            align-items: flex-end;
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 7px;
+            gap: 8px;
+          }
+          .meta-field-label {
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            white-space: nowrap;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #334155;
+          }
+          .meta-dotted {
+            flex: 1;
+            border-bottom: 1.6px dotted #0f172a;
+            text-align: center;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: #0b3d91;
+            min-height: 24px;
+            line-height: 1.2;
+            padding-bottom: 1px;
           }
 
-          .inst-header {
+          /* Common Entry Box (Distinctly crisp & clearly separated from labels) */
+          .box {
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b3d91;
+            padding: 2px 7px;
+            background: #ffffff;
+            line-height: 1.15;
+            letter-spacing: 0.2px;
+          }
+          .box:focus, [contenteditable="true"]:focus {
+            outline: 2px solid #2563eb;
+            background: #eff6ff;
+          }
+
+          /* Section 01-06 + Compact Total Fail Box on the Right */
+          .stat-top-wrap {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px double var(--primary);
-            padding-bottom: 6px;
+            gap: 14px;
           }
-          .inst-logo { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; }
-          .inst-center { text-align: center; flex: 1; line-height: 1.22; padding: 0 8px; }
-          .inst-name { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 21px; font-weight: 700; color: var(--primary); }
-          .inst-name-en { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 800; color: #991b1b; letter-spacing: 0.4px; }
-          .inst-address { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
-          .badge-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
-          .exam-title-badge {
-            display: inline-block; background: var(--primary); color: #fff;
-            padding: 2px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
-          }
-          .report-subtitle { font-size: 14px; font-weight: 700; color: #0f172a; text-decoration: underline; text-underline-offset: 3px; }
-
-          .meta-info-grid {
-            display: grid; grid-template-columns: 0.9fr 1.5fr 0.8fr 0.9fr 1fr;
-            border: 1.5px solid var(--border-color); border-radius: 6px;
-            background: #f8fafc; overflow: hidden;
-          }
-          .meta-cell {
-            padding: 5px 8px; border-right: 1px solid var(--border-color);
-            font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px;
-          }
-          .meta-cell:last-child { border-right: none; }
-          .meta-label { color: var(--text-muted); font-weight: 700; white-space: nowrap; }
-          .meta-val { font-weight: 700; color: var(--text-dark); white-space: nowrap; }
-
-          .sec-title {
-            font-size: 12.5px; font-weight: 700; color: #ffffff; background: var(--table-header);
-            padding: 4px 10px; border-radius: 5px 5px 0 0; display: flex; justify-content: space-between; align-items: center;
-          }
-
-          .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 5px; }
-          .kpi-box { border: 1.5px solid var(--border-color); border-radius: 6px; padding: 5px 4px; text-align: center; background: #fff; }
-          .kpi-box.pass-box { background: var(--success-bg); border-color: #6ee7b7; }
-          .kpi-box.fail-box { background: var(--danger-bg); border-color: #fca5a5; }
-          .kpi-box.rate-box { background: var(--primary-light); border-color: #93c5fd; }
-          .kpi-num { font-size: 17px; font-weight: 700; line-height: 1.15; }
-          .pass-box .kpi-num { color: var(--success-text); }
-          .fail-box .kpi-num { color: var(--danger-text); }
-          .rate-box .kpi-num { color: var(--primary); }
-          .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
-
-          .table-stretch-wrap {
-            flex: 1;
+          .stat-list {
             display: flex;
             flex-direction: column;
+            gap: 7px;
           }
-          table.summary-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11.5px;
-          }
-          .table-stretch-wrap table.summary-table {
-            flex: 1;
-          }
-          table.summary-table th, table.summary-table td {
-            border: 1px solid #475569;
-            padding: 3px 4px;
-            text-align: center;
-            line-height: 1.2;
-            vertical-align: middle;
-          }
-          table.summary-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; font-size: 11.5px; }
-          table.summary-table td.subj-name { text-align: left; font-weight: 700; padding-left: 6px; }
-          table.summary-table td.roll-list-cell {
-            font-size: ${failRollsFontSize};
-            line-height: 1.2;
-            word-break: break-word;
-            text-align: left;
-            padding: 3px 5px;
-          }
-          table.summary-table td.topper-cell {
-            text-align: left;
-            padding: 3px 6px;
-            line-height: 1.25;
-          }
-
-          .col-pass { background: var(--success-bg); color: var(--success-text); font-weight: 700; }
-          .col-fail { background: var(--danger-bg); color: var(--danger-text); font-weight: 700; }
-          .total-row td { background: #f8fafc; font-weight: 700; }
-
-          .analytics-row {
-            display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
-            gap: 10px;
-            align-items: stretch;
-          }
-          .analytics-col {
+          .stat-row {
             display: flex;
-            flex-direction: column;
+            align-items: center;
           }
-          .analytics-col table.summary-table {
-            flex: 1;
-          }
-
-          .bottom-footer-wrap {
-            page-break-inside: avoid;
-            break-inside: avoid;
-            margin-top: 5px;
-          }
-          .signature-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
-            margin-top: 42px; padding-top: 4px; text-align: center;
-          }
-          .sig-box {
-            position: relative;
-            border-top: 1.5px dashed #1e293b;
-            padding-top: 5px;
-            font-size: 12.5px;
-            font-weight: 700;
+          .stat-label {
+            width: 248px;
+            flex-shrink: 0;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 600;
             color: #1e293b;
           }
-          .principal-sign-img {
-            position: absolute;
-            bottom: calc(100% + 2px);
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: 135px;
-            max-height: 42px;
+          .stat-single-box {
+            width: 210px;
+            height: 30px;
+          }
+          .stat-triple-box {
+            width: 210px;
+            height: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            background: #ffffff;
+            overflow: hidden;
+          }
+          .stat-triple-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b3d91;
+            border-right: 1.5px solid #0f172a;
+            line-height: 1.15;
+          }
+          .stat-triple-cell:last-child {
+            border-right: none;
+          }
+          .stat-unit {
+            margin-left: 20px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+          }
+
+          .total-fail-box {
+            width: 132px;
+            flex-shrink: 0;
+            border: 1.6px solid #0f172a;
+            border-radius: 3px;
+            overflow: hidden;
+            text-align: center;
+            background: #ffffff;
+          }
+          .total-fail-hdr {
+            background: #e2e8f0;
+            border-bottom: 1.5px solid #0f172a;
+            padding: 5px 6px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0f172a;
+          }
+          .total-fail-val {
+            padding: 9px 6px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #b91c1c;
+            line-height: 1.2;
+          }
+
+          /* Section 07 GPA Row */
+          .gpa-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+          }
+          .gpa-label {
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+          }
+          .gpa-table {
+            flex: 1;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 1.6px solid #0f172a;
+          }
+          .gpa-table td {
+            border: 1.4px solid #0f172a;
+            height: 30px;
+            text-align: center;
+            vertical-align: middle;
+            padding: 1px 3px;
+          }
+          .gpa-table td.gpa-hdr {
+            background: #e2e8f0;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0f172a;
+          }
+          .gpa-table td.gpa-val {
+            background: #ffffff;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b3d91;
+          }
+
+          /* Section 08 Subject-wise fail (Spacious Teacher Name Boxes) */
+          .subfail-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-top: 2px;
+          }
+          .subfail-title {
+            width: 162px;
+            flex-shrink: 0;
+            padding-top: 6px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+          }
+          .subfail-rows {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+          }
+          .subfail-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+          }
+          .subfail-ord {
+            width: 56px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+          }
+          .subfail-name {
+            width: 102px;
+            min-height: 32px;
+            flex-shrink: 0;
+            justify-content: flex-start;
+            padding-left: 6px;
+            font-size: 15.5px;
+          }
+          .inline-lbl {
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
+            padding: 0 2px;
+          }
+          .subfail-cnt {
+            width: 44px;
+            min-height: 32px;
+            flex-shrink: 0;
+          }
+          .subfail-teacher {
+            flex: 1;
+            min-width: 185px;
+            min-height: 32px;
+            justify-content: flex-start;
+            padding-left: 8px;
+            font-size: 16.5px;
+          }
+
+          /* Section 09 & 10 Headings & Rows */
+          .section-block {
+            margin-top: 4px;
+          }
+          .block-heading {
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            padding-bottom: 2px;
+            border-bottom: 1.5px solid #cbd5e1;
+            display: inline-block;
+          }
+          .rows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+          }
+          .merit-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .rank-lbl {
+            width: 112px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+          }
+          .merit-name {
+            flex: 1;
+            justify-content: flex-start;
+            padding-left: 8px;
+            font-size: 16.5px;
+          }
+          .merit-roll {
+            width: 72px;
+            flex-shrink: 0;
+          }
+          .merit-marks {
+            width: 78px;
+            flex-shrink: 0;
+          }
+          .merit-gpa {
+            width: 68px;
+            flex-shrink: 0;
+          }
+
+          /* Section 10 Attendance position */
+          .att-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .att-name {
+            flex: 1;
+            justify-content: flex-start;
+            padding-left: 8px;
+            font-size: 16.5px;
+          }
+          .att-days-lbl {
+            white-space: nowrap;
+            margin-left: 14px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+          }
+          .att-days {
+            width: 122px;
+            flex-shrink: 0;
+          }
+          .unit-lbl {
+            margin-left: 4px;
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+          }
+
+          /* Section 11 Advice & Remarks */
+          .remarks-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 6px;
+          }
+          .remarks-label {
+            white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #0f172a;
+            padding-top: 4px;
+          }
+          .remarks-box {
+            flex: 1;
+            min-height: 90px;
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            padding: 6px 10px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #0b3d91;
+            line-height: 1.4;
+            background: #ffffff;
+          }
+
+          /* Bottom Signature Boxes */
+          .bottom-signatures {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-top: 20px;
+          }
+          .sig-card {
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          }
+          .sig-card.teacher-card {
+            width: 56%;
+          }
+          .sig-card.sign-date-card {
+            width: 34%;
+          }
+          .sig-card-top {
+            height: 46px;
+            border-bottom: 1.5px solid #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2px 10px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b3d91;
+            background: #ffffff;
+          }
+          .sig-card-bottom {
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f1f5f9;
+          }
+          .class-teacher-sign-img {
+            max-width: 120px;
+            max-height: 40px;
             width: auto;
             height: auto;
             object-fit: contain;
             pointer-events: none;
             mix-blend-mode: multiply;
           }
-          .sheet-footer-note {
-            display: flex; justify-content: space-between; font-size: 11px;
-            color: var(--text-muted); border-top: 1px solid #cbd5e1; padding-top: 4px; margin-top: 7px; font-weight: 700;
-          }
 
           @page {
             size: A4 portrait;
-            margin: 6mm;
+            margin: 0mm;
           }
 
           @media print {
             html, body {
-              width: 100% !important;
+              width: 210mm !important;
               min-width: 0 !important;
               height: auto !important;
               background: #fff !important;
@@ -3000,16 +3306,11 @@
               padding: 0 !important;
             }
             .a4-sheet {
-              width: 100% !important;
-              min-height: 284mm !important;
-              height: auto !important;
+              width: 210mm !important;
+              min-height: 296mm !important;
               box-shadow: none !important;
               margin: 0 !important;
-              padding: 0 !important;
-            }
-            .sheet-border {
-              min-height: 284mm !important;
-              height: auto !important;
+              padding: 10mm 13mm 10mm 13mm !important;
             }
           }
         </style>
@@ -3017,7 +3318,7 @@
       <body>
         <div class="toolbar">
           <div class="toolbar-info">
-            ✅ স্ট্যান্ডার্ড A4 মাপে সেট করা হয়েছে (সর্বোত্তম মানের জন্য <b>প্রিন্ট → Save as PDF</b> ব্যবহার করুন)।
+            ✅ পরীক্ষার ফলাফল ও তথ্য বিবরণী (A4 ফরম্যাট — যেকোনো ঘরে ক্লিক করে সরাসরি এডিট করা যাবে)
           </div>
           <div class="toolbar-actions">
             <button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট / Save as PDF (A4)</button>
@@ -3027,224 +3328,155 @@
 
         <div class="sheet-scroll-wrap">
           <div class="a4-sheet" id="summarySheetArea">
-            <div class="sheet-border">
-              <div class="top-content-flex">
-                <div class="inst-header">
-                  <img src="${LOGO_URL}" class="inst-logo" alt="Logo" crossorigin="anonymous">
-                  <div class="inst-center">
-                    <div class="inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</div>
-                    <div class="inst-name-en" contenteditable="true">IBNE TAIMIYA SCHOOL &amp; COLLEGE</div>
-                    <div class="inst-address" contenteditable="true">টমছমব্রীজ, কুমিল্লা | E-mail: ibntaimia1979@gmail.com | Web: www.itsc.edu.bd</div>
-                    <div class="badge-row">
-                      <span class="exam-title-badge" contenteditable="true">বার্ষিক পরীক্ষা - ${escapeHtml(toBnNum(examYear))}</span>
-                      <span class="report-subtitle" contenteditable="true">ফলাফল সারসংক্ষেপ প্রতিবেদন (Result Summary Sheet)</span>
-                    </div>
-                  </div>
-                  <div style="width:60px; flex-shrink:0;"></div>
-                </div>
-
-                <div class="meta-info-grid">
-                  <div class="meta-cell">
-                    <span class="meta-label">শ্রেণি:</span>
-                    <span class="meta-val" contenteditable="true">${escapeHtml(className)}</span>
-                  </div>
-                  <div class="meta-cell">
-                    <span class="meta-label">বিভাগ:</span>
-                    <span class="meta-val" contenteditable="true">${escapeHtml(groupName)}</span>
-                  </div>
-                  <div class="meta-cell">
-                    <span class="meta-label">শাখা:</span>
-                    <span class="meta-val" contenteditable="true">${escapeHtml(section)}</span>
-                  </div>
-                  <div class="meta-cell">
-                    <span class="meta-label">শিফট:</span>
-                    <span class="meta-val" contenteditable="true">${escapeHtml(shift)}</span>
-                  </div>
-                  <div class="meta-cell">
-                    <span class="meta-label">তারিখ:</span>
-                    <span class="meta-val" contenteditable="true">${todayStr}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="sec-title">
-                    <span>১. এক নজরে সামগ্রিক ফলাফল (Overall Pass/Fail Statistics)</span>
-                    <span style="font-size:11px;font-weight:400;">৯টি আবশ্যিক ও ১টি ঐচ্ছিক বিষয়ের ফলাফলের ভিত্তিতে</span>
-                  </div>
-                  <div class="kpi-grid">
-                    <div class="kpi-box">
-                      <div class="kpi-num" contenteditable="true">${toBnNum(totalStudents)}</div>
-                      <div class="kpi-label">মোট শিক্ষার্থী</div>
-                    </div>
-                    <div class="kpi-box">
-                      <div class="kpi-num" contenteditable="true">${toBnNum(totalExaminees)}</div>
-                      <div class="kpi-label">মোট পরীক্ষার্থী</div>
-                    </div>
-                    <div class="kpi-box">
-                      <div class="kpi-num" style="color:var(--warning-text);" contenteditable="true">${toBnNum(totalAbsent)}</div>
-                      <div class="kpi-label">অনুপস্থিত</div>
-                    </div>
-                    <div class="kpi-box pass-box">
-                      <div class="kpi-num" contenteditable="true">${toBnNum(overallPassCount)}</div>
-                      <div class="kpi-label">মোট উত্তীর্ণ (পাশ)</div>
-                    </div>
-                    <div class="kpi-box fail-box">
-                      <div class="kpi-num" contenteditable="true">${toBnNum(overallFailCount)}</div>
-                      <div class="kpi-label">মোট অনুত্তীর্ণ (ফেইল)</div>
-                    </div>
-                    <div class="kpi-box rate-box">
-                      <div class="kpi-num" contenteditable="true">${toBnNum(overallPassRate)}%</div>
-                      <div class="kpi-label">পাশের হার (%)</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="table-stretch-wrap">
-                  <div class="sec-title">
-                    <span>২. বিষয়ভিত্তিক পাশ-ফেইল ও গ্রেড বিবরণী (Subject-wise Breakdown)</span>
-                  </div>
-                  <table class="summary-table">
-                    <thead>
-                      <tr>
-                        <th rowspan="2" style="width:26px;">ক্র.</th>
-                        <th rowspan="2" style="text-align:left;padding-left:6px;">বিষয়ের নাম (Subject)</th>
-                        <th rowspan="2" style="width:40px;">পূর্ণমান</th>
-                        <th rowspan="2" style="width:46px;">পরীক্ষার্থী</th>
-                        <th rowspan="2" class="col-pass" style="width:44px;">পাশ</th>
-                        <th rowspan="2" class="col-fail" style="width:44px;">ফেইল</th>
-                        <th rowspan="2" style="width:50px;">পাশের হার</th>
-                        <th rowspan="2" style="width:42px;">সর্বোচ্চ</th>
-                        <th colspan="6">বিষয়ভিত্তিক প্রাপ্ত গ্রেড সংখ্যা</th>
-                      </tr>
-                      <tr>
-                        <th style="width:30px;">A+</th>
-                        <th style="width:30px;">A</th>
-                        <th style="width:30px;">A-</th>
-                        <th style="width:30px;">B</th>
-                        <th style="width:30px;">C</th>
-                        <th class="col-fail" style="width:30px;">F</th>
-                      </tr>
-                    </thead>
-                    <tbody contenteditable="true">
-                      ${subjectRowsHTML}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="analytics-row">
-                  <div class="analytics-col">
-                    <div class="sec-title">
-                      <span>৩. জিপিএ / গ্রেডভিত্তিক ফলাফল</span>
-                    </div>
-                    <table class="summary-table">
-                      <thead>
-                        <tr>
-                          <th>গ্রেড</th>
-                          <th>জিপিএ (GPA)</th>
-                          <th>সংখ্যা</th>
-                          <th>শতকরা (%)</th>
-                        </tr>
-                      </thead>
-                      <tbody contenteditable="true">
-                        <tr>
-                          <td><strong>A+</strong></td>
-                          <td>৫.০০</td>
-                          <td class="col-pass">${toBnNum(gpaDist['A+'])} জন</td>
-                          <td>${pct(gpaDist['A+'])}</td>
-                        </tr>
-                        <tr>
-                          <td><strong>A</strong></td>
-                          <td>৪.০০ - ৪.৯৯</td>
-                          <td>${toBnNum(gpaDist['A'])} জন</td>
-                          <td>${pct(gpaDist['A'])}</td>
-                        </tr>
-                        <tr>
-                          <td><strong>A-</strong></td>
-                          <td>৩.৫০ - ৩.৯৯</td>
-                          <td>${toBnNum(gpaDist['A-'])} জন</td>
-                          <td>${pct(gpaDist['A-'])}</td>
-                        </tr>
-                        <tr>
-                          <td><strong>B</strong></td>
-                          <td>৩.০০ - ৩.৪৯</td>
-                          <td>${toBnNum(gpaDist['B'])} জন</td>
-                          <td>${pct(gpaDist['B'])}</td>
-                        </tr>
-                        <tr>
-                          <td><strong>C</strong></td>
-                          <td>২.০০ - ২.৯৯</td>
-                          <td>${toBnNum(gpaDist['C'])} জন</td>
-                          <td>${pct(gpaDist['C'])}</td>
-                        </tr>
-                        <tr>
-                          <td class="col-fail"><strong>F (ফেইল)</strong></td>
-                          <td class="col-fail">০.০০</td>
-                          <td class="col-fail">${toBnNum(gpaDist['F'])} জন</td>
-                          <td class="col-fail">${pct(gpaDist['F'])}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <div class="analytics-col">
-                    <div class="sec-title" style="background:#991b1b;">
-                      <span>৪. অকৃতকার্য (Fail) ও মেধা বিশ্লেষণ</span>
-                    </div>
-                    <table class="summary-table">
-                      <thead>
-                        <tr>
-                          <th style="text-align:left;padding-left:6px;width:36%;">বিবরণ</th>
-                          <th style="width:18%;">সংখ্যা</th>
-                          <th style="width:46%;">রোল নম্বর / তথ্য</th>
-                        </tr>
-                      </thead>
-                      <tbody contenteditable="true">
-                        <tr>
-                          <td class="subj-name">১টি বিষয়ে ফেইল</td>
-                          <td class="col-fail">${toBnNum(failBySubCount[1].length)} জন</td>
-                          <td class="roll-list-cell">${formatFailRolls(failBySubCount[1])}</td>
-                        </tr>
-                        <tr>
-                          <td class="subj-name">২টি বিষয়ে ফেইল</td>
-                          <td class="col-fail">${toBnNum(failBySubCount[2].length)} জন</td>
-                          <td class="roll-list-cell">${formatFailRolls(failBySubCount[2])}</td>
-                        </tr>
-                        <tr>
-                          <td class="subj-name">৩টি বিষয়ে ফেইল</td>
-                          <td class="col-fail">${toBnNum(failBySubCount[3].length)} জন</td>
-                          <td class="roll-list-cell">${formatFailRolls(failBySubCount[3])}</td>
-                        </tr>
-                        <tr>
-                          <td class="subj-name">৪+ বিষয়ে ফেইল</td>
-                          <td class="col-fail">${toBnNum(failBySubCount[4].length)} জন</td>
-                          <td class="roll-list-cell">${formatFailRolls(failBySubCount[4])}</td>
-                        </tr>
-                        <tr class="total-row">
-                          <td class="subj-name">সর্বমোট ফেইল</td>
-                          <td class="col-fail">${toBnNum(overallFailCount)} জন</td>
-                          <td style="text-align:left;padding-left:6px;">ফেইলের হার: ${toBnNum(overallFailRate)}%</td>
-                        </tr>
-                        <tr>
-                          <td class="subj-name">১ম স্থান (1st)</td>
-                          <td class="${topStudent ? 'col-pass' : 'col-fail'}">${topStudent ? 'রোল: ' + escapeHtml(toBnNum(topStudent.roll)) : '-'}</td>
-                          <td class="topper-cell">${topStudent ? `<strong>${escapeHtml(topStudent.name || '-')}</strong><br><span style="font-size:11px;">মোট: ${toBnNum(topStudent.total)} | GPA: ${toBnNum(topStudent.gpa.toFixed(2))}</span>` : 'কেউ উত্তীর্ণ হয়নি'}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+            <div class="form-main">
+              <!-- শিরোনাম -->
+              <div class="form-header">
+                <img src="${LOGO_URL}" class="form-logo" alt="Logo" crossorigin="anonymous">
+                <div class="form-title-block">
+                  <div class="form-inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
+                  <div class="form-subtitle" contenteditable="true">পরীক্ষার ফলাফল ও তথ্য বিবরণী</div>
                 </div>
               </div>
 
-              <div class="bottom-footer-wrap">
-                <div class="signature-grid">
-                  <div class="sig-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="principal-sign-img" alt="শ্রেণি শিক্ষকের স্বাক্ষর" crossorigin="anonymous">` : ''}<span contenteditable="true">শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
-                  <div class="sig-box" contenteditable="true">শিফট ইনচার্জের স্বাক্ষর</div>
-                  <div class="sig-box"><img src="${PRINCIPAL_SIGN_URL}" class="principal-sign-img" alt="অধ্যক্ষের স্বাক্ষর" crossorigin="anonymous"><span contenteditable="true">অধ্যক্ষের স্বাক্ষর</span></div>
+              <!-- শ্রেণি / শাখা / শিফট -->
+              <div class="meta-line">
+                <div class="meta-field">
+                  <span class="meta-field-label">শ্রেণি:</span>
+                  <span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span>
                 </div>
-                <div class="sheet-footer-note">
-                  <span contenteditable="true">প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট) - ইবনে তাইমিয়া স্কুল এন্ড কলেজ</span>
-                  <span>ফলাফল সারসংক্ষেপ (A4)</span>
+                <div class="meta-field">
+                  <span class="meta-field-label">শাখা:</span>
+                  <span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span>
                 </div>
+                <div class="meta-field">
+                  <span class="meta-field-label">শিফট:</span>
+                  <span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span>
+                </div>
+              </div>
+
+              <!-- ০১ - ০৬ ও ডানে ছোট করে মোট ফেল -->
+              <div class="stat-top-wrap">
+                <div class="stat-list">
+                  <div class="stat-row">
+                    <span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৪. এক/দুই/তিন বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[1])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[2])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[3])}</div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৫. চার/পাঁচ/ছয় বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[4])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[5])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[6])}</div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৬. সব বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${failBucket.all > 0 ? bn2(failBucket.all) : ''}</div>
+                      <div class="stat-triple-cell" contenteditable="true"></div>
+                      <div class="stat-triple-cell" contenteditable="true"></div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+                </div>
+
+                <div class="total-fail-box">
+                  <div class="total-fail-hdr">মোট ফেল</div>
+                  <div class="total-fail-val" contenteditable="true">${bn2(overallFailCount)} জন</div>
+                </div>
+              </div>
+
+              <!-- ০৭. জিপিএ-এর হিসাব -->
+              <div class="gpa-row">
+                <span class="gpa-label">০৭. জিপিএ-এর হিসাব:</span>
+                <table class="gpa-table">
+                  <tr>
+                    <td class="gpa-hdr">৫.০০</td>
+                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
+                    <td class="gpa-hdr">৪.০০</td>
+                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
+                    <td class="gpa-hdr">৩.৫০</td>
+                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
+                    <td class="gpa-hdr">৩.০০</td>
+                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
+                    <td class="gpa-hdr">২.০০</td>
+                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- ০৮. বিষয় ভিত্তিক ফেল করেছে -->
+              <div class="subfail-section">
+                <span class="subfail-title">০৮. বিষয় ভিত্তিক ফেল করেছে:</span>
+                <div class="subfail-rows">
+                  ${failSubRow(0, '১ম বিষয়:')}
+                  ${failSubRow(1, '২য় বিষয়:')}
+                  ${failSubRow(2, '৩য় বিষয়:')}
+                </div>
+              </div>
+
+              <!-- ০৯. মেধা ভিত্তিক অবস্থান -->
+              <div class="section-block">
+                <div class="block-heading">০৯. মেধা ভিত্তিক অবস্থান</div>
+                <div class="rows-stack">
+                  ${meritRow(0, 'প্রথম স্থান : নাম')}
+                  ${meritRow(1, 'দ্বিতীয় স্থান : নাম')}
+                  ${meritRow(2, 'তৃতীয় স্থান : নাম')}
+                </div>
+              </div>
+
+              <!-- ১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান -->
+              <div class="section-block">
+                <div class="block-heading">১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান</div>
+                <div class="rows-stack">
+                  ${attRow(0, 'প্রথম স্থান : নাম')}
+                  ${attRow(1, 'দ্বিতীয় স্থান : নাম')}
+                  ${attRow(2, 'তৃতীয় স্থান : নাম')}
+                </div>
+              </div>
+
+              <!-- ১১. পরামর্শ ও মন্তব্য -->
+              <div class="remarks-section">
+                <span class="remarks-label">১১. পরামর্শ ও মন্তব্য:</span>
+                <div class="remarks-box" contenteditable="true"></div>
+              </div>
+            </div>
+
+            <!-- নিচের স্বাক্ষর ও শ্রেণি শিক্ষকের নাম -->
+            <div class="bottom-signatures">
+              <div class="sig-card teacher-card">
+                <div class="sig-card-top" contenteditable="true"></div>
+                <div class="sig-card-bottom">শ্রেণি শিক্ষকের নাম</div>
+              </div>
+              <div class="sig-card sign-date-card">
+                <div class="sig-card-top" contenteditable="true">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" class="class-teacher-sign-img" alt="স্বাক্ষর" crossorigin="anonymous">` : ''}</div>
+                <div class="sig-card-bottom">স্বাক্ষর ও তারিখ</div>
               </div>
             </div>
           </div>
