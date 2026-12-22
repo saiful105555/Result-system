@@ -2755,7 +2755,7 @@
   }
 
   /* =====================================================================
-     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (পরীক্ষার ফলাফল ও তথ্য বিবরণী — 100% ছবির অনুরূপ)
+     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (পরীক্ষার ফলাফল ও তথ্য বিবরণী — স্পষ্ট ফন্ট ও ঘর)
      ===================================================================== */
   function openResultSummarySheet() {
     saveDataToCache();
@@ -2795,6 +2795,7 @@
     const totalStudents = evaluatedList.length;
     let totalExaminees = 0;
     let overallPassCount = 0;
+    let overallFailCount = 0;
 
     const failBucket = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, all: 0 };
     const gpaDist = { '5.00': 0, '4.00': 0, '3.50': 0, '3.00': 0, '2.00': 0 };
@@ -2813,6 +2814,7 @@
       });
 
       if (st.failedCount > 0) {
+        overallFailCount++;
         if (st.failedCount >= 1 && st.failedCount <= 6) {
           failBucket[st.failedCount]++;
         } else {
@@ -2919,7 +2921,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>পরীক্ষার ফলাফল ও তথ্য বিবরণী - ${escapeHtml(className)} (${escapeHtml(section)})</title>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
         <style>
@@ -2930,10 +2932,11 @@
             font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            -webkit-font-smoothing: antialiased;
           }
           body {
             background: #cbd5e1;
-            color: #000000;
+            color: #0f172a;
             padding: 14px 10px 24px;
           }
 
@@ -2974,18 +2977,18 @@
             min-height: 297mm;
             margin: 0 auto;
             background: #ffffff;
-            padding: 12mm 14mm 11mm 14mm;
+            padding: 11mm 13mm 10mm 13mm;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            color: #000000;
+            color: #0f172a;
           }
 
           .form-main {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 10px;
           }
 
           /* Header */
@@ -2994,7 +2997,8 @@
             align-items: center;
             justify-content: center;
             gap: 14px;
-            margin-bottom: 4px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0f172a;
           }
           .form-logo {
             width: 68px;
@@ -3004,21 +3008,21 @@
           }
           .form-title-block {
             text-align: center;
-            line-height: 1.18;
+            line-height: 1.2;
           }
           .form-inst-name {
             font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: #000;
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
             letter-spacing: 0.2px;
           }
           .form-subtitle {
             font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 21px;
+            font-size: 19.5px;
             font-weight: 700;
-            color: #000;
-            margin-top: 2px;
+            color: #1e293b;
+            margin-top: 3px;
           }
 
           /* Class / Section / Shift dotted line */
@@ -3026,9 +3030,8 @@
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 20px;
-            font-size: 16px;
-            margin: 4px 0 8px 0;
+            gap: 22px;
+            margin: 2px 0 6px 0;
           }
           .meta-field {
             display: flex;
@@ -3037,39 +3040,54 @@
             gap: 8px;
           }
           .meta-field-label {
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
             white-space: nowrap;
-            font-weight: 600;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #334155;
           }
           .meta-dotted {
             flex: 1;
-            border-bottom: 1.4px dotted #000;
+            border-bottom: 1.6px dotted #0f172a;
             text-align: center;
-            font-size: 17px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 18.5px;
             font-weight: 700;
-            min-height: 22px;
+            color: #0b3d91;
+            min-height: 24px;
             line-height: 1.2;
             padding-bottom: 1px;
           }
 
-          /* Common input box */
+          /* Common Entry Box (Distinctly crisp & clearly separated from labels) */
           .box {
-            border: 1.2px solid #000000;
-            min-height: 28px;
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            min-height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
             font-weight: 700;
-            padding: 1px 6px;
-            background: #fff;
+            color: #0b3d91;
+            padding: 2px 7px;
+            background: #ffffff;
             line-height: 1.15;
+            letter-spacing: 0.2px;
           }
           .box:focus, [contenteditable="true"]:focus {
-            outline: 1.5px solid #2563eb;
+            outline: 2px solid #2563eb;
             background: #eff6ff;
           }
 
-          /* Section 01-06 */
+          /* Section 01-06 + Compact Total Fail Box on the Right */
+          .stat-top-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+          }
           .stat-list {
             display: flex;
             flex-direction: column;
@@ -3078,39 +3096,76 @@
           .stat-row {
             display: flex;
             align-items: center;
-            font-size: 16px;
           }
           .stat-label {
-            width: 245px;
+            width: 248px;
             flex-shrink: 0;
-            font-weight: 500;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
           }
           .stat-single-box {
-            width: 204px;
-            height: 28px;
+            width: 210px;
+            height: 30px;
           }
           .stat-triple-box {
-            width: 204px;
-            height: 28px;
+            width: 210px;
+            height: 30px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            border: 1.2px solid #000000;
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
+            background: #ffffff;
+            overflow: hidden;
           }
           .stat-triple-cell {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
             font-weight: 700;
-            border-right: 1.2px solid #000000;
+            color: #0b3d91;
+            border-right: 1.5px solid #0f172a;
             line-height: 1.15;
           }
           .stat-triple-cell:last-child {
             border-right: none;
           }
           .stat-unit {
-            margin-left: 28px;
-            font-size: 16px;
+            margin-left: 20px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+          }
+
+          .total-fail-box {
+            width: 132px;
+            flex-shrink: 0;
+            border: 1.6px solid #0f172a;
+            border-radius: 3px;
+            overflow: hidden;
+            text-align: center;
+            background: #ffffff;
+          }
+          .total-fail-hdr {
+            background: #e2e8f0;
+            border-bottom: 1.5px solid #0f172a;
+            padding: 5px 6px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0f172a;
+          }
+          .total-fail-val {
+            padding: 9px 6px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #b91c1c;
+            line-height: 1.2;
           }
 
           /* Section 07 GPA Row */
@@ -3119,43 +3174,58 @@
             align-items: center;
             gap: 10px;
             margin-top: 2px;
-            font-size: 16px;
           }
           .gpa-label {
             white-space: nowrap;
-            font-weight: 500;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
           }
           .gpa-table {
             flex: 1;
             border-collapse: collapse;
             table-layout: fixed;
+            border: 1.6px solid #0f172a;
           }
           .gpa-table td {
-            border: 1.2px solid #000000;
-            height: 28px;
+            border: 1.4px solid #0f172a;
+            height: 30px;
             text-align: center;
             vertical-align: middle;
-            font-size: 15.5px;
             padding: 1px 3px;
           }
-          .gpa-table td.gpa-val {
+          .gpa-table td.gpa-hdr {
+            background: #e2e8f0;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
             font-weight: 700;
-            font-size: 16px;
+            color: #0f172a;
+          }
+          .gpa-table td.gpa-val {
+            background: #ffffff;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b3d91;
           }
 
-          /* Section 08 Subject-wise fail */
+          /* Section 08 Subject-wise fail (Spacious Teacher Name Boxes) */
           .subfail-section {
             display: flex;
             align-items: flex-start;
-            gap: 8px;
+            gap: 6px;
             margin-top: 2px;
-            font-size: 16px;
           }
           .subfail-title {
-            width: 192px;
+            width: 162px;
             flex-shrink: 0;
-            padding-top: 4px;
-            font-weight: 500;
+            padding-top: 6px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
           }
           .subfail-rows {
             flex: 1;
@@ -3166,45 +3236,60 @@
           .subfail-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
           }
           .subfail-ord {
-            width: 66px;
+            width: 56px;
             flex-shrink: 0;
             white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
           }
           .subfail-name {
-            width: 126px;
+            width: 102px;
+            min-height: 32px;
             flex-shrink: 0;
             justify-content: flex-start;
-            padding-left: 7px;
-            font-size: 15px;
+            padding-left: 6px;
+            font-size: 15.5px;
           }
           .inline-lbl {
             white-space: nowrap;
-            font-size: 15.5px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
             padding: 0 2px;
           }
           .subfail-cnt {
-            width: 58px;
+            width: 44px;
+            min-height: 32px;
             flex-shrink: 0;
           }
           .subfail-teacher {
             flex: 1;
+            min-width: 185px;
+            min-height: 32px;
             justify-content: flex-start;
             padding-left: 8px;
-            font-size: 15px;
+            font-size: 16.5px;
           }
 
-          /* Section 09 Merit position */
+          /* Section 09 & 10 Headings & Rows */
           .section-block {
             margin-top: 4px;
-            font-size: 16px;
           }
           .block-heading {
-            font-size: 16.5px;
-            font-weight: 600;
-            margin-bottom: 7px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            padding-bottom: 2px;
+            border-bottom: 1.5px solid #cbd5e1;
+            display: inline-block;
           }
           .rows-stack {
             display: flex;
@@ -3220,15 +3305,19 @@
             width: 112px;
             flex-shrink: 0;
             white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
           }
           .merit-name {
             flex: 1;
             justify-content: flex-start;
             padding-left: 8px;
-            font-size: 15.5px;
+            font-size: 16.5px;
           }
           .merit-roll {
-            width: 78px;
+            width: 72px;
             flex-shrink: 0;
           }
           .merit-marks {
@@ -3250,20 +3339,27 @@
             flex: 1;
             justify-content: flex-start;
             padding-left: 8px;
-            font-size: 15.5px;
+            font-size: 16.5px;
           }
           .att-days-lbl {
             white-space: nowrap;
-            margin-left: 16px;
-            font-size: 15.5px;
+            margin-left: 14px;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
           }
           .att-days {
-            width: 125px;
+            width: 122px;
             flex-shrink: 0;
           }
           .unit-lbl {
             margin-left: 4px;
             white-space: nowrap;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
           }
 
           /* Section 11 Advice & Remarks */
@@ -3272,20 +3368,27 @@
             align-items: flex-start;
             gap: 10px;
             margin-top: 6px;
-            font-size: 16px;
           }
           .remarks-label {
             white-space: nowrap;
-            font-weight: 600;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #0f172a;
             padding-top: 4px;
           }
           .remarks-box {
             flex: 1;
-            min-height: 98px;
-            border: 1.2px solid #000000;
+            min-height: 90px;
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
             padding: 6px 10px;
-            font-size: 15.5px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #0b3d91;
             line-height: 1.4;
+            background: #ffffff;
           }
 
           /* Bottom Signature Boxes */
@@ -3294,12 +3397,14 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 24px;
-            margin-top: 26px;
+            margin-top: 20px;
           }
           .sig-card {
-            border: 1.2px solid #000000;
+            border: 1.6px solid #0f172a;
+            border-radius: 2px;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
           }
           .sig-card.teacher-card {
             width: 56%;
@@ -3309,22 +3414,28 @@
           }
           .sig-card-top {
             height: 46px;
-            border-bottom: 1.2px solid #000000;
+            border-bottom: 1.5px solid #0f172a;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             padding: 2px 10px;
-            font-size: 17px;
+            font-family: 'Kalpurush', sans-serif;
+            font-size: 18px;
             font-weight: 700;
+            color: #0b3d91;
+            background: #ffffff;
           }
           .sig-card-bottom {
             height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-            font-weight: 600;
+            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f1f5f9;
           }
           .class-teacher-sign-img {
             max-width: 120px;
@@ -3365,7 +3476,7 @@
               min-height: 296mm !important;
               box-shadow: none !important;
               margin: 0 !important;
-              padding: 11mm 14mm 10mm 14mm !important;
+              padding: 10mm 13mm 10mm 13mm !important;
             }
           }
         </style>
@@ -3396,84 +3507,91 @@
               <!-- শ্রেণি / শাখা / শিফট -->
               <div class="meta-line">
                 <div class="meta-field">
-                  <span class="meta-field-label">শ্রেণি</span>
+                  <span class="meta-field-label">শ্রেণি:</span>
                   <span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span>
                 </div>
                 <div class="meta-field">
-                  <span class="meta-field-label">শাখা</span>
+                  <span class="meta-field-label">শাখা:</span>
                   <span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span>
                 </div>
                 <div class="meta-field">
-                  <span class="meta-field-label">শিফট</span>
+                  <span class="meta-field-label">শিফট:</span>
                   <span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span>
                 </div>
               </div>
 
-              <!-- ০১ - ০৬ -->
-              <div class="stat-list">
-                <div class="stat-row">
-                  <span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা ঃ</span>
-                  <div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div>
-                  <span class="stat-unit">জন</span>
-                </div>
-
-                <div class="stat-row">
-                  <span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে ঃ</span>
-                  <div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div>
-                  <span class="stat-unit">জন</span>
-                </div>
-
-                <div class="stat-row">
-                  <span class="stat-label">০৩. সব বিষয়ে পাশ করেছে ঃ</span>
-                  <div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div>
-                  <span class="stat-unit">জন</span>
-                </div>
-
-                <div class="stat-row">
-                  <span class="stat-label">০৪. এক/দুই/তিন বিষয়ে ফেল করেছে ঃ</span>
-                  <div class="stat-triple-box">
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[1])}</div>
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[2])}</div>
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[3])}</div>
+              <!-- ০১ - ০৬ ও ডানে ছোট করে মোট ফেল -->
+              <div class="stat-top-wrap">
+                <div class="stat-list">
+                  <div class="stat-row">
+                    <span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div>
+                    <span class="stat-unit">জন</span>
                   </div>
-                  <span class="stat-unit">জন</span>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span>
+                    <div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৪. এক/দুই/তিন বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[1])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[2])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[3])}</div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৫. চার/পাঁচ/ছয় বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[4])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[5])}</div>
+                      <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[6])}</div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
+
+                  <div class="stat-row">
+                    <span class="stat-label">০৬. সব বিষয়ে ফেল করেছে:</span>
+                    <div class="stat-triple-box">
+                      <div class="stat-triple-cell" contenteditable="true">${failBucket.all > 0 ? bn2(failBucket.all) : ''}</div>
+                      <div class="stat-triple-cell" contenteditable="true"></div>
+                      <div class="stat-triple-cell" contenteditable="true"></div>
+                    </div>
+                    <span class="stat-unit">জন</span>
+                  </div>
                 </div>
 
-                <div class="stat-row">
-                  <span class="stat-label">০৫. চার/পাঁচ/ছয় বিষয়ে ফেল করেছে ঃ</span>
-                  <div class="stat-triple-box">
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[4])}</div>
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[5])}</div>
-                    <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[6])}</div>
-                  </div>
-                  <span class="stat-unit">জন</span>
-                </div>
-
-                <div class="stat-row">
-                  <span class="stat-label">০৬. সব বিষয়ে ফেল করেছে ঃ</span>
-                  <div class="stat-triple-box">
-                    <div class="stat-triple-cell" contenteditable="true">${failBucket.all > 0 ? bn2(failBucket.all) : ''}</div>
-                    <div class="stat-triple-cell" contenteditable="true"></div>
-                    <div class="stat-triple-cell" contenteditable="true"></div>
-                  </div>
-                  <span class="stat-unit">জন</span>
+                <div class="total-fail-box">
+                  <div class="total-fail-hdr">মোট ফেল</div>
+                  <div class="total-fail-val" contenteditable="true">${bn2(overallFailCount)} জন</div>
                 </div>
               </div>
 
               <!-- ০৭. জিপিএ-এর হিসাব -->
               <div class="gpa-row">
-                <span class="gpa-label">০৭. জিপিএ-এর হিসাব</span>
+                <span class="gpa-label">০৭. জিপিএ-এর হিসাব:</span>
                 <table class="gpa-table">
                   <tr>
-                    <td>৫.০০</td>
+                    <td class="gpa-hdr">৫.০০</td>
                     <td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
-                    <td>৪.০০</td>
+                    <td class="gpa-hdr">৪.০০</td>
                     <td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
-                    <td>৩.৫০</td>
+                    <td class="gpa-hdr">৩.৫০</td>
                     <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
-                    <td>৩.০০</td>
+                    <td class="gpa-hdr">৩.০০</td>
                     <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
-                    <td>২.০০</td>
+                    <td class="gpa-hdr">২.০০</td>
                     <td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
                   </tr>
                 </table>
@@ -3481,11 +3599,11 @@
 
               <!-- ০৮. বিষয় ভিত্তিক ফেল করেছে -->
               <div class="subfail-section">
-                <span class="subfail-title">০৮. বিষয় ভিত্তিক ফেল করেছে ঃ</span>
+                <span class="subfail-title">০৮. বিষয় ভিত্তিক ফেল করেছে:</span>
                 <div class="subfail-rows">
-                  ${failSubRow(0, '১ম বিষয় ঃ')}
-                  ${failSubRow(1, '২য় বিষয় ঃ')}
-                  ${failSubRow(2, '৩য় বিষয় ঃ')}
+                  ${failSubRow(0, '১ম বিষয়:')}
+                  ${failSubRow(1, '২য় বিষয়:')}
+                  ${failSubRow(2, '৩য় বিষয়:')}
                 </div>
               </div>
 
@@ -3501,7 +3619,7 @@
 
               <!-- ১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান -->
               <div class="section-block">
-                <div class="block-heading">১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান ঃ</div>
+                <div class="block-heading">১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান</div>
                 <div class="rows-stack">
                   ${attRow(0, 'প্রথম স্থান : নাম')}
                   ${attRow(1, 'দ্বিতীয় স্থান : নাম')}
@@ -3511,7 +3629,7 @@
 
               <!-- ১১. পরামর্শ ও মন্তব্য -->
               <div class="remarks-section">
-                <span class="remarks-label">১১. পরামর্শ ও মন্তব্য</span>
+                <span class="remarks-label">১১. পরামর্শ ও মন্তব্য:</span>
                 <div class="remarks-box" contenteditable="true"></div>
               </div>
             </div>
