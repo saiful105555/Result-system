@@ -362,10 +362,18 @@
       margin-bottom: 15px;
     }
 
+    .search-form-grid.has-group {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 5px;
+    }
+
+    .form-group.hidden-field {
+      display: none;
     }
 
     .form-group label {
@@ -996,6 +1004,11 @@
     .smart-sub-card.sub-good { border-left-color: #3b82f6; }
     .smart-sub-card.sub-mid { border-left-color: #f59e0b; }
     .smart-sub-card.sub-fail { border-left-color: #ef4444; }
+    .smart-sub-card.sub-optional {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left: 4px solid #059669;
+    }
     .smart-sub-card.sub-combined {
       background: var(--indigo-bg);
       border-color: var(--indigo-border);
@@ -1100,7 +1113,7 @@
       position: relative;
       width: 1050px;
       background-color: #ffffff !important;
-      padding: 28px 36px;
+      padding: 26px 34px;
       font-family: 'Times New Roman', Times, serif;
       box-sizing: border-box;
       margin: 0 auto;
@@ -1154,7 +1167,8 @@
       font-weight: bold;
       border-radius: 4px;
       text-align: center;
-      width: 140px;
+      width: 152px;
+      white-space: nowrap;
       box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -1163,12 +1177,13 @@
     .pr-class-badge {
       background-color: #be1e2d !important;
       color: #fff !important;
-      padding: 5px;
-      font-size: 16px;
+      padding: 5px 8px;
+      font-size: 15.5px;
       font-weight: bold;
       border-radius: 4px;
       text-align: center;
-      width: 140px;
+      width: 152px;
+      white-space: nowrap;
       margin-top: -5px;
       box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
       -webkit-print-color-adjust: exact;
@@ -1251,7 +1266,7 @@
       height: 4px;
       border-top: 2px solid #1c3c78;
       border-bottom: 1px solid #1c3c78;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pr-grading-table {
@@ -1273,9 +1288,9 @@
 
     .pr-student-info-box {
       border: 2px solid #1c3c78;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background-color: #f8fbff !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -1284,7 +1299,7 @@
     .pr-student-info {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 14px;
       font-size: 15px;
       font-weight: bold;
       margin-bottom: 8px;
@@ -1307,19 +1322,20 @@
 
     .pr-info-line {
       border-bottom: 1px dashed #555;
-      min-width: 150px;
+      min-width: 60px;
       display: inline-block;
       height: 20px;
       font-weight: bold;
       padding-left: 5px;
       color: #000 !important;
+      white-space: nowrap;
     }
 
     .pr-marks-table {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border: 2px solid #1c3c78 !important;
       position: relative;
       z-index: 2;
@@ -1328,7 +1344,7 @@
 
     .pr-marks-table th, .pr-marks-table td {
       border: 1px solid #444 !important;
-      padding: 5px;
+      padding: 4.5px 5px;
       background-clip: padding-box;
       color: #000 !important;
     }
@@ -1361,6 +1377,12 @@
 
     .pr-bg-blue {
       background-color: rgba(184, 204, 228, 0.9) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .pr-bg-optional {
+      background-color: rgba(254, 249, 195, 0.55) !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -1404,7 +1426,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      margin-top: 30px;
+      margin-top: 26px;
       position: relative;
       z-index: 2;
     }
@@ -1557,7 +1579,7 @@
     }
 
     /* =======================================================
-       EXACT 1-PAGE A4 PRINT (MATCHING 1ST CODE)
+       EXACT 1-PAGE A4 PRINT (SIX-EIGHT & NINE-TEN)
        ======================================================= */
     @media print {
       @page {
@@ -1619,6 +1641,11 @@
         break-inside: avoid !important;
       }
 
+      .print-report-wrapper.is-nine-ten {
+        zoom: 0.70;
+        padding: 18px 24px !important;
+      }
+
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -1628,8 +1655,15 @@
     /* =======================================================
        RESPONSIVE BREAKPOINTS
        ======================================================= */
+    @media (max-width: 960px) {
+      .search-form-grid.has-group {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
     @media (max-width: 820px) {
-      .search-form-grid {
+      .search-form-grid,
+      .search-form-grid.has-group {
         grid-template-columns: 1fr 1fr;
       }
       .smart-hero {
@@ -1652,7 +1686,8 @@
       .logo-ring { width: 78px; height: 78px; }
       .header h1 { font-size: 21px; }
       .portal-card { padding: 16px 14px; }
-      .search-form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .search-form-grid,
+      .search-form-grid.has-group { grid-template-columns: 1fr; gap: 10px; }
       .search-actions-row { flex-direction: column; }
       .search-btn, .refresh-btn { width: 100%; }
       .result-toolbar { flex-direction: column; align-items: stretch; }
@@ -1720,13 +1755,22 @@
       </div>
 
       <form id="resultSearchForm" onsubmit="searchResult(event)">
-        <div class="search-form-grid">
+        <div class="search-form-grid" id="searchFormGrid">
           <div class="form-group">
             <label for="classSelect"><i class="fa-solid fa-graduation-cap"></i> শ্রেণি *</label>
-            <select id="classSelect" class="form-control" required>
+            <select id="classSelect" class="form-control" onchange="handleClassSelectionChange()" required>
               <option value="Six">৬ষ্ঠ শ্রেণি (Six)</option>
               <option value="Seven">৭ম শ্রেণি (Seven)</option>
               <option value="Eight" selected>৮ম শ্রেণি (Eight)</option>
+              <option value="Nine">৯ম শ্রেণি (Nine)</option>
+              <option value="Ten">১০ম শ্রেণি (Ten)</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden-field" id="groupFormGroup">
+            <label for="groupSelect"><i class="fa-solid fa-briefcase"></i> বিভাগ (Group) *</label>
+            <select id="groupSelect" class="form-control">
+              <option value="Business Studies" selected>Business Studies (ব্যবসায় শিক্ষা)</option>
             </select>
           </div>
 
@@ -1832,7 +1876,7 @@
       <!-- ট্যাব ১: মোবাইল-ফ্রেন্ডলি স্মার্ট রেজাল্ট কার্ড + অ্যানালিটিক্স -->
       <div id="smartCardPanel" class="smart-card-panel"></div>
 
-      <!-- ট্যাব ২: অফিশিয়াল ১-পেজ A4 মার্কশীট (১ম কোডের হুবহু সংস্করণ) -->
+      <!-- ট্যাব ২: অফিশিয়াল ১-পেজ A4 মার্কশীট -->
       <div id="a4SheetPanel" class="a4-sheet-panel">
         <div class="a4-preview-outer" id="a4PreviewOuter">
           <div class="a4-scale-wrapper" id="a4ScaleWrapper">
@@ -1868,6 +1912,7 @@
       workingDays: ""
     };
 
+    const OPTIONAL_SUBJECT_ID = 'agri';
     const EXTRA_SUBJECT_IDS = ['art', 'spoken', 'moral', 'drill'];
     const TOTAL_INCLUDED_EXTRA_IDS = ['moral'];
 
@@ -1875,7 +1920,8 @@
     let currentViewTab = 'smart';
     let currentRenderedState = null;
 
-    const portalSubjectsConfig = [
+    /* ৬ষ্ঠ - ৮ম শ্রেণির বিষয়সমূহ */
+    const sixToEightSubjectsConfig = [
       { id: 'b1',     name: 'Bangla-I', max: 100, pass: 40, tuHalf: false },
       { id: 'b2',     name: 'Bangla-II', max: 50, pass: 20, tuHalf: true },
       { id: 'e1',     name: 'English-I', max: 100, pass: 40, tuHalf: false },
@@ -1893,8 +1939,60 @@
       { id: 'drill',  name: 'Drill', max: 25, pass: 15, tuHalf: false }
     ];
 
+    /* ৯ম - ১০ম (ব্যবসায় শিক্ষা / Business Studies) শ্রেণির বিষয়সমূহ */
+    const nineToTenBusinessSubjectsConfig = [
+      { id: 'b1',     name: 'Bangla-I', max: 100, pass: 40, tuHalf: false },
+      { id: 'b2',     name: 'Bangla-II', max: 100, pass: 40, tuHalf: false },
+      { id: 'e1',     name: 'English-I', max: 100, pass: 40, tuHalf: false },
+      { id: 'e2',     name: 'English-II', max: 100, pass: 40, tuHalf: false },
+      { id: 'math',   name: 'Mathematics', max: 100, pass: 40, tuHalf: false },
+      { id: 'rel',    name: 'Religion Studies', max: 100, pass: 40, tuHalf: false },
+      { id: 'sci',    name: 'General Science', max: 100, pass: 40, tuHalf: false },
+      { id: 'ict',    name: 'Information & Communication Technology', max: 50, pass: 20, tuHalf: true },
+      { id: 'acc',    name: 'Accounting', max: 100, pass: 40, tuHalf: false },
+      { id: 'fin',    name: 'Finance & Banking', max: 100, pass: 40, tuHalf: false },
+      { id: 'bus',    name: 'Business Entrepreneurship', max: 100, pass: 40, tuHalf: false },
+      { id: 'agri',   name: 'Agriculture Studies (Optional)', max: 100, pass: 40, tuHalf: false, isOptional: true },
+      { id: 'art',    name: 'Art & Craft', max: 50, pass: 20, tuHalf: false },
+      { id: 'spoken', name: 'Spoken English', max: 25, pass: 15, tuHalf: false },
+      { id: 'moral',  name: 'Amal-Akhlaq', max: 50, pass: 20, tuHalf: false },
+      { id: 'drill',  name: 'Drill', max: 25, pass: 15, tuHalf: false }
+    ];
+
+    function isNineToTenClass(cls) {
+      const c = String(cls || '').trim().toLowerCase();
+      return c === 'nine' || c === 'ten';
+    }
+
+    function getActiveSubjectsConfig(cls) {
+      return isNineToTenClass(cls) ? nineToTenBusinessSubjectsConfig : sixToEightSubjectsConfig;
+    }
+
+    function handleClassSelectionChange(skipAutoSection = false) {
+      const cls = document.getElementById('classSelect').value;
+      const isNineTen = isNineToTenClass(cls);
+      const grid = document.getElementById('searchFormGrid');
+      const groupWrap = document.getElementById('groupFormGroup');
+      const groupSelect = document.getElementById('groupSelect');
+      const sectionSelect = document.getElementById('sectionSelect');
+
+      if (isNineTen) {
+        groupWrap.classList.remove('hidden-field');
+        grid.classList.add('has-group');
+        groupSelect.required = true;
+        if (!groupSelect.value) groupSelect.value = 'Business Studies';
+        if (!skipAutoSection && sectionSelect.value !== 'C') {
+          sectionSelect.value = 'C';
+        }
+      } else {
+        groupWrap.classList.add('hidden-field');
+        grid.classList.remove('has-group');
+        groupSelect.required = false;
+      }
+    }
+
     /* =======================================================
-       CLASS-BASED SIGNATURE & QR HELPERS (EXACT FROM 1ST CODE)
+       CLASS-BASED SIGNATURE & QR HELPERS
        ======================================================= */
     function isClassEightSectionA(cls, sec) {
       return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'A';
@@ -2015,23 +2113,34 @@
       document.getElementById('feedbackBox').style.display = 'none';
     }
 
-    function buildDirectShareUrl(cls, sec, shift, roll) {
+    function buildDirectShareUrl(cls, group, sec, shift, roll) {
       try {
         const u = new URL(window.location.href);
         u.searchParams.set('cls', cls);
+        if (isNineToTenClass(cls) && group) {
+          u.searchParams.set('group', group);
+        } else {
+          u.searchParams.delete('group');
+        }
         u.searchParams.set('sec', sec);
         u.searchParams.set('shift', shift);
         u.searchParams.set('roll', roll);
         return u.toString();
       } catch (e) {
-        return `?cls=${encodeURIComponent(cls)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&roll=${encodeURIComponent(roll)}`;
+        const gPart = (isNineToTenClass(cls) && group) ? `&group=${encodeURIComponent(group)}` : '';
+        return `?cls=${encodeURIComponent(cls)}${gPart}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&roll=${encodeURIComponent(roll)}`;
       }
     }
 
-    function syncBrowserUrl(cls, sec, shift, roll) {
+    function syncBrowserUrl(cls, group, sec, shift, roll) {
       try {
         const u = new URL(window.location.href);
         u.searchParams.set('cls', cls);
+        if (isNineToTenClass(cls) && group) {
+          u.searchParams.set('group', group);
+        } else {
+          u.searchParams.delete('group');
+        }
         u.searchParams.set('sec', sec);
         u.searchParams.set('shift', shift);
         u.searchParams.set('roll', roll);
@@ -2075,7 +2184,11 @@
     function saveRecentSearch(entry) {
       try {
         const list = loadRecentSearches().filter(item =>
-          !(item.cls === entry.cls && item.sec === entry.sec && item.shift === entry.shift && normalizeRoll(item.roll) === normalizeRoll(entry.roll))
+          !(item.cls === entry.cls &&
+            (item.group || '') === (entry.group || '') &&
+            item.sec === entry.sec &&
+            item.shift === entry.shift &&
+            normalizeRoll(item.roll) === normalizeRoll(entry.roll))
         );
         list.unshift(entry);
         localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
@@ -2100,7 +2213,7 @@
       wrap.innerHTML = list.map((item, idx) => `
         <button type="button" class="recent-chip" onclick="runRecentSearch(${idx})">
           <i class="fa-solid fa-user-graduate" style="color:#eab308;"></i>
-          ${escapeHtml(item.cls)}-${escapeHtml(item.sec)} | রোল ${escapeHtml(item.roll)}${item.name ? ` (${escapeHtml(item.name.split(' ')[0])})` : ''}
+          ${escapeHtml(item.cls)}-${escapeHtml(item.sec)}${item.group ? ' (BS)' : ''} | রোল ${escapeHtml(item.roll)}${item.name ? ` (${escapeHtml(item.name.split(' ')[0])})` : ''}
         </button>
       `).join('');
     }
@@ -2110,6 +2223,10 @@
       const item = list[idx];
       if (!item) return;
       document.getElementById('classSelect').value = item.cls;
+      handleClassSelectionChange(true);
+      if (item.group && document.querySelector(`#groupSelect option[value="${item.group}"]`)) {
+        document.getElementById('groupSelect').value = item.group;
+      }
       document.getElementById('sectionSelect').value = item.sec;
       document.getElementById('shiftSelect').value = item.shift;
       document.getElementById('rollInput').value = item.roll;
@@ -2197,11 +2314,18 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const qCls = params.get('cls');
+        const qGroup = params.get('group');
         const qSec = params.get('sec');
         const qShift = params.get('shift');
         const qRoll = params.get('roll');
+
         if (qCls && document.querySelector(`#classSelect option[value="${qCls}"]`)) {
           document.getElementById('classSelect').value = qCls;
+        }
+        handleClassSelectionChange(true);
+
+        if (qGroup && document.querySelector(`#groupSelect option[value="${qGroup}"]`)) {
+          document.getElementById('groupSelect').value = qGroup;
         }
         if (qSec && document.querySelector(`#sectionSelect option[value="${qSec}"]`)) {
           document.getElementById('sectionSelect').value = qSec;
@@ -2216,6 +2340,7 @@
           document.getElementById('rollInput')?.focus();
         }
       } catch (e) {
+        handleClassSelectionChange(true);
         document.getElementById('rollInput')?.focus();
       }
     });
@@ -2300,9 +2425,11 @@
       }
     }
 
-    async function loadClassSectionFromGoogleSheet(cls, sec, shift) {
+    async function loadClassSectionFromGoogleSheet(cls, group, sec, shift) {
       const targetShift = shift || PORTAL_DEFAULTS.shift;
-      const cacheKey = `${cls}_${sec}_${targetShift}_${PORTAL_DEFAULTS.year}`;
+      const targetGroup = isNineToTenClass(cls) ? (group || 'Business Studies') : '';
+      const cacheKey = `${cls}_${targetGroup || 'GEN'}_${sec}_${targetShift}_${PORTAL_DEFAULTS.year}`;
+
       if (classDataCache[cacheKey]) {
         return classDataCache[cacheKey];
       }
@@ -2315,6 +2442,10 @@
         year: PORTAL_DEFAULTS.year,
         t: Date.now().toString()
       });
+
+      if (targetGroup) {
+        params.set('group', targetGroup);
+      }
 
       const response = await fetch(`${GOOGLE_SHEET_API_URL}?${params.toString()}`);
       if (!response.ok) {
@@ -2339,7 +2470,7 @@
     }
 
     /* =======================================================
-       UNIFIED GRADING & MERIT ENGINE (EXACT MATCH TO 1ST CODE)
+       UNIFIED GRADING & MERIT ENGINE (SIX-EIGHT & NINE-TEN BS)
        ======================================================= */
     function getPortalGrading(percentage) {
       if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
@@ -2390,6 +2521,7 @@
       }
 
       const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(sub.id) && (!hasInput || tot === 0);
+      const isOptionalEmpty = Boolean(sub.isOptional) && !hasInput;
 
       return {
         hasEtInput,
@@ -2400,7 +2532,8 @@
         tot,
         lg: grading.lg,
         gp: grading.gp,
-        isExtraEmpty
+        isExtraEmpty,
+        isOptionalEmpty
       };
     }
 
@@ -2409,52 +2542,76 @@
       return n + (s[(v - 20) % 10] || s[v] || s[0]);
     }
 
-    function evaluateStudentStats(st) {
+    function evaluateStudentStats(st, cls) {
+      const isNineTen = isNineToTenClass(cls);
+      const activeSubjects = getActiveSubjectsConfig(cls);
       const subRes = {};
       let anyMarkEntered = false;
 
-      portalSubjectsConfig.forEach(sub => {
+      activeSubjects.forEach(sub => {
         subRes[sub.id] = calculatePortalSubject(st, sub);
         if (subRes[sub.id].hasInput) anyMarkEntered = true;
       });
 
       const isAbsent = !anyMarkEntered;
 
+      const banglaMax = isNineTen ? 200 : 150;
+      const banglaPass = isNineTen ? 80 : 60;
       const banglaTotal = subRes.b1.tot + subRes.b2.tot;
       const englishTotal = subRes.e1.tot + subRes.e2.tot;
-      const banglaRes = (banglaTotal < 60)
+
+      const banglaRes = (banglaTotal < banglaPass)
         ? { lg: 'F', gp: 0.00 }
-        : getPortalGrading((banglaTotal / 150) * 100);
+        : getPortalGrading((banglaTotal / banglaMax) * 100);
       const englishRes = (englishTotal < 80)
         ? { lg: 'F', gp: 0.00 }
         : getPortalGrading((englishTotal / 200) * 100);
 
-      const gpaSubjects = [
-        banglaRes, englishRes,
-        subRes.math, subRes.rel, subRes.arab,
-        subRes.bgs, subRes.sci, subRes.ict, subRes.agri
-      ];
+      const gpaSubjects = isNineTen
+        ? [
+            banglaRes, englishRes,
+            subRes.math, subRes.rel, subRes.sci,
+            subRes.ict, subRes.acc, subRes.fin, subRes.bus
+          ]
+        : [
+            banglaRes, englishRes,
+            subRes.math, subRes.rel, subRes.arab,
+            subRes.bgs, subRes.sci, subRes.ict, subRes.agri
+          ];
 
       const failedCount = gpaSubjects.filter(sub => sub.gp === 0).length;
 
+      let optionalBonusGP = 0;
+      if (isNineTen) {
+        const optRes = subRes[OPTIONAL_SUBJECT_ID];
+        if (optRes && optRes.hasInput && optRes.gp > 2.00) {
+          optionalBonusGP = optRes.gp - 2.00;
+        }
+      }
+
       let grandTotalMarks = 0;
-      portalSubjectsConfig.forEach(sub => {
+      activeSubjects.forEach(sub => {
         if (!EXTRA_SUBJECT_IDS.includes(sub.id) || TOTAL_INCLUDED_EXTRA_IDS.includes(sub.id)) {
           grandTotalMarks += subRes[sub.id].tot;
         }
       });
 
-      let totalGP = gpaSubjects.reduce((acc, sub) => acc + sub.gp, 0);
-      let finalGPA = parseFloat((totalGP / gpaSubjects.length).toFixed(2));
+      const totalGP = gpaSubjects.reduce((acc, sub) => acc + sub.gp, 0);
+      let finalGPA = parseFloat(((totalGP + optionalBonusGP) / gpaSubjects.length).toFixed(2));
       if (finalGPA > 5.00) finalGPA = 5.00;
       if (isAbsent || failedCount > 0) finalGPA = 0.00;
 
       return {
+        isNineTen,
+        activeSubjects,
+        banglaMax,
+        banglaPass,
         subRes,
         banglaTotal,
         banglaRes,
         englishTotal,
         englishRes,
+        optionalBonusGP,
         grandTotalMarks,
         finalGPA,
         failedCount,
@@ -2462,12 +2619,12 @@
       };
     }
 
-    function calculateMeritPosition(allStudents, targetStudent, targetEval) {
+    function calculateMeritPosition(allStudents, targetStudent, targetEval, cls) {
       if (targetEval.isAbsent || targetEval.failedCount > 0) return '-';
 
       const passedStats = allStudents
         .map(st => {
-          const ev = (st === targetStudent) ? targetEval : evaluateStudentStats(st);
+          const ev = (st === targetStudent) ? targetEval : evaluateStudentStats(st, cls);
           return {
             st,
             ev,
@@ -2495,6 +2652,8 @@
       if (event && event.preventDefault) event.preventDefault();
 
       const selectedClass = document.getElementById('classSelect').value;
+      const isNineTen = isNineToTenClass(selectedClass);
+      const selectedGroup = isNineTen ? (document.getElementById('groupSelect').value || 'Business Studies') : '';
       const selectedSection = document.getElementById('sectionSelect').value;
       const selectedShift = document.getElementById('shiftSelect').value;
       const rawRoll = document.getElementById('rollInput').value.trim();
@@ -2505,7 +2664,13 @@
         return;
       }
 
-      const classBanglaMap = { 'Six': '৬ষ্ঠ শ্রেণি', 'Seven': '৭ম শ্রেণি', 'Eight': '৮ম শ্রেণি' };
+      const classBanglaMap = {
+        'Six': '৬ষ্ঠ শ্রেণি',
+        'Seven': '৭ম শ্রেণি',
+        'Eight': '৮ম শ্রেণি',
+        'Nine': '৯ম শ্রেণি',
+        'Ten': '১০ম শ্রেণি'
+      };
       const viewSection = document.getElementById('resultViewSection');
       const skeleton = document.getElementById('resultSkeleton');
       const searchBtn = document.getElementById('portalSearchBtn');
@@ -2519,7 +2684,7 @@
 
       let loadedData = null;
       try {
-        loadedData = await loadClassSectionFromGoogleSheet(selectedClass, selectedSection, selectedShift);
+        loadedData = await loadClassSectionFromGoogleSheet(selectedClass, selectedGroup, selectedSection, selectedShift);
       } catch (err) {
         skeleton.style.display = 'none';
         showFeedback(`<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(err.message)}`, 'err');
@@ -2533,13 +2698,14 @@
       searchBtn.disabled = false;
 
       const safeClsBn = escapeHtml(classBanglaMap[selectedClass] || selectedClass);
+      const safeGroupText = selectedGroup ? `, বিভাগ: ${escapeHtml(selectedGroup)}` : '';
       const safeSec = escapeHtml(selectedSection);
       const safeShift = escapeHtml(selectedShift);
       const safeRoll = escapeHtml(rawRoll);
 
       if (!loadedData || !loadedData.students || loadedData.students.length === 0) {
         showFeedback(
-          `<i class="fa-solid fa-triangle-exclamation"></i> দুঃখিত! <b>${safeClsBn} (শাখা: ${safeSec}, শিফট: ${safeShift})</b>-এর কোনো ফলাফল এখনো প্রকাশিত হয়নি।`,
+          `<i class="fa-solid fa-triangle-exclamation"></i> দুঃখিত! <b>${safeClsBn} (শাখা: ${safeSec}${safeGroupText}, শিফট: ${safeShift})</b>-এর কোনো ফলাফল এখনো প্রকাশিত হয়নি।`,
           'err'
         );
         return;
@@ -2551,7 +2717,7 @@
 
       if (!student) {
         showFeedback(
-          `<i class="fa-solid fa-triangle-exclamation"></i> দুঃখিত! <b>${safeClsBn} (শাখা: ${safeSec}, শিফট: ${safeShift})</b>-তে রোল নম্বর <b>${safeRoll}</b>-এর কোনো ফলাফল পাওয়া যায়নি।`,
+          `<i class="fa-solid fa-triangle-exclamation"></i> দুঃখিত! <b>${safeClsBn} (শাখা: ${safeSec}${safeGroupText}, শিফট: ${safeShift})</b>-তে রোল নম্বর <b>${safeRoll}</b>-এর কোনো ফলাফল পাওয়া যায়নি।`,
           'err'
         );
         return;
@@ -2560,8 +2726,8 @@
       const sortedStudents = [...resultsData].sort((a, b) => parseRollNumber(a.roll) - parseRollNumber(b.roll));
       const studentIndex = sortedStudents.indexOf(student);
 
-      const ev = evaluateStudentStats(student);
-      const meritPos = calculateMeritPosition(resultsData, student, ev);
+      const ev = evaluateStudentStats(student, selectedClass);
+      const meritPos = calculateMeritPosition(resultsData, student, ev, selectedClass);
       const overallGrade = ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? 'F' : getLetterGradeFromGPA(ev.finalGPA));
       const isFail = !ev.isAbsent && ev.failedCount > 0;
 
@@ -2571,17 +2737,19 @@
       const autoHighestAtt = attList.length > 0 ? String(Math.max(...attList)) : '';
 
       const clsName = globalPortalInfo.cls || selectedClass;
+      const groupName = isNineTen ? (globalPortalInfo.group || selectedGroup || 'Business Studies') : '';
       const secName = globalPortalInfo.sec || selectedSection;
       const shiftName = globalPortalInfo.shift || selectedShift;
       const examYear = globalPortalInfo.year || PORTAL_DEFAULTS.year;
       const workingDays = globalPortalInfo.workingDays || PORTAL_DEFAULTS.workingDays;
       const highestAtt = globalPortalInfo.highestAtt || autoHighestAtt;
 
-      const verifyUrl = buildDirectShareUrl(selectedClass, selectedSection, selectedShift, student.roll);
-      syncBrowserUrl(selectedClass, selectedSection, selectedShift, student.roll);
+      const verifyUrl = buildDirectShareUrl(selectedClass, groupName, selectedSection, selectedShift, student.roll);
+      syncBrowserUrl(selectedClass, groupName, selectedSection, selectedShift, student.roll);
 
       saveRecentSearch({
         cls: selectedClass,
+        group: groupName,
         sec: selectedSection,
         shift: selectedShift,
         roll: String(student.roll),
@@ -2590,6 +2758,8 @@
 
       currentRenderedState = {
         cls: clsName,
+        group: groupName,
+        isNineTen,
         sec: secName,
         shift: shiftName,
         year: examYear,
@@ -2650,18 +2820,18 @@
        RENDER TAB 1: SMART RESULT CARD + GPA RING + ANALYTICS
        ======================================================= */
     function renderSmartResultCard(state) {
-      const { cls, sec, shift, year, workingDays, student, ev, meritPos, overallGrade, isFail } = state;
+      const { cls, group, isNineTen, sec, shift, year, workingDays, student, ev, meritPos, overallGrade, isFail } = state;
 
-      const enteredSubs = portalSubjectsConfig
+      const enteredSubs = ev.activeSubjects
         .map(sub => {
           const r = ev.subRes[sub.id];
           return {
             ...sub,
             r,
-            pct: (!r.isExtraEmpty && r.hasInput && sub.max > 0) ? Math.round((r.tot / sub.max) * 100) : 0
+            pct: (!r.isExtraEmpty && !r.isOptionalEmpty && r.hasInput && sub.max > 0) ? Math.round((r.tot / sub.max) * 100) : 0
           };
         })
-        .filter(item => !item.r.isExtraEmpty && item.r.hasInput);
+        .filter(item => !item.r.isExtraEmpty && !item.r.isOptionalEmpty && item.r.hasInput);
 
       let bestSub = null;
       let weakSub = null;
@@ -2688,10 +2858,10 @@
       const banglaHas = ev.subRes.b1.hasInput || ev.subRes.b2.hasInput;
       const englishHas = ev.subRes.e1.hasInput || ev.subRes.e2.hasInput;
 
-      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false, isMoral = false, isExtraEmpty = false) => {
-        if (isExtraEmpty) {
+      const buildSubCard = (title, max, tot, lg, gp, hasInput, et70, tu, isCombined = false, isMoral = false, isEmptySkip = false, isOptional = false) => {
+        if (isEmptySkip) {
           return `
-            <div class="smart-sub-card">
+            <div class="smart-sub-card ${isOptional ? 'sub-optional' : ''}">
               <div class="smart-sub-top">
                 <div class="smart-sub-title">${escapeHtml(title)}</div>
                 ${isMoral ? '' : '<span class="smart-grade-pill">N/A</span>'}
@@ -2700,7 +2870,7 @@
                 <div class="smart-bar-fill" style="width:0%;"></div>
               </div>
               <div class="smart-sub-bottom">
-                <span>-</span>
+                <span>${isOptional ? 'ঐচ্ছিক বিষয় (নম্বর নেই)' : '-'}</span>
                 <span class="smart-sub-score">-</span>
               </div>
             </div>
@@ -2710,15 +2880,19 @@
         const pct = (hasInput && max > 0) ? Math.min(100, Math.round((tot / max) * 100)) : 0;
         let clsCard = 'sub-good';
         if (isCombined) clsCard = 'sub-combined';
+        else if (isOptional) clsCard = 'sub-optional';
         else if (!hasInput || (!isMoral && (lg === 'F' || lg === 'AB'))) clsCard = 'sub-fail';
         else if (lg === 'A+') clsCard = 'sub-aplus';
         else if (lg === 'B' || lg === 'C') clsCard = 'sub-mid';
 
         const lgDisplay = isMoral ? '' : (hasInput ? lg : (ev.isAbsent ? 'AB' : 'F'));
         const gpDisplay = isMoral ? '' : (hasInput ? gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00'));
+        const bonusNote = (isOptional && hasInput && gp > 2.00)
+          ? ` | বোনাস +${(gp - 2.00).toFixed(2)}`
+          : '';
         const detailText = isCombined
           ? `সমন্বিত (পূর্ণমান ${toBnNum(max)})`
-          : (hasInput ? (isMoral ? `ET: ${toBnNum(et70)} | Tu: ${toBnNum(tu)}` : `ET(৭০%): ${toBnNum(et70)} | Tu: ${toBnNum(tu)}`) : 'নম্বর এন্ট্রি নেই');
+          : (hasInput ? (isMoral ? `ET: ${toBnNum(et70)} | Tu: ${toBnNum(tu)}` : `ET(৭০%): ${toBnNum(et70)} | Tu: ${toBnNum(tu)}${bonusNote}`) : 'নম্বর এন্ট্রি নেই');
         const pillHtml = isMoral ? '' : `<span class="smart-grade-pill">${escapeHtml(lgDisplay)} (${gpDisplay})</span>`;
 
         return `
@@ -2739,13 +2913,30 @@
       };
 
       const cardsHtml = [
-        buildSubCard('বাংলা সমন্বিত (১ম + ২য়)', 150, ev.banglaTotal, ev.banglaRes.lg, ev.banglaRes.gp, banglaHas, 0, 0, true),
+        buildSubCard('বাংলা সমন্বিত (১ম + ২য়)', ev.banglaMax, ev.banglaTotal, ev.banglaRes.lg, ev.banglaRes.gp, banglaHas, 0, 0, true),
         buildSubCard('ইংরেজি সমন্বিত (১ম + ২য়)', 200, ev.englishTotal, ev.englishRes.lg, ev.englishRes.gp, englishHas, 0, 0, true),
-        ...portalSubjectsConfig.map(sub => {
+        ...ev.activeSubjects.map(sub => {
           const r = ev.subRes[sub.id];
-          return buildSubCard(sub.name, sub.max, r.tot, r.lg, r.gp, r.hasInput, r.et70, r.tu, false, sub.id === 'moral', r.isExtraEmpty);
+          return buildSubCard(
+            sub.name,
+            sub.max,
+            r.tot,
+            r.lg,
+            r.gp,
+            r.hasInput,
+            r.et70,
+            r.tu,
+            false,
+            sub.id === 'moral',
+            r.isExtraEmpty || r.isOptionalEmpty,
+            Boolean(sub.isOptional)
+          );
         })
       ].join('');
+
+      const groupChipHtml = (isNineTen && group)
+        ? `<span class="meta-glass-chip"><i class="fa-solid fa-briefcase"></i> ${escapeHtml(group)}</span>`
+        : '';
 
       document.getElementById('smartCardPanel').innerHTML = `
         <div class="smart-hero ${heroCls}">
@@ -2759,6 +2950,7 @@
             <div class="smart-meta-chips">
               <span class="meta-glass-chip gold"><i class="fa-solid fa-id-badge"></i> রোল: ${escapeHtml(student.roll || '-')}</span>
               <span class="meta-glass-chip">${escapeHtml(cls)} — শাখা ${escapeHtml(sec)}</span>
+              ${groupChipHtml}
               <span class="meta-glass-chip">${escapeHtml(shift)} শিফট (${escapeHtml(year)})</span>
             </div>
           </div>
@@ -2842,10 +3034,10 @@
     }
 
     /* =======================================================
-       RENDER TAB 2: OFFICIAL A4 MARKSHEET (EXACT MATCH TO 1ST CODE)
+       RENDER TAB 2: OFFICIAL A4 MARKSHEET (SIX-EIGHT & NINE-TEN BS)
        ======================================================= */
     function renderOfficialA4Marksheet(state) {
-      const { cls, sec, shift, year, workingDays, highestAtt, student, ev, meritPos } = state;
+      const { cls, group, isNineTen, sec, shift, year, workingDays, highestAtt, student, ev, meritPos } = state;
 
       const classTeacherSignUrl = getClassTeacherSignUrl(cls, sec);
       const classTeacherSignExtraClass = isClassSixSectionB(cls, sec) ? ' pr-sign-img-6b' : '';
@@ -2880,19 +3072,21 @@
         return '#1c3c78';
       };
 
-      const renderRow = (id, label, max, pass, customStyle = '') => {
+      const renderRow = (id, label, max, pass, customStyle = '', isOptional = false) => {
         const r = results[id];
         const isExtraEmpty = EXTRA_SUBJECT_IDS.includes(id) && (!r.hasInput || r.tot === 0);
+        const isOptionalEmpty = isOptional && !r.hasInput;
         const isMoral = id === 'moral';
-        const displayLg = isMoral ? '' : (isExtraEmpty ? 'N/A' : fmtLg(r));
-        const displayGp = isMoral ? '' : (isExtraEmpty ? '-' : fmtGp(r));
+        const displayLg = isMoral ? '' : ((isExtraEmpty || isOptionalEmpty) ? 'N/A' : fmtLg(r));
+        const displayGp = isMoral ? '' : ((isExtraEmpty || isOptionalEmpty) ? '-' : fmtGp(r));
+        const rowClass = isOptional ? ' class="pr-bg-optional"' : '';
         return `
-          <tr>
+          <tr${rowClass}>
             <td class="pr-text-green" ${customStyle ? `style="${customStyle}"` : ''}>${escapeHtml(label)}</td>
             <td style="font-weight:bold;">${max}</td><td style="font-weight:bold;">${pass}</td>
-            <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtEt(r)}</td>
-            <td class="pr-mark-val">${isExtraEmpty ? '-' : fmtTu(r)}</td>
-            <td class="pr-mark-val" style="color:#0f172a !important;">${isExtraEmpty ? '-' : fmtTot(r)}</td>
+            <td class="pr-mark-val">${(isExtraEmpty || isOptionalEmpty) ? '-' : fmtEt(r)}</td>
+            <td class="pr-mark-val">${(isExtraEmpty || isOptionalEmpty) ? '-' : fmtTu(r)}</td>
+            <td class="pr-mark-val" style="color:#0f172a !important;">${(isExtraEmpty || isOptionalEmpty) ? '-' : fmtTot(r)}</td>
             <td class="pr-mark-val" style="color:${getLgColor(displayLg)} !important;">${displayLg}</td>
             <td class="pr-mark-val">${displayGp}</td>
           </tr>
@@ -2905,14 +3099,89 @@
       const banglaCombLg = banglaHasInput ? ev.banglaRes.lg : (ev.isAbsent ? 'AB' : 'F');
       const englishCombLg = englishHasInput ? ev.englishRes.lg : (ev.isAbsent ? 'AB' : 'F');
 
+      const classBadgeText = isNineTen ? '(Nine To Ten)' : '(Six - Eight)';
+      const gpaRowSpan = isNineTen ? 18 : 17;
+
+      const studentMetaSecondRow = isNineTen
+        ? `
+          <div class="pr-student-info">
+            <div class="pr-info-item">
+              <span class="pr-info-label">Class:</span> <span class="pr-info-line" style="width: 75px;">${escapeHtml(cls)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Group:</span> <span class="pr-info-line" style="width: 155px;">${escapeHtml(group)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Section:</span> <span class="pr-info-line" style="width: 60px;">${escapeHtml(sec)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Roll No:</span> <span class="pr-info-line" style="width: 70px;">${escapeHtml(student.roll || '')}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Shift:</span> <span class="pr-info-line" style="width: 75px;">${escapeHtml(shift)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Exam Year:</span> <span class="pr-info-line" style="width: 80px;">${escapeHtml(year)}</span>
+            </div>
+          </div>
+        `
+        : `
+          <div class="pr-student-info">
+            <div class="pr-info-item">
+              <span class="pr-info-label">Class:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(cls)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Section:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(sec)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Roll No:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(student.roll || '')}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Shift:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(shift)}</span>
+            </div>
+            <div class="pr-info-item">
+              <span class="pr-info-label">Examination Year:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(year)}</span>
+            </div>
+          </div>
+        `;
+
+      const middleAndExtraRows = isNineTen
+        ? `
+          ${renderRow('math', 'Mathematics', 100, 40)}
+          ${renderRow('rel', 'Religion Studies', 100, 40)}
+          ${renderRow('sci', 'General Science', 100, 40)}
+          ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
+          ${renderRow('acc', 'Accounting', 100, 40)}
+          ${renderRow('fin', 'Finance & Banking', 100, 40)}
+          ${renderRow('bus', 'Business Entrepreneurship', 100, 40)}
+          ${renderRow('agri', 'Agriculture Studies (Optional)', 100, 40, 'color: #1c3c78 !important;', true)}
+          ${renderRow('art', 'Art & Craft', 50, 20)}
+          ${renderRow('spoken', 'Spoken English', 25, 15)}
+          ${renderRow('moral', 'Amal-Akhlaq', 50, 20)}
+          ${renderRow('drill', 'Drill', 25, 15)}
+        `
+        : `
+          ${renderRow('math', 'Mathematics', 100, 40)}
+          ${renderRow('rel', 'Religion Studies', 100, 40)}
+          ${renderRow('arab', 'Arabic', 100, 40)}
+          ${renderRow('bgs', 'Bangladesh & Global Studies', 100, 40)}
+          ${renderRow('sci', 'Science', 100, 40)}
+          ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
+          ${renderRow('agri', 'Agriculture Studies/Home Science', 50, 20)}
+          ${renderRow('art', 'Art & Craft', 50, 20)}
+          ${renderRow('spoken', 'Spoken English', 25, 15)}
+          ${renderRow('moral', 'Moral Activities', 50, 20)}
+          ${renderRow('drill', 'Drill', 25, 15)}
+        `;
+
       const marksheetHTML = `
-        <div class="print-report-wrapper" id="a4MarksheetArea">
+        <div class="print-report-wrapper${isNineTen ? ' is-nine-ten' : ''}" id="a4MarksheetArea">
           <img src="${LOGO_PRIMARY_URL}" onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';" class="pr-watermark" alt="Watermark" crossorigin="anonymous">
           <div class="pr-content-layer">
             <div class="pr-header-section">
               <div class="pr-header-left">
                 <div class="pr-progress-badge">Progress Report</div>
-                <div class="pr-class-badge">(Six - Eight)</div>
+                <div class="pr-class-badge">${classBadgeText}</div>
                 <img src="${LOGO_PRIMARY_URL}" onerror="this.onerror=null; this.src='${LOGO_FALLBACK_URL}';" alt="Logo" class="pr-logo" crossorigin="anonymous">
               </div>
 
@@ -2945,29 +3214,13 @@
                   <span class="pr-info-label">Name:</span> <span class="pr-info-line" style="width: 100%;">${escapeHtml(student.name || '')}</span>
                 </div>
                 <div class="pr-info-item">
-                  <span class="pr-info-label">Father's Name:</span> <span class="pr-info-line" style="width: 250px;">${escapeHtml(student.fname || '')}</span>
+                  <span class="pr-info-label">Father's Name:</span> <span class="pr-info-line" style="width: 245px;">${escapeHtml(student.fname || '')}</span>
                 </div>
                 <div class="pr-info-item">
-                  <span class="pr-info-label">Mother's Name:</span> <span class="pr-info-line" style="width: 250px;">${escapeHtml(student.mname || '')}</span>
+                  <span class="pr-info-label">Mother's Name:</span> <span class="pr-info-line" style="width: 245px;">${escapeHtml(student.mname || '')}</span>
                 </div>
               </div>
-              <div class="pr-student-info">
-                <div class="pr-info-item">
-                  <span class="pr-info-label">Class:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(cls)}</span>
-                </div>
-                <div class="pr-info-item">
-                  <span class="pr-info-label">Section:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(sec)}</span>
-                </div>
-                <div class="pr-info-item">
-                  <span class="pr-info-label">Roll No:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(student.roll || '')}</span>
-                </div>
-                <div class="pr-info-item">
-                  <span class="pr-info-label">Shift:</span> <span class="pr-info-line" style="width: 100px;">${escapeHtml(shift)}</span>
-                </div>
-                <div class="pr-info-item">
-                  <span class="pr-info-label">Examination Year:</span> <span class="pr-info-line" style="width: 120px;">${escapeHtml(year)}</span>
-                </div>
-              </div>
+              ${studentMetaSecondRow}
             </div>
 
             <table class="pr-marks-table">
@@ -3000,13 +3253,13 @@
                   <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(results.b1)}</td>
                   <td class="pr-mark-val" style="color:${getLgColor(b1Lg)} !important;">${b1Lg}</td>
                   <td class="pr-mark-val">${fmtGp(results.b1)}</td>
-                  <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c !important;">${ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? `F${ev.failedCount}` : finalGPA)}</td>
-                  <td rowspan="17" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78 !important;">${meritPosition}</td>
+                  <td rowspan="${gpaRowSpan}" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c !important;">${ev.isAbsent ? 'AB' : (ev.failedCount > 0 ? `F${ev.failedCount}` : finalGPA)}</td>
+                  <td rowspan="${gpaRowSpan}" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78 !important;">${meritPosition}</td>
                 </tr>
-                ${renderRow('b2', 'Bangla-II', 50, 20)}
+                ${renderRow('b2', 'Bangla-II', isNineTen ? 100 : 50, isNineTen ? 40 : 20)}
                 <tr>
                   <td class="pr-text-blue">Total</td>
-                  <td class="pr-bg-blue" style="font-weight:bold;">150</td><td class="pr-bg-blue" style="font-weight:bold;">60</td>
+                  <td class="pr-bg-blue" style="font-weight:bold;">${ev.banglaMax}</td><td class="pr-bg-blue" style="font-weight:bold;">${ev.banglaPass}</td>
                   <td class="pr-bg-blue"></td><td class="pr-bg-blue"></td>
                   <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:#0f172a !important;">${banglaHasInput ? ev.banglaTotal : ''}</td>
                   <td class="pr-bg-blue" style="font-size:16px; font-weight:bold; color:${getLgColor(banglaCombLg)} !important;">${banglaCombLg}</td>
@@ -3024,17 +3277,7 @@
                   <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${englishHasInput ? ev.englishRes.gp.toFixed(2) : (ev.isAbsent ? '-' : '0.00')}</td>
                 </tr>
 
-                ${renderRow('math', 'Mathematics', 100, 40)}
-                ${renderRow('rel', 'Religion Studies', 100, 40)}
-                ${renderRow('arab', 'Arabic', 100, 40)}
-                ${renderRow('bgs', 'Bangladesh & Global Studies', 100, 40)}
-                ${renderRow('sci', 'Science', 100, 40)}
-                ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
-                ${renderRow('agri', 'Agriculture Studies/Home Science', 50, 20)}
-                ${renderRow('art', 'Art & Craft', 50, 20)}
-                ${renderRow('spoken', 'Spoken English', 25, 15)}
-                ${renderRow('moral', 'Moral Activities', 50, 20)}
-                ${renderRow('drill', 'Drill', 25, 15)}
+                ${middleAndExtraRows}
 
                 <tr>
                   <td class="pr-text-red" style="font-size: 18px; text-align: left; padding-left: 10px;">GRAND TOTAL</td>
@@ -3084,7 +3327,7 @@
        ======================================================= */
     async function copyWhatsAppResult() {
       if (!currentRenderedState) return;
-      const { cls, sec, shift, year, student, ev, meritPos, overallGrade, isFail, verifyUrl } = currentRenderedState;
+      const { cls, group, isNineTen, sec, shift, year, student, ev, meritPos, overallGrade, isFail, verifyUrl } = currentRenderedState;
 
       const statusLine = ev.isAbsent
         ? '⚠️ ফলাফল: অনুপস্থিত (ABSENT)'
@@ -3094,12 +3337,16 @@
         ? 'AB'
         : (isFail ? `F${ev.failedCount} (Fail)` : `${ev.finalGPA.toFixed(2)} (${overallGrade})`);
 
+      const classLine = (isNineTen && group)
+        ? `📌 *শ্রেণি:* ${cls} (${group}) | *শাখা:* ${sec} | *শিফট:* ${shift}`
+        : `📌 *শ্রেণি:* ${cls} | *শাখা:* ${sec} | *শিফট:* ${shift}`;
+
       const text = [
         `🎓 *বার্ষিক পরীক্ষা ফলাফল - ${toBnNum(year)}*`,
         `🏫 ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা`,
         `━━━━━━━━━━━━━━━━━━`,
         `👤 *নাম:* ${student.name || '-'}`,
-        `📌 *শ্রেণি:* ${cls} | *শাখা:* ${sec} | *শিফট:* ${shift}`,
+        classLine,
         `🆔 *রোল নম্বর:* ${student.roll || '-'}`,
         `📊 *মোট নম্বর:* ${ev.isAbsent ? '-' : toBnNum(ev.grandTotalMarks)}`,
         `⭐ *GPA:* ${gpaLine}`,
@@ -3119,10 +3366,11 @@
 
     async function shareDirectLink() {
       if (!currentRenderedState) return;
-      const { cls, sec, student, verifyUrl } = currentRenderedState;
+      const { cls, group, isNineTen, sec, student, verifyUrl } = currentRenderedState;
+      const grpSuffix = (isNineTen && group) ? ` ${group}` : '';
       const shareData = {
         title: `রেজাল্ট - ${student.name || ''} (রোল ${student.roll})`,
-        text: `ইবনে তাইমিয়া স্কুল এন্ড কলেজ — ${cls} (${sec}), রোল ${student.roll}-এর বার্ষিক পরীক্ষার ফলাফল`,
+        text: `ইবনে তাইমিয়া স্কুল এন্ড কলেজ — ${cls}${grpSuffix} (${sec}), রোল ${student.roll}-এর বার্ষিক পরীক্ষার ফলাফল`,
         url: verifyUrl
       };
 
@@ -3144,9 +3392,10 @@
       const area = document.getElementById('a4MarksheetArea');
       if (!area || !currentRenderedState) return;
 
-      const { cls, sec, shift, year, student } = currentRenderedState;
+      const { cls, group, isNineTen, sec, shift, year, student } = currentRenderedState;
       const originalTitle = document.title;
-      const safeFile = `Marksheet_${cls}_${sec}_${shift}_Roll_${student.roll}_${year}`.replace(/[\\/:*?"<>|]+/g, '_');
+      const groupPart = (isNineTen && group) ? `_${group}` : '';
+      const safeFile = `Marksheet_${cls}${groupPart}_${sec}_${shift}_Roll_${student.roll}_${year}`.replace(/[\\/:*?"<>|\s]+/g, '_');
       document.title = safeFile;
 
       const cleanupAfterPrint = () => {
@@ -3155,10 +3404,8 @@
       };
       window.addEventListener('afterprint', cleanupAfterPrint, { once: true });
 
-      // Clear mobile inline scale before print dialog opens
       resetA4InlineStylesForPrint();
 
-      // Ensure logo, signatures & QR code images are loaded before opening print dialog
       const images = Array.from(area.querySelectorAll('img'));
       await Promise.all(images.map(img => {
         if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
