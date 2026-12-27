@@ -17,11 +17,9 @@
 
   <style>
     /* =======================================================
-       DESIGN SYSTEM & BASE STYLES
+       PREMIUM DESIGN SYSTEM & BASE
        ======================================================= */
     :root {
-      --bg-dark: #0f172a;
-      --bg-mid: #1e293b;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --surface-muted: #f1f5f9;
@@ -32,84 +30,199 @@
       --primary: #4f46e5;
       --primary-dark: #3730a3;
       --primary-soft: #eef2ff;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
+      --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.30);
+      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.36);
     }
 
     * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
     button, input, select {
       transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease, color 0.18s ease;
     }
 
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #4f46e5, #7c3aed); }
+
     body {
-      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.32) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+        linear-gradient(145deg, #0b1120 0%, #111827 52%, #090d16 100%);
+      background-attachment: fixed;
       margin: 0;
-      padding: 16px 12px 28px;
+      padding: 0 0 34px;
       min-height: 100vh;
       color: var(--text-main);
     }
 
-    .container {
-      max-width: 1420px;
-      width: 100%;
+    /* =======================================================
+       STICKY TOP GLASS COMMAND BAR
+       ======================================================= */
+    .sticky-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      padding: 9px 16px;
+      margin-bottom: 16px;
+    }
+    .sticky-bar-inner {
+      max-width: 1440px;
       margin: 0 auto;
-      background: rgba(248, 250, 252, 0.98);
-      padding: 20px;
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sticky-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sticky-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      border: 1.5px solid #facc15;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .sticky-brand-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .sticky-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      white-space: nowrap;
+    }
+    .sticky-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nav-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .nav-pill-btn.nav-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: rgba(254, 215, 170, 0.45);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .nav-pill-btn.nav-cta:hover {
+      background: linear-gradient(135deg, #d97706, #c2410c);
     }
 
     /* =======================================================
-       HEADER WITH SCHOOL LOGO
+       MAIN CONTAINER
+       ======================================================= */
+    .page-shell { padding: 0 12px; }
+    .container {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    /* =======================================================
+       PREMIUM HERO HEADER
        ======================================================= */
     .app-header {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 18px 22px;
+      gap: 18px;
+      padding: 20px 24px;
       margin-bottom: 18px;
-      background: linear-gradient(125deg, #312e81 0%, #4f46e5 52%, #9d174d 100%);
-      border-radius: var(--radius-lg);
+      background: linear-gradient(120deg, #1e1b4b 0%, #4338ca 36%, #7e22ce 68%, #be185d 100%);
+      border-radius: 18px;
       color: #fff;
-      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.28);
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.34);
       position: relative;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .app-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 20%, rgba(250, 204, 21, 0.22), transparent 45%);
+      pointer-events: none;
     }
     .app-header::after {
       content: "";
       position: absolute;
-      right: -50px;
-      top: -60px;
-      width: 220px;
-      height: 220px;
+      right: -45px;
+      bottom: -65px;
+      width: 230px;
+      height: 230px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
     }
 
     .brand-logo {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       background: #ffffff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3px;
+      padding: 4px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2.5px solid rgba(250, 204, 21, 0.92);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45), 0 6px 16px rgba(0, 0, 0, 0.28);
+      border: 3px solid #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.52), 0 8px 18px rgba(0, 0, 0, 0.30);
       z-index: 1;
     }
     .brand-logo img {
@@ -122,34 +235,61 @@
 
     .header-content { flex: 1; min-width: 0; z-index: 1; }
     .header-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .app-header h1 { margin: 0; font-size: 23px; font-weight: 700; line-height: 1.25; }
-    .app-header h2 { margin: 4px 0 0; color: #e0e7ff; font-size: 14.5px; font-weight: 500; }
+    .app-header h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.22;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+    .app-header h2 {
+      margin: 5px 0 0;
+      color: #e0e7ff;
+      font-size: 14.8px;
+      font-weight: 500;
+    }
 
     .dev-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(4px);
-      padding: 5px 12px;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 5px 13px;
       border-radius: 99px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #fef9c3;
+      color: #fef08a;
       white-space: nowrap;
     }
 
     /* =======================================================
-       SETTINGS / CONTEXT CARD
+       SETTINGS / CONTEXT PANEL (Colorful Top Accent)
        ======================================================= */
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid transparent;
+      border-image: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899, #10b981) 1;
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 16px 18px 18px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    /* Keeps smooth rounded corners with gradient top strip */
+    .panel-card {
+      border-image: none;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    .panel-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6, #ec4899, #10b981);
     }
 
     .panel-heading {
@@ -158,33 +298,34 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
     .panel-title {
-      font-size: 15.5px;
+      font-size: 15.8px;
       font-weight: 700;
       color: var(--primary-dark);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       margin: 0;
     }
     .panel-title i {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
     }
 
     .status-badges-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12.2px;
+      font-weight: 700;
       padding: 4px 11px;
       border-radius: 99px;
       display: inline-flex;
@@ -192,8 +333,8 @@
       gap: 5px;
       border: 1px solid transparent;
     }
-    .save-status-badge { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
-    .shift-status-badge { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
+    .save-status-badge { color: #047857; background: #ecfdf5; border-color: #6ee7b7; }
+    .shift-status-badge { color: #3730a3; background: #eef2ff; border-color: #a5b4fc; }
 
     .context-grid {
       display: grid;
@@ -203,7 +344,7 @@
     }
     .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .field-group label {
-      font-size: 12.5px;
+      font-size: 12.4px;
       font-weight: 700;
       color: #334155;
       display: inline-flex;
@@ -211,91 +352,113 @@
       gap: 5px;
       white-space: nowrap;
     }
-    .field-group label i { color: #64748b; font-size: 11.5px; }
+    .field-group label i { font-size: 11.5px; color: #6366f1; }
     .field-group input,
     .field-group select {
       width: 100%;
       padding: 9px 11px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
-      background: var(--surface-soft);
+      background: #f8fafc;
       outline: none;
     }
     .field-group select { cursor: pointer; }
     .field-group input:hover,
-    .field-group select:hover { border-color: #94a3b8; background: #fff; }
+    .field-group select:hover { border-color: #818cf8; background: #fff; }
     .field-group input:focus,
     .field-group select:focus {
       border-color: var(--primary);
       background: #fff;
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
     }
+    .group-highlight-select {
+      border-color: #8b5cf6 !important;
+      background: #f5f3ff !important;
+      color: #4c1d95 !important;
+    }
     .opt-global-select {
       border-color: #10b981 !important;
       background: #ecfdf5 !important;
       color: #065f46 !important;
     }
-    .opt-global-select:focus {
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
-    }
+    .opt-global-select:focus { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important; }
 
     /* =======================================================
-       LIVE KPI SUMMARY BAR
+       VIBRANT COLORFUL KPI DASHBOARD CARDS
        ======================================================= */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
+      gap: 11px;
       margin-bottom: 16px;
     }
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
+      border-radius: 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       box-shadow: var(--shadow-sm);
-      border-left: 4px solid #cbd5e1;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
     }
-    .kpi-card.kpi-total { border-left-color: #4f46e5; }
-    .kpi-card.kpi-pass { border-left-color: #10b981; }
-    .kpi-card.kpi-fail { border-left-color: #ef4444; }
-    .kpi-card.kpi-absent { border-left-color: #f59e0b; }
-    .kpi-card.kpi-aplus { border-left-color: #8b5cf6; }
-    .kpi-card.kpi-rate { border-left-color: #0ea5e9; }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .kpi-card.kpi-total  { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
+    .kpi-card.kpi-pass   { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; }
+    .kpi-card.kpi-fail   { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-color: #fecaca; }
+    .kpi-card.kpi-absent { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+    .kpi-card.kpi-aplus  { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-color: #ddd6fe; }
+    .kpi-card.kpi-rate   { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd; }
 
     .kpi-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
+      color: #fff;
       flex-shrink: 0;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14);
     }
-    .kpi-total .kpi-icon { background: #eef2ff; color: #4f46e5; }
-    .kpi-pass .kpi-icon { background: #ecfdf5; color: #059669; }
-    .kpi-fail .kpi-icon { background: #fef2f2; color: #dc2626; }
-    .kpi-absent .kpi-icon { background: #fffbeb; color: #d97706; }
-    .kpi-aplus .kpi-icon { background: #f5f3ff; color: #7c3aed; }
-    .kpi-rate .kpi-icon { background: #f0f9ff; color: #0284c7; }
+    .kpi-total .kpi-icon  { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .kpi-pass .kpi-icon   { background: linear-gradient(135deg, #059669, #10b981); }
+    .kpi-fail .kpi-icon   { background: linear-gradient(135deg, #dc2626, #f43f5e); }
+    .kpi-absent .kpi-icon { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .kpi-aplus .kpi-icon  { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+    .kpi-rate .kpi-icon   { background: linear-gradient(135deg, #0284c7, #06b6d4); }
 
-    .kpi-meta { min-width: 0; }
-    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); line-height: 1.2; white-space: nowrap; }
-    .kpi-value { font-size: 19px; font-weight: 800; color: var(--text-main); line-height: 1.2; margin-top: 2px; font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+    .kpi-meta { min-width: 0; flex: 1; }
+    .kpi-label { font-size: 11.8px; font-weight: 700; color: #334155; line-height: 1.15; white-space: nowrap; }
+    .kpi-value { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.2; margin-top: 2px; font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+    .kpi-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(2, 132, 199, 0.18);
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .kpi-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+      transition: width 0.35s ease;
+    }
 
     /* =======================================================
        ONLINE LOCK CONTROL BAR
        ======================================================= */
     .online-lock-bar {
       display: none;
-      background: #fef2f2;
+      background: linear-gradient(90deg, #fef2f2, #fff1f2);
       border: 1.5px solid #fca5a5;
       border-left: 5px solid #dc2626;
       border-radius: var(--radius-md);
@@ -307,14 +470,7 @@
       gap: 10px;
     }
     .online-lock-bar.show { display: flex; }
-    .online-lock-info {
-      font-size: 13px;
-      font-weight: 600;
-      color: #991b1b;
-      line-height: 1.45;
-      flex: 1;
-      min-width: 220px;
-    }
+    .online-lock-info { font-size: 13px; font-weight: 600; color: #991b1b; line-height: 1.45; flex: 1; min-width: 220px; }
     .online-lock-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .online-lock-controls select {
       padding: 7px 10px;
@@ -327,12 +483,12 @@
     }
 
     /* =======================================================
-       UNIFIED BUTTON STYLES
+       UNIFIED BUTTON SYSTEM
        ======================================================= */
     .btn-ui {
       border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 13px;
+      border-radius: 10px;
+      padding: 9px 14px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
@@ -348,41 +504,38 @@
     .btn-ui:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-ui-sm { padding: 7px 11px; font-size: 12.8px; border-radius: 8px; }
 
-    .btn-primary { background: #4f46e5; color: #fff; box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22); }
-    .btn-primary:hover:not(:disabled) { background: #4338ca; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #4338ca, #4f46e5); transform: translateY(-1px); }
 
     .btn-indigo-soft { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-    .btn-indigo-soft:hover:not(:disabled) { background: #e0e7ff; }
+    .btn-indigo-soft:hover:not(:disabled) { background: #e0e7ff; transform: translateY(-1px); }
 
-    .btn-dark { background: #1e293b; color: #fff; }
-    .btn-dark:hover:not(:disabled) { background: #0f172a; }
+    .btn-dark { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #020617; }
 
-    .btn-cyan { background: #0891b2; color: #fff; }
-    .btn-cyan:hover:not(:disabled) { background: #0e7490; transform: translateY(-1px); }
+    .btn-cyan { background: linear-gradient(135deg, #0891b2, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.24); }
+    .btn-cyan:hover:not(:disabled) { background: linear-gradient(135deg, #0e7490, #0891b2); transform: translateY(-1px); }
 
-    .btn-teal { background: #0d9488; color: #fff; }
-    .btn-teal:hover:not(:disabled) { background: #0f766e; transform: translateY(-1px); }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24); }
+    .btn-teal:hover:not(:disabled) { background: linear-gradient(135deg, #0f766e, #0d9488); transform: translateY(-1px); }
 
-    .btn-violet { background: #7c3aed; color: #fff; }
-    .btn-violet:hover:not(:disabled) { background: #6d28d9; transform: translateY(-1px); }
+    .btn-violet { background: linear-gradient(135deg, #7c3aed, #9333ea); color: #fff; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.26); }
+    .btn-violet:hover:not(:disabled) { background: linear-gradient(135deg, #6d28d9, #7c3aed); transform: translateY(-1px); }
 
-    .btn-orange { background: #ea580c; color: #fff; }
-    .btn-orange:hover:not(:disabled) { background: #c2410c; transform: translateY(-1px); }
+    .btn-orange { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24); }
+    .btn-orange:hover:not(:disabled) { background: linear-gradient(135deg, #c2410c, #ea580c); transform: translateY(-1px); }
 
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-green:hover:not(:disabled) { background: #15803d; transform: translateY(-1px); }
+    .btn-green { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.26); }
+    .btn-green:hover:not(:disabled) { background: linear-gradient(135deg, #166534, #15803d); transform: translateY(-1px); }
 
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #e11d48); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: linear-gradient(135deg, #b91c1c, #be123c); }
 
     .btn-danger-outline { background: #fff; color: #dc2626; border-color: #fca5a5; }
-    .btn-danger-outline:hover:not(:disabled) { background: #fef2f2; border-color: #dc2626; }
-
-    .btn-neutral { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .btn-neutral:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; }
+    .btn-danger-outline:hover:not(:disabled) { background: #dc2626; color: #fff; border-color: #dc2626; }
 
     /* =======================================================
-       TABLE CARD, SEARCH/FILTER TOOLBAR & QUICK JUMP CHIPS
+       TABLE WORKSPACE, SEARCH, FILTER & QUICK JUMP
        ======================================================= */
     .table-card-wrapper {
       background: var(--surface);
@@ -390,7 +543,16 @@
       border-radius: var(--radius-lg);
       padding: 16px 16px 14px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .table-card-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #6366f1, #14b8a6);
     }
     .table-card-wrapper.is-expanded {
       position: fixed;
@@ -399,7 +561,7 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
       border: 2px solid var(--primary);
     }
     .table-card-wrapper.is-expanded .multi-table-container {
@@ -409,11 +571,11 @@
     }
 
     .helper-strip {
-      font-size: 13.2px;
-      color: #475569;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 9px;
+      font-size: 13px;
+      color: #334155;
+      background: linear-gradient(90deg, #f8fafc, #eef2ff 50%, #ecfdf5);
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
       padding: 8px 12px;
       margin-bottom: 12px;
       line-height: 1.5;
@@ -427,131 +589,70 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .toolbar-left, .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .search-box {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-width: 225px;
-    }
-    .search-box i.fa-magnifying-glass {
-      position: absolute;
-      left: 11px;
-      color: #64748b;
-      font-size: 13px;
-      pointer-events: none;
-    }
+    .search-box { position: relative; display: inline-flex; align-items: center; min-width: 235px; }
+    .search-box i.fa-magnifying-glass { position: absolute; left: 11px; color: #6366f1; font-size: 13px; pointer-events: none; }
     .search-box input {
       width: 100%;
       padding: 8px 30px 8px 32px;
       border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13.5px;
       font-weight: 600;
       background: var(--surface-soft);
       color: var(--text-main);
       outline: none;
     }
-    .search-box input:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
-    .search-clear-btn {
-      position: absolute;
-      right: 7px;
-      border: none;
-      background: none;
-      color: #94a3b8;
-      cursor: pointer;
-      padding: 2px 4px;
-      display: none;
-      font-size: 13px;
-    }
+    .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .search-clear-btn { position: absolute; right: 7px; border: none; background: none; color: #94a3b8; cursor: pointer; padding: 2px 4px; display: none; font-size: 13px; }
     .search-clear-btn:hover { color: #ef4444; }
 
     .filter-group {
       display: inline-flex;
-      background: var(--surface-muted);
+      background: #e2e8f0;
       padding: 3px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      gap: 2px;
+      border-radius: 10px;
+      gap: 3px;
     }
     .filter-pill {
       border: none;
       background: transparent;
       color: #475569;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 7px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .filter-pill:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.6); }
+    .filter-pill:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.65); }
     .filter-pill.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
     }
 
-    /* Quick Subject Jump Bar */
-    .jump-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .jump-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .jump-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 2px 5px;
-      scrollbar-width: thin;
-      flex: 1;
-    }
+    /* Quick Subject Jump Chips */
+    .jump-bar-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .jump-label { font-size: 12.2px; font-weight: 700; color: #4338ca; white-space: nowrap; flex-shrink: 0; }
+    .jump-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; flex: 1; }
     .jump-chip {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
       border-radius: 99px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .jump-chip:hover {
-      background: var(--primary-soft);
-      border-color: #a5b4fc;
-      color: var(--primary-dark);
-    }
-    .jump-chip.chip-opt {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
-    .jump-chip.chip-summary {
-      background: #fef3c7;
-      border-color: #fcd34d;
-      color: #92400e;
-    }
+    .jump-chip:hover { background: #4f46e5; border-color: #4f46e5; color: #fff; transform: translateY(-1px); }
+    .jump-chip.chip-comb { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .jump-chip.chip-opt { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .jump-chip.chip-summary { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
 
     /* Subject Lock Mini Button */
     .sub-th-inner { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -573,25 +674,26 @@
     .sub-lock-btn.state-unlocked { background: #059669; }
 
     /* =======================================================
-       MULTI-INPUT TABLE
+       MULTI-INPUT TABLE (DUAL-SIDE STICKY + COLOR CODED HEADERS)
        ======================================================= */
     .multi-table-container {
       width: 100%;
       overflow: auto;
-      max-height: 500px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
+      max-height: 520px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
       margin-bottom: 8px;
       background: #fff;
       position: relative;
       scroll-behavior: smooth;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .multi-input-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 12.8px;
-      min-width: 2950px;
+      min-width: 2980px;
     }
     .multi-input-table th, .multi-input-table td {
       border-right: 1px solid #cbd5e1;
@@ -609,7 +711,7 @@
     .multi-input-table td.opt-cell-hidden span { display: none !important; }
     .multi-input-table td.opt-cell-hidden::after { content: "—"; font-weight: 700; color: #94a3b8; font-size: 14px; }
 
-    /* Sticky Headers */
+    /* Sticky Color-Coded Header Rows */
     .multi-input-table th {
       background: #1e1b4b;
       color: #fff;
@@ -618,19 +720,25 @@
       letter-spacing: 0.2px;
       white-space: nowrap;
     }
-    .multi-input-table thead tr:first-child th { top: 0; height: 42px; z-index: 4; }
-    .multi-input-table thead tr:nth-child(2) th { top: 42px; z-index: 3; background: #312e81; height: 32px; padding: 4px 6px; }
-    .multi-input-table th.opt-header { background: #065f46 !important; }
-    .multi-input-table th.comb-preview-th { background: #1d4ed8 !important; }
-    .multi-input-table th.live-sum-th { background: #0f766e !important; }
-    .multi-input-table th.live-gpa-th { background: #b45309 !important; }
+    .multi-input-table thead tr:first-child th { top: 0; height: 43px; z-index: 5; }
+    .multi-input-table thead tr:nth-child(2) th { top: 43px; z-index: 4; background: #312e81; height: 32px; padding: 4px 6px; }
 
-    /* Sticky Roll Column (always) */
+    .multi-input-table th.th-lang  { background: #312e81 !important; }
+    .multi-input-table th.th-core  { background: #3730a3 !important; }
+    .multi-input-table th.th-group { background: #5b21b6 !important; }
+    .multi-input-table th.opt-header { background: #047857 !important; }
+    .multi-input-table th.th-extra { background: #334155 !important; }
+    .multi-input-table th.comb-preview-th { background: linear-gradient(180deg, #1d4ed8, #1e40af) !important; }
+    .multi-input-table th.live-sum-th { background: linear-gradient(180deg, #0f766e, #115e59) !important; }
+    .multi-input-table th.live-gpa-th { background: linear-gradient(180deg, #b45309, #92400e) !important; }
+    .multi-input-table th.th-del { background: #7f1d1d !important; }
+
+    /* Sticky Left: Roll Column (always) */
     .multi-input-table thead tr:first-child th:nth-child(1) {
       position: sticky;
       left: 0;
       top: 0;
-      z-index: 7;
+      z-index: 8;
       width: 72px;
       min-width: 72px;
       max-width: 72px;
@@ -639,37 +747,81 @@
     .multi-input-table tbody td:nth-child(1) {
       position: sticky;
       left: 0;
-      z-index: 2;
+      z-index: 3;
       width: 72px;
       min-width: 72px;
       max-width: 72px;
       background: #eef2ff;
     }
 
-    /* Sticky Name Column (Desktop / Tablet) */
+    /* Sticky Left: Name Column (Tablet & Desktop) */
     @media (min-width: 769px) {
       .multi-input-table thead tr:first-child th:nth-child(2) {
         position: sticky;
         left: 72px;
         top: 0;
-        z-index: 7;
-        width: 175px;
-        min-width: 175px;
+        z-index: 8;
+        width: 176px;
+        min-width: 176px;
+        max-width: 176px;
         background: #1e1b4b;
-        box-shadow: 3px 0 6px rgba(0, 0, 0, 0.2);
+        box-shadow: 4px 0 8px rgba(15, 23, 42, 0.22);
       }
       .multi-input-table tbody td:nth-child(2) {
         position: sticky;
         left: 72px;
-        z-index: 2;
-        width: 175px;
-        min-width: 175px;
+        z-index: 3;
+        width: 176px;
+        min-width: 176px;
+        max-width: 176px;
         background: #f8fafc;
-        box-shadow: 3px 0 6px rgba(0, 0, 0, 0.08);
+        box-shadow: 4px 0 8px rgba(15, 23, 42, 0.10);
       }
     }
 
-    /* Row Striping & Active Focus Highlight */
+    /* Sticky Right: Live Total, Live GPA & Delete Columns (Desktop >= 1024px) */
+    @media (min-width: 1024px) {
+      .multi-input-table thead tr:first-child th.th-del,
+      .multi-input-table tbody td.td-del {
+        position: sticky;
+        right: 0;
+        width: 56px;
+        min-width: 56px;
+        max-width: 56px;
+      }
+      .multi-input-table thead tr:first-child th.live-gpa-th,
+      .multi-input-table tbody td.live-gpa-td {
+        position: sticky;
+        right: 56px;
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+      }
+      .multi-input-table thead tr:first-child th.live-sum-th,
+      .multi-input-table tbody td.live-sum-td {
+        position: sticky;
+        right: 146px;
+        width: 74px;
+        min-width: 74px;
+        max-width: 74px;
+        box-shadow: -4px 0 10px rgba(15, 23, 42, 0.14);
+        border-left: 2px solid #0d9488;
+      }
+      .multi-input-table thead tr:first-child th.th-del,
+      .multi-input-table thead tr:first-child th.live-gpa-th,
+      .multi-input-table thead tr:first-child th.live-sum-th {
+        top: 0;
+        z-index: 8;
+      }
+      .multi-input-table tbody td.td-del,
+      .multi-input-table tbody td.live-gpa-td,
+      .multi-input-table tbody td.live-sum-td {
+        z-index: 3;
+      }
+      .multi-input-table tbody td.td-del { background: #fff5f5; }
+    }
+
+    /* Row Striping & Focus Highlight */
     .multi-input-table tbody tr:nth-child(even) td { background-color: #f8fafc; }
     .multi-input-table tbody tr:nth-child(even) td:nth-child(1) { background-color: #e0e7ff; }
     .multi-input-table tbody tr:hover td { background-color: #f1f5f9; }
@@ -682,7 +834,7 @@
       min-width: 56px;
       padding: 8px 6px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 7px;
+      border-radius: 8px;
       text-align: center;
       font-size: 14px;
       font-family: 'Poppins', sans-serif;
@@ -702,11 +854,11 @@
     }
     .multi-input-table td.opt-active-cell { background: #ecfdf5 !important; }
     .multi-input-table td.comb-preview-td { background: #eff6ff !important; min-width: 68px; }
-    .multi-input-table td.live-sum-td { background: #f0fdfa !important; min-width: 72px; font-weight: 800; color: #0f766e; font-size: 14px; }
-    .multi-input-table td.live-gpa-td { background: #fffbeb !important; min-width: 82px; }
+    .multi-input-table td.live-sum-td { background: #f0fdfa !important; font-weight: 800; color: #0f766e; font-size: 14px; }
+    .multi-input-table td.live-gpa-td { background: #fffbeb !important; }
 
-    .multi-input-table input:hover:not(:disabled) { border-color: #94a3b8; }
-    .multi-input-table input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); outline: none; }
+    .multi-input-table input:hover:not(:disabled) { border-color: #818cf8; }
+    .multi-input-table input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); outline: none; }
     .multi-input-table input:disabled {
       background: #e2e8f0 !important;
       border-color: #cbd5e1 !important;
@@ -739,17 +891,17 @@
     .comb-badge small { display: block; font-size: 11px; margin-top: 1px; }
     .comb-badge.is-fail { background: #fee2e2; color: #b91c1c; }
 
-    .live-gpa-badge { font-size: 13px; min-width: 58px; }
-    .live-gpa-badge.pass { background: #dcfce7; color: #166534; }
-    .live-gpa-badge.fail { background: #fee2e2; color: #991b1b; }
-    .live-gpa-badge.absent { background: #fef3c7; color: #92400e; }
+    .live-gpa-badge { font-size: 12.6px; min-width: 66px; }
+    .live-gpa-badge.pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .live-gpa-badge.fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .live-gpa-badge.absent { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
     .btn-row-del {
       background: #fee2e2;
       color: #dc2626;
       border: 1px solid #fecaca;
       padding: 7px 10px;
-      border-radius: 7px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
     }
@@ -789,7 +941,7 @@
     }
 
     /* =======================================================
-       ORGANIZED DATA & CLOUD ACTION HUB (3 Groups)
+       ORGANIZED DATA & CLOUD ACTION HUB (Colorful Cards)
        ======================================================= */
     .action-hub-grid {
       display: grid;
@@ -800,86 +952,109 @@
     .hub-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 14px 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
+      border-top: 3.5px solid #0891b2;
     }
-    .hub-card.danger-hub {
-      border-color: #fecaca;
-      background: #fffbfb;
-    }
+    .hub-card.cloud-hub { border-top-color: #7c3aed; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%); }
+    .hub-card.backup-hub { border-top-color: #0891b2; background: linear-gradient(180deg, #ecfeff 0%, #ffffff 42%); }
+    .hub-card.danger-hub { border-top-color: #dc2626; border-color: #fecaca; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 45%); }
+
     .hub-label {
-      font-size: 12.5px;
+      font-size: 12.6px;
       font-weight: 700;
-      color: #475569;
+      color: #334155;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    .hub-label i { font-size: 13px; color: var(--primary); }
+    .backup-hub .hub-label i { color: #0891b2; }
+    .cloud-hub .hub-label i { color: #7c3aed; }
     .danger-hub .hub-label { color: #991b1b; }
     .danger-hub .hub-label i { color: #dc2626; }
 
     .hub-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hub-btn-row .btn-ui { flex: 1; min-width: 128px; padding: 10px 12px; }
+    .hub-btn-row .btn-ui { flex: 1; min-width: 126px; padding: 10px 12px; }
 
     /* =======================================================
-       REPORT & PRINT CENTER (4 Elevated Action Cards)
+       REPORT & PRINT CENTER (4 Premium Elevated Cards)
        ======================================================= */
     .report-center-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
+      padding: 17px 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .report-center-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e11d48, #7c3aed, #10b981, #f59e0b);
     }
     .report-center-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 13px;
     }
     .report-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 15px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 15px;
+      padding: 16px 15px;
       cursor: pointer;
       color: #fff;
       text-align: left;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+      gap: 13px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
       position: relative;
       overflow: hidden;
     }
-    .report-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22); }
+    .report-btn::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -24px;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+    .report-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.24); }
     .report-btn:active:not(:disabled) { transform: scale(0.98); }
     .report-btn:disabled { opacity: 0.72; cursor: not-allowed; }
 
     .report-btn-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 20px;
       flex-shrink: 0;
     }
-    .report-btn-text { display: flex; flex-direction: column; min-width: 0; }
-    .report-btn-title { font-size: 15px; font-weight: 700; line-height: 1.25; }
-    .report-btn-sub { font-size: 11.8px; opacity: 0.92; line-height: 1.3; margin-top: 2px; font-weight: 500; }
+    .report-btn-text { display: flex; flex-direction: column; min-width: 0; z-index: 1; }
+    .report-btn-title { font-size: 15.2px; font-weight: 700; line-height: 1.25; }
+    .report-btn-sub { font-size: 11.8px; opacity: 0.93; line-height: 1.3; margin-top: 2px; font-weight: 500; }
 
-    .rb-summary { background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%); }
-    .rb-poster  { background: linear-gradient(135deg, #3730a3 0%, #7c3aed 100%); }
-    .rb-merit   { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
-    .rb-print   { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+    .rb-summary { background: linear-gradient(135deg, #9f1239 0%, #e11d48 55%, #fb7185 100%); }
+    .rb-poster  { background: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #8b5cf6 100%); }
+    .rb-merit   { background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%); }
+    .rb-print   { background: linear-gradient(135deg, #b45309 0%, #d97706 55%, #f59e0b 100%); }
 
     /* =======================================================
        TOAST NOTIFICATIONS
@@ -893,16 +1068,16 @@
       flex-direction: column;
       gap: 8px;
       pointer-events: none;
-      max-width: 340px;
+      max-width: 350px;
     }
     .toast {
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.95);
       color: #fff;
-      padding: 11px 15px;
-      border-radius: 10px;
+      padding: 12px 15px;
+      border-radius: 11px;
       font-size: 13.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
       display: flex;
       align-items: center;
       gap: 9px;
@@ -923,8 +1098,8 @@
     .unlock-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -938,7 +1113,7 @@
       max-width: 420px;
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
     }
     .unlock-modal-head {
       display: flex;
@@ -967,8 +1142,7 @@
     .unlock-modal-actions { display: flex; gap: 10px; margin-top: 16px; }
     .unlock-modal-actions button { flex: 1; padding: 11px; border: none; border-radius: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .btn-modal-cancel { background: #e2e8f0; color: #1e293b; }
-    .btn-modal-confirm { background: #1e293b; color: #fff; }
-    .btn-modal-confirm:hover:not(:disabled) { background: #0f172a; }
+    .btn-modal-confirm { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; }
 
     /* =======================================================
        RESPONSIVE BREAKPOINTS
@@ -980,10 +1154,12 @@
       .report-center-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      body { padding: 8px 6px 20px; }
+      .sticky-top-bar { padding: 8px 10px; margin-bottom: 10px; }
+      .sticky-brand-title { display: none; }
+      .page-shell { padding: 0 6px; }
       .container { padding: 12px; border-radius: 14px; }
       .app-header { padding: 14px; gap: 12px; }
-      .brand-logo { width: 60px; height: 60px; }
+      .brand-logo { width: 62px; height: 62px; }
       .app-header h1 { font-size: 19px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .action-hub-grid { grid-template-columns: 1fr; }
@@ -1022,7 +1198,7 @@
       font-size: 15.5px; font-weight: bold; border-radius: 4px; text-align: center; width: 152px; margin-top: -5px;
       box-shadow: 2px 2px 0px rgba(0,0,0,0.1); -webkit-print-color-adjust: exact; print-color-adjust: exact; white-space: nowrap;
     }
-    .pr-logo { width: 95px; height: 95px; margin-top: 5px; }
+    .pr-logo { width: 95px; height: 95px; margin-top: 5px; object-fit: contain; }
     .pr-header-center { text-align: center; flex-grow: 1; padding: 2px 10px 0 10px; }
     .pr-bismillah { font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif; font-size: 22px; font-weight: 700; color: #065f46 !important; margin-bottom: 4px; line-height: 1.1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pr-school-name {
@@ -1072,7 +1248,7 @@
     @media print {
       @page { size: A4 portrait; margin: 4mm; }
       html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
-      #mainAppContainer, .unlock-modal-backdrop, .toast-container { display: none !important; }
+      .sticky-top-bar, #mainAppContainer, .unlock-modal-backdrop, .toast-container { display: none !important; }
       #printArea { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
       .print-report-wrapper { width: 1050px !important; zoom: 0.70; margin: 0 auto !important; padding: 18px 24px !important; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -1081,280 +1257,311 @@
 </head>
 <body>
 
-<div class="container" id="mainAppContainer">
-  <!-- Header with Official School Logo -->
-  <header class="app-header">
-    <div class="brand-logo">
+<!-- Sticky Top Command Bar -->
+<nav class="sticky-top-bar" aria-label="কুইক নেভিগেশন বার">
+  <div class="sticky-bar-inner">
+    <div class="sticky-brand">
       <img
         src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD"
         onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
-        alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+        alt="ITSC Logo"
         crossorigin="anonymous">
-    </div>
-    <div class="header-content">
-      <div class="header-top-row">
-        <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-        <span class="dev-pill"><i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)</span>
-      </div>
-      <h2 id="headerSubtitle">নবম-দশম (বিজ্ঞান বিভাগ — শাখা A ও B) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর</h2>
-    </div>
-  </header>
-
-  <!-- Step 1: Class / Group / Exam Setup -->
-  <section class="panel-card">
-    <div class="panel-heading">
-      <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> শ্রেণি, বিভাগ ও পরীক্ষার তথ্য সেটআপ</h3>
-      <div class="status-badges-wrap">
-        <span class="status-pill shift-status-badge" id="shiftRankStatusBadge"><i class="fa-solid fa-ranking-star"></i> শিফট পজিশন (A+B) প্রস্তুত</span>
-        <span class="status-pill save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
-      </div>
+      <span class="sticky-brand-title">ITSC Result Studio</span>
+      <span class="sticky-context-pill" id="stickyContextText">Ten • Science • Sec A • Joba</span>
     </div>
 
-    <div class="context-grid">
-      <div class="field-group">
-        <label for="globalClass"><i class="fa-solid fa-school"></i> শ্রেণি (Class)</label>
-        <select id="globalClass" onchange="handleContextSwitch()">
-          <option value="Nine">Nine</option>
-          <option value="Ten" selected>Ten</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label for="globalGroup"><i class="fa-solid fa-layer-group"></i> বিভাগ (Group)</label>
-        <select id="globalGroup" onchange="handleGroupChange()">
-          <option value="Science" selected>Science</option>
-          <option value="Business Studies">Business Studies</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label for="globalSection"><i class="fa-solid fa-diagram-project"></i> শাখা (Section)</label>
-        <select id="globalSection" onchange="handleContextSwitch()">
-          <option value="A" selected>A</option>
-          <option value="B">B</option>
-        </select>
-      </div>
-      <div class="field-group" id="scienceOptControlWrap">
-        <label for="globalOptionalSub"><i class="fa-solid fa-bookmark"></i> ঐচ্ছিক বিষয় (Science)</label>
-        <select id="globalOptionalSub" class="opt-global-select" onchange="handleGlobalOptionalChange()">
-          <option value="hmath" selected>উচ্চতর গণিত (কৃষি হাইড)</option>
-          <option value="agri">কৃষি শিক্ষা (উ. গণিত হাইড)</option>
-          <option value="mixed">শিক্ষার্থীভিত্তিক (উভয়)</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label for="globalShift"><i class="fa-solid fa-sun"></i> শিফট (Shift)</label>
-        <select id="globalShift" onchange="handleContextSwitch()">
-          <option value="Joba" selected>Joba</option>
-          <option value="Beli">Beli</option>
-          <option value="Bokul">Bokul</option>
-          <option value="Shapla">Shapla</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label for="globalExamYear"><i class="fa-solid fa-calendar-check"></i> পরীক্ষার সাল</label>
-        <input type="text" id="globalExamYear" value="2026" onchange="handleContextSwitch()">
-      </div>
-      <div class="field-group">
-        <label for="globalWorkingDays"><i class="fa-solid fa-calendar-days"></i> মোট কর্মদিবস</label>
-        <input type="text" id="globalWorkingDays" value="" placeholder="যেমন: ২১০" oninput="saveDataToCacheDebounced()">
-      </div>
-      <div class="field-group">
-        <label for="globalHighestAtt"><i class="fa-solid fa-user-check"></i> সর্বোচ্চ উপস্থিতি</label>
-        <input type="text" id="globalHighestAtt" value="" placeholder="যেমন: ২০৫" oninput="saveDataToCacheDebounced()">
-      </div>
-    </div>
-  </section>
-
-  <!-- Live Result Stats Strip -->
-  <section class="kpi-grid" aria-label="লাইভ ফলাফল পরিসংখ্যান">
-    <div class="kpi-card kpi-total">
-      <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">মোট শিক্ষার্থী</div><div class="kpi-value" id="kpiTotal">০</div></div>
-    </div>
-    <div class="kpi-card kpi-pass">
-      <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">পাশ করেছে</div><div class="kpi-value" id="kpiPass">০</div></div>
-    </div>
-    <div class="kpi-card kpi-fail">
-      <div class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">ফেল করেছে</div><div class="kpi-value" id="kpiFail">০</div></div>
-    </div>
-    <div class="kpi-card kpi-absent">
-      <div class="kpi-icon"><i class="fa-solid fa-user-clock"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">অনুপস্থিত</div><div class="kpi-value" id="kpiAbsent">০</div></div>
-    </div>
-    <div class="kpi-card kpi-aplus">
-      <div class="kpi-icon"><i class="fa-solid fa-award"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">A+ পেয়েছে</div><div class="kpi-value" id="kpiAPlus">০</div></div>
-    </div>
-    <div class="kpi-card kpi-rate">
-      <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
-      <div class="kpi-meta"><div class="kpi-label">পাশের হার</div><div class="kpi-value" id="kpiPassRate">০%</div></div>
-    </div>
-  </section>
-
-  <!-- Step 2: Marks Input Workspace -->
-  <section class="table-card-wrapper" id="tableCardWrapper">
-    <div class="panel-heading">
-      <h3 class="panel-title" id="tableTitleText"><i class="fa-solid fa-table"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Science)</h3>
-      <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" id="expandTableBtn" onclick="toggleTableExpand()">
-        <i class="fa-solid fa-up-right-and-down-left-from-center"></i> বড় ভিউ (Expand)
+    <div class="sticky-nav-actions">
+      <a href="#setupSection" class="nav-pill-btn"><i class="fa-solid fa-sliders"></i> সেটআপ</a>
+      <a href="#tableCardWrapper" class="nav-pill-btn"><i class="fa-solid fa-table"></i> মার্কস টেবিল</a>
+      <a href="#cloudHubSection" class="nav-pill-btn"><i class="fa-solid fa-cloud"></i> ক্লাউড ও ব্যাকআপ</a>
+      <a href="#reportCenterSection" class="nav-pill-btn"><i class="fa-solid fa-chart-pie"></i> রিপোর্ট</a>
+      <button type="button" class="nav-pill-btn nav-cta" onclick="printAllReports()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট
       </button>
     </div>
+  </div>
+</nav>
 
-    <div class="helper-strip" id="tableHelperText">
-      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ET ও Tu নম্বর বসান। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।
-    </div>
-
-    <!-- Online Lock Control Bar -->
-    <div class="online-lock-bar" id="onlineLockBar">
-      <div class="online-lock-info" id="onlineLockInfoText">
-        <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা হেডারের 🔒 বাটনে ক্লিক করে) পাসওয়ার্ড দিয়ে আনলক করুন।
+<div class="page-shell">
+  <div class="container" id="mainAppContainer">
+    <!-- Hero Header with Official School Logo -->
+    <header class="app-header">
+      <div class="brand-logo">
+        <img
+          src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD"
+          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+          alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+          crossorigin="anonymous">
       </div>
-      <div class="online-lock-controls">
-        <select id="quickUnlockSelect"></select>
-        <button type="button" class="btn-ui btn-dark btn-ui-sm" onclick="quickUnlockSelectedSubject()">
-          <i class="fa-solid fa-key"></i> আনলক করুন
-        </button>
-        <button type="button" class="btn-ui btn-danger btn-ui-sm" id="relockAllBtn" onclick="relockAllSubjects()" style="display:none;">
-          <i class="fa-solid fa-lock"></i> সব লক করুন
+      <div class="header-content">
+        <div class="header-top-row">
+          <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+          <span class="dev-pill"><i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)</span>
+        </div>
+        <h2 id="headerSubtitle">নবম-দশম (বিজ্ঞান বিভাগ — শাখা A ও B) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর</h2>
+      </div>
+    </header>
+
+    <!-- Step 1: Class / Group / Exam Setup -->
+    <section class="panel-card" id="setupSection">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> শ্রেণি, বিভাগ ও পরীক্ষার তথ্য সেটআপ</h3>
+        <div class="status-badges-wrap">
+          <span class="status-pill shift-status-badge" id="shiftRankStatusBadge"><i class="fa-solid fa-ranking-star"></i> শিফট পজিশন (A+B) প্রস্তুত</span>
+          <span class="status-pill save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
+        </div>
+      </div>
+
+      <div class="context-grid">
+        <div class="field-group">
+          <label for="globalClass"><i class="fa-solid fa-school"></i> শ্রেণি (Class)</label>
+          <select id="globalClass" onchange="handleContextSwitch()">
+            <option value="Nine">Nine</option>
+            <option value="Ten" selected>Ten</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalGroup"><i class="fa-solid fa-layer-group"></i> বিভাগ (Group)</label>
+          <select id="globalGroup" class="group-highlight-select" onchange="handleGroupChange()">
+            <option value="Science" selected>Science</option>
+            <option value="Business Studies">Business Studies</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalSection"><i class="fa-solid fa-diagram-project"></i> শাখা (Section)</label>
+          <select id="globalSection" onchange="handleContextSwitch()">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+        <div class="field-group" id="scienceOptControlWrap">
+          <label for="globalOptionalSub"><i class="fa-solid fa-bookmark"></i> ঐচ্ছিক বিষয় (Science)</label>
+          <select id="globalOptionalSub" class="opt-global-select" onchange="handleGlobalOptionalChange()">
+            <option value="hmath" selected>উচ্চতর গণিত (কৃষি হাইড)</option>
+            <option value="agri">কৃষি শিক্ষা (উ. গণিত হাইড)</option>
+            <option value="mixed">শিক্ষার্থীভিত্তিক (উভয়)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalShift"><i class="fa-solid fa-sun"></i> শিফট (Shift)</label>
+          <select id="globalShift" onchange="handleContextSwitch()">
+            <option value="Joba" selected>Joba</option>
+            <option value="Beli">Beli</option>
+            <option value="Bokul">Bokul</option>
+            <option value="Shapla">Shapla</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalExamYear"><i class="fa-solid fa-calendar-check"></i> পরীক্ষার সাল</label>
+          <input type="text" id="globalExamYear" value="2026" onchange="handleContextSwitch()">
+        </div>
+        <div class="field-group">
+          <label for="globalWorkingDays"><i class="fa-solid fa-calendar-days"></i> মোট কর্মদিবস</label>
+          <input type="text" id="globalWorkingDays" value="" placeholder="যেমন: ২১০" oninput="saveDataToCacheDebounced()">
+        </div>
+        <div class="field-group">
+          <label for="globalHighestAtt"><i class="fa-solid fa-user-check"></i> সর্বোচ্চ উপস্থিতি</label>
+          <input type="text" id="globalHighestAtt" value="" placeholder="যেমন: ২০৫" oninput="saveDataToCacheDebounced()">
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Result KPI Dashboard -->
+    <section class="kpi-grid" aria-label="লাইভ ফলাফল পরিসংখ্যান">
+      <div class="kpi-card kpi-total">
+        <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">মোট শিক্ষার্থী</div><div class="kpi-value" id="kpiTotal">০</div></div>
+      </div>
+      <div class="kpi-card kpi-pass">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">পাশ করেছে</div><div class="kpi-value" id="kpiPass">০</div></div>
+      </div>
+      <div class="kpi-card kpi-fail">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">ফেল করেছে</div><div class="kpi-value" id="kpiFail">০</div></div>
+      </div>
+      <div class="kpi-card kpi-absent">
+        <div class="kpi-icon"><i class="fa-solid fa-user-clock"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">অনুপস্থিত</div><div class="kpi-value" id="kpiAbsent">০</div></div>
+      </div>
+      <div class="kpi-card kpi-aplus">
+        <div class="kpi-icon"><i class="fa-solid fa-award"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">A+ পেয়েছে</div><div class="kpi-value" id="kpiAPlus">০</div></div>
+      </div>
+      <div class="kpi-card kpi-rate">
+        <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
+        <div class="kpi-meta">
+          <div class="kpi-label">পাশের হার</div>
+          <div class="kpi-value" id="kpiPassRate">০%</div>
+          <div class="kpi-progress-track"><div class="kpi-progress-fill" id="kpiPassBar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Marks Input Workspace -->
+    <section class="table-card-wrapper" id="tableCardWrapper">
+      <div class="panel-heading">
+        <h3 class="panel-title" id="tableTitleText"><i class="fa-solid fa-table"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Science)</h3>
+        <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" id="expandTableBtn" onclick="toggleTableExpand()">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i> বড় ভিউ (Expand)
         </button>
       </div>
-    </div>
 
-    <!-- Table Toolbar: Search, Filter & Add Rows -->
-    <div class="table-toolbar">
-      <div class="toolbar-left">
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="studentSearchInput" placeholder="নাম বা রোল দিয়ে খুঁজুন..." oninput="applyTableFilter()">
-          <button type="button" class="search-clear-btn" id="clearSearchBtn" onclick="clearStudentSearch()" title="খোঁজা মুছুন">
-            <i class="fa-solid fa-xmark"></i>
+      <div class="helper-strip" id="tableHelperText">
+        নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ET ও Tu নম্বর বসান। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।
+      </div>
+
+      <!-- Online Lock Control Bar -->
+      <div class="online-lock-bar" id="onlineLockBar">
+        <div class="online-lock-info" id="onlineLockInfoText">
+          <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা হেডারের 🔒 বাটনে ক্লিক করে) পাসওয়ার্ড দিয়ে আনলক করুন।
+        </div>
+        <div class="online-lock-controls">
+          <select id="quickUnlockSelect"></select>
+          <button type="button" class="btn-ui btn-dark btn-ui-sm" onclick="quickUnlockSelectedSubject()">
+            <i class="fa-solid fa-key"></i> আনলক করুন
+          </button>
+          <button type="button" class="btn-ui btn-danger btn-ui-sm" id="relockAllBtn" onclick="relockAllSubjects()" style="display:none;">
+            <i class="fa-solid fa-lock"></i> সব লক করুন
           </button>
         </div>
+      </div>
 
-        <div class="filter-group" role="group" aria-label="ফলাফল ফিল্টার">
-          <button type="button" class="filter-pill active" data-filter="all" onclick="setStatusFilter('all')">সব</button>
-          <button type="button" class="filter-pill" data-filter="pass" onclick="setStatusFilter('pass')">পাশ</button>
-          <button type="button" class="filter-pill" data-filter="fail" onclick="setStatusFilter('fail')">ফেল</button>
-          <button type="button" class="filter-pill" data-filter="absent" onclick="setStatusFilter('absent')">অনুপস্থিত</button>
+      <!-- Table Toolbar: Search, Filter & Add Rows -->
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="studentSearchInput" placeholder="নাম বা রোল দিয়ে খুঁজুন..." oninput="applyTableFilter()">
+            <button type="button" class="search-clear-btn" id="clearSearchBtn" onclick="clearStudentSearch()" title="খোঁজা মুছুন">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="ফলাফল ফিল্টার">
+            <button type="button" class="filter-pill active" data-filter="all" onclick="setStatusFilter('all')">সব</button>
+            <button type="button" class="filter-pill" data-filter="pass" onclick="setStatusFilter('pass')">পাশ</button>
+            <button type="button" class="filter-pill" data-filter="fail" onclick="setStatusFilter('fail')">ফেল</button>
+            <button type="button" class="filter-pill" data-filter="absent" onclick="setStatusFilter('absent')">অনুপস্থিত</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" class="btn-ui btn-primary btn-ui-sm" onclick="addStudentRow(); saveDataToCache(); showToast('১ জন নতুন শিক্ষার্থীর সারি যোগ হয়েছে', 'success');">
+            <i class="fa-solid fa-plus"></i> ১ জন যোগ করুন
+          </button>
+          <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" onclick="addMultipleRows(10)">
+            <i class="fa-solid fa-user-plus"></i> ১০ জন যোগ করুন
+          </button>
         </div>
       </div>
 
-      <div class="toolbar-right">
-        <button type="button" class="btn-ui btn-primary btn-ui-sm" onclick="addStudentRow(); saveDataToCache(); showToast('১ জন নতুন শিক্ষার্থীর সারি যোগ হয়েছে', 'success');">
-          <i class="fa-solid fa-plus"></i> ১ জন যোগ করুন
+      <!-- Quick Subject Jump Chips -->
+      <div class="jump-bar-wrap">
+        <span class="jump-label"><i class="fa-solid fa-compass"></i> দ্রুত যান:</span>
+        <div class="jump-bar" id="subjectJumpBar"></div>
+      </div>
+
+      <div class="filter-empty-note" id="filterEmptyNote">
+        <i class="fa-solid fa-magnifying-glass"></i> আপনার খোঁজা বা ফিল্টার অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।
+      </div>
+
+      <!-- Main Dual-Sticky Scrollable Table -->
+      <div class="multi-table-container" id="tableScrollContainer">
+        <table class="multi-input-table" id="mainInputTable">
+          <thead id="mainTableHead"></thead>
+          <tbody id="mainTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="kbd-hint">
+        <span><i class="fa-regular fa-lightbulb"></i> <b>হিসাব নিয়ম:</b> সাধারণ বিষয় <code>ET 70% + Tu</code> | ICT <code>ET 70% + Tu 50%</code> | বাংলা/ইংরেজি <code>১ম + ২য় (২০০-এ পাস ৮০)</code></span>
+        <span><span class="kbd-key">Enter</span> / <span class="kbd-key">↓</span> নিচে &nbsp;|&nbsp; <span class="kbd-key">↑</span> উপরে &nbsp;|&nbsp; <span class="kbd-key">←</span> <span class="kbd-key">→</span> পাশে &nbsp;|&nbsp; <span class="kbd-key">Esc</span> বন্ধ</span>
+      </div>
+    </section>
+
+    <!-- Step 3: Organized Data Backup & Cloud Sync Hub -->
+    <section class="action-hub-grid" id="cloudHubSection" aria-label="ডেটা ব্যাকআপ ও ক্লাউড কন্ট্রোল">
+      <div class="hub-card backup-hub">
+        <div class="hub-label"><i class="fa-solid fa-hard-drive"></i> লোকাল ব্যাকআপ (JSON ফাইল)</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-cyan" onclick="exportDataToJson()">
+            <i class="fa-solid fa-file-export"></i> ব্যাকআপ সেভ
+          </button>
+          <input type="file" id="jsonImportInput" accept=".json" style="display:none;" onchange="importDataFromJson(event)">
+          <button type="button" class="btn-ui btn-teal" onclick="document.getElementById('jsonImportInput').click()">
+            <i class="fa-solid fa-file-import"></i> ফাইল লোড
+          </button>
+        </div>
+      </div>
+
+      <div class="hub-card cloud-hub">
+        <div class="hub-label"><i class="fa-solid fa-cloud"></i> গুগল শীট ক্লাউড সিঙ্ক</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-orange" id="syncNamesBtn" onclick="pullNamesFromGoogleSheet()">
+            <i class="fa-solid fa-users"></i> নাম আনুন
+          </button>
+          <button type="button" class="btn-ui btn-green" id="cloudPullBtn" onclick="pullFromGoogleSheet()">
+            <i class="fa-solid fa-cloud-arrow-down"></i> সব নম্বর আনুন
+          </button>
+          <button type="button" class="btn-ui btn-violet" id="cloudPushBtn" onclick="pushToGoogleSheet()">
+            <i class="fa-solid fa-cloud-arrow-up"></i> ক্লাউডে পাঠান
+          </button>
+        </div>
+      </div>
+
+      <div class="hub-card danger-hub">
+        <div class="hub-label"><i class="fa-solid fa-triangle-exclamation"></i> সতর্কতা জোন</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-danger-outline" onclick="clearCacheData()">
+            <i class="fa-solid fa-trash-can"></i> বর্তমান শাখা রিসেট
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Reports & Printing Center -->
+    <section class="report-center-card" id="reportCenterSection">
+      <div class="panel-heading" style="margin-bottom: 13px;">
+        <h3 class="panel-title"><i class="fa-solid fa-print"></i> রিপোর্ট ও প্রিন্ট সেন্টার</h3>
+        <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">প্রতিটি রিপোর্ট A4 প্রিন্ট ও PDF সেভ করার জন্য অপ্টিমাইজড</span>
+      </div>
+
+      <div class="report-center-grid">
+        <button type="button" class="report-btn rb-summary" onclick="openResultSummarySheet()">
+          <div class="report-btn-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">ফলাফল সামারি শীট</span>
+            <span class="report-btn-sub">পাশ-ফেল, GPA ও শীর্ষ ৩ তালিকা (A4)</span>
+          </div>
         </button>
-        <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" onclick="addMultipleRows(10)">
-          <i class="fa-solid fa-user-plus"></i> ১০ জন যোগ করুন
+
+        <button type="button" class="report-btn rb-poster" onclick="openPosterSummaryView()">
+          <div class="report-btn-icon"><i class="fa-solid fa-table-columns"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">এক নজরে সব মার্কস</span>
+            <span class="report-btn-sub">স্মার্ট ট্যাবুলেশন শীট (Landscape)</span>
+          </div>
+        </button>
+
+        <button type="button" class="report-btn rb-merit" id="downloadAllBtn" onclick="openStudentMeritList()">
+          <div class="report-btn-icon"><i class="fa-solid fa-list-ol"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">মেধাক্রম ছাত্র তালিকা</span>
+            <span class="report-btn-sub">তম অনুযায়ী সাজানো প্রিন্ট কপি</span>
+          </div>
+        </button>
+
+        <button type="button" class="report-btn rb-print" id="printAllBtn" onclick="printAllReports()">
+          <div class="report-btn-icon"><i class="fa-solid fa-file-invoice"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">সব মার্কশীট প্রিন্ট</span>
+            <span class="report-btn-sub">QR কোডসহ প্রোগ্রেস রিপোর্ট (A4)</span>
+          </div>
         </button>
       </div>
-    </div>
-
-    <!-- Quick Subject Jump Chips -->
-    <div class="jump-bar-wrap">
-      <span class="jump-label"><i class="fa-solid fa-compass"></i> দ্রুত যান:</span>
-      <div class="jump-bar" id="subjectJumpBar"></div>
-    </div>
-
-    <div class="filter-empty-note" id="filterEmptyNote">
-      <i class="fa-solid fa-magnifying-glass"></i> আপনার খোঁজা বা ফিল্টার অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।
-    </div>
-
-    <!-- Main Scrollable Table -->
-    <div class="multi-table-container" id="tableScrollContainer">
-      <table class="multi-input-table" id="mainInputTable">
-        <thead id="mainTableHead"></thead>
-        <tbody id="mainTableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="kbd-hint">
-      <span><i class="fa-regular fa-lightbulb"></i> <b>হিসাব নিয়ম:</b> সাধারণ বিষয় <code>ET 70% + Tu</code> | ICT <code>ET 70% + Tu 50%</code> | বাংলা/ইংরেজি <code>১ম + ২য় (২০০-এ পাস ৮০)</code></span>
-      <span><span class="kbd-key">Enter</span> বা <span class="kbd-key">↓</span> নিচের ছাত্র &nbsp;|&nbsp; <span class="kbd-key">↑</span> উপরের ছাত্র &nbsp;|&nbsp; <span class="kbd-key">←</span> <span class="kbd-key">→</span> পাশের ঘর</span>
-    </div>
-  </section>
-
-  <!-- Step 3: Organized Data Backup & Cloud Sync Hub -->
-  <section class="action-hub-grid" aria-label="ডেটা ব্যাকআপ ও ক্লাউড কন্ট্রোল">
-    <div class="hub-card">
-      <div class="hub-label"><i class="fa-solid fa-hard-drive"></i> লোকাল ব্যাকআপ (JSON ফাইল)</div>
-      <div class="hub-btn-row">
-        <button type="button" class="btn-ui btn-cyan" onclick="exportDataToJson()">
-          <i class="fa-solid fa-file-export"></i> ব্যাকআপ সেভ
-        </button>
-        <input type="file" id="jsonImportInput" accept=".json" style="display:none;" onchange="importDataFromJson(event)">
-        <button type="button" class="btn-ui btn-teal" onclick="document.getElementById('jsonImportInput').click()">
-          <i class="fa-solid fa-file-import"></i> ফাইল লোড
-        </button>
-      </div>
-    </div>
-
-    <div class="hub-card">
-      <div class="hub-label"><i class="fa-solid fa-cloud"></i> গুগল শীট ক্লাউড সিঙ্ক</div>
-      <div class="hub-btn-row">
-        <button type="button" class="btn-ui btn-orange" id="syncNamesBtn" onclick="pullNamesFromGoogleSheet()">
-          <i class="fa-solid fa-users"></i> নাম আনুন
-        </button>
-        <button type="button" class="btn-ui btn-green" id="cloudPullBtn" onclick="pullFromGoogleSheet()">
-          <i class="fa-solid fa-cloud-arrow-down"></i> সব নম্বর আনুন
-        </button>
-        <button type="button" class="btn-ui btn-violet" id="cloudPushBtn" onclick="pushToGoogleSheet()">
-          <i class="fa-solid fa-cloud-arrow-up"></i> ক্লাউডে পাঠান
-        </button>
-      </div>
-    </div>
-
-    <div class="hub-card danger-hub">
-      <div class="hub-label"><i class="fa-solid fa-triangle-exclamation"></i> সতর্কতা জোন</div>
-      <div class="hub-btn-row">
-        <button type="button" class="btn-ui btn-danger-outline" onclick="clearCacheData()">
-          <i class="fa-solid fa-trash-can"></i> বর্তমান শাখা রিসেট
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Step 4: Reports & Printing Center -->
-  <section class="report-center-card">
-    <div class="panel-heading" style="margin-bottom: 12px;">
-      <h3 class="panel-title"><i class="fa-solid fa-print"></i> রিপোর্ট ও প্রিন্ট সেন্টার</h3>
-      <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">প্রতিটি রিপোর্ট A4 প্রিন্ট ও PDF সেভ করার জন্য অপ্টিমাইজড</span>
-    </div>
-
-    <div class="report-center-grid">
-      <button type="button" class="report-btn rb-summary" onclick="openResultSummarySheet()">
-        <div class="report-btn-icon"><i class="fa-solid fa-chart-pie"></i></div>
-        <div class="report-btn-text">
-          <span class="report-btn-title">ফলাফল সামারি শীট</span>
-          <span class="report-btn-sub">পাশ-ফেল, GPA ও শীর্ষ ৩ তালিকা (A4)</span>
-        </div>
-      </button>
-
-      <button type="button" class="report-btn rb-poster" onclick="openPosterSummaryView()">
-        <div class="report-btn-icon"><i class="fa-solid fa-table-columns"></i></div>
-        <div class="report-btn-text">
-          <span class="report-btn-title">এক নজরে সব মার্কস</span>
-          <span class="report-btn-sub">স্মার্ট ট্যাবুলেশন শীট (Landscape)</span>
-        </div>
-      </button>
-
-      <button type="button" class="report-btn rb-merit" id="downloadAllBtn" onclick="openStudentMeritList()">
-        <div class="report-btn-icon"><i class="fa-solid fa-list-ol"></i></div>
-        <div class="report-btn-text">
-          <span class="report-btn-title">মেধাক্রম ছাত্র তালিকা</span>
-          <span class="report-btn-sub">তম অনুযায়ী সাজানো প্রিন্ট কপি</span>
-        </div>
-      </button>
-
-      <button type="button" class="report-btn rb-print" id="printAllBtn" onclick="printAllReports()">
-        <div class="report-btn-icon"><i class="fa-solid fa-file-invoice"></i></div>
-        <div class="report-btn-text">
-          <span class="report-btn-title">সব মার্কশীট প্রিন্ট</span>
-          <span class="report-btn-sub">QR কোডসহ প্রোগ্রেস রিপোর্ট (A4)</span>
-        </div>
-      </button>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 
 <!-- Subject Unlock Modal -->
@@ -1425,23 +1632,23 @@
       tableTitle: 'শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Science)',
       helperHtml: 'নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ET ও Tu নম্বর বসান। <b>কৃষি শিক্ষা</b> সিলেক্ট করলে <b>উচ্চতর গণিত</b> হাইড হবে এবং <b>উচ্চতর গণিত</b> সিলেক্ট করলে <b>কৃষি শিক্ষা</b> হাইড হবে। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।',
       subjects: [
-        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',      bnName: 'বাংলা ১ম পত্র (Bangla-I)',                        max: 100, pass: 40 },
-        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',      bnName: 'বাংলা ২য় পত্র (Bangla-II)',                       max: 100, pass: 40 },
-        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',     bnName: 'ইংরেজি ১ম পত্র (English-I)',                     max: 100, pass: 40 },
-        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',     bnName: 'ইংরেজি ২য় পত্র (English-II)',                    max: 100, pass: 40 },
-        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',         bnName: 'সাধারণ গণিত (Mathematics)',                      max: 100, pass: 40 },
-        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',  bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',                 max: 100, pass: 40 },
-        { id: 'bgs',    name: 'Bangladesh & Global Studies',            shortBn: 'বাওবি / BGS',  bnName: 'বাংলাদেশ ও বিশ্বপরিচয় (BGS)',                    max: 100, pass: 40 },
-        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',          bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',                max: 50,  pass: 20 },
-        { id: 'phy',    name: 'Physics',                                shortBn: 'পদার্থবিজ্ঞান', bnName: 'পদার্থবিজ্ঞান (Physics)',                        max: 100, pass: 40 },
-        { id: 'che',    name: 'Chemistry',                              shortBn: 'রসায়ন',        bnName: 'রসায়ন (Chemistry)',                              max: 100, pass: 40 },
-        { id: 'bio',    name: 'Biology',                                shortBn: 'জীববিজ্ঞান',    bnName: 'জীববিজ্ঞান (Biology)',                           max: 100, pass: 40 },
-        { id: 'hmath',  name: 'Higher Mathematics (Optional)',          shortBn: 'উচ্চতর গণিত',  bnName: 'উচ্চতর গণিত (Higher Mathematics)',               max: 100, pass: 40, isOptionalChoice: true },
-        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'কৃষি শিক্ষা',  bnName: 'কৃষি শিক্ষা (Agriculture Studies)',              max: 100, pass: 40, isOptionalChoice: true },
-        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',  bnName: 'চারু ও কারুকলা (Art & Craft)',                   max: 50,  pass: 20 },
-        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',   bnName: 'স্পোকেন ইংলিশ (Spoken English)',                 max: 25,  pass: 15 },
-        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',    bnName: 'আমল-আখলাক (Amal-Akhlaq)',                        max: 50,  pass: 20 },
-        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',        bnName: 'ড্রীল (Drill)',                                  max: 25,  pass: 15 }
+        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',      bnName: 'বাংলা ১ম পত্র (Bangla-I)',                        max: 100, pass: 40, cat: 'lang' },
+        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',      bnName: 'বাংলা ২য় পত্র (Bangla-II)',                       max: 100, pass: 40, cat: 'lang' },
+        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',     bnName: 'ইংরেজি ১ম পত্র (English-I)',                     max: 100, pass: 40, cat: 'lang' },
+        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',     bnName: 'ইংরেজি ২য় পত্র (English-II)',                    max: 100, pass: 40, cat: 'lang' },
+        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',         bnName: 'সাধারণ গণিত (Mathematics)',                      max: 100, pass: 40, cat: 'core' },
+        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',  bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',                 max: 100, pass: 40, cat: 'core' },
+        { id: 'bgs',    name: 'Bangladesh & Global Studies',            shortBn: 'বাওবি / BGS',  bnName: 'বাংলাদেশ ও বিশ্বপরিচয় (BGS)',                    max: 100, pass: 40, cat: 'core' },
+        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',          bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',                max: 50,  pass: 20, cat: 'core' },
+        { id: 'phy',    name: 'Physics',                                shortBn: 'পদার্থবিজ্ঞান', bnName: 'পদার্থবিজ্ঞান (Physics)',                        max: 100, pass: 40, cat: 'group' },
+        { id: 'che',    name: 'Chemistry',                              shortBn: 'রসায়ন',        bnName: 'রসায়ন (Chemistry)',                              max: 100, pass: 40, cat: 'group' },
+        { id: 'bio',    name: 'Biology',                                shortBn: 'জীববিজ্ঞান',    bnName: 'জীববিজ্ঞান (Biology)',                           max: 100, pass: 40, cat: 'group' },
+        { id: 'hmath',  name: 'Higher Mathematics (Optional)',          shortBn: 'উচ্চতর গণিত',  bnName: 'উচ্চতর গণিত (Higher Mathematics)',               max: 100, pass: 40, cat: 'opt', isOptionalChoice: true },
+        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'কৃষি শিক্ষা',  bnName: 'কৃষি শিক্ষা (Agriculture Studies)',              max: 100, pass: 40, cat: 'opt', isOptionalChoice: true },
+        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',  bnName: 'চারু ও কারুকলা (Art & Craft)',                   max: 50,  pass: 20, cat: 'extra' },
+        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',   bnName: 'স্পোকেন ইংলিশ (Spoken English)',                 max: 25,  pass: 15, cat: 'extra' },
+        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',    bnName: 'আমল-আখলাক (Amal-Akhlaq)',                        max: 50,  pass: 20, cat: 'extra' },
+        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',        bnName: 'ড্রীল (Drill)',                                  max: 25,  pass: 15, cat: 'extra' }
       ],
       fixedCompulsoryIds: ['math', 'rel', 'bgs', 'ict', 'phy', 'che', 'bio'],
       coreFixedIds: ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'bgs', 'ict', 'phy', 'che', 'bio']
@@ -1456,22 +1663,22 @@
       tableTitle: 'শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Business Studies)',
       helperHtml: 'নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের ET ও Tu নম্বর বসান। ঐচ্ছিক <b>কৃষি শিক্ষা (১০০)</b>-এর ২.০০-এর অতিরিক্ত পয়েন্ট মূল GPA-তে বোনাস হিসেবে যোগ হবে এবং এতে ফেল করলে সামগ্রিক ফলাফল ফেল হবে না। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।',
       subjects: [
-        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',             bnName: 'বাংলা ১ম পত্র (Bangla-I)',                    max: 100, pass: 40 },
-        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',             bnName: 'বাংলা ২য় পত্র (Bangla-II)',                   max: 100, pass: 40 },
-        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',            bnName: 'ইংরেজি ১ম পত্র (English-I)',                 max: 100, pass: 40 },
-        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',            bnName: 'ইংরেজি ২য় পত্র (English-II)',                max: 100, pass: 40 },
-        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',                bnName: 'সাধারণ গণিত (Mathematics)',                  max: 100, pass: 40 },
-        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',         bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',             max: 100, pass: 40 },
-        { id: 'sci',    name: 'General Science',                        shortBn: 'সাধারণ বিজ্ঞান',      bnName: 'সাধারণ বিজ্ঞান (General Science)',           max: 100, pass: 40 },
-        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',                 bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',            max: 50,  pass: 20 },
-        { id: 'acc',    name: 'Accounting',                             shortBn: 'হিসাববিজ্ঞান',         bnName: 'হিসাববিজ্ঞান (Accounting)',                   max: 100, pass: 40 },
-        { id: 'fin',    name: 'Finance & Banking',                      shortBn: 'ফিন্যান্স ও ব্যাংকিং', bnName: 'ফিন্যান্স ও ব্যাংকিং (Finance & Banking)',   max: 100, pass: 40 },
-        { id: 'bus',    name: 'Business Entrepreneurship',              shortBn: 'ব্যবসায় উদ্যোগ',      bnName: 'ব্যবসায় উদ্যোগ (Business Entrepreneurship)', max: 100, pass: 40 },
-        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'ঐচ্ছিক কৃষি শিক্ষা',  bnName: 'ঐচ্ছিক কৃষি শিক্ষা (Agriculture Studies)',   max: 100, pass: 40, isFixedOptional: true },
-        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',         bnName: 'চারু ও কারুকলা (Art & Craft)',             max: 50,  pass: 20 },
-        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',          bnName: 'স্পোকেন ইংলিশ (Spoken English)',           max: 25,  pass: 15 },
-        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',           bnName: 'আমল-আখলাক (Amal-Akhlaq)',                  max: 50,  pass: 20 },
-        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',               bnName: 'ড্রীল (Drill)',                            max: 25,  pass: 15 }
+        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',             bnName: 'বাংলা ১ম পত্র (Bangla-I)',                    max: 100, pass: 40, cat: 'lang' },
+        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',             bnName: 'বাংলা ২য় পত্র (Bangla-II)',                   max: 100, pass: 40, cat: 'lang' },
+        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',            bnName: 'ইংরেজি ১ম পত্র (English-I)',                 max: 100, pass: 40, cat: 'lang' },
+        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',            bnName: 'ইংরেজি ২য় পত্র (English-II)',                max: 100, pass: 40, cat: 'lang' },
+        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',                bnName: 'সাধারণ গণিত (Mathematics)',                  max: 100, pass: 40, cat: 'core' },
+        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',         bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',             max: 100, pass: 40, cat: 'core' },
+        { id: 'sci',    name: 'General Science',                        shortBn: 'সাধারণ বিজ্ঞান',      bnName: 'সাধারণ বিজ্ঞান (General Science)',           max: 100, pass: 40, cat: 'core' },
+        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',                 bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',            max: 50,  pass: 20, cat: 'core' },
+        { id: 'acc',    name: 'Accounting',                             shortBn: 'হিসাববিজ্ঞান',         bnName: 'হিসাববিজ্ঞান (Accounting)',                   max: 100, pass: 40, cat: 'group' },
+        { id: 'fin',    name: 'Finance & Banking',                      shortBn: 'ফিন্যান্স ও ব্যাংকিং', bnName: 'ফিন্যান্স ও ব্যাংকিং (Finance & Banking)',   max: 100, pass: 40, cat: 'group' },
+        { id: 'bus',    name: 'Business Entrepreneurship',              shortBn: 'ব্যবসায় উদ্যোগ',      bnName: 'ব্যবসায় উদ্যোগ (Business Entrepreneurship)', max: 100, pass: 40, cat: 'group' },
+        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'ঐচ্ছিক কৃষি শিক্ষা',  bnName: 'ঐচ্ছিক কৃষি শিক্ষা (Agriculture Studies)',   max: 100, pass: 40, cat: 'opt', isFixedOptional: true },
+        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',         bnName: 'চারু ও কারুকলা (Art & Craft)',             max: 50,  pass: 20, cat: 'extra' },
+        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',          bnName: 'স্পোকেন ইংলিশ (Spoken English)',           max: 25,  pass: 15, cat: 'extra' },
+        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',           bnName: 'আমল-আখলাক (Amal-Akhlaq)',                  max: 50,  pass: 20, cat: 'extra' },
+        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',               bnName: 'ড্রীল (Drill)',                            max: 25,  pass: 15, cat: 'extra' }
       ],
       fixedCompulsoryIds: ['math', 'rel', 'sci', 'ict', 'acc', 'fin', 'bus'],
       coreFixedIds: ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'sci', 'ict', 'acc', 'fin', 'bus', 'agri']
@@ -1626,6 +1833,13 @@
     };
   }
 
+  function updateStickyContextPill() {
+    const el = document.getElementById('stickyContextText');
+    if (!el) return;
+    const p = getContextParams();
+    el.textContent = `${p.cls} • ${p.group} • Sec ${p.sec} • ${p.shift} (${p.year})`;
+  }
+
   function getClassTeacherSignUrl() {
     return '';
   }
@@ -1654,7 +1868,7 @@
       badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${escapeHtml(text)}`;
       badge.style.background = '#ecfdf5';
       badge.style.color = '#047857';
-      badge.style.borderColor = '#a7f3d0';
+      badge.style.borderColor = '#6ee7b7';
     }
   }
 
@@ -1667,6 +1881,15 @@
     if (!secSelect) return;
     secSelect.innerHTML = cfg.sections.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
     setSelectValueSafely('globalSection', preferredSec, cfg.defaultSection);
+  }
+
+  function getSubjectHeaderClass(sub) {
+    if (sub.isOptionalChoice || sub.isFixedOptional || sub.cat === 'opt') return ' opt-header';
+    if (sub.cat === 'lang') return ' th-lang';
+    if (sub.cat === 'core') return ' th-core';
+    if (sub.cat === 'group') return ' th-group';
+    if (sub.cat === 'extra') return ' th-extra';
+    return '';
   }
 
   function renderGroupUIAndTableHead() {
@@ -1705,9 +1928,9 @@
     let row2 = '<tr>';
 
     subjects.forEach(sub => {
-      const optClass = (sub.isOptionalChoice || sub.isFixedOptional) ? ' opt-header' : '';
+      const thCls = getSubjectHeaderClass(sub);
       const subAttr = `data-sub-col="${sub.id}"`;
-      row1 += `<th colspan="4" class="border-right-thick${optClass}" ${subAttr}><div class="sub-th-inner"><span>${escapeHtml(sub.shortBn)} (${toBnNum(sub.max)})</span><button type="button" class="sub-lock-btn" id="lockBtn-${sub.id}" onclick="handleSubjectLockClick('${sub.id}')"></button></div></th>`;
+      row1 += `<th colspan="4" class="border-right-thick${thCls}" ${subAttr}><div class="sub-th-inner"><span>${escapeHtml(sub.shortBn)} (${toBnNum(sub.max)})</span><button type="button" class="sub-lock-btn" id="lockBtn-${sub.id}" onclick="handleSubjectLockClick('${sub.id}')"></button></div></th>`;
       row2 += `
         <th ${subAttr}>ET</th>
         <th ${subAttr}>Tu</th>
@@ -1725,14 +1948,15 @@
 
     row1 += `
       <th rowspan="2" class="live-sum-th" data-sub-col="live-sum">মোট<br>নম্বর</th>
-      <th rowspan="2" class="live-gpa-th border-right-thick" data-sub-col="live-gpa">GPA /<br>অবস্থা</th>
-      <th rowspan="2" style="min-width: 58px;">ডিলিট</th>
+      <th rowspan="2" class="live-gpa-th" data-sub-col="live-gpa">GPA /<br>অবস্থা</th>
+      <th rowspan="2" class="th-del">ডিলিট</th>
     </tr>`;
     row2 += '</tr>';
 
     thead.innerHTML = row1 + row2;
     renderJumpChips();
     applyScienceOptionalVisibility();
+    updateStickyContextPill();
   }
 
   function renderJumpChips() {
@@ -1745,10 +1969,10 @@
       const optCls = (sub.isOptionalChoice || sub.isFixedOptional) ? ' chip-opt' : '';
       html += `<button type="button" class="jump-chip${optCls}" data-jump-col="${sub.id}" onclick="scrollToSubjectCol('${sub.id}')">${escapeHtml(sub.shortBn)}</button>`;
       if (sub.id === 'b2') {
-        html += `<button type="button" class="jump-chip" onclick="scrollToSubjectCol('b-comb')">বাংলা (১+২)</button>`;
+        html += `<button type="button" class="jump-chip chip-comb" onclick="scrollToSubjectCol('b-comb')">বাংলা (১+২)</button>`;
       }
       if (sub.id === 'e2') {
-        html += `<button type="button" class="jump-chip" onclick="scrollToSubjectCol('e-comb')">ইংরেজি (১+২)</button>`;
+        html += `<button type="button" class="jump-chip chip-comb" onclick="scrollToSubjectCol('e-comb')">ইংরেজি (১+২)</button>`;
       }
     });
     html += `<button type="button" class="jump-chip chip-summary" onclick="scrollToSubjectCol('live-sum')"><i class="fa-solid fa-star"></i> মোট ও GPA</button>`;
@@ -1760,7 +1984,12 @@
     const targetTh = document.querySelector(`#mainTableHead th[data-sub-col="${colKey}"]`);
     if (!container || !targetTh || targetTh.classList.contains('col-hidden')) return;
 
-    const stickyOffset = window.innerWidth >= 769 ? 255 : 80;
+    if (colKey === 'live-sum' || colKey === 'live-gpa') {
+      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+      return;
+    }
+
+    const stickyOffset = window.innerWidth >= 769 ? 256 : 80;
     const leftPos = Math.max(0, targetTh.offsetLeft - stickyOffset);
     container.scrollTo({ left: leftPos, behavior: 'smooth' });
   }
@@ -2006,6 +2235,9 @@
     document.getElementById('kpiAPlus').textContent = toBnNum(aPlusCount);
     document.getElementById('kpiPassRate').textContent = `${toBnNum(passRate)}%`;
 
+    const passBar = document.getElementById('kpiPassBar');
+    if (passBar) passBar.style.width = `${passRate}%`;
+
     applyTableFilter();
   }
 
@@ -2049,7 +2281,7 @@
     if (allHaveData) {
       badge.style.background = '#eef2ff';
       badge.style.color = '#3730a3';
-      badge.style.borderColor = '#c7d2fe';
+      badge.style.borderColor = '#a5b4fc';
       badge.title = 'উভয় শাখার ডেটা পাওয়া গেছে — মার্কশীটে সম্মিলিত শিফট পজিশন বসবে।';
     } else {
       badge.style.background = '#fffbeb';
@@ -2367,6 +2599,7 @@
       localStorage.setItem('itsc_last_selection_unified_v1', JSON.stringify(params));
       updateSaveStatus(`${params.cls} (${params.sec} - ${params.group}) সেভ হয়েছে`);
       updateShiftRankStatusBadge();
+      updateStickyContextPill();
     } catch (err) {
       console.error('localStorage save error:', err);
       updateSaveStatus('লোকাল স্টোরেজ পূর্ণ!', false);
@@ -2387,6 +2620,7 @@
     const params = getContextParams();
     currentContextKey = buildStorageKey(params);
     localStorage.setItem('itsc_last_selection_unified_v1', JSON.stringify(params));
+    updateStickyContextPill();
 
     sessionUnlockedPasswords = {};
     onlineMarksLockActive = false;
@@ -2495,8 +2729,8 @@
 
     html += `
       <td class="live-sum-td"><span class="row-live-total">-</span></td>
-      <td class="live-gpa-td border-right-thick"><span class="live-gpa-badge absent row-live-gpa">-</span></td>
-      <td><button type="button" class="btn-row-del" onclick="deleteStudentRow(this)" title="সারি মুছুন"><i class="fa-solid fa-trash"></i></button></td>
+      <td class="live-gpa-td"><span class="live-gpa-badge absent row-live-gpa">-</span></td>
+      <td class="td-del"><button type="button" class="btn-row-del" onclick="deleteStudentRow(this)" title="সারি মুছুন"><i class="fa-solid fa-trash"></i></button></td>
     `;
 
     tr.innerHTML = html;
@@ -3236,6 +3470,7 @@
 
   /* =======================================================
      PROGRESS REPORT HTML GENERATION & PRINTING
+     (Signature Order: Principal → Class Teacher → Guardian)
      ======================================================= */
   function generateReportHTML(st, meritMap, shiftMeritMap) {
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
@@ -3469,10 +3704,11 @@
               <img src="${qrImgSrc}" alt="Result Verification QR Code" class="pr-qr-img" crossorigin="anonymous">
               <span class="pr-qr-label">Scan to Verify</span>
             </div>
+            <!-- বামে অধ্যক্ষ, মাঝে শ্রেণি শিক্ষক, ডানে অভিভাবক -->
             <div class="pr-signatures">
-              <div class="pr-sign-box">Guardian's Signature</div>
-              <div class="pr-sign-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" alt="Class Teacher's Signature" class="pr-principal-sign-img" crossorigin="anonymous">` : ''}Class Teacher's Signature</div>
               <div class="pr-sign-box"><img src="${PRINCIPAL_SIGN_URL}" alt="Principal's Signature" class="pr-principal-sign-img" crossorigin="anonymous">Principal's Signature</div>
+              <div class="pr-sign-box">${classTeacherSignUrl ? `<img src="${classTeacherSignUrl}" alt="Class Teacher's Signature" class="pr-principal-sign-img" crossorigin="anonymous">` : ''}Class Teacher's Signature</div>
+              <div class="pr-sign-box">Guardian's Signature</div>
             </div>
           </div>
         </div>
