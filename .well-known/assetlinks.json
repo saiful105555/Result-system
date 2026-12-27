@@ -1,8 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "xyz.itscresult.twa",
-    "sha256_cert_fingerprints": ["49:7E:E1:64:58:20:1A:E1:1B:85:C8:7D:30:E1:27:0C:0C:A8:CA:7B:48:48:CE:89:88:47:87:10:8C:B2:5D:E1"]
-  }
-}]
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "xyz.itscresult.twa",
+        "sha256_cert_fingerprints": ["23:39:64:B3:C1:41:78:21:F5:D6:03:46:B7:BC:8A:9A:50:22:64:B7:E1:ED:5F:82:37:55:91:C8:F1:C4:ED:0C"]
+      }
+    }]
