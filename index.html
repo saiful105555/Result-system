@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ইবনে তাইমিয়া স্কুল এন্ড কলেজ - অটোমেটিক রেজাল্ট সিস্টেম</title>
 
+    <!-- PWA Manifest & App Icons -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d3b66">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ITSC রেজাল্ট">
+    <link rel="icon" type="image/png" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
+    <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
+
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -654,6 +663,14 @@
             dots[n].classList.add('active');
         }
         setTimeout(showSlides, 3500);
+
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch(function(err) { console.log('SW registration error:', err); });
+            });
+        }
     </script>
 
 </body>
