@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progress Report Generator (Nine-Ten Business Studies) - Ibn Taimiya School &amp; College</title>
+  <title>Progress Report Generator (Nine-Ten Science &amp; Business Studies) - Ibn Taimiya School &amp; College</title>
 
   <!-- Google Fonts, Kalpurush & Font Awesome Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
     .input-header-custom h2 { margin: 4px 0; color: #e0e7ff; font-size: 16px; font-weight: 600; }
 
     .global-info-bar {
-      display: flex; gap: 15px; background: #f1f5f9; padding: 15px 20px;
+      display: flex; gap: 14px; background: #f1f5f9; padding: 15px 18px;
       border-radius: 12px; border: 1.5px solid #cbd5e1; margin-bottom: 20px;
       align-items: center; flex-wrap: wrap; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
@@ -60,12 +60,18 @@
     .global-info-bar input,
     .global-info-bar select {
       padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 8px;
-      font-size: 15px; font-weight: 700; min-width: 145px; color: #0f172a;
+      font-size: 15px; font-weight: 700; min-width: 135px; color: #0f172a;
       background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     }
     .global-info-bar select { cursor: pointer; }
     .global-info-bar input:focus,
     .global-info-bar select:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+
+    .opt-global-select {
+      border-color: #10b981 !important;
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
+    }
 
     .running-text-wrapper { width: 100%; overflow: hidden; margin-top: 8px; background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 6px 0; }
     .running-text { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marqueeText 12s linear infinite; color: #dc2626; font-size: 14px; font-weight: 700; }
@@ -73,7 +79,9 @@
 
     .section-card { background: #ffffff; border-radius: 12px; padding: 20px 15px; margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); }
     .section-title { font-size: 17px; font-weight: 700; color: #3730a3; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .status-badges-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .save-status-badge { font-size: 12.5px; font-weight: 600; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 99px; }
+    .shift-status-badge { font-size: 12.5px; font-weight: 600; color: #3730a3; background: #eef2ff; border: 1px solid #c7d2fe; padding: 4px 10px; border-radius: 99px; }
 
     /* =======================================================
        ONLINE LOCK CONTROL BAR & SUBJECT LOCK BUTTONS
@@ -174,6 +182,23 @@
     .multi-input-table th, .multi-input-table td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; vertical-align: middle; }
     .border-right-thick { border-right: 3px solid #6366f1 !important; }
 
+    /* Column & Cell Hiding for Science Optional Subject */
+    .col-hidden { display: none !important; }
+    .multi-input-table td.opt-cell-hidden {
+      background: #f1f5f9 !important;
+      color: #94a3b8;
+    }
+    .multi-input-table td.opt-cell-hidden input,
+    .multi-input-table td.opt-cell-hidden span {
+      display: none !important;
+    }
+    .multi-input-table td.opt-cell-hidden::after {
+      content: "—";
+      font-weight: 700;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
     /* Sticky Header Rows */
     .multi-input-table th {
       background: #1e1b4b;
@@ -214,10 +239,30 @@
       box-shadow: 3px 0 6px rgba(0, 0, 0, 0.1);
     }
 
-    .multi-input-table input {
+    .multi-input-table input,
+    .multi-input-table select.in-opt-sub {
       width: 100%; min-width: 60px; padding: 10px 8px; border: 2px solid #e2e8f0;
       border-radius: 8px; text-align: center; font-size: 15px; font-family: 'Poppins', sans-serif;
       background: #f8fafc; font-weight: 700; color: #0f172a;
+    }
+    .multi-input-table select.in-opt-sub {
+      min-width: 128px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 13.5px;
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      cursor: pointer;
+      padding: 9px 6px;
+    }
+    .multi-input-table select.in-opt-sub:focus {
+      background: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      outline: none;
+    }
+    .multi-input-table td.opt-active-cell {
+      background: #ecfdf5;
     }
     .multi-input-table input:hover:not(:disabled) { border-color: #94a3b8; }
     .multi-input-table input:focus { background: #ffffff; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); outline: none; }
@@ -476,12 +521,14 @@
     .pr-bg-yellow { background-color: rgba(228, 221, 159, 0.9) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pr-bg-grey { background-color: rgba(226, 226, 226, 0.9) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pr-bg-blue { background-color: rgba(184, 204, 228, 0.9) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-bg-shift { background-color: rgba(209, 250, 229, 0.9) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pr-bg-optional { background-color: rgba(254, 249, 195, 0.55) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .pr-text-green { color: #006633 !important; font-weight: bold; text-align: left; padding-left: 10px !important; font-size: 15px; }
     .pr-text-blue { color: #1c3c78 !important; font-weight: bold; text-align: center; padding-left: 0 !important; font-size: 15px; }
     .pr-text-red { color: #c00000 !important; font-weight: bold; }
     .pr-vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 10px 5px !important; white-space: nowrap; font-weight: bold; }
     .pr-marks-col { width: 50px; }
+    .pr-pos-col { width: 54px; }
     .pr-footer-section { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 26px; position: relative; z-index: 2; }
     .pr-attendance-table { border-collapse: collapse; text-align: center; font-size: 13px; font-weight: bold; border: 1.5px solid #000; box-shadow: 2px 2px 0px rgba(0,0,0,0.05); background: #fff; }
     .pr-attendance-table th, .pr-attendance-table td { border: 1px solid #000; padding: 5px 6px; }
@@ -565,7 +612,7 @@
     </div>
     <div class="header-text-container">
       <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-      <h2>নবম-দশম (ব্যবসায় শিক্ষা বিভাগ) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর</h2>
+      <h2 id="headerSubtitle">নবম-দশম (বিজ্ঞান বিভাগ — শাখা A ও B) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর</h2>
       <div class="running-text-wrapper">
         <div class="running-text">
           <i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)
@@ -578,20 +625,30 @@
     <div>
       <label for="globalClass">শ্রেণি (Class)</label>
       <select id="globalClass" onchange="handleContextSwitch()">
-        <option value="Nine" selected>Nine</option>
-        <option value="Ten">Ten</option>
+        <option value="Nine">Nine</option>
+        <option value="Ten" selected>Ten</option>
       </select>
     </div>
     <div>
       <label for="globalGroup">বিভাগ (Group)</label>
-      <select id="globalGroup" onchange="handleContextSwitch()" style="min-width: 175px;">
-        <option value="Business Studies" selected>Business Studies</option>
+      <select id="globalGroup" onchange="handleGroupChange()" style="min-width: 175px;">
+        <option value="Science" selected>Science</option>
+        <option value="Business Studies">Business Studies</option>
       </select>
     </div>
     <div>
       <label for="globalSection">শাখা (Section)</label>
       <select id="globalSection" onchange="handleContextSwitch()">
-        <option value="C" selected>C</option>
+        <option value="A" selected>A</option>
+        <option value="B">B</option>
+      </select>
+    </div>
+    <div id="scienceOptControlWrap">
+      <label for="globalOptionalSub">ঐচ্ছিক বিষয় (Science)</label>
+      <select id="globalOptionalSub" class="opt-global-select" onchange="handleGlobalOptionalChange()" style="min-width: 195px;">
+        <option value="hmath" selected>উচ্চতর গণিত (কৃষি হাইড)</option>
+        <option value="agri">কৃষি শিক্ষা (উ. গণিত হাইড)</option>
+        <option value="mixed">শিক্ষার্থীভিত্তিক (উভয়)</option>
       </select>
     </div>
     <div>
@@ -619,11 +676,14 @@
 
   <div class="section-card">
     <div class="section-title">
-      <span><i class="fa-solid fa-users-rectangle"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Business Studies)</span>
-      <span class="save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
+      <span id="tableTitleText"><i class="fa-solid fa-users-rectangle"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Science)</span>
+      <div class="status-badges-wrap">
+        <span class="shift-status-badge" id="shiftRankStatusBadge"><i class="fa-solid fa-ranking-star"></i> শিফট পজিশন (A+B) প্রস্তুত</span>
+        <span class="save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
+      </div>
     </div>
-    <p style="font-size: 14px; color: #475569; margin-bottom: 12px; font-weight: 500;">
-      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর খালি ঘরে বসান। ঐচ্ছিক কৃষি শিক্ষা (১০০)-এর ২.০০-এর অতিরিক্ত পয়েন্ট মূল GPA-তে বোনাস হিসেবে যোগ হবে এবং এতে ফেল করলে সামগ্রিক ফলাফল ফেল হবে না।
+    <p id="tableHelperText" style="font-size: 14px; color: #475569; margin-bottom: 12px; font-weight: 500;">
+      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর খালি ঘরে বসান। কৃষি শিক্ষা সিলেক্ট করলে উচ্চতর গণিত এবং উচ্চতর গণিত সিলেক্ট করলে কৃষি শিক্ষা স্বয়ংক্রিয়ভাবে হাইড থাকবে।
     </p>
 
     <!-- অনলাইন নম্বর লক কন্ট্রোল বার -->
@@ -632,24 +692,7 @@
         <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা টেবিলের হেডারের 🔒 বাটনে ক্লিক করে) বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন।
       </div>
       <div class="online-lock-controls">
-        <select id="quickUnlockSelect">
-          <option value="b1">বাংলা-১</option>
-          <option value="b2">বাংলা-২</option>
-          <option value="e1">ইংরেজি-১</option>
-          <option value="e2">ইংরেজি-২</option>
-          <option value="math">গণিত</option>
-          <option value="rel">ধর্ম শিক্ষা</option>
-          <option value="sci">সাধারণ বিজ্ঞান</option>
-          <option value="ict">ICT</option>
-          <option value="acc">হিসাববিজ্ঞান</option>
-          <option value="fin">ফিন্যান্স ও ব্যাংকিং</option>
-          <option value="bus">ব্যবসায় উদ্যোগ</option>
-          <option value="agri">ঐচ্ছিক কৃষি শিক্ষা</option>
-          <option value="art">Art &amp; Craft</option>
-          <option value="spoken">Spoken Eng</option>
-          <option value="moral">আমল-আখলাক</option>
-          <option value="drill">ড্রীল</option>
-        </select>
+        <select id="quickUnlockSelect"></select>
         <button type="button" class="btn-quick-unlock" onclick="quickUnlockSelectedSubject()">
           <i class="fa-solid fa-key"></i> বিষয় আনলক করুন
         </button>
@@ -661,50 +704,8 @@
 
     <div class="multi-table-container">
       <table class="multi-input-table" id="mainInputTable">
-        <thead>
-          <tr>
-            <th rowspan="2" style="width: 70px;">রোল</th>
-            <th rowspan="2" style="width: 170px;">শিক্ষার্থীর নাম</th>
-            <th rowspan="2" style="width: 150px;">পিতার নাম</th>
-            <th rowspan="2" style="width: 150px;">মাতার নাম</th>
-            <th rowspan="2" style="width: 80px;" class="border-right-thick">উপস্থিতি</th>
-
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b1" onclick="handleSubjectLockClick('b1')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-২ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b2" onclick="handleSubjectLockClick('b2')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e1" onclick="handleSubjectLockClick('e1')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-২ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e2" onclick="handleSubjectLockClick('e2')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>গণিত (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-math" onclick="handleSubjectLockClick('math')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ধর্ম শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-rel" onclick="handleSubjectLockClick('rel')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>সাধারণ বিজ্ঞান (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-sci" onclick="handleSubjectLockClick('sci')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ICT (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-ict" onclick="handleSubjectLockClick('ict')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>হিসাববিজ্ঞান (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-acc" onclick="handleSubjectLockClick('acc')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ফিন্যান্স ও ব্যাংকিং (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-fin" onclick="handleSubjectLockClick('fin')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ব্যবসায় উদ্যোগ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-bus" onclick="handleSubjectLockClick('bus')"></button></div></th>
-            <th colspan="4" class="border-right-thick opt-header"><div class="sub-th-inner"><span>ঐচ্ছিক কৃষি শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-agri" onclick="handleSubjectLockClick('agri')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Art &amp; Craft (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-art" onclick="handleSubjectLockClick('art')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Spoken Eng (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-spoken" onclick="handleSubjectLockClick('spoken')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>আমল-আখলাক (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ড্রীল (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-drill" onclick="handleSubjectLockClick('drill')"></button></div></th>
-            <th rowspan="2" style="width: 65px;">ডিলিট</th>
-          </tr>
-          <tr>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-          </tr>
+        <thead id="mainTableHead">
+          <!-- Group অনুযায়ী স্বয়ংক্রিয়ভাবে হেডার তৈরি হবে -->
         </thead>
         <tbody id="mainTableBody">
           <!-- Dynamic rows -->
@@ -735,7 +736,7 @@
     <button class="btn-custom btn-download-all" id="downloadAllBtn" onclick="openStudentMeritList()">
       <i class="fa-solid fa-list-ol"></i> ছাত্র তালিকা ডাউনলোড
     </button>
-    <button class="btn-custom btn-print-all" onclick="printAllReports()">
+    <button class="btn-custom btn-print-all" id="printAllBtn" onclick="printAllReports()">
       <i class="fa-solid fa-print"></i> সব মার্কশীট প্রিন্ট
     </button>
   </div>
@@ -776,34 +777,86 @@
 <!-- পেজ লোড হওয়ার সাথে সাথেই লোগো ও অধ্যক্ষের স্বাক্ষর ক্যাশ মেমোরিতে লোড করে রাখবে -->
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-logo">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-principal-sign">
-
+<!-- PART 1 END -->
+<!-- PART 2 START -->
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
   const LOGO_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
   const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
 
-  const subjectsConfig = [
-    { id: 'b1',     name: 'Bangla-I',                               bnName: 'বাংলা ১ম পত্র (Bangla-I)',                          max: 100, pass: 40 },
-    { id: 'b2',     name: 'Bangla-II',                              bnName: 'বাংলা ২য় পত্র (Bangla-II)',                         max: 100, pass: 40 },
-    { id: 'e1',     name: 'English-I',                              bnName: 'ইংরেজি ১ম পত্র (English-I)',                       max: 100, pass: 40 },
-    { id: 'e2',     name: 'English-II',                             bnName: 'ইংরেজি ২য় পত্র (English-II)',                      max: 100, pass: 40 },
-    { id: 'math',   name: 'Mathematics',                            bnName: 'সাধারণ গণিত (Mathematics)',                        max: 100, pass: 40 },
-    { id: 'rel',    name: 'Religion Studies',                       bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',                   max: 100, pass: 40 },
-    { id: 'sci',    name: 'General Science',                        bnName: 'সাধারণ বিজ্ঞান (General Science)',                 max: 100, pass: 40 },
-    { id: 'ict',    name: 'Information & Communication Technology', bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',                  max: 50,  pass: 20 },
-    { id: 'acc',    name: 'Accounting',                             bnName: 'হিসাববিজ্ঞান (Accounting)',                         max: 100, pass: 40 },
-    { id: 'fin',    name: 'Finance & Banking',                      bnName: 'ফিন্যান্স ও ব্যাংকিং (Finance & Banking)',         max: 100, pass: 40 },
-    { id: 'bus',    name: 'Business Entrepreneurship',              bnName: 'ব্যবসায় উদ্যোগ (Business Entrepreneurship)',       max: 100, pass: 40 },
-    { id: 'agri',   name: 'Agriculture Studies (Optional)',         bnName: 'ঐচ্ছিক কৃষি শিক্ষা (Agriculture Studies)',         max: 100, pass: 40, isOptional: true },
-    { id: 'art',    name: 'Art & Craft',                            bnName: 'চারু ও কারুকলা (Art & Craft)',                     max: 50,  pass: 20 },
-    { id: 'spoken', name: 'Spoken English',                         bnName: 'স্পোকেন ইংলিশ (Spoken English)',                   max: 25,  pass: 15 },
-    { id: 'moral',  name: 'Amal-Akhlaq',                            bnName: 'আমল-আখলাক (Amal-Akhlaq)',                          max: 50,  pass: 20 },
-    { id: 'drill',  name: 'Drill',                                  bnName: 'ড্রীল (Drill)',                                    max: 25,  pass: 15 }
-  ];
-
-  const OPTIONAL_SUBJECT_ID = 'agri';
+  const ALL_SHIFT_SECTIONS = ['A', 'B'];
   const EXTRA_SUBJECT_IDS = ['art', 'spoken', 'moral', 'drill'];
   const TOTAL_INCLUDED_EXTRA_IDS = ['moral'];
+  const SCIENCE_OPT_IDS = ['hmath', 'agri'];
+
+  const SCIENCE_OPT_LABELS = {
+    hmath: { en: 'Higher Mathematics',  enOpt: 'Higher Mathematics (Optional)',  bn: 'উচ্চতর গণিত', bnShort: 'উ.গণিত' },
+    agri:  { en: 'Agriculture Studies', enOpt: 'Agriculture Studies (Optional)', bn: 'কৃষি শিক্ষা',  bnShort: 'কৃষি' }
+  };
+
+  const GROUP_CONFIGS = {
+    'Science': {
+      sections: ['A', 'B'],
+      defaultSection: 'A',
+      hasShiftRank: true,
+      hasOptToggle: true,
+      storagePrefix: 'itsc_dataset_10sci_v1',
+      subtitle: 'নবম-দশম (বিজ্ঞান বিভাগ — শাখা A ও B) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর',
+      tableTitle: 'শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Science)',
+      helperHtml: 'নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর বসান। <b>কৃষি শিক্ষা</b> সিলেক্ট করলে <b>উচ্চতর গণিত</b> হাইড হবে এবং <b>উচ্চতর গণিত</b> সিলেক্ট করলে <b>কৃষি শিক্ষা</b> হাইড হবে। মার্কশীট প্রিন্টের সময় শাখা A ও B সম্মিলিতভাবে <b>Shift Position</b> হিসাব হবে।',
+      subjects: [
+        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',           bnName: 'বাংলা ১ম পত্র (Bangla-I)',                        max: 100, pass: 40 },
+        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',           bnName: 'বাংলা ২য় পত্র (Bangla-II)',                       max: 100, pass: 40 },
+        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',          bnName: 'ইংরেজি ১ম পত্র (English-I)',                     max: 100, pass: 40 },
+        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',          bnName: 'ইংরেজি ২য় পত্র (English-II)',                    max: 100, pass: 40 },
+        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',              bnName: 'সাধারণ গণিত (Mathematics)',                      max: 100, pass: 40 },
+        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',       bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',                 max: 100, pass: 40 },
+        { id: 'bgs',    name: 'Bangladesh & Global Studies',            shortBn: 'বাওবি / BGS',       bnName: 'বাংলাদেশ ও বিশ্বপরিচয় (BGS)',                    max: 100, pass: 40 },
+        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',               bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',                max: 50,  pass: 20 },
+        { id: 'phy',    name: 'Physics',                                shortBn: 'পদার্থবিজ্ঞান',      bnName: 'পদার্থবিজ্ঞান (Physics)',                        max: 100, pass: 40 },
+        { id: 'che',    name: 'Chemistry',                              shortBn: 'রসায়ন',             bnName: 'রসায়ন (Chemistry)',                              max: 100, pass: 40 },
+        { id: 'bio',    name: 'Biology',                                shortBn: 'জীববিজ্ঞান',         bnName: 'জীববিজ্ঞান (Biology)',                           max: 100, pass: 40 },
+        { id: 'hmath',  name: 'Higher Mathematics (Optional)',          shortBn: 'উচ্চতর গণিত',       bnName: 'উচ্চতর গণিত (Higher Mathematics)',               max: 100, pass: 40, isOptionalChoice: true },
+        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'কৃষি শিক্ষা',       bnName: 'কৃষি শিক্ষা (Agriculture Studies)',              max: 100, pass: 40, isOptionalChoice: true },
+        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',       bnName: 'চারু ও কারুকলা (Art & Craft)',                   max: 50,  pass: 20 },
+        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',        bnName: 'স্পোকেন ইংলিশ (Spoken English)',                 max: 25,  pass: 15 },
+        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',         bnName: 'আমল-আখলাক (Amal-Akhlaq)',                        max: 50,  pass: 20 },
+        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',             bnName: 'ড্রীল (Drill)',                                  max: 25,  pass: 15 }
+      ],
+      fixedCompulsoryIds: ['math', 'rel', 'bgs', 'ict', 'phy', 'che', 'bio'],
+      coreFixedIds: ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'bgs', 'ict', 'phy', 'che', 'bio']
+    },
+    'Business Studies': {
+      sections: ['C'],
+      defaultSection: 'C',
+      hasShiftRank: false,
+      hasOptToggle: false,
+      storagePrefix: 'itsc_dataset_9bs_v1',
+      subtitle: 'নবম-দশম (ব্যবসায় শিক্ষা বিভাগ) — একাধিক শিক্ষার্থীর মার্কস ইনপুট ও রেজাল্ট জেনারেটর',
+      tableTitle: 'শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল (Business Studies)',
+      helperHtml: 'নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর খালি ঘরে বসান। ঐচ্ছিক <b>কৃষি শিক্ষা (১০০)</b>-এর ২.০০-এর অতিরিক্ত পয়েন্ট মূল GPA-তে বোনাস হিসেবে যোগ হবে এবং এতে ফেল করলে সামগ্রিক ফলাফল ফেল হবে না।',
+      subjects: [
+        { id: 'b1',     name: 'Bangla-I',                               shortBn: 'বাংলা-১',             bnName: 'বাংলা ১ম পত্র (Bangla-I)',                    max: 100, pass: 40 },
+        { id: 'b2',     name: 'Bangla-II',                              shortBn: 'বাংলা-২',             bnName: 'বাংলা ২য় পত্র (Bangla-II)',                   max: 100, pass: 40 },
+        { id: 'e1',     name: 'English-I',                              shortBn: 'ইংরেজি-১',            bnName: 'ইংরেজি ১ম পত্র (English-I)',                 max: 100, pass: 40 },
+        { id: 'e2',     name: 'English-II',                             shortBn: 'ইংরেজি-২',            bnName: 'ইংরেজি ২য় পত্র (English-II)',                max: 100, pass: 40 },
+        { id: 'math',   name: 'Mathematics',                            shortBn: 'গণিত',                bnName: 'সাধারণ গণিত (Mathematics)',                  max: 100, pass: 40 },
+        { id: 'rel',    name: 'Religion Studies',                       shortBn: 'ধর্ম শিক্ষা',         bnName: 'ধর্ম ও নৈতিক শিক্ষা (Religion)',             max: 100, pass: 40 },
+        { id: 'sci',    name: 'General Science',                        shortBn: 'সাধারণ বিজ্ঞান',      bnName: 'সাধারণ বিজ্ঞান (General Science)',           max: 100, pass: 40 },
+        { id: 'ict',    name: 'Information & Communication Technology', shortBn: 'ICT',                 bnName: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',            max: 50,  pass: 20 },
+        { id: 'acc',    name: 'Accounting',                             shortBn: 'হিসাববিজ্ঞান',         bnName: 'হিসাববিজ্ঞান (Accounting)',                   max: 100, pass: 40 },
+        { id: 'fin',    name: 'Finance & Banking',                      shortBn: 'ফিন্যান্স ও ব্যাংকিং', bnName: 'ফিন্যান্স ও ব্যাংকিং (Finance & Banking)',   max: 100, pass: 40 },
+        { id: 'bus',    name: 'Business Entrepreneurship',              shortBn: 'ব্যবসায় উদ্যোগ',      bnName: 'ব্যবসায় উদ্যোগ (Business Entrepreneurship)', max: 100, pass: 40 },
+        { id: 'agri',   name: 'Agriculture Studies (Optional)',         shortBn: 'ঐচ্ছিক কৃষি শিক্ষা',  bnName: 'ঐচ্ছিক কৃষি শিক্ষা (Agriculture Studies)',   max: 100, pass: 40, isFixedOptional: true },
+        { id: 'art',    name: 'Art & Craft',                            shortBn: 'Art & Craft',         bnName: 'চারু ও কারুকলা (Art & Craft)',             max: 50,  pass: 20 },
+        { id: 'spoken', name: 'Spoken English',                         shortBn: 'Spoken Eng',          bnName: 'স্পোকেন ইংলিশ (Spoken English)',           max: 25,  pass: 15 },
+        { id: 'moral',  name: 'Amal-Akhlaq',                            shortBn: 'আমল-আখলাক',           bnName: 'আমল-আখলাক (Amal-Akhlaq)',                  max: 50,  pass: 20 },
+        { id: 'drill',  name: 'Drill',                                  shortBn: 'ড্রীল',               bnName: 'ড্রীল (Drill)',                            max: 25,  pass: 15 }
+      ],
+      fixedCompulsoryIds: ['math', 'rel', 'sci', 'ict', 'acc', 'fin', 'bus'],
+      coreFixedIds: ['b1', 'b2', 'e1', 'e2', 'math', 'rel', 'sci', 'ict', 'acc', 'fin', 'bus', 'agri']
+    }
+  };
 
   let currentContextKey = '';
   let saveTimer = null;
@@ -815,8 +868,31 @@
   let pendingUnlockSubId = null;
 
   /* =======================================================
-     HELPER UTILITIES
+     GROUP & HELPER UTILITIES
      ======================================================= */
+  function getActiveGroupName() {
+    const val = (document.getElementById('globalGroup')?.value || 'Science').trim();
+    return GROUP_CONFIGS[val] ? val : 'Science';
+  }
+
+  function getGroupConfig(groupName = null) {
+    const g = groupName || getActiveGroupName();
+    return GROUP_CONFIGS[g] || GROUP_CONFIGS['Science'];
+  }
+
+  function isScienceGroup(groupName = null) {
+    return (groupName || getActiveGroupName()) === 'Science';
+  }
+
+  function getSubjectsConfig(groupName = null) {
+    return getGroupConfig(groupName).subjects;
+  }
+
+  function getGlobalOptMode() {
+    if (!isScienceGroup()) return 'agri';
+    return document.getElementById('globalOptionalSub')?.value || 'hmath';
+  }
+
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -848,15 +924,27 @@
 
   function normalizeRollKey(val) {
     const cleaned = toEnDigits(val).trim();
-    if (/^\d+$/.test(cleaned)) {
-      return String(parseInt(cleaned, 10));
-    }
+    if (/^\d+$/.test(cleaned)) return String(parseInt(cleaned, 10));
     return cleaned.toLowerCase();
   }
 
   function parseRollNumber(val, fallback = 999999) {
     const num = parseInt(toEnDigits(val).trim(), 10);
     return Number.isNaN(num) ? fallback : num;
+  }
+
+  function inferScienceOptionalSubject(data) {
+    if (data && SCIENCE_OPT_IDS.includes(data.optSub)) return data.optSub;
+    if (data) {
+      const hasAgri = (data.agriet !== undefined && String(data.agriet).trim() !== '') ||
+                      (data.agritu !== undefined && String(data.agritu).trim() !== '');
+      const hasHmath = (data.hmathet !== undefined && String(data.hmathet).trim() !== '') ||
+                       (data.hmathtu !== undefined && String(data.hmathtu).trim() !== '');
+      if (hasAgri && !hasHmath) return 'agri';
+      if (hasHmath) return 'hmath';
+    }
+    const mode = getGlobalOptMode();
+    return mode === 'agri' ? 'agri' : 'hmath';
   }
 
   function toUtf8ByteString(str) {
@@ -881,10 +969,12 @@
   }
 
   function getContextParams() {
+    const group = getActiveGroupName();
+    const cfg = getGroupConfig(group);
     return {
-      cls: (document.getElementById('globalClass').value || 'Nine').trim(),
-      group: (document.getElementById('globalGroup').value || 'Business Studies').trim(),
-      sec: (document.getElementById('globalSection').value || 'C').trim(),
+      cls: (document.getElementById('globalClass').value || 'Ten').trim(),
+      group,
+      sec: (document.getElementById('globalSection').value || cfg.defaultSection).trim(),
       shift: (document.getElementById('globalShift').value || 'Joba').trim(),
       year: (document.getElementById('globalExamYear').value || '2026').trim()
     };
@@ -895,7 +985,8 @@
   }
 
   function buildStorageKey(params) {
-    return `itsc_dataset_9bs_v1_${params.cls}_${params.group}_${params.sec}_${params.shift}_${params.year}`;
+    const cfg = getGroupConfig(params.group);
+    return `${cfg.storagePrefix}_${params.cls}_${params.group}_${params.sec}_${params.shift}_${params.year}`;
   }
 
   function setSelectValueSafely(selectId, value, fallback) {
@@ -922,6 +1013,223 @@
   }
 
   /* =======================================================
+     DYNAMIC GROUP UI, TABLE HEADER & OPTIONAL HIDE/SHOW ENGINE
+     ======================================================= */
+  function populateSectionOptionsForGroup(groupName, preferredSec = null) {
+    const cfg = getGroupConfig(groupName);
+    const secSelect = document.getElementById('globalSection');
+    if (!secSelect) return;
+    secSelect.innerHTML = cfg.sections.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    setSelectValueSafely('globalSection', preferredSec, cfg.defaultSection);
+  }
+
+  function renderGroupUIAndTableHead() {
+    const groupName = getActiveGroupName();
+    const cfg = getGroupConfig(groupName);
+    const isSci = isScienceGroup(groupName);
+    const subjects = cfg.subjects;
+
+    document.getElementById('headerSubtitle').textContent = cfg.subtitle;
+    document.getElementById('tableTitleText').innerHTML = `<i class="fa-solid fa-users-rectangle"></i> ${escapeHtml(cfg.tableTitle)}`;
+    document.getElementById('tableHelperText').innerHTML = cfg.helperHtml;
+
+    const optWrap = document.getElementById('scienceOptControlWrap');
+    if (optWrap) optWrap.style.display = isSci ? 'flex' : 'none';
+
+    const shiftBadge = document.getElementById('shiftRankStatusBadge');
+    if (shiftBadge) shiftBadge.style.display = cfg.hasShiftRank ? 'inline-flex' : 'none';
+
+    // Quick unlock dropdown update
+    const quickSel = document.getElementById('quickUnlockSelect');
+    if (quickSel) {
+      quickSel.innerHTML = subjects
+        .map(s => `<option value="${s.id}">${escapeHtml(s.shortBn)}</option>`)
+        .join('');
+    }
+
+    // Dynamic Table Header
+    const thead = document.getElementById('mainTableHead');
+    let row1 = `
+      <tr>
+        <th rowspan="2" style="width: 70px;">রোল</th>
+        <th rowspan="2" style="width: 170px;">শিক্ষার্থীর নাম</th>
+        <th rowspan="2" style="width: 150px;">পিতার নাম</th>
+        <th rowspan="2" style="width: 150px;">মাতার নাম</th>
+        <th rowspan="2" style="width: 80px;" ${isSci ? '' : 'class="border-right-thick"'}>উপস্থিতি</th>
+        ${isSci ? '<th rowspan="2" style="width: 138px;" class="border-right-thick opt-header">ঐচ্ছিক বিষয়</th>' : ''}
+    `;
+
+    let row2 = '<tr>';
+
+    subjects.forEach(sub => {
+      const optClass = (sub.isOptionalChoice || sub.isFixedOptional) ? ' opt-header' : '';
+      const subAttr = `data-sub-col="${sub.id}"`;
+      row1 += `<th colspan="4" class="border-right-thick${optClass}" ${subAttr}><div class="sub-th-inner"><span>${escapeHtml(sub.shortBn)} (${toBnNum(sub.max)})</span><button type="button" class="sub-lock-btn" id="lockBtn-${sub.id}" onclick="handleSubjectLockClick('${sub.id}')"></button></div></th>`;
+      row2 += `
+        <th ${subAttr}>ET</th>
+        <th ${subAttr}>Tu</th>
+        <th ${subAttr}>Tot</th>
+        <th ${subAttr} class="border-right-thick">Gr</th>
+      `;
+    });
+
+    row1 += `<th rowspan="2" style="width: 65px;">ডিলিট</th></tr>`;
+    row2 += '</tr>';
+
+    thead.innerHTML = row1 + row2;
+    applyScienceOptionalVisibility();
+  }
+
+  function applyScienceOptionalVisibility() {
+    if (!isScienceGroup()) return;
+
+    const mode = getGlobalOptMode();
+    const hideHmathCol = (mode === 'agri');
+    const hideAgriCol = (mode === 'hmath');
+
+    // হেডার ও সব সারির কলাম হাইড/শো
+    document.querySelectorAll('#mainInputTable [data-sub-col="hmath"]').forEach(el => {
+      el.classList.toggle('col-hidden', hideHmathCol);
+    });
+    document.querySelectorAll('#mainInputTable [data-sub-col="agri"]').forEach(el => {
+      el.classList.toggle('col-hidden', hideAgriCol);
+    });
+
+    // কুইক আনলক অপশন হাইড/শো
+    const quickSel = document.getElementById('quickUnlockSelect');
+    if (quickSel) {
+      const hOpt = quickSel.querySelector('option[value="hmath"]');
+      const aOpt = quickSel.querySelector('option[value="agri"]');
+      if (hOpt) hOpt.hidden = hideHmathCol;
+      if (aOpt) aOpt.hidden = hideAgriCol;
+      if ((quickSel.value === 'hmath' && hideHmathCol) || (quickSel.value === 'agri' && hideAgriCol)) {
+        quickSel.value = 'b1';
+      }
+    }
+
+    // প্রতিটি সারিতে: কৃষি সিলেক্ট করলে উচ্চতর গণিত হাইড, উচ্চতর গণিত সিলেক্ট করলে কৃষি হাইড
+    document.querySelectorAll('#mainTableBody tr').forEach(tr => {
+      const optSel = tr.querySelector('.in-opt-sub');
+      const rowOpt = optSel ? optSel.value : (mode === 'agri' ? 'agri' : 'hmath');
+      const isAgri = (rowOpt === 'agri');
+
+      tr.querySelectorAll('td[data-sub-col="hmath"]').forEach(td => {
+        td.classList.toggle('opt-cell-hidden', isAgri);
+        td.classList.toggle('opt-active-cell', !isAgri);
+      });
+      tr.querySelectorAll('td[data-sub-col="agri"]').forEach(td => {
+        td.classList.toggle('opt-cell-hidden', !isAgri);
+        td.classList.toggle('opt-active-cell', isAgri);
+      });
+    });
+  }
+
+  function handleGlobalOptionalChange() {
+    if (!isScienceGroup()) return;
+    const mode = getGlobalOptMode();
+
+    if (mode === 'hmath' || mode === 'agri') {
+      document.querySelectorAll('#mainTableBody .in-opt-sub').forEach(sel => {
+        sel.value = mode;
+      });
+    }
+    applyScienceOptionalVisibility();
+    document.querySelectorAll('#mainTableBody tr').forEach(tr => {
+      const rollEl = tr.querySelector('.in-roll');
+      if (rollEl) updateRowSummary(rollEl);
+    });
+    saveDataToCache();
+  }
+
+  function handleRowOptionalChange(selectEl) {
+    if (!isScienceGroup()) return;
+    const chosen = selectEl.value;
+    const globalSel = document.getElementById('globalOptionalSub');
+    const currentGlobal = globalSel ? globalSel.value : 'hmath';
+
+    // যদি গ্লোবাল মোডে বিপরীত বিষয় হাইড করা থাকে, তবে শিক্ষার্থীভিত্তিক মোডে নিয়ে ওই কলাম দৃশ্যমান করা হবে
+    if ((currentGlobal === 'hmath' && chosen === 'agri') || (currentGlobal === 'agri' && chosen === 'hmath')) {
+      const allSels = Array.from(document.querySelectorAll('#mainTableBody .in-opt-sub'));
+      const allMatchChosen = allSels.every(s => s.value === chosen);
+      if (globalSel) {
+        globalSel.value = allMatchChosen ? chosen : 'mixed';
+      }
+    }
+
+    applyScienceOptionalVisibility();
+    updateRowSummary(selectEl);
+    saveDataToCacheDebounced();
+  }
+
+  function syncGlobalOptionalFromRows() {
+    if (!isScienceGroup()) return;
+    const sels = Array.from(document.querySelectorAll('#mainTableBody .in-opt-sub'));
+    const globalSel = document.getElementById('globalOptionalSub');
+    if (!globalSel || sels.length === 0) return;
+
+    const vals = new Set(sels.map(s => s.value));
+    if (vals.size === 1) {
+      globalSel.value = vals.has('agri') ? 'agri' : 'hmath';
+    } else {
+      globalSel.value = 'mixed';
+    }
+    applyScienceOptionalVisibility();
+  }
+
+  /* =======================================================
+     SHIFT RANK BADGE (SCIENCE ONLY)
+     ======================================================= */
+  function getCachedSectionEvaluatedStudents(params, targetSec) {
+    const key = buildStorageKey({ ...params, sec: targetSec });
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.students)) return [];
+      return parsed.students
+        .map((st, idx) => evaluateStudentData(st, idx, null, targetSec, params.group))
+        .filter(st => !st.isEmptyPlaceholder);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function updateShiftRankStatusBadge() {
+    const badge = document.getElementById('shiftRankStatusBadge');
+    if (!badge) return;
+    const params = getContextParams();
+    if (!getGroupConfig(params.group).hasShiftRank) {
+      badge.style.display = 'none';
+      return;
+    }
+    badge.style.display = 'inline-flex';
+
+    const currentList = getActiveEvaluatedStudents();
+    const counts = {};
+    ALL_SHIFT_SECTIONS.forEach(secName => {
+      counts[secName] = (secName === params.sec)
+        ? currentList.length
+        : getCachedSectionEvaluatedStudents(params, secName).length;
+    });
+
+    const summaryText = ALL_SHIFT_SECTIONS.map(s => `${s}: ${toBnNum(counts[s])}`).join(' | ');
+    const allHaveData = ALL_SHIFT_SECTIONS.every(s => counts[s] > 0);
+
+    badge.innerHTML = `<i class="fa-solid fa-ranking-star"></i> শিফট পজিশন (${escapeHtml(params.shift)}) — ${summaryText}`;
+    if (allHaveData) {
+      badge.style.background = '#eef2ff';
+      badge.style.color = '#3730a3';
+      badge.style.borderColor = '#c7d2fe';
+      badge.title = 'উভয় শাখার ডেটা পাওয়া গেছে — মার্কশীটে সম্মিলিত শিফট পজিশন বসবে।';
+    } else {
+      badge.style.background = '#fffbeb';
+      badge.style.color = '#b45309';
+      badge.style.borderColor = '#fde68a';
+      badge.title = 'অন্য শাখার ডেটা ক্যাশে নেই; মার্কশীট প্রিন্টের সময় ক্লাউড থেকে স্বয়ংক্রিয়ভাবে যাচাই করা হবে।';
+    }
+  }
+
+  /* =======================================================
      SUBJECT LOCK ENGINE ON MARKSHEET PAGE
      ======================================================= */
   function isSubjectLockedOnPage(subId) {
@@ -930,6 +1238,7 @@
   }
 
   function applyAllSubjectLockStates() {
+    const subjects = getSubjectsConfig();
     const lockBar = document.getElementById('onlineLockBar');
     const relockAllBtn = document.getElementById('relockAllBtn');
     const unlockedCount = Object.keys(sessionUnlockedPasswords).length;
@@ -942,7 +1251,7 @@
     if (infoEl && shouldShowBar) {
       if (unlockedCount > 0) {
         const unlockedNames = Object.keys(sessionUnlockedPasswords)
-          .map(id => subjectsConfig.find(s => s.id === id)?.bnName.split(' (')[0] || id)
+          .map(id => subjects.find(s => s.id === id)?.bnName.split(' (')[0] || id)
           .join(', ');
         infoEl.innerHTML = `<i class="fa-solid fa-lock-open"></i> বর্তমানে <b>${escapeHtml(unlockedNames)}</b> এডিটের জন্য খোলা আছে। বাকি বিষয়গুলো লক অবস্থায় সুরক্ষিত রয়েছে।`;
       } else {
@@ -950,7 +1259,7 @@
       }
     }
 
-    subjectsConfig.forEach(sub => {
+    subjects.forEach(sub => {
       const locked = isSubjectLockedOnPage(sub.id);
       const isTeacherLocked = teacherLockedSubjects.has(sub.id);
       const btn = document.getElementById(`lockBtn-${sub.id}`);
@@ -1008,7 +1317,7 @@
   }
 
   function openSubjectUnlockModal(subId) {
-    const sub = subjectsConfig.find(s => s.id === subId);
+    const sub = getSubjectsConfig().find(s => s.id === subId);
     if (!sub) return;
     pendingUnlockSubId = subId;
 
@@ -1132,36 +1441,64 @@
   });
 
   function loadLastSelectionAndData() {
-    const savedSelRaw = localStorage.getItem('itsc_last_selection_9bs_v1');
+    const savedSelRaw = localStorage.getItem('itsc_last_selection_unified_v1');
+    let preferredSec = null;
     if (savedSelRaw) {
       try {
         const sel = JSON.parse(savedSelRaw);
-        setSelectValueSafely('globalClass', sel.cls, 'Nine');
-        setSelectValueSafely('globalGroup', sel.group, 'Business Studies');
-        setSelectValueSafely('globalSection', sel.sec, 'C');
+        setSelectValueSafely('globalClass', sel.cls, 'Ten');
+        setSelectValueSafely('globalGroup', sel.group, 'Science');
+        preferredSec = sel.sec;
         setSelectValueSafely('globalShift', sel.shift, 'Joba');
         document.getElementById('globalExamYear').value = sel.year || '2026';
       } catch (e) {}
+    }
+    populateSectionOptionsForGroup(getActiveGroupName(), preferredSec);
+    renderGroupUIAndTableHead();
+    loadCurrentContextData();
+  }
+
+  function handleGroupChange() {
+    if (currentContextKey) {
+      saveDataToCache(currentContextKey);
+    }
+    const newGroup = getActiveGroupName();
+    populateSectionOptionsForGroup(newGroup);
+    renderGroupUIAndTableHead();
+    loadCurrentContextData();
+  }
+
+  function handleContextSwitch() {
+    if (currentContextKey) {
+      saveDataToCache(currentContextKey);
     }
     loadCurrentContextData();
   }
 
   function collectCurrentStudentsData() {
+    const subjects = getSubjectsConfig();
+    const isSci = isScienceGroup();
     const rows = document.querySelectorAll('#mainTableBody tr');
     const studentsData = [];
 
     rows.forEach(row => {
       const student = {
-        roll: row.querySelector('.in-roll').value,
-        name: row.querySelector('.in-name').value,
-        fname: row.querySelector('.in-fname').value,
-        mname: row.querySelector('.in-mname').value,
-        att: row.querySelector('.in-att').value
+        roll: row.querySelector('.in-roll')?.value ?? '',
+        name: row.querySelector('.in-name')?.value ?? '',
+        fname: row.querySelector('.in-fname')?.value ?? '',
+        mname: row.querySelector('.in-mname')?.value ?? '',
+        att: row.querySelector('.in-att')?.value ?? ''
       };
 
-      subjectsConfig.forEach(sub => {
-        student[`${sub.id}et`] = row.querySelector(`.${sub.id}-et`).value;
-        student[`${sub.id}tu`] = row.querySelector(`.${sub.id}-tu`).value;
+      if (isSci) {
+        student.optSub = row.querySelector('.in-opt-sub')?.value || 'hmath';
+      }
+
+      subjects.forEach(sub => {
+        const etEl = row.querySelector(`.${sub.id}-et`);
+        const tuEl = row.querySelector(`.${sub.id}-tu`);
+        student[`${sub.id}et`] = etEl ? etEl.value : '';
+        student[`${sub.id}tu`] = tuEl ? tuEl.value : '';
       });
 
       studentsData.push(student);
@@ -1181,6 +1518,7 @@
     const payload = {
       workingDays: document.getElementById('globalWorkingDays').value,
       highestAtt: document.getElementById('globalHighestAtt').value,
+      globalOptionalSub: isScienceGroup() ? getGlobalOptMode() : 'agri',
       onlineMarksLockActive: onlineMarksLockActive,
       teacherLockedSubjects: Array.from(teacherLockedSubjects),
       students: collectCurrentStudentsData()
@@ -1188,8 +1526,9 @@
 
     try {
       localStorage.setItem(keyToUse, JSON.stringify(payload));
-      localStorage.setItem('itsc_last_selection_9bs_v1', JSON.stringify(params));
+      localStorage.setItem('itsc_last_selection_unified_v1', JSON.stringify(params));
       updateSaveStatus(`${params.cls} (${params.sec} - ${params.group}) সেভ হয়েছে`);
+      updateShiftRankStatusBadge();
     } catch (err) {
       console.error('localStorage save error:', err);
       updateSaveStatus('লোকাল স্টোরেজ পূর্ণ!', false);
@@ -1205,7 +1544,7 @@
   function loadCurrentContextData() {
     const params = getContextParams();
     currentContextKey = buildStorageKey(params);
-    localStorage.setItem('itsc_last_selection_9bs_v1', JSON.stringify(params));
+    localStorage.setItem('itsc_last_selection_unified_v1', JSON.stringify(params));
 
     sessionUnlockedPasswords = {};
     onlineMarksLockActive = false;
@@ -1220,14 +1559,23 @@
         const parsed = JSON.parse(raw);
         document.getElementById('globalWorkingDays').value = parsed.workingDays || '';
         document.getElementById('globalHighestAtt').value = parsed.highestAtt || '';
+        if (isScienceGroup() && parsed.globalOptionalSub) {
+          setSelectValueSafely('globalOptionalSub', parsed.globalOptionalSub, 'hmath');
+        }
         onlineMarksLockActive = Boolean(parsed.onlineMarksLockActive);
         if (Array.isArray(parsed.teacherLockedSubjects)) {
           teacherLockedSubjects = new Set(parsed.teacherLockedSubjects);
         }
         if (Array.isArray(parsed.students) && parsed.students.length > 0) {
           parsed.students.forEach(st => addStudentRow(st));
+          if (isScienceGroup() && !parsed.globalOptionalSub) {
+            syncGlobalOptionalFromRows();
+          } else {
+            applyScienceOptionalVisibility();
+          }
           applyAllSubjectLockStates();
-          updateSaveStatus(`${params.cls} (${params.sec}) লোড হয়েছে`);
+          updateSaveStatus(`${params.cls} (${params.sec} - ${params.group}) লোড হয়েছে`);
+          updateShiftRankStatusBadge();
           return;
         }
       } catch (e) {
@@ -1237,16 +1585,14 @@
 
     document.getElementById('globalWorkingDays').value = '';
     document.getElementById('globalHighestAtt').value = '';
-    addMultipleRows(3, false);
-    applyAllSubjectLockStates();
-    updateSaveStatus(`${params.cls} (${params.sec}) নতুন তালিকা`);
-  }
-
-  function handleContextSwitch() {
-    if (currentContextKey) {
-      saveDataToCache(currentContextKey);
+    if (isScienceGroup()) {
+      setSelectValueSafely('globalOptionalSub', 'hmath', 'hmath');
     }
-    loadCurrentContextData();
+    addMultipleRows(3, false);
+    applyScienceOptionalVisibility();
+    applyAllSubjectLockStates();
+    updateSaveStatus(`${params.cls} (${params.sec} - ${params.group}) নতুন তালিকা`);
+    updateShiftRankStatusBadge();
   }
 
   /* =======================================================
@@ -1256,30 +1602,45 @@
     const tbody = document.getElementById('mainTableBody');
     const count = tbody.rows.length + 1;
     const tr = document.createElement('tr');
+    const subjects = getSubjectsConfig();
+    const isSci = isScienceGroup();
 
     const rollVal = data && data.roll !== undefined && data.roll !== null ? data.roll : count;
     const nameVal = data ? (data.name ?? '') : '';
     const fnameVal = data ? (data.fname ?? '') : '';
     const mnameVal = data ? (data.mname ?? '') : '';
     const attVal = data ? (data.att ?? '') : '';
+    const optVal = isSci ? inferScienceOptionalSubject(data) : 'agri';
 
     let html = `
       <td><input type="text" class="in-roll" value="${escapeHtml(rollVal)}" oninput="saveDataToCacheDebounced()"></td>
       <td><input type="text" class="in-name" value="${escapeHtml(nameVal)}" oninput="saveDataToCacheDebounced()"></td>
       <td><input type="text" class="in-fname" value="${escapeHtml(fnameVal)}" oninput="saveDataToCacheDebounced()"></td>
       <td><input type="text" class="in-mname" value="${escapeHtml(mnameVal)}" oninput="saveDataToCacheDebounced()"></td>
-      <td class="border-right-thick"><input type="number" min="0" class="in-att" value="${escapeHtml(attVal)}" oninput="saveDataToCacheDebounced()"></td>
+      <td ${isSci ? '' : 'class="border-right-thick"'}><input type="number" min="0" class="in-att" value="${escapeHtml(attVal)}" oninput="saveDataToCacheDebounced()"></td>
     `;
 
-    subjectsConfig.forEach(sub => {
+    if (isSci) {
+      html += `
+        <td class="border-right-thick">
+          <select class="in-opt-sub" onchange="handleRowOptionalChange(this)">
+            <option value="hmath" ${optVal === 'hmath' ? 'selected' : ''}>উচ্চতর গণিত</option>
+            <option value="agri" ${optVal === 'agri' ? 'selected' : ''}>কৃষি শিক্ষা</option>
+          </select>
+        </td>
+      `;
+    }
+
+    subjects.forEach(sub => {
       const etVal = data && data[`${sub.id}et`] !== undefined && data[`${sub.id}et`] !== null ? data[`${sub.id}et`] : '';
       const tuVal = data && data[`${sub.id}tu`] !== undefined && data[`${sub.id}tu`] !== null ? data[`${sub.id}tu`] : '';
       const disabledAttr = isSubjectLockedOnPage(sub.id) ? 'disabled' : '';
+      const colAttr = `data-sub-col="${sub.id}"`;
       html += `
-        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-et" value="${escapeHtml(etVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
-        <td><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-tu" value="${escapeHtml(tuVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
-        <td><span class="${sub.id}-tot">-</span></td>
-        <td class="border-right-thick"><span class="${sub.id}-gr">${sub.id === 'moral' ? '' : '-'}</span></td>
+        <td ${colAttr}><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-et" value="${escapeHtml(etVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
+        <td ${colAttr}><input type="number" min="0" max="${sub.max}" step="any" class="${sub.id}-tu" value="${escapeHtml(tuVal)}" ${disabledAttr} oninput="updateRowSummary(this); saveDataToCacheDebounced()"></td>
+        <td ${colAttr}><span class="${sub.id}-tot">-</span></td>
+        <td ${colAttr} class="border-right-thick"><span class="${sub.id}-gr">${sub.id === 'moral' ? '' : '-'}</span></td>
       `;
     });
 
@@ -1288,7 +1649,8 @@
     tr.innerHTML = html;
     tbody.appendChild(tr);
 
-    if (data) updateRowSummary(tr.querySelector('.in-roll'));
+    if (isSci) applyScienceOptionalVisibility();
+    updateRowSummary(tr.querySelector('.in-roll'));
   }
 
   function deleteStudentRow(btn) {
@@ -1317,12 +1679,13 @@
       document.getElementById('globalHighestAtt').value = '';
       document.getElementById('mainTableBody').innerHTML = '';
       addMultipleRows(3, true);
+      applyScienceOptionalVisibility();
       applyAllSubjectLockStates();
     }
   }
 
   /* =======================================================
-     UNIFIED GRADING & CALCULATION ENGINE
+     UNIFIED GRADING & CALCULATION ENGINE (SCIENCE + BUSINESS STUDIES)
      ======================================================= */
   function getGrading(percentage) {
     if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
@@ -1342,11 +1705,9 @@
     return 'F';
   }
 
-  function calculateSubject(row, sub) {
-    const etEl = row.querySelector(`.${sub.id}-et`);
-    const tuEl = row.querySelector(`.${sub.id}-tu`);
-    const etRaw = etEl ? etEl.value.trim() : '';
-    const tuRaw = tuEl ? tuEl.value.trim() : '';
+  function calculateSubjectFromValues(etRawVal, tuRawVal, sub) {
+    const etRaw = etRawVal !== undefined && etRawVal !== null ? String(etRawVal).trim() : '';
+    const tuRaw = tuRawVal !== undefined && tuRawVal !== null ? String(tuRawVal).trim() : '';
 
     const hasEtInput = etRaw !== '';
     const hasTuInput = tuRaw !== '';
@@ -1363,7 +1724,7 @@
       ? etInput
       : Math.round(Number((etInput * 0.70).toFixed(4)));
 
-    // বাংলা-২ এবং কৃষি শিক্ষা এখন ১০০ নম্বরের হওয়ায় শুধুমাত্র ICT (৫০)-এর টিউটোরিয়াল ৫০% হবে
+    // শুধুমাত্র ICT (৫০)-এর টিউটোরিয়াল ৫০% হবে
     let tuVal = tuInput;
     if (sub.id === 'ict') {
       tuVal = Math.round(Number((tuInput * 0.50).toFixed(4)));
@@ -1382,25 +1743,23 @@
     }
 
     return {
-      hasInput,
-      hasEtInput,
-      hasTuInput,
-      isOverLimit,
-      isNegative,
-      etInput,
-      tuInput,
-      et70,
-      tu: tuVal,
-      rawTot,
-      tot,
-      lg: grading.lg,
-      gp: grading.gp
+      hasInput, hasEtInput, hasTuInput, isOverLimit, isNegative,
+      etInput, tuInput, et70, tu: tuVal, rawTot, tot,
+      lg: grading.lg, gp: grading.gp
     };
+  }
+
+  function calculateSubject(row, sub) {
+    const etEl = row.querySelector(`.${sub.id}-et`);
+    const tuEl = row.querySelector(`.${sub.id}-tu`);
+    return calculateSubjectFromValues(etEl ? etEl.value : '', tuEl ? tuEl.value : '', sub);
   }
 
   function updateRowSummary(element) {
     const tr = element.closest('tr');
-    subjectsConfig.forEach(sub => {
+    const subjects = getSubjectsConfig();
+
+    subjects.forEach(sub => {
       const res = calculateSubject(tr, sub);
       const etEl = tr.querySelector(`.${sub.id}-et`);
       const tuEl = tr.querySelector(`.${sub.id}-tu`);
@@ -1429,25 +1788,32 @@
     });
   }
 
-  function evaluateStudentRow(row, fallbackIdx = 0) {
-    const rollStr = (row.querySelector('.in-roll').value || '').trim();
-    const name = (row.querySelector('.in-name').value || '').trim();
-    const fname = (row.querySelector('.in-fname').value || '').trim();
-    const mname = (row.querySelector('.in-mname').value || '').trim();
-    const att = (row.querySelector('.in-att').value || '').trim();
+  function evaluateStudentData(data, fallbackIdx = 0, row = null, sectionName = '', groupName = null) {
+    const grp = groupName || getActiveGroupName();
+    const cfg = getGroupConfig(grp);
+    const isSci = isScienceGroup(grp);
+    const subjects = cfg.subjects;
+
+    const rollStr = data && data.roll !== undefined && data.roll !== null ? String(data.roll).trim() : '';
+    const name = data && data.name !== undefined && data.name !== null ? String(data.name).trim() : '';
+    const fname = data && data.fname !== undefined && data.fname !== null ? String(data.fname).trim() : '';
+    const mname = data && data.mname !== undefined && data.mname !== null ? String(data.mname).trim() : '';
+    const att = data && data.att !== undefined && data.att !== null ? String(data.att).trim() : '';
+    const optionalSubjectId = isSci ? inferScienceOptionalSubject(data) : 'agri';
 
     const results = {};
     let anyMarkEntered = false;
 
-    subjectsConfig.forEach(sub => {
-      results[sub.id] = calculateSubject(row, sub);
-      if (results[sub.id].hasInput) anyMarkEntered = true;
+    subjects.forEach(sub => {
+      results[sub.id] = calculateSubjectFromValues(data ? data[`${sub.id}et`] : '', data ? data[`${sub.id}tu`] : '', sub);
+      // বিজ্ঞানে লুকানো ঐচ্ছিক বিষয়ের নম্বর অনুপস্থিতি নির্ণয়ে ধরা হবে না
+      const isHiddenSciOpt = isSci && SCIENCE_OPT_IDS.includes(sub.id) && sub.id !== optionalSubjectId;
+      if (!isHiddenSciOpt && results[sub.id].hasInput) anyMarkEntered = true;
     });
 
     const isEmptyPlaceholder = !name && !fname && !mname && !att && !anyMarkEntered;
     const isAbsent = !anyMarkEntered;
 
-    // বাংলা ১ম (১০০) + বাংলা ২য় (১০০) = ২০০ (পাস ৮০)
     const banglaTotal = results.b1.tot + results.b2.tot;
     const englishTotal = results.e1.tot + results.e2.tot;
 
@@ -1460,31 +1826,33 @@
       ...(englishTotal < 80 ? { lg: 'F', gp: 0.00 } : getGrading((englishTotal / 200) * 100))
     };
 
-    // ৯টি আবশ্যিক GPA বিষয়
+    // ৯টি আবশ্যিক GPA বিষয় (উভয় বিভাগেই ২ + ৭ = ৯টি)
     const gpaSubjects = [
-      banglaRes, englishRes,
-      results.math, results.rel, results.sci,
-      results.ict, results.acc, results.fin, results.bus
+      banglaRes,
+      englishRes,
+      ...cfg.fixedCompulsoryIds.map(id => results[id])
     ];
 
-    // ঐচ্ছিক কৃষি শিক্ষায় ফেল করলে সামগ্রিক ফলাফল ফেল হবে না
     const failedCount = gpaSubjects.filter(s => s.gp === 0).length;
 
-    // ঐচ্ছিক বিষয়ের GP ২.০০-এর বেশি হলে অতিরিক্ত পয়েন্ট বোনাস হিসেবে যোগ হবে
-    const optionalRes = results[OPTIONAL_SUBJECT_ID];
+    const optionalRes = results[optionalSubjectId];
     const optionalBonusGP = (optionalRes && optionalRes.hasInput && optionalRes.gp > 2.00)
       ? (optionalRes.gp - 2.00)
       : 0;
 
-    let grandTotalMarks = 0;
+    // সক্রিয় ১২টি মূল পত্র + আমল-আখলাক নিয়ে মোট নম্বর
+    const activeCoreIds = isSci
+      ? [...cfg.coreFixedIds, optionalSubjectId]
+      : [...cfg.coreFixedIds];
+
     let coreTotalMarks = 0;
-    subjectsConfig.forEach(sub => {
-      if (!EXTRA_SUBJECT_IDS.includes(sub.id) || TOTAL_INCLUDED_EXTRA_IDS.includes(sub.id)) {
-        grandTotalMarks += results[sub.id].tot;
-      }
-      if (!EXTRA_SUBJECT_IDS.includes(sub.id)) {
-        coreTotalMarks += results[sub.id].tot;
-      }
+    activeCoreIds.forEach(id => {
+      coreTotalMarks += results[id].tot;
+    });
+
+    let grandTotalMarks = coreTotalMarks;
+    TOTAL_INCLUDED_EXTRA_IDS.forEach(id => {
+      grandTotalMarks += results[id].tot;
     });
 
     const totalCompulsoryGP = gpaSubjects.reduce((acc, sub) => acc + sub.gp, 0);
@@ -1496,17 +1864,16 @@
 
     return {
       row,
+      group: grp,
+      section: sectionName,
       rollStr: rollStr || String(fallbackIdx + 1),
       rollNum: parseRollNumber(rollStr, fallbackIdx + 1),
-      name,
-      fname,
-      mname,
-      att,
+      name, fname, mname, att,
+      optSub: optionalSubjectId,
+      optionalSubjectId,
       results,
-      banglaTotal,
-      englishTotal,
-      banglaRes,
-      englishRes,
+      banglaTotal, englishTotal,
+      banglaRes, englishRes,
       gpaSubjects,
       optionalBonusGP,
       failedCount,
@@ -1517,6 +1884,27 @@
       isAbsent,
       isEmptyPlaceholder
     };
+  }
+
+  function evaluateStudentRow(row, fallbackIdx = 0) {
+    const subjects = getSubjectsConfig();
+    const isSci = isScienceGroup();
+    const data = {
+      roll: row.querySelector('.in-roll')?.value ?? '',
+      name: row.querySelector('.in-name')?.value ?? '',
+      fname: row.querySelector('.in-fname')?.value ?? '',
+      mname: row.querySelector('.in-mname')?.value ?? '',
+      att: row.querySelector('.in-att')?.value ?? ''
+    };
+    if (isSci) {
+      data.optSub = row.querySelector('.in-opt-sub')?.value || 'hmath';
+    }
+    subjects.forEach(sub => {
+      data[`${sub.id}et`] = row.querySelector(`.${sub.id}-et`)?.value ?? '';
+      data[`${sub.id}tu`] = row.querySelector(`.${sub.id}-tu`)?.value ?? '';
+    });
+    const params = getContextParams();
+    return evaluateStudentData(data, fallbackIdx, row, params.sec, params.group);
   }
 
   function getActiveEvaluatedStudents() {
@@ -1541,6 +1929,57 @@
       meritMap.set(st.row, getOrdinalSuffix(index + 1));
     });
     return meritMap;
+  }
+
+  async function fetchOtherSectionForShiftRank(params, targetSec) {
+    try {
+      const url = `${SCRIPT_URL}?action=getAll&cls=${encodeURIComponent(params.cls)}&group=${encodeURIComponent(params.group)}&sec=${encodeURIComponent(targetSec)}&shift=${encodeURIComponent(params.shift)}&year=${encodeURIComponent(params.year)}`;
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), 4500) : null;
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (timerId) clearTimeout(timerId);
+      if (!res.ok) return [];
+      const data = await res.json();
+      if (data && data.status === 'ok' && Array.isArray(data.students) && data.students.length > 0) {
+        return data.students
+          .map((st, idx) => evaluateStudentData(st, idx, null, targetSec, params.group))
+          .filter(st => !st.isEmptyPlaceholder);
+      }
+    } catch (e) {
+      console.warn(`Could not fetch Section ${targetSec} for shift ranking:`, e);
+    }
+    return [];
+  }
+
+  async function getShiftMeritPositionMap(currentEvaluatedList) {
+    const params = getContextParams();
+    if (!getGroupConfig(params.group).hasShiftRank) return null;
+
+    const allShiftStudents = [...currentEvaluatedList];
+    for (const secName of ALL_SHIFT_SECTIONS) {
+      if (secName === params.sec) continue;
+      let otherStudents = getCachedSectionEvaluatedStudents(params, secName);
+      if (otherStudents.length === 0) {
+        otherStudents = await fetchOtherSectionForShiftRank(params, secName);
+      }
+      if (otherStudents.length > 0) {
+        allShiftStudents.push(...otherStudents);
+      }
+    }
+
+    const passedShiftStudents = allShiftStudents.filter(st => !st.isAbsent && st.failedCount === 0);
+    const sortedPassed = [...passedShiftStudents].sort((a, b) => {
+      if (b.finalGPA !== a.finalGPA) return b.finalGPA - a.finalGPA;
+      if (b.grandTotalMarks !== a.grandTotalMarks) return b.grandTotalMarks - a.grandTotalMarks;
+      if (a.rollNum !== b.rollNum) return a.rollNum - b.rollNum;
+      return String(a.section || '').localeCompare(String(b.section || ''));
+    });
+
+    const shiftMeritMap = new Map();
+    sortedPassed.forEach((st, index) => {
+      if (st.row) shiftMeritMap.set(st.row, getOrdinalSuffix(index + 1));
+    });
+    return shiftMeritMap;
   }
 
   /* =======================================================
@@ -1586,9 +2025,7 @@
       let existingStudents = [];
       const checkUrl = `${SCRIPT_URL}?action=getAll&cls=${encodeURIComponent(cls)}&group=${encodeURIComponent(group)}&sec=${encodeURIComponent(sec)}&shift=${encodeURIComponent(shift)}&year=${encodeURIComponent(year)}`;
       const checkRes = await fetch(checkUrl);
-      if (!checkRes.ok) {
-        throw new Error(`Pre-check HTTP error: ${checkRes.status}`);
-      }
+      if (!checkRes.ok) throw new Error(`Pre-check HTTP error: ${checkRes.status}`);
       const checkData = await checkRes.json();
       if (checkData && checkData.status === 'ok' && Array.isArray(checkData.students)) {
         existingStudents = checkData.students;
@@ -1619,9 +2056,7 @@
         }
       }
 
-      if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউডে পাঠানো হচ্ছে...';
-      }
+      if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউডে পাঠানো হচ্ছে...';
 
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -1629,11 +2064,7 @@
         body: JSON.stringify({
           action: 'syncAll',
           pin: cleanPin,
-          cls: cls,
-          group: group,
-          sec: sec,
-          shift: shift,
-          year: year,
+          cls, group, sec, shift, year,
           subjectPasswords: sessionUnlockedPasswords,
           students: studentsData
         })
@@ -1653,6 +2084,8 @@
 
   async function pullNamesFromGoogleSheet() {
     const { cls, group, sec, shift, year } = getContextParams();
+    const subjects = getSubjectsConfig(group);
+    const isSci = isScienceGroup(group);
 
     if (!confirm(`${cls} (${group}, শাখা: ${sec} - ${shift}, ${year}) এর ক্লাউডে সংরক্ষিত শিক্ষার্থীদের নাম (রোল, নাম, পিতা ও মাতার নাম) সিঙ্ক করবেন?\n\n(টেবিলে আগে থেকে বসানো কোনো নম্বর পরিবর্তন হবে না)`)) return;
 
@@ -1672,12 +2105,10 @@
         alert(data.message || "ক্লাউড থেকে নাম আনা যায়নি।");
         return;
       }
-
       if (!Array.isArray(data.students) || data.students.length === 0) {
         alert("ক্লাউডে এই শ্রেণি/শাখার কোনো শিক্ষার্থীর নাম পাওয়া যায়নি।");
         return;
       }
-
       if (Array.isArray(data.lockedSubjects)) {
         teacherLockedSubjects = new Set(data.lockedSubjects);
       }
@@ -1694,18 +2125,13 @@
         const mnameVal = (row.querySelector('.in-mname').value || '').trim();
         const attVal = (row.querySelector('.in-att').value || '').trim();
 
-        const studentObj = {
-          roll: rollVal,
-          name: nameVal,
-          fname: fnameVal,
-          mname: mnameVal,
-          att: attVal
-        };
+        const studentObj = { roll: rollVal, name: nameVal, fname: fnameVal, mname: mnameVal, att: attVal };
+        if (isSci) studentObj.optSub = row.querySelector('.in-opt-sub')?.value || 'hmath';
 
         let hasAnyMark = false;
-        subjectsConfig.forEach(sub => {
-          const et = row.querySelector(`.${sub.id}-et`).value;
-          const tu = row.querySelector(`.${sub.id}-tu`).value;
+        subjects.forEach(sub => {
+          const et = row.querySelector(`.${sub.id}-et`)?.value ?? '';
+          const tu = row.querySelector(`.${sub.id}-tu`)?.value ?? '';
           studentObj[`${sub.id}et`] = et;
           studentObj[`${sub.id}tu`] = tu;
           if (et !== '' || tu !== '') hasAnyMark = true;
@@ -1731,35 +2157,31 @@
 
         if (localSt) {
           matchedNormRolls.add(normKey);
-          mergedStudents.push({
+          const merged = {
             ...localSt,
             roll: rawRoll !== '' ? rawRoll : localSt.roll,
             name: cloudName !== '' ? cloudName : localSt.name,
             fname: cloudFname !== '' ? cloudFname : localSt.fname,
             mname: cloudMname !== '' ? cloudMname : localSt.mname
-          });
+          };
+          if (isSci) merged.optSub = localSt.optSub || inferScienceOptionalSubject(cloudSt);
+          mergedStudents.push(merged);
         } else {
-          mergedStudents.push({
-            roll: rawRoll,
-            name: cloudName,
-            fname: cloudFname,
-            mname: cloudMname,
-            att: ''
-          });
+          const fresh = { roll: rawRoll, name: cloudName, fname: cloudFname, mname: cloudMname, att: '' };
+          if (isSci) fresh.optSub = inferScienceOptionalSubject(cloudSt);
+          mergedStudents.push(fresh);
         }
       });
 
       localDataByNormRoll.forEach((st, normKey) => {
-        if (!matchedNormRolls.has(normKey)) {
-          extraLocalStudents.push(st);
-        }
+        if (!matchedNormRolls.has(normKey)) extraLocalStudents.push(st);
       });
 
       const finalStudents = [...mergedStudents, ...extraLocalStudents];
-
       const tbody = document.getElementById('mainTableBody');
       tbody.innerHTML = '';
       finalStudents.forEach(st => addStudentRow(st));
+      if (isSci) syncGlobalOptionalFromRows();
       applyAllSubjectLockStates();
       saveDataToCache();
 
@@ -1777,6 +2199,7 @@
 
   async function pullFromGoogleSheet() {
     const { cls, group, sec, shift, year } = getContextParams();
+    const isSci = isScienceGroup(group);
 
     if (!confirm(`${cls} (${group}, শাখা: ${sec} - ${shift}, ${year}) এর সব শিক্ষকের ইনপুট করা নম্বর অনলাইন থেকে লোড করবেন?\n\n(লোড হওয়ার পর নিরাপত্তার জন্য সব বিষয়ের নম্বর লক অবস্থায় থাকবে)`)) return;
 
@@ -1796,7 +2219,6 @@
         alert(data.message || "ডেটা আনা যায়নি।");
         return;
       }
-
       if (!Array.isArray(data.students) || data.students.length === 0) {
         alert("ক্লাউডে এই শ্রেণি/শাখার কোনো ডেটা পাওয়া যায়নি।");
         return;
@@ -1809,6 +2231,7 @@
       const tbody = document.getElementById('mainTableBody');
       tbody.innerHTML = '';
       data.students.forEach(st => addStudentRow(st));
+      if (isSci) syncGlobalOptionalFromRows();
       applyAllSubjectLockStates();
       saveDataToCache();
 
@@ -1832,6 +2255,7 @@
     const params = getContextParams();
     const globalData = {
       ...params,
+      globalOptionalSub: isScienceGroup() ? getGlobalOptMode() : 'agri',
       workingDays: document.getElementById('globalWorkingDays').value,
       highestAtt: document.getElementById('globalHighestAtt').value
     };
@@ -1843,9 +2267,9 @@
       exportedAt: new Date().toISOString()
     };
 
-    const clsName = (globalData.cls || 'Nine').replace(/\s+/g, '_');
-    const grpName = (globalData.group || 'Business_Studies').replace(/\s+/g, '_');
-    const secName = (globalData.sec || 'C').replace(/\s+/g, '_');
+    const clsName = (globalData.cls || 'Ten').replace(/\s+/g, '_');
+    const grpName = (globalData.group || 'Science').replace(/\s+/g, '_');
+    const secName = (globalData.sec || 'A').replace(/\s+/g, '_');
     const yr = (globalData.year || '2026').replace(/\s+/g, '_');
     const fileName = `ITSC_Result_Backup_${clsName}_${grpName}_${secName}_${yr}.json`;
 
@@ -1875,13 +2299,19 @@
         if (backup && backup.global && Array.isArray(backup.students)) {
           if (currentContextKey) saveDataToCache(currentContextKey);
 
-          setSelectValueSafely('globalClass', backup.global.cls, 'Nine');
-          setSelectValueSafely('globalGroup', backup.global.group, 'Business Studies');
-          setSelectValueSafely('globalSection', backup.global.sec, 'C');
+          const importedGroup = GROUP_CONFIGS[backup.global.group] ? backup.global.group : 'Science';
+          setSelectValueSafely('globalClass', backup.global.cls, 'Ten');
+          setSelectValueSafely('globalGroup', importedGroup, 'Science');
+          populateSectionOptionsForGroup(importedGroup, backup.global.sec);
           setSelectValueSafely('globalShift', backup.global.shift, 'Joba');
           document.getElementById('globalExamYear').value = backup.global.year || '2026';
           document.getElementById('globalWorkingDays').value = backup.global.workingDays || '';
           document.getElementById('globalHighestAtt').value = backup.global.highestAtt || '';
+
+          renderGroupUIAndTableHead();
+          if (isScienceGroup(importedGroup) && backup.global.globalOptionalSub) {
+            setSelectValueSafely('globalOptionalSub', backup.global.globalOptionalSub, 'hmath');
+          }
 
           currentContextKey = buildStorageKey(getContextParams());
           onlineMarksLockActive = false;
@@ -1896,6 +2326,11 @@
             addMultipleRows(3, false);
           }
 
+          if (isScienceGroup(importedGroup) && !backup.global.globalOptionalSub) {
+            syncGlobalOptionalFromRows();
+          } else {
+            applyScienceOptionalVisibility();
+          }
           applyAllSubjectLockStates();
           saveDataToCache(currentContextKey);
           alert('JSON ফাইল থেকে সকল ডেটা সফলভাবে লোড এবং সংরক্ষণ করা হয়েছে!');
@@ -1915,8 +2350,10 @@
   /* =======================================================
      PROGRESS REPORT HTML GENERATION & PRINTING
      ======================================================= */
-  function generateReportHTML(st, meritMap) {
+  function generateReportHTML(st, meritMap, shiftMeritMap) {
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
+    const isSci = isScienceGroup(groupName);
+    const hasShiftRank = getGroupConfig(groupName).hasShiftRank;
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
     const totalWorkingDays = document.getElementById('globalWorkingDays').value || '';
     const highestAttendance = document.getElementById('globalHighestAtt').value || '';
@@ -1931,10 +2368,10 @@
 
     const results = st.results;
     const finalGPA = st.finalGPA.toFixed(2);
-    const meritPosition = meritMap.get(st.row) || '-';
+    const sectionPosition = meritMap.get(st.row) || '-';
+    const shiftPosition = (shiftMeritMap && shiftMeritMap.get(st.row)) || '-';
 
-    const qrPayload = 'https://itscresult.xyz/presult.html';
-    const qrImgSrc = generateMarksheetQrDataUrl(qrPayload);
+    const qrImgSrc = generateMarksheetQrDataUrl('https://itscresult.xyz/presult.html');
 
     const fmtEt = (r) => r.hasEtInput ? r.et70 : '';
     const fmtTu = (r) => r.hasTuInput ? r.tu : '';
@@ -1975,6 +2412,47 @@
     const banglaCombLg = banglaHasInput ? st.banglaRes.lg : (st.isAbsent ? 'AB' : 'F');
     const englishCombLg = englishHasInput ? st.englishRes.lg : (st.isAbsent ? 'AB' : 'F');
 
+    let middleSubjectRows = '';
+    if (isSci) {
+      const optLabel = SCIENCE_OPT_LABELS[st.optionalSubjectId]?.enOpt || 'Higher Mathematics (Optional)';
+      middleSubjectRows = `
+        ${renderRow('math', 'Mathematics', 100, 40)}
+        ${renderRow('rel', 'Religion Studies', 100, 40)}
+        ${renderRow('bgs', 'Bangladesh & Global Studies', 100, 40)}
+        ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
+        ${renderRow('phy', 'Physics', 100, 40)}
+        ${renderRow('che', 'Chemistry', 100, 40)}
+        ${renderRow('bio', 'Biology', 100, 40)}
+        ${renderRow(st.optionalSubjectId, optLabel, 100, 40, 'color: #1c3c78 !important;', true)}
+      `;
+    } else {
+      middleSubjectRows = `
+        ${renderRow('math', 'Mathematics', 100, 40)}
+        ${renderRow('rel', 'Religion Studies', 100, 40)}
+        ${renderRow('sci', 'General Science', 100, 40)}
+        ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
+        ${renderRow('acc', 'Accounting', 100, 40)}
+        ${renderRow('fin', 'Finance & Banking', 100, 40)}
+        ${renderRow('bus', 'Business Entrepreneurship', 100, 40)}
+        ${renderRow('agri', 'Agriculture Studies (Optional)', 100, 40, 'color: #1c3c78 !important;', true)}
+      `;
+    }
+
+    const classBadgeText = isSci ? `(${className} - Science)` : '(Nine To Ten)';
+    const posHeaderCols = hasShiftRank
+      ? `<th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-pos-col">GPA</th>
+         <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-pos-col">Section<br>Position</th>
+         <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-pos-col">Shift<br>Position</th>`
+      : `<th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">GPA</th>
+         <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">Merit<br>Position</th>`;
+
+    const posBodyCols = hasShiftRank
+      ? `<td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 27px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : finalGPA)}</td>
+         <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 23px; font-weight: 900; color: #1c3c78;">${sectionPosition}</td>
+         <td rowspan="18" class="pr-bg-shift" style="vertical-align: middle; text-align: center; font-size: 23px; font-weight: 900; color: #065f46;">${shiftPosition}</td>`
+      : `<td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : finalGPA)}</td>
+         <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78;">${sectionPosition}</td>`;
+
     return `
       <div class="print-report-wrapper">
         <img src="${LOGO_URL}" class="pr-watermark" alt="Watermark" crossorigin="anonymous">
@@ -1982,7 +2460,7 @@
           <div class="pr-header-section">
             <div class="pr-header-left">
               <div class="pr-progress-badge">Progress Report</div>
-              <div class="pr-class-badge">(Nine To Ten)</div>
+              <div class="pr-class-badge">${escapeHtml(classBadgeText)}</div>
               <img src="${LOGO_URL}" alt="Logo" class="pr-logo" crossorigin="anonymous">
             </div>
 
@@ -2050,8 +2528,7 @@
                 <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Total<br>Marks</th>
                 <th rowspan="3" class="pr-vertical-text pr-bg-grey pr-marks-col">Pass<br>Marks</th>
                 <th colspan="5" class="pr-bg-yellow pr-text-green">Annual Examination</th>
-                <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">GPA</th>
-                <th rowspan="3" class="pr-vertical-text pr-bg-yellow pr-text-red pr-marks-col">Merit<br>Position</th>
+                ${posHeaderCols}
               </tr>
               <tr>
                 <th colspan="2" class="pr-bg-yellow pr-text-green">Obtained Marks</th>
@@ -2073,8 +2550,7 @@
                 <td class="pr-mark-val" style="color:#0f172a !important;">${fmtTot(results.b1)}</td>
                 <td class="pr-mark-val" style="color:${getLgColor(b1Lg)} !important;">${b1Lg}</td>
                 <td class="pr-mark-val">${fmtGp(results.b1)}</td>
-                <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : finalGPA)}</td>
-                <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78;">${meritPosition}</td>
+                ${posBodyCols}
               </tr>
               ${renderRow('b2', 'Bangla-II', 100, 40)}
               <tr>
@@ -2097,14 +2573,7 @@
                 <td class="pr-bg-blue" style="font-size:16px; font-weight:bold;">${englishHasInput ? st.englishRes.gp.toFixed(2) : (st.isAbsent ? '-' : '0.00')}</td>
               </tr>
 
-              ${renderRow('math', 'Mathematics', 100, 40)}
-              ${renderRow('rel', 'Religion Studies', 100, 40)}
-              ${renderRow('sci', 'General Science', 100, 40)}
-              ${renderRow('ict', 'Information & Communication Technology', 50, 20, 'font-size: 13px;')}
-              ${renderRow('acc', 'Accounting', 100, 40)}
-              ${renderRow('fin', 'Finance & Banking', 100, 40)}
-              ${renderRow('bus', 'Business Entrepreneurship', 100, 40)}
-              ${renderRow('agri', 'Agriculture Studies (Optional)', 100, 40, 'color: #1c3c78 !important;', true)}
+              ${middleSubjectRows}
               ${renderRow('art', 'Art & Craft', 50, 20)}
               ${renderRow('spoken', 'Spoken English', 25, 15)}
               ${renderRow('moral', 'Amal-Akhlaq', 50, 20)}
@@ -2114,7 +2583,7 @@
                 <td class="pr-text-red" style="font-size: 18px; text-align: left; padding-left: 10px;">GRAND TOTAL</td>
                 <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>
                 <td class="pr-bg-grey" style="font-weight:900; font-size:18px; color:#111 !important;">${st.isAbsent ? '' : st.grandTotalMarks}</td>
-                <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>
+                <td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td><td class="pr-bg-grey"></td>${hasShiftRank ? '<td class="pr-bg-grey"></td>' : ''}
               </tr>
             </tbody>
           </table>
@@ -2159,22 +2628,33 @@
       return;
     }
 
-    const meritMap = getMeritPositionMap(evaluatedList);
-    const printArea = document.getElementById('printArea');
-    printArea.innerHTML = evaluatedList.map(st => generateReportHTML(st, meritMap)).join('');
+    const btn = document.getElementById('printAllBtn');
+    const originalHTML = btn ? btn.innerHTML : '';
+    const hasShiftRank = getGroupConfig().hasShiftRank;
+    if (btn && hasShiftRank) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> শিফট পজিশন হিসাব হচ্ছে...';
+    }
 
-    const images = Array.from(printArea.querySelectorAll('img'));
-    await Promise.all(images.map(img => {
-      if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
-      return new Promise(resolve => {
-        img.onload = resolve;
-        img.onerror = resolve;
-      });
-    }));
+    try {
+      const meritMap = getMeritPositionMap(evaluatedList);
+      const shiftMeritMap = hasShiftRank ? await getShiftMeritPositionMap(evaluatedList) : null;
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = evaluatedList.map(st => generateReportHTML(st, meritMap, shiftMeritMap)).join('');
 
-    setTimeout(() => {
-      window.print();
-    }, 150);
+      const images = Array.from(printArea.querySelectorAll('img'));
+      await Promise.all(images.map(img => {
+        if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
+        return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+      }));
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    setTimeout(() => window.print(), 150);
   }
 
   function openPopupSafely() {
@@ -2203,10 +2683,8 @@
 
     const sorted = [...studentsList].sort((a, b) => {
       const rankGroup = (st) => st.isAbsent ? 2 : (st.failedCount === 0 ? 0 : 1);
-      const ga = rankGroup(a);
-      const gb = rankGroup(b);
+      const ga = rankGroup(a), gb = rankGroup(b);
       if (ga !== gb) return ga - gb;
-
       if (ga === 0) {
         if (b.finalGPA !== a.finalGPA) return b.finalGPA - a.finalGPA;
         if (b.grandTotalMarks !== a.grandTotalMarks) return b.grandTotalMarks - a.grandTotalMarks;
@@ -2222,9 +2700,7 @@
 
     let passRank = 0;
     const rankedStudents = sorted.map(st => {
-      if (st.isAbsent) {
-        return { ...st, tomText: 'অনুপস্থিত', rowClass: 'absent-row', tomClass: 'tom-absent' };
-      }
+      if (st.isAbsent) return { ...st, tomText: 'অনুপস্থিত', rowClass: 'absent-row', tomClass: 'tom-absent' };
       if (st.failedCount === 0) {
         passRank++;
         return { ...st, tomText: toBnOrdinal(passRank), rowClass: '', tomClass: 'tom-pass' };
@@ -2238,20 +2714,15 @@
     const useDualColumnPerPage = totalCount > 108;
 
     let pagesData = [];
-    if (!useTwoPages) {
-      pagesData = [rankedStudents];
-    } else if (useDualColumnPerPage) {
-      const firstPageCap = 112;
-      pagesData = [rankedStudents.slice(0, firstPageCap), rankedStudents.slice(firstPageCap)];
-    } else {
+    if (!useTwoPages) pagesData = [rankedStudents];
+    else if (useDualColumnPerPage) pagesData = [rankedStudents.slice(0, 112), rankedStudents.slice(112)];
+    else {
       const firstPageCap = totalCount > 56 ? 56 : 50;
       pagesData = [rankedStudents.slice(0, firstPageCap), rankedStudents.slice(firstPageCap)];
     }
 
     const maxRowsInAnyPage = Math.max(...pagesData.map(p => useDualColumnPerPage ? Math.ceil(p.length / 2) : p.length));
-
-    let fontSizePx = 15;
-    let cellPadV = 6;
+    let fontSizePx = 15, cellPadV = 6;
     if (maxRowsInAnyPage >= 54) { fontSizePx = 13; cellPadV = 3.1; }
     else if (maxRowsInAnyPage >= 48) { fontSizePx = 13.5; cellPadV = 3.6; }
     else if (maxRowsInAnyPage > 40) { fontSizePx = 14; cellPadV = 4.2; }
@@ -2288,9 +2759,7 @@
       </table>
     `;
 
-    let pagesHTML = '';
-    let globalIdx = 0;
-
+    let pagesHTML = '', globalIdx = 0;
     pagesData.forEach((pageStudents, pIdx) => {
       const isLastPage = (pIdx === pagesData.length - 1);
       const shouldFillFullPage = (useTwoPages && pIdx === 0);
@@ -2320,15 +2789,10 @@
                 <div class="inst-center">
                   <div class="inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</div>
                   <div class="inst-address" contenteditable="true">টমছমব্রীজ, কুমিল্লা | বার্ষিক পরীক্ষা - ${escapeHtml(toBnNum(examYear))}</div>
-                  <div class="badge-row">
-                    <span class="title-pill" contenteditable="true">মেধাক্রম (তম) অনুযায়ী ছাত্রদের ফলাফল তালিকা</span>
-                  </div>
+                  <div class="badge-row"><span class="title-pill" contenteditable="true">মেধাক্রম (তম) অনুযায়ী ছাত্রদের ফলাফল তালিকা</span></div>
                 </div>
-                <div style="width: 65px; text-align: right; font-size: 13px; font-weight: 700; color: #475569;">
-                  পৃষ্ঠা: ${toBnNum(pIdx + 1)}/${toBnNum(pagesData.length)}
-                </div>
+                <div style="width: 65px; text-align: right; font-size: 13px; font-weight: 700; color: #475569;">পৃষ্ঠা: ${toBnNum(pIdx + 1)}/${toBnNum(pagesData.length)}</div>
               </div>
-
               <div class="meta-bar" contenteditable="true">
                 <span><strong>শ্রেণি:</strong> ${escapeHtml(className)}</span>
                 <span><strong>বিভাগ:</strong> ${escapeHtml(groupName)}</span>
@@ -2337,12 +2801,8 @@
                 <span><strong>মোট শিক্ষার্থী:</strong> ${toBnNum(totalCount)} জন</span>
                 <span><strong>তারিখ:</strong> ${todayStr}</span>
               </div>
-
-              <div class="table-holder ${shouldFillFullPage ? 'fill-table-holder' : ''}">
-                ${bodyContent}
-              </div>
+              <div class="table-holder ${shouldFillFullPage ? 'fill-table-holder' : ''}">${bodyContent}</div>
             </div>
-
             ${isLastPage ? `
               <div class="footer-wrap">
                 <div class="sig-grid">
@@ -2356,12 +2816,7 @@
                 </div>
               </div>
             ` : `
-              <div class="footer-wrap">
-                <div class="footer-note">
-                  <span></span>
-                  <span>পৃষ্ঠা: ${toBnNum(pIdx + 1)} / ${toBnNum(pagesData.length)}</span>
-                </div>
-              </div>
+              <div class="footer-wrap"><div class="footer-note"><span></span><span>পৃষ্ঠা: ${toBnNum(pIdx + 1)} / ${toBnNum(pagesData.length)}</span></div></div>
             `}
           </div>
         </div>
@@ -2379,210 +2834,55 @@
         <title>মেধাক্রম অনুযায়ী ছাত্র তালিকা - ${escapeHtml(className)} (${escapeHtml(groupName)} - ${escapeHtml(section)})</title>
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <style>
-          * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kalpurush', sans-serif !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          body {
-            background: #cbd5e1;
-            color: #0f172a;
-            padding: 15px 0;
-            min-width: 1080px;
-          }
-          .toolbar {
-            width: 1050px;
-            margin: 0 auto 14px auto;
-            background: #ffffff;
-            padding: 12px 22px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-          }
+          * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kalpurush', sans-serif !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          body { background: #cbd5e1; color: #0f172a; padding: 15px 0; min-width: 1080px; }
+          .toolbar { width: 1050px; margin: 0 auto 14px auto; background: #ffffff; padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; }
           .toolbar-info { font-size: 16px; font-weight: 700; color: #1e3a8a; }
-          .toolbar-actions { display: flex; gap: 12px; }
-          .btn {
-            padding: 10px 20px; border-radius: 8px; border: none; font-size: 16px;
-            font-weight: 700; cursor: pointer; color: #fff;
-          }
-          .btn-print { background: #1e3a8a; }
-          .btn-print:hover { background: #172554; }
-
-          #allPagesWrapper {
-            width: 1050px;
-            margin: 0 auto;
-          }
-          .a4-sheet {
-            width: 1050px;
-            height: 1485px;
-            margin: 0 auto 15px auto;
-            background: #ffffff;
-            padding: 22px 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            overflow: hidden;
-            page-break-after: always;
-            page-break-inside: avoid;
-          }
-          .a4-sheet:last-child {
-            page-break-after: auto;
-            margin-bottom: 0;
-          }
-          .sheet-border {
-            border: 2.5px solid #1e3a8a;
-            padding: 14px 18px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-          }
-          .fill-top-wrap {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-          }
-          .fill-table-holder {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            margin-bottom: 4px;
-          }
-          .inst-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px double #1e3a8a;
-            padding-bottom: 8px;
-            margin-bottom: 8px;
-          }
+          .btn { padding: 10px 20px; border-radius: 8px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; color: #fff; background: #1e3a8a; }
+          .btn:hover { background: #172554; }
+          #allPagesWrapper { width: 1050px; margin: 0 auto; }
+          .a4-sheet { width: 1050px; height: 1485px; margin: 0 auto 15px auto; background: #ffffff; padding: 22px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; page-break-after: always; page-break-inside: avoid; }
+          .a4-sheet:last-child { page-break-after: auto; margin-bottom: 0; }
+          .sheet-border { border: 2.5px solid #1e3a8a; padding: 14px 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+          .fill-top-wrap, .fill-table-holder { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+          .fill-table-holder { margin-bottom: 4px; }
+          .inst-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px double #1e3a8a; padding-bottom: 8px; margin-bottom: 8px; }
           .inst-logo { width: 65px; height: 65px; }
           .inst-center { text-align: center; flex: 1; }
           .inst-name { font-size: 26px; font-weight: 700; color: #1e3a8a; line-height: 1.15; }
           .inst-address { font-size: 15px; color: #334155; font-weight: 600; }
           .badge-row { margin-top: 4px; }
-          .title-pill {
-            display: inline-block;
-            background: #1e3a8a;
-            color: #ffffff;
-            padding: 3px 18px;
-            border-radius: 99px;
-            font-size: 16px;
-            font-weight: 700;
-          }
-          .meta-bar {
-            display: flex;
-            justify-content: space-between;
-            background: #f1f5f9;
-            border: 1.5px solid #64748b;
-            border-radius: 6px;
-            padding: 6px 14px;
-            font-size: 14.5px;
-            margin-bottom: 8px;
-          }
-          table.merit-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: ${fontSizePx}px;
-          }
-          table.merit-table.stretch-table {
-            flex: 1;
-            height: 100%;
-          }
-          table.merit-table th, table.merit-table td {
-            border: 1px solid #334155;
-            padding: ${cellPadV}px 5px;
-            text-align: center;
-            line-height: 1.15;
-          }
-          table.merit-table th {
-            background: #1e293b;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: ${Math.min(fontSizePx + 0.5, 15.5)}px;
-          }
+          .title-pill { display: inline-block; background: #1e3a8a; color: #ffffff; padding: 3px 18px; border-radius: 99px; font-size: 16px; font-weight: 700; }
+          .meta-bar { display: flex; justify-content: space-between; background: #f1f5f9; border: 1.5px solid #64748b; border-radius: 6px; padding: 6px 14px; font-size: 14.5px; margin-bottom: 8px; }
+          table.merit-table { width: 100%; border-collapse: collapse; font-size: ${fontSizePx}px; }
+          table.merit-table.stretch-table { flex: 1; height: 100%; }
+          table.merit-table th, table.merit-table td { border: 1px solid #334155; padding: ${cellPadV}px 5px; text-align: center; line-height: 1.15; }
+          table.merit-table th { background: #1e293b; color: #ffffff; font-weight: 700; font-size: ${Math.min(fontSizePx + 0.5, 15.5)}px; }
           table.merit-table tbody tr:nth-child(even) { background: #f8fafc; }
           table.merit-table tr.fail-row { background: #fef2f2 !important; }
           table.merit-table tr.absent-row { background: #fffbeb !important; }
           .tom-pass { font-weight: 700; color: #1e3a8a; background: #eff6ff; }
           .tom-fail { font-weight: 700; color: #b91c1c; background: #fee2e2; font-family: 'Poppins', 'Kalpurush', sans-serif !important; }
           .tom-absent { font-weight: 700; color: #b45309; background: #fef3c7; }
-
-          .sig-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-top: 28px;
-            text-align: center;
-          }
-          .sig-box {
-            position: relative;
-            border-top: 1.5px dashed #0f172a;
-            padding-top: 5px;
-            font-size: 15px;
-            font-weight: 700;
-          }
-          .principal-sign-img {
-            position: absolute;
-            bottom: calc(100% + 2px);
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: 150px;
-            max-height: 44px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            pointer-events: none;
-            mix-blend-mode: multiply;
-          }
-          .footer-note {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #475569;
-            border-top: 1px solid #cbd5e1;
-            padding-top: 4px;
-            margin-top: 6px;
-            font-weight: 600;
-          }
-
+          .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; text-align: center; }
+          .sig-box { position: relative; border-top: 1.5px dashed #0f172a; padding-top: 5px; font-size: 15px; font-weight: 700; }
+          .principal-sign-img { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); max-width: 150px; max-height: 44px; width: auto; height: auto; object-fit: contain; pointer-events: none; mix-blend-mode: multiply; }
+          .footer-note { display: flex; justify-content: space-between; font-size: 13px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 4px; margin-top: 6px; font-weight: 600; }
           @media print {
             @page { size: A4 portrait; margin: 0mm; }
-            html, body {
-              width: 1050px !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-            }
+            html, body { width: 1050px !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
             .toolbar { display: none !important; }
             #allPagesWrapper { width: 1050px !important; margin: 0 !important; }
-            .a4-sheet {
-              box-shadow: none !important;
-              margin: 0 !important;
-              width: 1050px !important;
-              height: 1485px !important;
-            }
+            .a4-sheet { box-shadow: none !important; margin: 0 !important; width: 1050px !important; height: 1485px !important; }
           }
         </style>
       </head>
       <body>
         <div class="toolbar">
-          <div class="toolbar-info">
-            ✅ মেধাক্রম (তম) অনুযায়ী ছাত্র তালিকা (Kalpurush ফন্ট, সর্বোচ্চ ${toBnNum(maxPages)} পৃষ্ঠায় A4 সেট করা হয়েছে)
-          </div>
-          <div class="toolbar-actions">
-            <button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট করুন (A4)</button>
-          </div>
+          <div class="toolbar-info">✅ মেধাক্রম (তম) অনুযায়ী ছাত্র তালিকা (Kalpurush ফন্ট, সর্বোচ্চ ${toBnNum(maxPages)} পৃষ্ঠায় A4 সেট করা হয়েছে)</div>
+          <div><button class="btn" onclick="window.print()">🖨️ প্রিন্ট করুন (A4)</button></div>
         </div>
-
-        <div id="allPagesWrapper">
-          ${pagesHTML}
-        </div>
+        <div id="allPagesWrapper">${pagesHTML}</div>
       </body>
       </html>
     `);
@@ -2590,7 +2890,7 @@
   }
 
   /* =====================================================================
-     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (পরীক্ষার ফলাফল ও তথ্য বিবরণী — স্পষ্ট ফন্ট ও ঘর)
+     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET
      ===================================================================== */
   function openResultSummarySheet() {
     saveDataToCache();
@@ -2601,37 +2901,42 @@
     }
 
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
+    const isSci = isScienceGroup(groupName);
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
 
     const classBnMap = { Six: '৬ষ্ঠ', Seven: '৭ম', Eight: '৮ম', Nine: '৯ম', Ten: '১০ম' };
     const shiftBnMap = { Joba: 'জবা', Beli: 'বেলি', Bokul: 'বকুল', Shapla: 'শাপলা' };
-    const classBn = classBnMap[className] || className;
+    const grpBn = isSci ? 'বিজ্ঞান' : 'ব্যবসায় শিক্ষা';
+    const classBn = `${classBnMap[className] || className} (${grpBn})`;
     const shiftBn = shiftBnMap[shift] || shift;
 
-    const corePaperMeta = [
-      { id: 'b1', label: 'বাংলা ১ম' },
-      { id: 'b2', label: 'বাংলা ২য়' },
-      { id: 'e1', label: 'ইংরেজী ১ম' },
-      { id: 'e2', label: 'ইংরেজী ২য়' },
-      { id: 'math', label: 'গণিত' },
-      { id: 'rel', label: 'ধর্ম শিক্ষা' },
-      { id: 'sci', label: 'সা. বিজ্ঞান' },
-      { id: 'ict', label: 'আইসিটি' },
-      { id: 'acc', label: 'হিসাববিজ্ঞান' },
-      { id: 'fin', label: 'ফিন্যান্স' },
-      { id: 'bus', label: 'ব্যব. উদ্যোগ' },
-      { id: 'agri', label: 'কৃষি শিক্ষা', isOptional: true }
-    ];
-    const corePaperIds = corePaperMeta.map(p => p.id);
+    const corePaperMeta = isSci
+      ? [
+          { id: 'b1', label: 'বাংলা ১ম' }, { id: 'b2', label: 'বাংলা ২য়' },
+          { id: 'e1', label: 'ইংরেজী ১ম' }, { id: 'e2', label: 'ইংরেজী ২য়' },
+          { id: 'math', label: 'গণিত' }, { id: 'rel', label: 'ধর্ম শিক্ষা' },
+          { id: 'bgs', label: 'বাওবি (BGS)' }, { id: 'ict', label: 'আইসিটি' },
+          { id: 'phy', label: 'পদার্থবিজ্ঞান' }, { id: 'che', label: 'রসায়ন' },
+          { id: 'bio', label: 'জীববিজ্ঞান' },
+          { id: 'hmath', label: 'উচ্চতর গণিত', isOptionalChoice: true },
+          { id: 'agri', label: 'কৃষি শিক্ষা', isOptionalChoice: true }
+        ]
+      : [
+          { id: 'b1', label: 'বাংলা ১ম' }, { id: 'b2', label: 'বাংলা ২য়' },
+          { id: 'e1', label: 'ইংরেজী ১ম' }, { id: 'e2', label: 'ইংরেজী ২য়' },
+          { id: 'math', label: 'গণিত' }, { id: 'rel', label: 'ধর্ম শিক্ষা' },
+          { id: 'sci', label: 'সা. বিজ্ঞান' }, { id: 'ict', label: 'আইসিটি' },
+          { id: 'acc', label: 'হিসাববিজ্ঞান' }, { id: 'fin', label: 'ফিন্যান্স' },
+          { id: 'bus', label: 'ব্যব. উদ্যোগ' },
+          { id: 'agri', label: 'কৃষি শিক্ষা', isFixedOptional: true }
+        ];
 
+    const corePaperIds = corePaperMeta.map(p => p.id);
     const subFailMap = {};
     corePaperMeta.forEach(p => { subFailMap[p.id] = 0; });
 
     const totalStudents = evaluatedList.length;
-    let totalExaminees = 0;
-    let overallPassCount = 0;
-    let overallFailCount = 0;
-
+    let totalExaminees = 0, overallPassCount = 0, overallFailCount = 0;
     const failBucket = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, all: 0 };
     const gpaDist = { '5.00': 0, '4.00': 0, '3.50': 0, '3.00': 0, '2.00': 0 };
     const passedList = [];
@@ -2645,19 +2950,17 @@
       corePaperMeta.forEach(p => {
         const r = st.results[p.id];
         if (!r) return;
-        if (p.isOptional && !r.hasInput) return;
-        if (r.lg === 'F') {
-          subFailMap[p.id]++;
+        if (p.isOptionalChoice) {
+          if (p.id !== st.optionalSubjectId || !r.hasInput) return;
         }
+        if (p.isFixedOptional && !r.hasInput) return;
+        if (r.lg === 'F') subFailMap[p.id]++;
       });
 
       if (st.failedCount > 0) {
         overallFailCount++;
-        if (st.failedCount >= 1 && st.failedCount <= 6) {
-          failBucket[st.failedCount]++;
-        } else {
-          failBucket.all++;
-        }
+        if (st.failedCount >= 1 && st.failedCount <= 6) failBucket[st.failedCount]++;
+        else failBucket.all++;
       } else {
         overallPassCount++;
         passedList.push(st);
@@ -2669,14 +2972,12 @@
       }
     });
 
-    // ০৮. বিষয় ভিত্তিক সর্বাধিক ফেলকৃত ৩টি বিষয়
     const topFailSubjects = corePaperMeta
       .map(p => ({ label: p.label, fail: subFailMap[p.id] }))
       .filter(item => item.fail > 0)
       .sort((a, b) => b.fail - a.fail)
       .slice(0, 3);
 
-    // ০৯. মেধা ভিত্তিক ১ম, ২য়, ৩য় স্থান
     const meritTop3 = [...passedList]
       .sort((a, b) => {
         if (b.finalGPA !== a.finalGPA) return b.finalGPA - a.finalGPA;
@@ -2685,24 +2986,16 @@
       })
       .slice(0, 3);
 
-    // ১০. উপস্থিতির ভিত্তিতে ১ম, ২য়, ৩য় স্থান
     const attendanceTop3 = evaluatedList
-      .map(st => ({
-        ...st,
-        attNum: parseFloat(toEnDigits(st.att).trim())
-      }))
+      .map(st => ({ ...st, attNum: parseFloat(toEnDigits(st.att).trim()) }))
       .filter(st => !Number.isNaN(st.attNum) && st.attNum > 0)
-      .sort((a, b) => {
-        if (b.attNum !== a.attNum) return b.attNum - a.attNum;
-        return a.rollNum - b.rollNum;
-      })
+      .sort((a, b) => (b.attNum !== a.attNum ? b.attNum - a.attNum : a.rollNum - b.rollNum))
       .slice(0, 3);
 
     const bn2 = (n) => toBnNum(String(n).padStart(2, '0'));
     const formatRollBn = (rollStr) => {
       const cleaned = toEnDigits(rollStr).trim();
-      if (/^\d+$/.test(cleaned)) return toBnNum(cleaned.padStart(2, '0'));
-      return toBnNum(rollStr || '');
+      return /^\d+$/.test(cleaned) ? toBnNum(cleaned.padStart(2, '0')) : toBnNum(rollStr || '');
     };
     const safeFilePart = (str) => String(str || '').replace(/[^a-zA-Z0-9_-]/g, '_');
 
@@ -2763,573 +3056,98 @@
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
         <style>
-          * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            -webkit-font-smoothing: antialiased;
-          }
-          body {
-            background: #cbd5e1;
-            color: #0f172a;
-            padding: 14px 10px 24px;
-          }
-
-          .toolbar {
-            width: 210mm;
-            max-width: 100%;
-            margin: 0 auto 12px auto;
-            background: #ffffff;
-            padding: 12px 18px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-          }
+          * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; -webkit-font-smoothing: antialiased; }
+          body { background: #cbd5e1; color: #0f172a; padding: 14px 10px 24px; }
+          .toolbar { width: 210mm; max-width: 100%; margin: 0 auto 12px auto; background: #ffffff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
           .toolbar-info { font-size: 13.5px; color: #334155; font-weight: 700; }
           .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-          .btn {
-            padding: 9px 16px; border-radius: 8px; border: none; font-size: 14px;
-            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff;
-          }
+          .btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
           .btn:disabled { opacity: 0.65; cursor: not-allowed; }
           .btn-print { background: #1e3a8a; }
-          .btn-print:hover { background: #172554; }
           .btn-pdf { background: #dc2626; }
-          .btn-pdf:hover { background: #b91c1c; }
-
-          .sheet-scroll-wrap {
-            width: 100%;
-            overflow-x: auto;
-            padding-bottom: 6px;
-          }
-
-          .a4-sheet {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 11mm 13mm 10mm 13mm;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            color: #0f172a;
-          }
-
-          .form-main {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-          }
-
-          /* Header */
-          .form-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #0f172a;
-          }
-          .form-logo {
-            width: 68px;
-            height: 68px;
-            object-fit: contain;
-            flex-shrink: 0;
-          }
-          .form-title-block {
-            text-align: center;
-            line-height: 1.2;
-          }
-          .form-inst-name {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 30px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: 0.2px;
-          }
-          .form-subtitle {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 19.5px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-top: 3px;
-          }
-
-          /* Class / Section / Shift dotted line */
-          .meta-line {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 22px;
-            margin: 2px 0 6px 0;
-          }
-          .meta-field {
-            display: flex;
-            align-items: flex-end;
-            flex: 1;
-            gap: 8px;
-          }
-          .meta-field-label {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            white-space: nowrap;
-            font-size: 15.5px;
-            font-weight: 700;
-            color: #334155;
-          }
-          .meta-dotted {
-            flex: 1;
-            border-bottom: 1.6px dotted #0f172a;
-            text-align: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 18.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            min-height: 24px;
-            line-height: 1.2;
-            padding-bottom: 1px;
-          }
-
-          /* Common Entry Box (Distinctly crisp & clearly separated from labels) */
-          .box {
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            min-height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            padding: 2px 7px;
-            background: #ffffff;
-            line-height: 1.15;
-            letter-spacing: 0.2px;
-          }
-          .box:focus, [contenteditable="true"]:focus {
-            outline: 2px solid #2563eb;
-            background: #eff6ff;
-          }
-
-          /* Section 01-06 + Compact Total Fail Box on the Right */
-          .stat-top-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-          }
-          .stat-list {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .stat-row {
-            display: flex;
-            align-items: center;
-          }
-          .stat-label {
-            width: 248px;
-            flex-shrink: 0;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 600;
-            color: #1e293b;
-          }
-          .stat-single-box {
-            width: 210px;
-            height: 30px;
-          }
-          .stat-triple-box {
-            width: 210px;
-            height: 30px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            background: #ffffff;
-            overflow: hidden;
-          }
-          .stat-triple-cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            border-right: 1.5px solid #0f172a;
-            line-height: 1.15;
-          }
-          .stat-triple-cell:last-child {
-            border-right: none;
-          }
-          .stat-unit {
-            margin-left: 20px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-
-          .total-fail-box {
-            width: 132px;
-            flex-shrink: 0;
-            border: 1.6px solid #0f172a;
-            border-radius: 3px;
-            overflow: hidden;
-            text-align: center;
-            background: #ffffff;
-          }
-          .total-fail-hdr {
-            background: #e2e8f0;
-            border-bottom: 1.5px solid #0f172a;
-            padding: 5px 6px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .total-fail-val {
-            padding: 9px 6px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: #b91c1c;
-            line-height: 1.2;
-          }
-
-          /* Section 07 GPA Row */
-          .gpa-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 2px;
-          }
-          .gpa-label {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .gpa-table {
-            flex: 1;
-            border-collapse: collapse;
-            table-layout: fixed;
-            border: 1.6px solid #0f172a;
-          }
-          .gpa-table td {
-            border: 1.4px solid #0f172a;
-            height: 30px;
-            text-align: center;
-            vertical-align: middle;
-            padding: 1px 3px;
-          }
-          .gpa-table td.gpa-hdr {
-            background: #e2e8f0;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .gpa-table td.gpa-val {
-            background: #ffffff;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-          }
-
-          /* Section 08 Subject-wise fail (Spacious Teacher Name Boxes) */
-          .subfail-section {
-            display: flex;
-            align-items: flex-start;
-            gap: 6px;
-            margin-top: 2px;
-          }
-          .subfail-title {
-            width: 162px;
-            flex-shrink: 0;
-            padding-top: 6px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: #0f172a;
-            white-space: nowrap;
-          }
-          .subfail-rows {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .subfail-row {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-          }
-          .subfail-ord {
-            width: 56px;
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .subfail-name {
-            width: 102px;
-            min-height: 32px;
-            flex-shrink: 0;
-            justify-content: flex-start;
-            padding-left: 6px;
-            font-size: 15.5px;
-          }
-          .inline-lbl {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #334155;
-            padding: 0 2px;
-          }
-          .subfail-cnt {
-            width: 44px;
-            min-height: 32px;
-            flex-shrink: 0;
-          }
-          .subfail-teacher {
-            flex: 1;
-            min-width: 185px;
-            min-height: 32px;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-
-          /* Section 09 & 10 Headings & Rows */
-          .section-block {
-            margin-top: 4px;
-          }
-          .block-heading {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 8px;
-            padding-bottom: 2px;
-            border-bottom: 1.5px solid #cbd5e1;
-            display: inline-block;
-          }
-          .rows-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .merit-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-          }
-          .rank-lbl {
-            width: 112px;
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .merit-name {
-            flex: 1;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-          .merit-roll {
-            width: 72px;
-            flex-shrink: 0;
-          }
-          .merit-marks {
-            width: 78px;
-            flex-shrink: 0;
-          }
-          .merit-gpa {
-            width: 68px;
-            flex-shrink: 0;
-          }
-
-          /* Section 10 Attendance position */
-          .att-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-          }
-          .att-name {
-            flex: 1;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-          .att-days-lbl {
-            white-space: nowrap;
-            margin-left: 14px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .att-days {
-            width: 122px;
-            flex-shrink: 0;
-          }
-          .unit-lbl {
-            margin-left: 4px;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-
-          /* Section 11 Advice & Remarks */
-          .remarks-section {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-top: 6px;
-          }
-          .remarks-label {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15.5px;
-            font-weight: 700;
-            color: #0f172a;
-            padding-top: 4px;
-          }
-          .remarks-box {
-            flex: 1;
-            min-height: 90px;
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            padding: 6px 10px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 16.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            line-height: 1.4;
-            background: #ffffff;
-          }
-
-          /* Bottom Signature Boxes */
-          .bottom-signatures {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 24px;
-            margin-top: 20px;
-          }
-          .sig-card {
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-          }
-          .sig-card.teacher-card {
-            width: 56%;
-          }
-          .sig-card.sign-date-card {
-            width: 34%;
-          }
-          .sig-card-top {
-            height: 46px;
-            border-bottom: 1.5px solid #0f172a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 2px 10px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: #0b3d91;
-            background: #ffffff;
-          }
-          .sig-card-bottom {
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-            background: #f1f5f9;
-          }
-          .class-teacher-sign-img {
-            max-width: 120px;
-            max-height: 40px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            pointer-events: none;
-            mix-blend-mode: multiply;
-          }
-
-          @page {
-            size: A4 portrait;
-            margin: 0mm;
-          }
-
+          .sheet-scroll-wrap { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+          .a4-sheet { width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff; padding: 11mm 13mm 10mm 13mm; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: space-between; color: #0f172a; }
+          .form-main { display: flex; flex-direction: column; gap: 10px; }
+          .form-header { display: flex; align-items: center; justify-content: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #0f172a; }
+          .form-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
+          .form-title-block { text-align: center; line-height: 1.2; }
+          .form-inst-name { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 30px; font-weight: 800; color: #0f172a; }
+          .form-subtitle { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 19.5px; font-weight: 700; color: #1e293b; margin-top: 3px; }
+          .meta-line { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 2px 0 6px 0; }
+          .meta-field { display: flex; align-items: flex-end; flex: 1; gap: 8px; }
+          .meta-field-label { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; white-space: nowrap; font-size: 15.5px; font-weight: 700; color: #334155; }
+          .meta-dotted { flex: 1; border-bottom: 1.6px dotted #0f172a; text-align: center; font-size: 18.5px; font-weight: 700; color: #0b3d91; min-height: 24px; line-height: 1.2; padding-bottom: 1px; }
+          .box { border: 1.6px solid #0f172a; border-radius: 2px; min-height: 30px; display: flex; align-items: center; justify-content: center; font-size: 17.5px; font-weight: 700; color: #0b3d91; padding: 2px 7px; background: #ffffff; line-height: 1.15; }
+          .box:focus, [contenteditable="true"]:focus { outline: 2px solid #2563eb; background: #eff6ff; }
+          .stat-top-wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+          .stat-list { display: flex; flex-direction: column; gap: 7px; }
+          .stat-row { display: flex; align-items: center; }
+          .stat-label { width: 248px; flex-shrink: 0; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 600; color: #1e293b; }
+          .stat-single-box { width: 210px; height: 30px; }
+          .stat-triple-box { width: 210px; height: 30px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1.6px solid #0f172a; border-radius: 2px; background: #ffffff; overflow: hidden; }
+          .stat-triple-cell { display: flex; align-items: center; justify-content: center; font-size: 17.5px; font-weight: 700; color: #0b3d91; border-right: 1.5px solid #0f172a; line-height: 1.15; }
+          .stat-triple-cell:last-child { border-right: none; }
+          .stat-unit { margin-left: 20px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .total-fail-box { width: 132px; flex-shrink: 0; border: 1.6px solid #0f172a; border-radius: 3px; overflow: hidden; text-align: center; background: #ffffff; }
+          .total-fail-hdr { background: #e2e8f0; border-bottom: 1.5px solid #0f172a; padding: 5px 6px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 700; color: #0f172a; }
+          .total-fail-val { padding: 9px 6px; font-size: 20px; font-weight: 700; color: #b91c1c; line-height: 1.2; }
+          .gpa-row { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+          .gpa-label { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 700; color: #0f172a; }
+          .gpa-table { flex: 1; border-collapse: collapse; table-layout: fixed; border: 1.6px solid #0f172a; }
+          .gpa-table td { border: 1.4px solid #0f172a; height: 30px; text-align: center; vertical-align: middle; padding: 1px 3px; }
+          .gpa-table td.gpa-hdr { background: #e2e8f0; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 700; color: #0f172a; }
+          .gpa-table td.gpa-val { background: #ffffff; font-size: 17.5px; font-weight: 700; color: #0b3d91; }
+          .subfail-section { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; }
+          .subfail-title { width: 162px; flex-shrink: 0; padding-top: 6px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14px; font-weight: 700; color: #0f172a; white-space: nowrap; }
+          .subfail-rows { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+          .subfail-row { display: flex; align-items: center; gap: 4px; }
+          .subfail-ord { width: 56px; flex-shrink: 0; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14px; font-weight: 600; color: #334155; }
+          .subfail-name { width: 102px; min-height: 32px; flex-shrink: 0; justify-content: flex-start; padding-left: 6px; font-size: 15.5px; }
+          .inline-lbl { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 13.5px; font-weight: 600; color: #334155; padding: 0 2px; }
+          .subfail-cnt { width: 44px; min-height: 32px; flex-shrink: 0; }
+          .subfail-teacher { flex: 1; min-width: 185px; min-height: 32px; justify-content: flex-start; padding-left: 8px; font-size: 16.5px; }
+          .section-block { margin-top: 4px; }
+          .block-heading { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px; padding-bottom: 2px; border-bottom: 1.5px solid #cbd5e1; display: inline-block; }
+          .rows-stack { display: flex; flex-direction: column; gap: 7px; }
+          .merit-row, .att-row { display: flex; align-items: center; gap: 6px; }
+          .rank-lbl { width: 112px; flex-shrink: 0; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .merit-name, .att-name { flex: 1; justify-content: flex-start; padding-left: 8px; font-size: 16.5px; }
+          .merit-roll { width: 72px; flex-shrink: 0; }
+          .merit-marks { width: 78px; flex-shrink: 0; }
+          .merit-gpa { width: 68px; flex-shrink: 0; }
+          .att-days-lbl { white-space: nowrap; margin-left: 14px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .att-days { width: 122px; flex-shrink: 0; }
+          .unit-lbl { margin-left: 4px; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .remarks-section { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
+          .remarks-label { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15.5px; font-weight: 700; color: #0f172a; padding-top: 4px; }
+          .remarks-box { flex: 1; min-height: 90px; border: 1.6px solid #0f172a; border-radius: 2px; padding: 6px 10px; font-size: 16.5px; font-weight: 700; color: #0b3d91; line-height: 1.4; background: #ffffff; }
+          .bottom-signatures { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 20px; }
+          .sig-card { border: 1.6px solid #0f172a; border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; }
+          .sig-card.teacher-card { width: 56%; }
+          .sig-card.sign-date-card { width: 34%; }
+          .sig-card-top { height: 46px; border-bottom: 1.5px solid #0f172a; display: flex; align-items: center; justify-content: center; position: relative; padding: 2px 10px; font-size: 18px; font-weight: 700; color: #0b3d91; background: #ffffff; }
+          .sig-card-bottom { height: 30px; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 700; color: #0f172a; background: #f1f5f9; }
+          .class-teacher-sign-img { max-width: 120px; max-height: 40px; width: auto; height: auto; object-fit: contain; pointer-events: none; mix-blend-mode: multiply; }
+          @page { size: A4 portrait; margin: 0mm; }
           @media print {
-            html, body {
-              width: 210mm !important;
-              min-width: 0 !important;
-              height: auto !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-              overflow: visible !important;
-            }
+            html, body { width: 210mm !important; min-width: 0 !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
             .toolbar { display: none !important; }
-            .sheet-scroll-wrap {
-              overflow: visible !important;
-              padding: 0 !important;
-            }
-            .a4-sheet {
-              width: 210mm !important;
-              min-height: 296mm !important;
-              box-shadow: none !important;
-              margin: 0 !important;
-              padding: 10mm 13mm 10mm 13mm !important;
-            }
+            .sheet-scroll-wrap { overflow: visible !important; padding: 0 !important; }
+            .a4-sheet { width: 210mm !important; min-height: 296mm !important; box-shadow: none !important; margin: 0 !important; padding: 10mm 13mm 10mm 13mm !important; }
           }
         </style>
       </head>
       <body>
         <div class="toolbar">
-          <div class="toolbar-info">
-            ✅ পরীক্ষার ফলাফল ও তথ্য বিবরণী (A4 ফরম্যাট — যেকোনো ঘরে ক্লিক করে সরাসরি এডিট করা যাবে)
-          </div>
+          <div class="toolbar-info">✅ পরীক্ষার ফলাফল ও তথ্য বিবরণী (A4 ফরম্যাট — যেকোনো ঘরে ক্লিক করে সরাসরি এডিট করা যাবে)</div>
           <div class="toolbar-actions">
             <button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট / Save as PDF (A4)</button>
             <button class="btn btn-pdf" id="pdfBtn" onclick="downloadPDF()">📥 সরাসরি PDF ডাউনলোড</button>
           </div>
         </div>
-
         <div class="sheet-scroll-wrap">
           <div class="a4-sheet" id="summarySheetArea">
             <div class="form-main">
-              <!-- শিরোনাম -->
               <div class="form-header">
                 <img src="${LOGO_URL}" class="form-logo" alt="Logo" crossorigin="anonymous">
                 <div class="form-title-block">
@@ -3337,101 +3155,58 @@
                   <div class="form-subtitle" contenteditable="true">পরীক্ষার ফলাফল ও তথ্য বিবরণী</div>
                 </div>
               </div>
-
-              <!-- শ্রেণি / শাখা / শিফট -->
               <div class="meta-line">
-                <div class="meta-field">
-                  <span class="meta-field-label">শ্রেণি:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span>
-                </div>
-                <div class="meta-field">
-                  <span class="meta-field-label">শাখা:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span>
-                </div>
-                <div class="meta-field">
-                  <span class="meta-field-label">শিফট:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span>
-                </div>
+                <div class="meta-field"><span class="meta-field-label">শ্রেণি:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span></div>
+                <div class="meta-field"><span class="meta-field-label">শাখা:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span></div>
+                <div class="meta-field"><span class="meta-field-label">শিফট:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span></div>
               </div>
-
-              <!-- ০১ - ০৬ ও ডানে ছোট করে মোট ফেল -->
               <div class="stat-top-wrap">
                 <div class="stat-list">
-                  <div class="stat-row">
-                    <span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
-                  <div class="stat-row">
-                    <span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
-                  <div class="stat-row">
-                    <span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
+                  <div class="stat-row"><span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span><div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div><span class="stat-unit">জন</span></div>
+                  <div class="stat-row"><span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span><div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div><span class="stat-unit">জন</span></div>
+                  <div class="stat-row"><span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span><div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div><span class="stat-unit">জন</span></div>
                   <div class="stat-row">
                     <span class="stat-label">০৪. এক/দুই/তিন বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[1])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[2])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[3])}</div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
-
                   <div class="stat-row">
                     <span class="stat-label">০৫. চার/পাঁচ/ছয় বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[4])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[5])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[6])}</div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
-
                   <div class="stat-row">
                     <span class="stat-label">০৬. সব বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${failBucket.all > 0 ? bn2(failBucket.all) : ''}</div>
                       <div class="stat-triple-cell" contenteditable="true"></div>
                       <div class="stat-triple-cell" contenteditable="true"></div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
                 </div>
-
                 <div class="total-fail-box">
                   <div class="total-fail-hdr">মোট ফেল</div>
                   <div class="total-fail-val" contenteditable="true">${bn2(overallFailCount)} জন</div>
                 </div>
               </div>
-
-              <!-- ০৭. জিপিএ-এর হিসাব -->
               <div class="gpa-row">
                 <span class="gpa-label">০৭. জিপিএ-এর হিসাব:</span>
                 <table class="gpa-table">
                   <tr>
-                    <td class="gpa-hdr">৫.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
-                    <td class="gpa-hdr">৪.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
-                    <td class="gpa-hdr">৩.৫০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
-                    <td class="gpa-hdr">৩.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
-                    <td class="gpa-hdr">২.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
+                    <td class="gpa-hdr">৫.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
+                    <td class="gpa-hdr">৪.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
+                    <td class="gpa-hdr">৩.৫০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
+                    <td class="gpa-hdr">৩.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
+                    <td class="gpa-hdr">২.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
                   </tr>
                 </table>
               </div>
-
-              <!-- ০৮. বিষয় ভিত্তিক ফেল করেছে -->
               <div class="subfail-section">
                 <span class="subfail-title">০৮. বিষয় ভিত্তিক ফেল করেছে:</span>
                 <div class="subfail-rows">
@@ -3440,8 +3215,6 @@
                   ${failSubRow(2, '৩য় বিষয়:')}
                 </div>
               </div>
-
-              <!-- ০৯. মেধা ভিত্তিক অবস্থান -->
               <div class="section-block">
                 <div class="block-heading">০৯. মেধা ভিত্তিক অবস্থান</div>
                 <div class="rows-stack">
@@ -3450,8 +3223,6 @@
                   ${meritRow(2, 'তৃতীয় স্থান : নাম')}
                 </div>
               </div>
-
-              <!-- ১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান -->
               <div class="section-block">
                 <div class="block-heading">১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান</div>
                 <div class="rows-stack">
@@ -3460,15 +3231,11 @@
                   ${attRow(2, 'তৃতীয় স্থান : নাম')}
                 </div>
               </div>
-
-              <!-- ১১. পরামর্শ ও মন্তব্য -->
               <div class="remarks-section">
                 <span class="remarks-label">১১. পরামর্শ ও মন্তব্য:</span>
                 <div class="remarks-box" contenteditable="true"></div>
               </div>
             </div>
-
-            <!-- নিচের স্বাক্ষর ও শ্রেণি শিক্ষকের নাম -->
             <div class="bottom-signatures">
               <div class="sig-card teacher-card">
                 <div class="sig-card-top" contenteditable="true"></div>
@@ -3481,34 +3248,22 @@
             </div>
           </div>
         </div>
-
         <script>
           async function downloadPDF() {
             const btn = document.getElementById('pdfBtn');
             btn.innerText = '⏳ জেনারেট হচ্ছে...';
             btn.disabled = true;
-
             try {
-              if (document.fonts && document.fonts.ready) {
-                await document.fonts.ready;
-              }
+              if (document.fonts && document.fonts.ready) await document.fonts.ready;
               const element = document.getElementById('summarySheetArea');
-              const opt = {
+              await html2pdf().set({
                 margin: 0,
                 filename: 'Result_Summary_${safeFilePart(className)}_${safeFilePart(groupName)}_${safeFilePart(section)}_${safeFilePart(examYear)}.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                  scale: 2,
-                  useCORS: true,
-                  allowTaint: false,
-                  scrollX: 0,
-                  scrollY: 0
-                },
+                html2canvas: { scale: 2, useCORS: true, allowTaint: false, scrollX: 0, scrollY: 0 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                 pagebreak: { mode: ['avoid-all'] }
-              };
-
-              await html2pdf().set(opt).from(element).save();
+              }).from(element).save();
             } catch (err) {
               console.error(err);
               alert('সরাসরি PDF তৈরিতে সমস্যা হয়েছে। অনুগ্রহ করে "প্রিন্ট / Save as PDF (A4)" বাটন ব্যবহার করুন।');
@@ -3525,7 +3280,7 @@
   }
 
   /* =====================================================================
-     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস — 100% Landscape Fit, Clear Fonts)
+     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস — Group & Optional Aware)
      ===================================================================== */
   function openPosterSummaryView() {
     saveDataToCache();
@@ -3536,43 +3291,121 @@
     }
 
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
+    const isSci = isScienceGroup(groupName);
     const totalStudents = evaluatedList.length;
 
-    let tableRowsHTML = '';
+    // বিজ্ঞানে শুধু যে ঐচ্ছিক বিষয়গুলো সক্রিয় আছে সেগুলোই টেবিলে থাকবে (অন্যটি হাইড)
+    const usedSciOpts = new Set(evaluatedList.map(st => st.optionalSubjectId));
+    const showHmath = isSci && usedSciOpts.has('hmath');
+    const showAgri = isSci && usedSciOpts.has('agri');
 
+    const tabSubjects = isSci
+      ? [
+          { id: 'b1', label: 'বাংলা-১' }, { id: 'b2', label: 'বাংলা-২' },
+          { id: 'e1', label: 'ইংরেজি-১' }, { id: 'e2', label: 'ইংরেজি-২' },
+          { id: 'math', label: 'গণিত' }, { id: 'rel', label: 'ধর্ম' },
+          { id: 'bgs', label: 'বাওবি' }, { id: 'ict', label: 'ICT' },
+          { id: 'phy', label: 'পদার্থ' }, { id: 'che', label: 'রসায়ন' },
+          { id: 'bio', label: 'জীববি.' },
+          ...(showHmath ? [{ id: 'hmath', label: 'উ.গণিত(ঐ.)', isOpt: true }] : []),
+          ...(showAgri  ? [{ id: 'agri',  label: 'কৃষি(ঐ.)',    isOpt: true }] : [])
+        ]
+      : [
+          { id: 'b1', label: 'বাংলা-১' }, { id: 'b2', label: 'বাংলা-২' },
+          { id: 'e1', label: 'ইংরেজি-১' }, { id: 'e2', label: 'ইংরেজি-২' },
+          { id: 'math', label: 'গণিত' }, { id: 'rel', label: 'ধর্ম' },
+          { id: 'sci', label: 'সা.বিজ্ঞান' }, { id: 'ict', label: 'ICT' },
+          { id: 'acc', label: 'হিসাববি.' }, { id: 'fin', label: 'ফিন্যান্স' },
+          { id: 'bus', label: 'ব্যব.উদ্যোগ' }, { id: 'agri', label: 'কৃষি(ঐ.)', isOpt: true }
+        ];
+
+    const subCount = tabSubjects.length;
+    const isThirteenSubs = (subCount === 13);
+    const subColGroup4 = isThirteenSubs
+      ? '<col style="width:1.40%"><col style="width:1.35%"><col style="width:1.55%"><col style="width:1.40%">'
+      : '<col style="width:1.50%"><col style="width:1.45%"><col style="width:1.65%"><col style="width:1.50%">';
+
+    let colGroupHTML = `<colgroup>
+      <col style="width:${isThirteenSubs ? '1.50' : '1.60'}%">
+      <col style="width:${isThirteenSubs ? '2.10' : '2.20'}%">
+      <col style="width:${isThirteenSubs ? '8.20' : '9.40'}%">`;
+
+    let headerRow1 = `
+      <tr>
+        <th rowspan="2">ক্রঃ</th>
+        <th rowspan="2">রোল</th>
+        <th rowspan="2" class="subject-divider">শিক্ষার্থীর নাম</th>`;
+    let headerRow2 = '<tr>';
+
+    tabSubjects.forEach(sub => {
+      colGroupHTML += subColGroup4;
+      headerRow1 += `<th colspan="4" class="subject-divider" ${sub.isOpt ? 'style="background:#065f46;"' : ''}>${escapeHtml(sub.label)}</th>`;
+      headerRow2 += `<th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>`;
+
+      if (sub.id === 'b2') {
+        colGroupHTML += `<col style="width:${isThirteenSubs ? '2.55' : '2.65'}%">`;
+        headerRow1 += `<th rowspan="2" class="subject-divider" style="background: #3b82f6;">বাংলা<br>(১+২)</th>`;
+      }
+      if (sub.id === 'e2') {
+        colGroupHTML += `<col style="width:${isThirteenSubs ? '2.55' : '2.65'}%">`;
+        headerRow1 += `<th rowspan="2" class="subject-divider" style="background: #3b82f6;">ইংরেজি<br>(১+২)</th>`;
+      }
+    });
+
+    colGroupHTML += `
+      <col style="width:${isThirteenSubs ? '3.00' : '2.80'}%">
+      <col style="width:${isThirteenSubs ? '3.20' : '2.90'}%">
+      <col style="width:${isThirteenSubs ? '2.80' : '2.60'}%">
+    </colgroup>`;
+
+    headerRow1 += `
+        <th rowspan="2" class="subject-divider" style="background:#7c3aed;">আমল-<br>আখলাক</th>
+        <th rowspan="2" class="subject-divider" style="background:#059669;">মোট</th>
+        <th rowspan="2" style="background:#ea580c;">GPA</th>
+      </tr>`;
+    headerRow2 += '</tr>';
+
+    let tableRowsHTML = '';
     evaluatedList.forEach((st, index) => {
       let subCellsHTML = '';
       const gpaColor = st.isAbsent ? '#b45309' : (st.failedCount > 0 ? '#dc2626' : '#15803d');
 
-      subjectsConfig.forEach(sub => {
-        if (EXTRA_SUBJECT_IDS.includes(sub.id)) return;
+      tabSubjects.forEach(sub => {
         const res = st.results[sub.id];
+        const isOptSub = isSci && sub.id === st.optionalSubjectId;
+        const isInactiveSciOpt = isSci && SCIENCE_OPT_IDS.includes(sub.id) && !isOptSub;
+        const optClass = isOptSub ? ' opt-col' : '';
         const gradeColor = res.lg === 'F' ? '#dc2626' : (res.lg === 'A+' ? '#15803d' : '#0f172a');
 
-        subCellsHTML += `
-          <td>${res.hasEtInput ? res.et70 : '-'}</td>
-          <td>${res.hasTuInput ? res.tu : '-'}</td>
-          <td><b>${res.hasInput ? res.tot : '-'}</b></td>
-          <td class="subject-divider"><b style="color:${res.hasInput ? gradeColor : '#94a3b8'};">${res.hasInput ? res.lg : '-'}</b></td>
-        `;
+        if (isInactiveSciOpt) {
+          subCellsHTML += `<td>-</td><td>-</td><td>-</td><td class="subject-divider">-</td>`;
+        } else {
+          subCellsHTML += `
+            <td class="${optClass}">${res.hasEtInput ? res.et70 : '-'}</td>
+            <td class="${optClass}">${res.hasTuInput ? res.tu : '-'}</td>
+            <td class="${optClass}"><b>${res.hasInput ? res.tot : '-'}</b></td>
+            <td class="subject-divider${optClass}"><b style="color:${res.hasInput ? gradeColor : '#94a3b8'};">${res.hasInput ? res.lg : '-'}</b></td>
+          `;
+        }
 
         if (sub.id === 'b2') {
-          const bTotalColor = st.banglaRes.lg === 'F' ? '#dc2626' : (st.banglaRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
-          subCellsHTML += `<td class="subject-divider comb-cell"><b style="color: #1e3a8a;">${st.banglaTotal}</b><span class="comb-gr" style="color:${bTotalColor};">(${st.banglaRes.lg})</span></td>`;
+          const bColor = st.banglaRes.lg === 'F' ? '#dc2626' : (st.banglaRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
+          subCellsHTML += `<td class="subject-divider comb-cell"><b style="color:#1e3a8a;">${st.banglaTotal}</b><span class="comb-gr" style="color:${bColor};">(${st.banglaRes.lg})</span></td>`;
         }
         if (sub.id === 'e2') {
-          const eTotalColor = st.englishRes.lg === 'F' ? '#dc2626' : (st.englishRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
-          subCellsHTML += `<td class="subject-divider comb-cell"><b style="color: #1e3a8a;">${st.englishTotal}</b><span class="comb-gr" style="color:${eTotalColor};">(${st.englishRes.lg})</span></td>`;
+          const eColor = st.englishRes.lg === 'F' ? '#dc2626' : (st.englishRes.lg === 'A+' ? '#15803d' : '#1e3a8a');
+          subCellsHTML += `<td class="subject-divider comb-cell"><b style="color:#1e3a8a;">${st.englishTotal}</b><span class="comb-gr" style="color:${eColor};">(${st.englishRes.lg})</span></td>`;
         }
       });
 
       const moralRes = st.results.moral;
+      const optBadge = isSci ? `<span class="opt-tag">ঐ: ${escapeHtml(SCIENCE_OPT_LABELS[st.optionalSubjectId]?.bnShort || '')}</span>` : '';
 
       tableRowsHTML += `
         <tr>
           <td>${index + 1}</td>
           <td><b>${escapeHtml(st.rollStr)}</b></td>
-          <td class="name-col subject-divider">${escapeHtml(st.name || '-')}</td>
+          <td class="name-col subject-divider">${escapeHtml(st.name || '-')}${optBadge}</td>
           ${subCellsHTML}
           <td class="subject-divider moral-col"><b>${moralRes && moralRes.hasInput ? moralRes.tot : '-'}</b></td>
           <td class="subject-divider total-col"><b>${st.isAbsent ? '-' : st.grandTotalMarks}</b></td>
@@ -3580,33 +3413,6 @@
         </tr>
       `;
     });
-
-    // মোট কলামের প্রস্থ নিখুঁত ১০০.০০%
-    const subColGroup4 = '<col style="width:1.50%"><col style="width:1.45%"><col style="width:1.65%"><col style="width:1.50%">';
-    const colGroupHTML = `
-      <colgroup>
-        <col style="width:1.60%">
-        <col style="width:2.20%">
-        <col style="width:9.40%">
-        ${subColGroup4}
-        ${subColGroup4}
-        <col style="width:2.65%">
-        ${subColGroup4}
-        ${subColGroup4}
-        <col style="width:2.65%">
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        ${subColGroup4}
-        <col style="width:2.80%">
-        <col style="width:2.90%">
-        <col style="width:2.60%">
-      </colgroup>
-    `;
 
     const posterWindow = openPopupSafely();
     if (!posterWindow) return;
@@ -3621,182 +3427,49 @@
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <style>
           @page { size: landscape; margin: 4mm; }
-          * {
-            box-sizing: border-box;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          html, body {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
-            color: #0f172a;
-            background: #f8fafc;
-          }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          html, body { width: 100%; margin: 0; padding: 0; font-family: 'Kalpurush', 'Hind Siliguri', sans-serif; color: #0f172a; background: #f8fafc; }
           body { padding: 12px; }
-          .sheet-container {
-            width: 100%;
-            background: #fff;
-            padding: 12px 14px;
-            border-radius: 10px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border: 1px solid #e2e8f0;
-          }
-          .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #1e3a8a;
-          }
-          .header-left { text-align: left; }
+          .sheet-container { width: 100%; background: #fff; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+          .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #1e3a8a; }
           .header h1 { margin: 0; font-size: 20px; color: #1e3a8a; font-weight: 700; line-height: 1.2; }
           .header h2 { margin: 2px 0 0 0; font-size: 13px; color: #334155; font-weight: 600; line-height: 1.2; }
           .info-badges { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
-          .badge {
-            background: #e0e7ff;
-            color: #1e3a8a;
-            padding: 3px 10px;
-            border-radius: 14px;
-            font-size: 12.5px;
-            font-weight: 700;
-            border: 1px solid #c7d2fe;
-          }
-          .poster-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 11px;
-            text-align: center;
-            margin-bottom: 12px;
-          }
+          .badge { background: #e0e7ff; color: #1e3a8a; padding: 3px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 700; border: 1px solid #c7d2fe; }
+          .poster-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: ${isThirteenSubs ? '10.5px' : '11px'}; text-align: center; margin-bottom: 12px; }
           .poster-table thead { display: table-header-group; }
           .poster-table tr { page-break-inside: avoid; break-inside: avoid; }
-          .poster-table th, .poster-table td {
-            border: 1px solid #64748b;
-            padding: 4.5px 1px;
-            vertical-align: middle;
-            line-height: 1.18;
-            overflow: hidden;
-          }
-          .poster-table thead th {
-            background: #1e293b;
-            color: #f8fafc;
-            font-weight: 700;
-            font-size: 11px;
-            padding: 5px 1px;
-            border: 1px solid #475569;
-          }
-          .poster-table thead tr:nth-child(2) th {
-            background: #334155;
-            font-size: 9.5px;
-            color: #e2e8f0;
-            padding: 3px 0.5px;
-          }
+          .poster-table th, .poster-table td { border: 1px solid #64748b; padding: 4px 0.5px; vertical-align: middle; line-height: 1.15; overflow: hidden; }
+          .poster-table thead th { background: #1e293b; color: #f8fafc; font-weight: 700; font-size: ${isThirteenSubs ? '10.5px' : '11px'}; padding: 4.5px 1px; border: 1px solid #475569; }
+          .poster-table thead tr:nth-child(2) th { background: #334155; font-size: 9px; color: #e2e8f0; padding: 3px 0.5px; }
           .poster-table tbody tr:nth-child(even) { background-color: #f1f5f9; }
-          .poster-table tbody tr:hover { background-color: #e2e8f0; }
-          .poster-table td.name-col {
-            text-align: left;
-            padding-left: 4px;
-            padding-right: 3px;
-            font-size: 11px;
-            font-weight: 600;
-            line-height: 1.15;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-          }
+          .poster-table td.name-col { text-align: left; padding-left: 4px; padding-right: 3px; font-size: ${isThirteenSubs ? '10.5px' : '11px'}; font-weight: 600; word-break: break-word; overflow-wrap: anywhere; }
+          .opt-tag { display: block; font-size: 8.5px; font-weight: 700; color: #065f46; line-height: 1.05; }
+          .poster-table td.opt-col { background: #ecfdf5 !important; }
           .poster-table td.comb-cell { background: #e0e7ff; line-height: 1.08; }
-          .comb-gr { display: block; font-size: 9px; font-weight: 700; line-height: 1.05; }
+          .comb-gr { display: block; font-size: 8.5px; font-weight: 700; line-height: 1.05; }
           .poster-table td.moral-col { background: #f5f3ff; color: #4c1d95; }
-          .total-col b { font-size: 11.5px; }
-          .gpa-col b { font-size: 11.5px; }
           .subject-divider { border-right: 2px solid #334155 !important; }
           .print-btn-container { text-align: center; margin: 14px 0 4px 0; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
           .print-hint { font-size: 13px; font-weight: 600; color: #334155; }
-          .print-btn {
-            background: #4f46e5;
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
-          }
-          .print-btn:hover { background: #4338ca; }
-
+          .print-btn { background: #4f46e5; color: white; border: none; padding: 10px 22px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
           @media print {
-            html, body {
-              width: 100% !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-            }
-            .sheet-container {
-              width: 100% !important;
-              padding: 0 !important;
-              box-shadow: none !important;
-              border: none !important;
-              border-radius: 0 !important;
-            }
-            .header {
-              margin-bottom: 5px !important;
-              padding-bottom: 4px !important;
-              border-bottom: 1.5px solid #000 !important;
-            }
+            html, body { width: 100% !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
+            .sheet-container { width: 100% !important; padding: 0 !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            .header { margin-bottom: 5px !important; padding-bottom: 4px !important; border-bottom: 1.5px solid #000 !important; }
             .header h1 { font-size: 16px !important; color: #000 !important; }
             .header h2 { font-size: 10.5px !important; color: #111 !important; }
-            .badge {
-              font-size: 10px !important;
-              padding: 1.5px 8px !important;
-              background: #e2e8f0 !important;
-              color: #000 !important;
-              border: 1px solid #334155 !important;
-            }
+            .badge { font-size: 10px !important; padding: 1.5px 8px !important; background: #e2e8f0 !important; color: #000 !important; border: 1px solid #334155 !important; }
             .print-btn-container { display: none !important; }
-            .poster-table {
-              width: 100% !important;
-              table-layout: fixed !important;
-              font-size: 9.5px !important;
-              margin-bottom: 0 !important;
-              color: #000 !important;
-            }
-            .poster-table th, .poster-table td {
-              border: 0.9px solid #000 !important;
-              padding: 4.5px 0.5px !important;
-              line-height: 1.18 !important;
-            }
-            .poster-table thead th {
-              background: #e2e8f0 !important;
-              color: #000 !important;
-              font-size: 9.5px !important;
-              padding: 4px 1px !important;
-              border: 0.9px solid #000 !important;
-            }
-            .poster-table thead tr:nth-child(2) th {
-              background: #f1f5f9 !important;
-              color: #000 !important;
-              font-size: 8.2px !important;
-              padding: 2.5px 0.5px !important;
-            }
-            .poster-table td.name-col {
-              font-size: 9.5px !important;
-              font-weight: 600 !important;
-              color: #000 !important;
-              padding-left: 3px !important;
-              padding-right: 2px !important;
-              line-height: 1.15 !important;
-            }
+            .poster-table { width: 100% !important; table-layout: fixed !important; font-size: ${isThirteenSubs ? '9px' : '9.5px'} !important; margin-bottom: 0 !important; color: #000 !important; }
+            .poster-table th, .poster-table td { border: 0.9px solid #000 !important; padding: 4px 0.5px !important; line-height: 1.15 !important; }
+            .poster-table thead th { background: #e2e8f0 !important; color: #000 !important; font-size: ${isThirteenSubs ? '9px' : '9.5px'} !important; }
+            .poster-table thead tr:nth-child(2) th { background: #f1f5f9 !important; color: #000 !important; font-size: 7.8px !important; }
+            .poster-table td.name-col { font-size: ${isThirteenSubs ? '9px' : '9.5px'} !important; color: #000 !important; }
+            .opt-tag { font-size: 7.5px !important; color: #065f46 !important; }
+            .poster-table td.opt-col { background: #ecfdf5 !important; }
             .poster-table td.comb-cell { background: #e0e7ff !important; }
             .poster-table td.moral-col { background: #f3e8ff !important; color: #000 !important; }
-            .comb-gr { font-size: 8.2px !important; }
-            .total-col b { font-size: 9.8px !important; color: #000 !important; }
-            .gpa-col b { font-size: 10px !important; }
             .subject-divider { border-right: 1.8px solid #000 !important; }
           }
         </style>
@@ -3804,9 +3477,9 @@
       <body>
         <div class="sheet-container">
           <div class="header">
-            <div class="header-left">
+            <div>
               <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</h1>
-              <h2>এক নজরে সকল শিক্ষার্থীর বিষয়ভিত্তিক নম্বর ও গ্রেড (Tabulation Sheet - মূল ১২ পত্র ও আমল-আখলাক | ET = E.T. 70%)</h2>
+              <h2>এক নজরে সকল শিক্ষার্থীর বিষয়ভিত্তিক নম্বর ও গ্রেড (Tabulation Sheet - ${escapeHtml(groupName)} ও আমল-আখলাক | ET = E.T. 70%)</h2>
             </div>
             <div class="info-badges">
               <span class="badge">বার্ষিক পরীক্ষা - ${escapeHtml(examYear)}</span>
@@ -3817,54 +3490,13 @@
               <span class="badge">শিক্ষার্থী: ${toBnNum(totalStudents)} জন</span>
             </div>
           </div>
-
           <table class="poster-table">
             ${colGroupHTML}
-            <thead>
-              <tr>
-                <th rowspan="2">ক্রঃ</th>
-                <th rowspan="2">রোল</th>
-                <th rowspan="2" class="subject-divider">শিক্ষার্থীর নাম</th>
-                <th colspan="4" class="subject-divider">বাংলা-১</th>
-                <th colspan="4" class="subject-divider">বাংলা-২</th>
-                <th rowspan="2" class="subject-divider" style="background: #3b82f6;">বাংলা<br>(১+২)</th>
-                <th colspan="4" class="subject-divider">ইংরেজি-১</th>
-                <th colspan="4" class="subject-divider">ইংরেজি-২</th>
-                <th rowspan="2" class="subject-divider" style="background: #3b82f6;">ইংরেজি<br>(১+২)</th>
-                <th colspan="4" class="subject-divider">গণিত</th>
-                <th colspan="4" class="subject-divider">ধর্ম</th>
-                <th colspan="4" class="subject-divider">সা.বিজ্ঞান</th>
-                <th colspan="4" class="subject-divider">ICT</th>
-                <th colspan="4" class="subject-divider">হিসাববি.</th>
-                <th colspan="4" class="subject-divider">ফিন্যান্স</th>
-                <th colspan="4" class="subject-divider">ব্যব.উদ্যোগ</th>
-                <th colspan="4" class="subject-divider" style="background:#065f46;">কৃষি(ঐ.)</th>
-                <th rowspan="2" class="subject-divider" style="background:#7c3aed;">আমল-<br>আখলাক</th>
-                <th rowspan="2" class="subject-divider" style="background:#059669;">মোট</th>
-                <th rowspan="2" style="background:#ea580c;">GPA</th>
-              </tr>
-              <tr>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-                <th>ET</th><th>Tu</th><th>Tot</th><th class="subject-divider">Gr</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${tableRowsHTML}
-            </tbody>
+            <thead>${headerRow1}${headerRow2}</thead>
+            <tbody>${tableRowsHTML}</tbody>
           </table>
-
           <div class="print-btn-container">
-            <span class="print-hint">✅ Landscape (A4 / Legal) পেইজে ১০০% প্রস্থে স্পষ্ট ফন্টে প্রিন্টের জন্য প্রস্তুত (প্রয়োজনীয় সংখ্যক পেইজে স্বয়ংক্রিয়ভাবে বিভক্ত হবে)</span>
+            <span class="print-hint">✅ Landscape (A4 / Legal) পেইজে ১০০% প্রস্থে স্পষ্ট ফন্টে প্রিন্টের জন্য প্রস্তুত</span>
             <button class="print-btn" onclick="window.print()">🖨️ পেজটি প্রিন্ট / PDF সেভ করুন (Landscape)</button>
           </div>
         </div>
@@ -3877,3 +3509,6 @@
 
 </body>
 </html>
+<!-- PART 2 END -->
+
+
