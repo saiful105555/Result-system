@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Progress Report Generator (Nine-Ten Science &amp; Business Studies) - Ibn Taimiya School &amp; College</title>
+  <link rel="icon" type="image/png" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD">
 
   <!-- Google Fonts, Kalpurush & Font Awesome Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,7 +70,7 @@
     }
 
     /* =======================================================
-       HEADER
+       HEADER WITH SCHOOL LOGO
        ======================================================= */
     .app-header {
       display: flex;
@@ -97,23 +98,27 @@
     }
 
     .brand-logo {
-      width: 68px;
-      height: 68px;
+      width: 76px;
+      height: 76px;
       background: #ffffff;
       border-radius: 50%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--primary);
-      font-weight: 800;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      padding: 3px;
+      overflow: hidden;
       flex-shrink: 0;
-      border: 3px solid #facc15;
+      border: 2.5px solid rgba(250, 204, 21, 0.92);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45), 0 6px 16px rgba(0, 0, 0, 0.28);
       z-index: 1;
     }
-    .brand-logo i { font-size: 22px; margin-bottom: 2px; }
-    .brand-logo span { font-size: 10px; color: var(--text-main); line-height: 1; letter-spacing: 0.3px; }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
 
     .header-content { flex: 1; min-width: 0; z-index: 1; }
     .header-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
@@ -978,7 +983,7 @@
       body { padding: 8px 6px 20px; }
       .container { padding: 12px; border-radius: 14px; }
       .app-header { padding: 14px; gap: 12px; }
-      .brand-logo { width: 54px; height: 54px; }
+      .brand-logo { width: 60px; height: 60px; }
       .app-header h1 { font-size: 19px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .action-hub-grid { grid-template-columns: 1fr; }
@@ -988,7 +993,7 @@
     }
 
     /* =======================================================
-       OUTPUT PART CSS (Marksheet Print & Watermark - Preserved)
+       OUTPUT PART CSS (Marksheet Print & Watermark)
        ======================================================= */
     #printArea { display: none; }
 
@@ -1077,11 +1082,14 @@
 <body>
 
 <div class="container" id="mainAppContainer">
-  <!-- Header -->
+  <!-- Header with Official School Logo -->
   <header class="app-header">
     <div class="brand-logo">
-      <i class="fa-solid fa-graduation-cap"></i>
-      <span>ITS&amp;C</span>
+      <img
+        src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD"
+        onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+        alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+        crossorigin="anonymous">
     </div>
     <div class="header-content">
       <div class="header-top-row">
@@ -1194,7 +1202,7 @@
     </div>
 
     <div class="helper-strip" id="tableHelperText">
-      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর বসান। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।
+      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য, <b>ঐচ্ছিক বিষয় (উচ্চতর গণিত অথবা কৃষি শিক্ষা)</b> এবং প্রতিটি বিষয়ের ET ও Tu নম্বর বসান। বাংলা (১+২) ও ইংরেজি (১+২) একসাথে ২০০ নম্বরে পাস ৮০ ধরে ফাইনাল GPA হিসাব হয়।
     </div>
 
     <!-- Online Lock Control Bar -->
@@ -1245,9 +1253,7 @@
     <!-- Quick Subject Jump Chips -->
     <div class="jump-bar-wrap">
       <span class="jump-label"><i class="fa-solid fa-compass"></i> দ্রুত যান:</span>
-      <div class="jump-bar" id="subjectJumpBar">
-        <!-- Dynamically populated -->
-      </div>
+      <div class="jump-bar" id="subjectJumpBar"></div>
     </div>
 
     <div class="filter-empty-note" id="filterEmptyNote">
@@ -1395,6 +1401,7 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
   const LOGO_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
+  const LOGO_FALLBACK_URL = "https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
   const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
 
   const ALL_SHIFT_SECTIONS = ['A', 'B'];
@@ -1685,7 +1692,6 @@
         .join('');
     }
 
-    // Build Table Header (with combined Bangla 1+2, English 1+2 & Live Total/GPA)
     const thead = document.getElementById('mainTableHead');
     let row1 = `
       <tr>
@@ -1773,13 +1779,11 @@
       el.classList.toggle('col-hidden', hideAgriCol);
     });
 
-    // Quick jump chips sync
     const hChip = document.querySelector('#subjectJumpBar [data-jump-col="hmath"]');
     const aChip = document.querySelector('#subjectJumpBar [data-jump-col="agri"]');
     if (hChip) hChip.classList.toggle('col-hidden', hideHmathCol);
     if (aChip) aChip.classList.toggle('col-hidden', hideAgriCol);
 
-    // Quick unlock select sync
     const quickSel = document.getElementById('quickUnlockSelect');
     if (quickSel) {
       const hOpt = quickSel.querySelector('option[value="hmath"]');
@@ -1791,7 +1795,6 @@
       }
     }
 
-    // Per-row optional hiding
     document.querySelectorAll('#mainTableBody tr').forEach(tr => {
       const optSel = tr.querySelector('.in-opt-sub');
       const rowOpt = optSel ? optSel.value : (mode === 'agri' ? 'agri' : 'hmath');
@@ -1959,7 +1962,6 @@
     }
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      // Allow moving caret inside text inputs unless at boundary
       if (target.type === 'text') {
         if (e.key === 'ArrowLeft' && target.selectionStart > 0) return;
         if (e.key === 'ArrowRight' && target.selectionEnd < target.value.length) return;
@@ -2744,7 +2746,6 @@
       }
     });
 
-    // Update combined Bangla (1+2), English (1+2), Live Total & Live GPA columns
     const ev = evaluateStudentRow(tr);
 
     const bBadge = tr.querySelector('.b-comb-badge');
@@ -2772,9 +2773,7 @@
     }
 
     const liveTot = tr.querySelector('.row-live-total');
-    if (liveTot) {
-      liveTot.textContent = ev.isAbsent ? '-' : ev.grandTotalMarks;
-    }
+    if (liveTot) liveTot.textContent = ev.isAbsent ? '-' : ev.grandTotalMarks;
 
     const liveGpa = tr.querySelector('.row-live-gpa');
     if (liveGpa) {
@@ -3339,15 +3338,17 @@
       : `<td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 30px; font-weight: 900; color: #b91c1c;">${st.isAbsent ? 'AB' : (st.failedCount > 0 ? `F${st.failedCount}` : finalGPA)}</td>
          <td rowspan="18" class="pr-bg-blue" style="vertical-align: middle; text-align: center; font-size: 26px; font-weight: 900; color: #1c3c78;">${sectionPosition}</td>`;
 
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
+
     return `
       <div class="print-report-wrapper">
-        <img src="${LOGO_URL}" class="pr-watermark" alt="Watermark" crossorigin="anonymous">
+        <img src="${LOGO_URL}" ${logoErrAttr} class="pr-watermark" alt="Watermark" crossorigin="anonymous">
         <div class="pr-content-layer">
           <div class="pr-header-section">
             <div class="pr-header-left">
               <div class="pr-progress-badge">Progress Report</div>
               <div class="pr-class-badge">${escapeHtml(classBadgeText)}</div>
-              <img src="${LOGO_URL}" alt="Logo" class="pr-logo" crossorigin="anonymous">
+              <img src="${LOGO_URL}" ${logoErrAttr} alt="Logo" class="pr-logo" crossorigin="anonymous">
             </div>
             <div class="pr-header-center">
               <div class="pr-bismillah">بسم الله الرحمن الرحيم</div>
@@ -3539,6 +3540,7 @@
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
     const todayStr = toBnNum(new Date().toLocaleDateString('en-GB'));
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
 
     const sorted = [...studentsList].sort((a, b) => {
       const rankGroup = (st) => st.isAbsent ? 2 : (st.failedCount === 0 ? 0 : 1);
@@ -3644,7 +3646,7 @@
           <div class="sheet-border">
             <div class="top-wrap ${shouldFillFullPage ? 'fill-top-wrap' : ''}">
               <div class="inst-header">
-                <img src="${LOGO_URL}" class="inst-logo" alt="Logo" crossorigin="anonymous">
+                <img src="${LOGO_URL}" ${logoErrAttr} class="inst-logo" alt="Logo" crossorigin="anonymous">
                 <div class="inst-center">
                   <div class="inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</div>
                   <div class="inst-address" contenteditable="true">টমছমব্রীজ, কুমিল্লা | বার্ষিক পরীক্ষা - ${escapeHtml(toBnNum(examYear))}</div>
@@ -3706,7 +3708,7 @@
           .fill-top-wrap, .fill-table-holder { flex: 1; display: flex; flex-direction: column; min-height: 0; }
           .fill-table-holder { margin-bottom: 4px; }
           .inst-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px double #1e3a8a; padding-bottom: 8px; margin-bottom: 8px; }
-          .inst-logo { width: 65px; height: 65px; }
+          .inst-logo { width: 65px; height: 65px; object-fit: contain; }
           .inst-center { text-align: center; flex: 1; }
           .inst-name { font-size: 26px; font-weight: 700; color: #1e3a8a; line-height: 1.15; }
           .inst-address { font-size: 15px; color: #334155; font-weight: 600; }
@@ -3762,6 +3764,7 @@
     const { cls: className, group: groupName, sec: section, shift, year: examYear } = getContextParams();
     const isSci = isScienceGroup(groupName);
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
 
     const classBnMap = { Six: '৬ষ্ঠ', Seven: '৭ম', Eight: '৮ম', Nine: '৯ম', Ten: '১০ম' };
     const shiftBnMap = { Joba: 'জবা', Beli: 'বেলি', Bokul: 'বকুল', Shapla: 'শাপলা' };
@@ -4006,7 +4009,7 @@
           <div class="a4-sheet" id="summarySheetArea">
             <div class="form-main">
               <div class="form-header">
-                <img src="${LOGO_URL}" class="form-logo" alt="Logo" crossorigin="anonymous">
+                <img src="${LOGO_URL}" ${logoErrAttr} class="form-logo" alt="Logo" crossorigin="anonymous">
                 <div class="form-title-block">
                   <div class="form-inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
                   <div class="form-subtitle" contenteditable="true">পরীক্ষার ফলাফল ও তথ্য বিবরণী</div>
@@ -4361,4 +4364,3 @@
 </body>
 </html>
 <!-- PART 2 END -->
-
