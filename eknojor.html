@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Progress Report Generator - Ibn Taimiya School &amp; College</title>
+  <link rel="icon" type="image/png" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD">
 
   <!-- Google Fonts, Kalpurush & Font Awesome Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,280 +17,1029 @@
 
   <style>
     /* =======================================================
-       INPUT PART CSS (Enhanced & Smooth UI)
+       PREMIUM DESIGN SYSTEM & BASE
        ======================================================= */
+    :root {
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+
     * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
-    button, input, select { transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
-
-    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); margin: 0; padding: 15px 10px; min-height: 100vh; color: #1e293b; }
-
-    .container {
-      max-width: 1350px; width: 100%; margin: 0 auto;
-      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
-      padding: 25px 20px; border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(124, 58, 237, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    html { scroll-behavior: smooth; }
+    button, input, select {
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease, color 0.18s ease;
     }
 
-    .input-header-custom {
-      display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 20px 25px;
-      background: linear-gradient(135deg, #4338ca, #6d28d9, #be185d);
-      border-radius: 14px; color: white; box-shadow: 0 10px 20px rgba(109, 40, 217, 0.3);
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #4f46e5, #7c3aed); }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.32) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+        linear-gradient(145deg, #0b1120 0%, #111827 52%, #090d16 100%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0 0 34px;
+      min-height: 100vh;
+      color: var(--text-main);
     }
-
-    .css-logo {
-      width: 75px; height: 75px; background: #ffffff; border-radius: 50%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #4f46e5; font-weight: 800; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      flex-shrink: 0; border: 3px solid #facc15;
-    }
-    .css-logo span { font-size: 10px; color: #1e293b; line-height: 1; }
-    .css-logo i { font-size: 24px; margin-bottom: 2px; }
-
-    .header-text-container { flex-grow: 1; overflow: hidden; text-align: left; }
-    .input-header-custom h1 { margin: 0; font-size: 24px; font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
-    .input-header-custom h2 { margin: 4px 0; color: #e0e7ff; font-size: 16px; font-weight: 600; }
-
-    .global-info-bar {
-      display: flex; gap: 15px; background: #f1f5f9; padding: 15px 20px;
-      border-radius: 12px; border: 1.5px solid #cbd5e1; margin-bottom: 20px;
-      align-items: center; flex-wrap: wrap; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
-    }
-    .global-info-bar > div { display: flex; flex-direction: column; gap: 5px; }
-    .global-info-bar label { font-weight: 700; font-size: 13px; color: #334155; text-transform: uppercase; letter-spacing: 0.5px; }
-    .global-info-bar input,
-    .global-info-bar select {
-      padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 8px;
-      font-size: 15px; font-weight: 700; width: 150px; color: #0f172a;
-      background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    }
-    .global-info-bar select { cursor: pointer; }
-    .global-info-bar input:focus,
-    .global-info-bar select:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
-
-    .running-text-wrapper { width: 100%; overflow: hidden; margin-top: 8px; background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 6px 0; }
-    .running-text { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marqueeText 12s linear infinite; color: #dc2626; font-size: 14px; font-weight: 700; }
-    @keyframes marqueeText { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
-
-    .section-card { background: #ffffff; border-radius: 12px; padding: 20px 15px; margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); }
-    .section-title { font-size: 17px; font-weight: 700; color: #3730a3; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .save-status-badge { font-size: 12.5px; font-weight: 600; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 99px; }
 
     /* =======================================================
-       ONLINE LOCK CONTROL BAR & SUBJECT LOCK BUTTONS
+       STICKY TOP GLASS COMMAND BAR
+       ======================================================= */
+    .sticky-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      padding: 9px 16px;
+      margin-bottom: 16px;
+    }
+    .sticky-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sticky-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sticky-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      border: 1.5px solid #facc15;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .sticky-brand-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .sticky-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      white-space: nowrap;
+    }
+    .sticky-nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; transform: translateY(-1px); }
+    .nav-pill-btn.nav-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: rgba(254, 215, 170, 0.45);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .nav-pill-btn.nav-cta:hover { background: linear-gradient(135deg, #d97706, #c2410c); }
+
+    /* =======================================================
+       MAIN CONTAINER
+       ======================================================= */
+    .page-shell { padding: 0 12px; }
+    .container {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    /* =======================================================
+       PREMIUM HERO HEADER
+       ======================================================= */
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #1e1b4b 0%, #4338ca 36%, #7e22ce 68%, #be185d 100%);
+      border-radius: 18px;
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.34);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .app-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 20%, rgba(250, 204, 21, 0.22), transparent 45%);
+      pointer-events: none;
+    }
+    .app-header::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      bottom: -65px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      width: 82px;
+      height: 82px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.52), 0 8px 18px rgba(0, 0, 0, 0.30);
+      z-index: 1;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .header-content { flex: 1; min-width: 0; z-index: 1; }
+    .header-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .app-header h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.22;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+    .app-header h2 { margin: 5px 0 0; color: #e0e7ff; font-size: 14.8px; font-weight: 500; }
+
+    .dev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    /* =======================================================
+       SETTINGS / CONTEXT PANEL
+       ======================================================= */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6, #ec4899, #10b981);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+    .panel-title {
+      font-size: 15.8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+    }
+    .panel-title i {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .status-badges-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill {
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+    }
+    .save-status-badge { color: #047857; background: #ecfdf5; border-color: #6ee7b7; }
+    .att-status-badge { color: #0369a1; background: #f0f9ff; border-color: #7dd3fc; }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field-group label {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .field-group label i { font-size: 11.8px; color: #6366f1; }
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+    }
+    .field-group select { cursor: pointer; }
+    .field-group input:hover,
+    .field-group select:hover { border-color: #818cf8; background: #fff; }
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .class-highlight-select {
+      border-color: #8b5cf6 !important;
+      background: #f5f3ff !important;
+      color: #4c1d95 !important;
+    }
+
+    /* =======================================================
+       VIBRANT COLORFUL KPI DASHBOARD CARDS
+       ======================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .kpi-card.kpi-total  { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
+    .kpi-card.kpi-pass   { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; }
+    .kpi-card.kpi-fail   { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-color: #fecaca; }
+    .kpi-card.kpi-absent { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+    .kpi-card.kpi-aplus  { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-color: #ddd6fe; }
+    .kpi-card.kpi-rate   { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd; }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14);
+    }
+    .kpi-total .kpi-icon  { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .kpi-pass .kpi-icon   { background: linear-gradient(135deg, #059669, #10b981); }
+    .kpi-fail .kpi-icon   { background: linear-gradient(135deg, #dc2626, #f43f5e); }
+    .kpi-absent .kpi-icon { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .kpi-aplus .kpi-icon  { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+    .kpi-rate .kpi-icon   { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+
+    .kpi-meta { min-width: 0; flex: 1; }
+    .kpi-label { font-size: 11.8px; font-weight: 700; color: #334155; line-height: 1.15; white-space: nowrap; }
+    .kpi-value { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.2; margin-top: 2px; font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+    .kpi-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(2, 132, 199, 0.18);
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .kpi-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    /* =======================================================
+       ONLINE LOCK CONTROL BAR
        ======================================================= */
     .online-lock-bar {
       display: none;
-      background: #fef2f2;
-      border: 2px solid #f87171;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fef2f2, #fff1f2);
+      border: 1.5px solid #fca5a5;
+      border-left: 5px solid #dc2626;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 12px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
     .online-lock-bar.show { display: flex; }
-    .online-lock-info {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #991b1b;
-      line-height: 1.5;
-      flex: 1;
-      min-width: 240px;
-    }
-    .online-lock-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .online-lock-info { font-size: 13px; font-weight: 600; color: #991b1b; line-height: 1.45; flex: 1; min-width: 220px; }
+    .online-lock-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .online-lock-controls select {
-      padding: 8px 10px;
+      padding: 7px 10px;
       border: 1.5px solid #dc2626;
       border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0f172a;
-      background: #fff;
-    }
-    .btn-quick-unlock {
-      background: #1e293b;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-quick-unlock:hover { background: #0f172a; }
-    .btn-relock-all {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      color: var(--text-main);
+      background: #fff;
     }
-    .btn-relock-all:hover { background: #b91c1c; }
 
-    .sub-th-inner {
+    /* =======================================================
+       UNIFIED BUTTON SYSTEM
+       ======================================================= */
+    .btn-ui {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+      white-space: nowrap;
+      line-height: 1.2;
+      user-select: none;
     }
+    .btn-ui:active:not(:disabled) { transform: scale(0.97); }
+    .btn-ui:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-ui-sm { padding: 7px 11px; font-size: 12.8px; border-radius: 8px; }
+
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #4338ca, #4f46e5); transform: translateY(-1px); }
+
+    .btn-indigo-soft { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .btn-indigo-soft:hover:not(:disabled) { background: #e0e7ff; transform: translateY(-1px); }
+
+    .btn-dark { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #020617; }
+
+    .btn-cyan { background: linear-gradient(135deg, #0891b2, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.24); }
+    .btn-cyan:hover:not(:disabled) { background: linear-gradient(135deg, #0e7490, #0891b2); transform: translateY(-1px); }
+
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24); }
+    .btn-teal:hover:not(:disabled) { background: linear-gradient(135deg, #0f766e, #0d9488); transform: translateY(-1px); }
+
+    .btn-violet { background: linear-gradient(135deg, #7c3aed, #9333ea); color: #fff; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.26); }
+    .btn-violet:hover:not(:disabled) { background: linear-gradient(135deg, #6d28d9, #7c3aed); transform: translateY(-1px); }
+
+    .btn-orange { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24); }
+    .btn-orange:hover:not(:disabled) { background: linear-gradient(135deg, #c2410c, #ea580c); transform: translateY(-1px); }
+
+    .btn-green { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.26); }
+    .btn-green:hover:not(:disabled) { background: linear-gradient(135deg, #166534, #15803d); transform: translateY(-1px); }
+
+    .btn-sky { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.26); }
+    .btn-sky:hover:not(:disabled) { background: linear-gradient(135deg, #0369a1, #0284c7); transform: translateY(-1px); }
+
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #e11d48); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: linear-gradient(135deg, #b91c1c, #be123c); }
+
+    .btn-danger-outline { background: #fff; color: #dc2626; border-color: #fca5a5; }
+    .btn-danger-outline:hover:not(:disabled) { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    /* =======================================================
+       TABLE WORKSPACE, SEARCH, FILTER & QUICK JUMP
+       ======================================================= */
+    .table-card-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .table-card-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #6366f1, #14b8a6);
+    }
+    .table-card-wrapper.is-expanded {
+      position: fixed;
+      inset: 10px;
+      z-index: 1500;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+      border: 2px solid var(--primary);
+    }
+    .table-card-wrapper.is-expanded .multi-table-container {
+      flex: 1;
+      max-height: none;
+      margin-bottom: 6px;
+    }
+
+    .helper-strip {
+      font-size: 13px;
+      color: #334155;
+      background: linear-gradient(90deg, #f8fafc, #eef2ff 50%, #ecfdf5);
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .search-box { position: relative; display: inline-flex; align-items: center; min-width: 235px; }
+    .search-box i.fa-magnifying-glass { position: absolute; left: 11px; color: #6366f1; font-size: 13px; pointer-events: none; }
+    .search-box input {
+      width: 100%;
+      padding: 8px 30px 8px 32px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .search-clear-btn { position: absolute; right: 7px; border: none; background: none; color: #94a3b8; cursor: pointer; padding: 2px 4px; display: none; font-size: 13px; }
+    .search-clear-btn:hover { color: #ef4444; }
+
+    .filter-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-pill:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.65); }
+    .filter-pill.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Quick Subject Jump Chips */
+    .jump-bar-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .jump-label { font-size: 12.2px; font-weight: 700; color: #4338ca; white-space: nowrap; flex-shrink: 0; }
+    .jump-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; flex: 1; }
+    .jump-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .jump-chip:hover { background: #4f46e5; border-color: #4f46e5; color: #fff; transform: translateY(-1px); }
+    .jump-chip.chip-comb { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .jump-chip.chip-extra { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+    .jump-chip.chip-summary { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+    /* Subject Lock Mini Button */
+    .sub-th-inner { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .sub-lock-btn {
       border: none;
       border-radius: 99px;
-      padding: 3px 9px;
-      font-size: 11.5px;
+      padding: 2px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: none;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       color: #fff;
     }
     .sub-lock-btn.visible { display: inline-flex; }
     .sub-lock-btn.state-locked { background: #d97706; }
-    .sub-lock-btn.state-locked:hover { background: #b45309; }
     .sub-lock-btn.state-teacher-locked { background: #dc2626; }
-    .sub-lock-btn.state-teacher-locked:hover { background: #b91c1c; }
     .sub-lock-btn.state-unlocked { background: #059669; }
-    .sub-lock-btn.state-unlocked:hover { background: #047857; }
 
-    .multi-table-container { width: 100%; overflow-x: auto; max-height: 520px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); position: relative; }
-    .multi-input-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 2600px; }
-    .multi-input-table th, .multi-input-table td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; vertical-align: middle; }
+    /* =======================================================
+       MULTI-INPUT TABLE (DUAL-SIDE STICKY + COLOR CODED HEADERS)
+       ======================================================= */
+    .multi-table-container {
+      width: 100%;
+      overflow: auto;
+      max-height: 520px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      margin-bottom: 8px;
+      background: #fff;
+      position: relative;
+      scroll-behavior: smooth;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .multi-input-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.8px;
+      min-width: 2860px;
+    }
+    .multi-input-table th, .multi-input-table td {
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 7px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
     .border-right-thick { border-right: 3px solid #6366f1 !important; }
 
-    /* Sticky Header Rows */
+    /* Sticky Color-Coded Header Rows */
     .multi-input-table th {
       background: #1e1b4b;
-      color: white;
+      color: #fff;
       position: sticky;
-      font-size: 13px;
-      letter-spacing: 0.3px;
+      font-size: 12.5px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
-    .multi-input-table thead tr:first-child th {
+    .multi-input-table thead tr:first-child th { top: 0; height: 43px; z-index: 5; }
+    .multi-input-table thead tr:nth-child(2) th { top: 43px; z-index: 4; background: #312e81; height: 32px; padding: 4px 6px; }
+
+    .multi-input-table th.th-lang  { background: #312e81 !important; }
+    .multi-input-table th.th-core  { background: #3730a3 !important; }
+    .multi-input-table th.th-group { background: #5b21b6 !important; }
+    .multi-input-table th.th-extra { background: #334155 !important; }
+    .multi-input-table th.comb-preview-th { background: linear-gradient(180deg, #1d4ed8, #1e40af) !important; }
+    .multi-input-table th.live-sum-th { background: linear-gradient(180deg, #0f766e, #115e59) !important; }
+    .multi-input-table th.live-gpa-th { background: linear-gradient(180deg, #b45309, #92400e) !important; }
+    .multi-input-table th.th-del { background: #7f1d1d !important; }
+
+    /* Sticky Left: Roll Column (always) */
+    .multi-input-table thead tr:first-child th:nth-child(1) {
+      position: sticky;
+      left: 0;
       top: 0;
-      height: 44px;
-      z-index: 4;
+      z-index: 8;
+      width: 72px;
+      min-width: 72px;
+      max-width: 72px;
+      background: #1e1b4b;
     }
-    .multi-input-table thead tr:nth-child(2) th {
-      top: 44px;
+    .multi-input-table tbody td:nth-child(1) {
+      position: sticky;
+      left: 0;
       z-index: 3;
-      background: #312e81;
+      width: 72px;
+      min-width: 72px;
+      max-width: 72px;
+      background: #eef2ff;
     }
 
-    /* Sticky Roll Column */
-    .multi-input-table thead tr:first-child th:first-child {
-      position: sticky;
-      left: 0;
-      top: 0;
-      z-index: 6;
-      background: #1e1b4b;
-      box-shadow: 3px 0 6px rgba(0, 0, 0, 0.25);
+    /* Sticky Left: Name Column (Tablet & Desktop) */
+    @media (min-width: 769px) {
+      .multi-input-table thead tr:first-child th:nth-child(2) {
+        position: sticky;
+        left: 72px;
+        top: 0;
+        z-index: 8;
+        width: 176px;
+        min-width: 176px;
+        max-width: 176px;
+        background: #1e1b4b;
+        box-shadow: 4px 0 8px rgba(15, 23, 42, 0.22);
+      }
+      .multi-input-table tbody td:nth-child(2) {
+        position: sticky;
+        left: 72px;
+        z-index: 3;
+        width: 176px;
+        min-width: 176px;
+        max-width: 176px;
+        background: #f8fafc;
+        box-shadow: 4px 0 8px rgba(15, 23, 42, 0.10);
+      }
     }
-    .multi-input-table tbody td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      background: #eef2ff;
-      box-shadow: 3px 0 6px rgba(0, 0, 0, 0.1);
+
+    /* Sticky Right: Live Total, Live GPA & Delete Columns (Desktop >= 1024px) */
+    @media (min-width: 1024px) {
+      .multi-input-table thead tr:first-child th.th-del,
+      .multi-input-table tbody td.td-del {
+        position: sticky;
+        right: 0;
+        width: 56px;
+        min-width: 56px;
+        max-width: 56px;
+      }
+      .multi-input-table thead tr:first-child th.live-gpa-th,
+      .multi-input-table tbody td.live-gpa-td {
+        position: sticky;
+        right: 56px;
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+      }
+      .multi-input-table thead tr:first-child th.live-sum-th,
+      .multi-input-table tbody td.live-sum-td {
+        position: sticky;
+        right: 146px;
+        width: 74px;
+        min-width: 74px;
+        max-width: 74px;
+        box-shadow: -4px 0 10px rgba(15, 23, 42, 0.14);
+        border-left: 2px solid #0d9488;
+      }
+      .multi-input-table thead tr:first-child th.th-del,
+      .multi-input-table thead tr:first-child th.live-gpa-th,
+      .multi-input-table thead tr:first-child th.live-sum-th {
+        top: 0;
+        z-index: 8;
+      }
+      .multi-input-table tbody td.td-del,
+      .multi-input-table tbody td.live-gpa-td,
+      .multi-input-table tbody td.live-sum-td {
+        z-index: 3;
+      }
+      .multi-input-table tbody td.td-del { background: #fff5f5; }
     }
+
+    /* Row Striping & Focus Highlight */
+    .multi-input-table tbody tr:nth-child(even) td { background-color: #f8fafc; }
+    .multi-input-table tbody tr:nth-child(even) td:nth-child(1) { background-color: #e0e7ff; }
+    .multi-input-table tbody tr:hover td { background-color: #f1f5f9; }
+    .multi-input-table tbody tr:focus-within td { background-color: #eef2ff !important; }
+    .multi-input-table tbody tr.row-hidden-by-filter { display: none !important; }
 
     .multi-input-table input {
-      width: 100%; min-width: 60px; padding: 10px 8px; border: 2px solid #e2e8f0;
-      border-radius: 8px; text-align: center; font-size: 15px; font-family: 'Poppins', sans-serif;
-      background: #f8fafc; font-weight: 700; color: #0f172a;
+      width: 100%;
+      min-width: 56px;
+      padding: 8px 6px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--text-main);
     }
-    .multi-input-table input:hover:not(:disabled) { border-color: #94a3b8; }
-    .multi-input-table input:focus { background: #ffffff; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); outline: none; }
+    .multi-input-table td.comb-preview-td { background: #eff6ff !important; min-width: 68px; }
+    .multi-input-table td.live-sum-td { background: #f0fdfa !important; font-weight: 800; color: #0f766e; font-size: 14px; }
+    .multi-input-table td.live-gpa-td { background: #fffbeb !important; }
+
+    .multi-input-table input:hover:not(:disabled) { border-color: #818cf8; }
+    .multi-input-table input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); outline: none; }
     .multi-input-table input:disabled {
       background: #e2e8f0 !important;
       border-color: #cbd5e1 !important;
       color: #475569 !important;
       cursor: not-allowed;
-      opacity: 0.92;
+      opacity: 0.9;
     }
     .multi-input-table input.input-error { border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important; }
-    .multi-input-table input[type="text"] { text-align: left; padding-left: 12px; min-width: 150px; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; }
-    .multi-input-table td:nth-child(1) input { min-width: 70px; text-align: center; color: #b91c1c; font-weight: 800; background: #ffffff; }
+    .multi-input-table input[type="text"] { text-align: left; padding-left: 10px; min-width: 145px; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; }
+    .multi-input-table td:nth-child(1) input { min-width: 56px; text-align: center; color: #b91c1c; font-weight: 800; padding-left: 4px; padding-right: 4px; }
 
-    .multi-input-table span[class$="-tot"], .multi-input-table span[class$="-gr"] {
-      font-size: 15px; font-weight: 800; color: #4338ca; background: #e0e7ff;
-      padding: 5px 10px; border-radius: 6px; display: inline-block; min-width: 40px;
+    .multi-input-table span[class$="-tot"],
+    .multi-input-table span[class$="-gr"],
+    .comb-badge,
+    .live-gpa-badge {
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      min-width: 36px;
+      line-height: 1.15;
     }
-    .multi-input-table span[class$="-gr"] { background: #fef3c7; color: #b45309; }
+    .multi-input-table span[class$="-tot"] { color: #3730a3; background: #e0e7ff; }
+    .multi-input-table span[class$="-gr"] { background: #fef3c7; color: #92400e; }
     .multi-input-table span.over-limit { background: #fee2e2 !important; color: #b91c1c !important; border: 1px solid #ef4444; }
     .multi-input-table span.grade-fail { background: #fee2e2 !important; color: #b91c1c !important; }
 
-    .btn-action-group { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
-    .btn-custom {
-      padding: 12px 18px; border: none; border-radius: 10px; font-weight: 700;
-      font-size: 15px; cursor: pointer; display: flex; align-items: center;
-      gap: 8px; color: white;
-    }
-    .btn-custom:disabled { opacity: 0.7; cursor: not-allowed; transform: none !important; }
-    .btn-add { background: #3b82f6; }
-    .btn-add:hover { background: #2563eb; transform: translateY(-2px); }
-    .btn-add-10 { background: #6366f1; }
-    .btn-add-10:hover { background: #4f46e5; transform: translateY(-2px); }
-    .btn-export-json { background: #0891b2; }
-    .btn-export-json:hover { background: #0e7490; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(8, 145, 178, 0.3); }
-    .btn-import-json { background: #0d9488; }
-    .btn-import-json:hover { background: #0f766e; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3); }
-    .btn-cloud-push { background: #7c3aed; }
-    .btn-cloud-push:hover { background: #6d28d9; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3); }
-    .btn-cloud-names { background: #ea580c; }
-    .btn-cloud-names:hover { background: #c2410c; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3); }
-    .btn-cloud-pull { background: #16a34a; }
-    .btn-cloud-pull:hover { background: #15803d; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3); }
-    .btn-cloud-att { background: #0284c7; }
-    .btn-cloud-att:hover { background: #0369a1; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
-    .btn-clear-cache { background: #ef4444; margin-left: auto; }
-    .btn-clear-cache:hover { background: #dc2626; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); }
+    .comb-badge { background: #dbeafe; color: #1e3a8a; font-size: 13px; }
+    .comb-badge small { display: block; font-size: 11px; margin-top: 1px; }
+    .comb-badge.is-fail { background: #fee2e2; color: #b91c1c; }
 
-    .btn-summary-sheet {
-      background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
-      flex: 1; justify-content: center; padding: 16px; font-size: 16px;
-      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.35);
-    }
-    .btn-summary-sheet:hover { background: linear-gradient(135deg, #9f1239 0%, #be123c 100%); transform: translateY(-2px); }
+    .live-gpa-badge { font-size: 12.6px; min-width: 66px; }
+    .live-gpa-badge.pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .live-gpa-badge.fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .live-gpa-badge.absent { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
-    .btn-poster-view {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      flex: 1; justify-content: center; padding: 16px; font-size: 16px;
-      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+    .btn-row-del {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
     }
-    .btn-poster-view:hover { background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%); transform: translateY(-2px); }
+    .btn-row-del:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
 
-    .btn-download-all {
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      flex: 1; justify-content: center; padding: 16px; font-size: 16px;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+    .kbd-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.2px;
+      color: #64748b;
+      padding-top: 2px;
     }
-    .btn-download-all:hover { background: linear-gradient(135deg, #047857 0%, #059669 100%); transform: translateY(-2px); }
+    .kbd-key {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .filter-empty-note {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
 
-    .btn-print-all {
-      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-      flex: 1; justify-content: center; padding: 16px; font-size: 16px;
-      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+    /* =======================================================
+       ORGANIZED DATA & CLOUD ACTION HUB
+       ======================================================= */
+    .action-hub-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 2.05fr 0.70fr;
+      gap: 14px;
+      margin-bottom: 16px;
     }
-    .btn-print-all:hover { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); transform: translateY(-2px); }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 3.5px solid #0891b2;
+    }
+    .hub-card.backup-hub { border-top-color: #0891b2; background: linear-gradient(180deg, #ecfeff 0%, #ffffff 42%); }
+    .hub-card.cloud-hub { border-top-color: #7c3aed; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%); }
+    .hub-card.danger-hub { border-top-color: #dc2626; border-color: #fecaca; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 45%); }
+
+    .hub-label {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .backup-hub .hub-label i { color: #0891b2; }
+    .cloud-hub .hub-label i { color: #7c3aed; }
+    .danger-hub .hub-label { color: #991b1b; }
+    .danger-hub .hub-label i { color: #dc2626; }
+
+    .hub-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hub-btn-row .btn-ui { flex: 1; min-width: 124px; padding: 10px 12px; }
+
+    /* =======================================================
+       REPORT & PRINT CENTER (4 Premium Elevated Cards)
+       ======================================================= */
+    .report-center-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 17px 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .report-center-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e11d48, #7c3aed, #10b981, #f59e0b);
+    }
+    .report-center-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .report-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 15px;
+      padding: 16px 15px;
+      cursor: pointer;
+      color: #fff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .report-btn::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -24px;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+    .report-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.24); }
+    .report-btn:active:not(:disabled) { transform: scale(0.98); }
+    .report-btn:disabled { opacity: 0.72; cursor: not-allowed; }
+
+    .report-btn-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .report-btn-text { display: flex; flex-direction: column; min-width: 0; z-index: 1; }
+    .report-btn-title { font-size: 15.2px; font-weight: 700; line-height: 1.25; }
+    .report-btn-sub { font-size: 11.8px; opacity: 0.93; line-height: 1.3; margin-top: 2px; font-weight: 500; }
+
+    .rb-summary { background: linear-gradient(135deg, #9f1239 0%, #e11d48 55%, #fb7185 100%); }
+    .rb-poster  { background: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #8b5cf6 100%); }
+    .rb-merit   { background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%); }
+    .rb-print   { background: linear-gradient(135deg, #b45309 0%, #d97706 55%, #f59e0b 100%); }
+
+    /* =======================================================
+       TOAST NOTIFICATIONS
+       ======================================================= */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 350px;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-left: 4px solid #6366f1;
+      animation: toastIn 0.25s ease;
+    }
+    .toast.success { border-left-color: #10b981; }
+    .toast.error { border-left-color: #ef4444; }
+    .toast.warning { border-left-color: #f59e0b; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* =======================================================
        SUBJECT UNLOCK MODAL
@@ -297,11 +1047,12 @@
     .unlock-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 2000;
+      z-index: 2500;
       padding: 14px;
     }
     .unlock-modal-backdrop.open { display: flex; }
@@ -309,9 +1060,9 @@
       background: #fff;
       width: 100%;
       max-width: 420px;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
     }
     .unlock-modal-head {
       display: flex;
@@ -321,53 +1072,12 @@
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
-    .unlock-modal-head h3 {
-      margin: 0;
-      font-size: 17px;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .unlock-modal-close {
-      background: none;
-      border: none;
-      font-size: 18px;
-      color: #64748b;
-      cursor: pointer;
-    }
-    .unlock-ctx-box {
-      background: #f1f5f9;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 10px;
-    }
-    .unlock-note {
-      font-size: 13px;
-      color: #475569;
-      margin: 0 0 12px 0;
-      line-height: 1.5;
-    }
-    .unlock-err {
-      display: none;
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      color: #b91c1c;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .unlock-pass-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 5px;
-    }
+    .unlock-modal-head h3 { margin: 0; font-size: 16.5px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .unlock-modal-close { background: none; border: none; font-size: 18px; color: #64748b; cursor: pointer; }
+    .unlock-ctx-box { background: #f1f5f9; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 10px; }
+    .unlock-note { font-size: 13px; color: #475569; margin: 0 0 12px; line-height: 1.5; }
+    .unlock-err { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .unlock-pass-wrap { position: relative; display: flex; align-items: center; margin-top: 5px; }
     .unlock-pass-wrap input {
       width: 100%;
       padding: 10px 40px 10px 12px;
@@ -376,41 +1086,43 @@
       font-size: 15px;
       font-weight: 700;
     }
-    .unlock-pass-wrap input:focus {
-      border-color: #4f46e5;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
-    }
-    .unlock-eye-btn {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: #64748b;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    .unlock-modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .unlock-modal-actions button {
-      flex: 1;
-      padding: 11px;
-      border: none;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .unlock-pass-wrap input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18); }
+    .unlock-eye-btn { position: absolute; right: 10px; background: none; border: none; color: #64748b; cursor: pointer; font-size: 15px; }
+    .unlock-modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .unlock-modal-actions button { flex: 1; padding: 11px; border: none; border-radius: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .btn-modal-cancel { background: #e2e8f0; color: #1e293b; }
-    .btn-modal-confirm { background: #1e293b; color: #fff; }
-    .btn-modal-confirm:hover:not(:disabled) { background: #0f172a; }
+    .btn-modal-confirm { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; }
     .btn-modal-confirm:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* =======================================================
-       OUTPUT PART CSS (Marksheet Print & Watermark)
+       RESPONSIVE BREAKPOINTS
+       ======================================================= */
+    @media (max-width: 1150px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .action-hub-grid { grid-template-columns: 1fr 1fr; }
+      .hub-card.danger-hub { grid-column: 1 / -1; }
+      .report-center-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .sticky-top-bar { padding: 8px 10px; margin-bottom: 10px; }
+      .sticky-brand-title { display: none; }
+      .page-shell { padding: 0 6px; }
+      .container { padding: 12px; border-radius: 14px; }
+      .app-header { padding: 14px; gap: 12px; }
+      .brand-logo { width: 62px; height: 62px; }
+      .app-header h1 { font-size: 19px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .action-hub-grid { grid-template-columns: 1fr; }
+      .report-center-grid { grid-template-columns: 1fr; }
+      .search-box { min-width: 100%; }
+      .toast-container { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
+
+    /* =======================================================
+       OUTPUT PART CSS (Marksheet Print & Watermark - UNCHANGED)
        ======================================================= */
     #printArea { display: none; }
 
@@ -494,12 +1206,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .pr-qr-img {
-      width: 72px;
-      height: 72px;
-      display: block;
-      image-rendering: pixelated;
-    }
+    .pr-qr-img { width: 72px; height: 72px; display: block; image-rendering: pixelated; }
     .pr-qr-label {
       font-family: 'Poppins', sans-serif;
       font-size: 9px;
@@ -539,7 +1246,7 @@
         padding: 0 !important;
         width: 100% !important;
       }
-      #mainAppContainer, .unlock-modal-backdrop { display: none !important; }
+      .sticky-top-bar, #mainAppContainer, .unlock-modal-backdrop, .toast-container { display: none !important; }
       #printArea {
         display: block !important;
         width: 100% !important;
@@ -558,176 +1265,380 @@
 </head>
 <body>
 
-<div class="container" id="mainAppContainer">
-  <div class="input-header-custom">
-    <div class="css-logo">
-      <i class="fa-solid fa-graduation-cap"></i>
-      <span>ITS&amp;C</span>
+<!-- Sticky Top Command Bar -->
+<nav class="sticky-top-bar" aria-label="কুইক নেভিগেশন বার">
+  <div class="sticky-bar-inner">
+    <div class="sticky-brand">
+      <img
+        src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD"
+        onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+        alt="ITSC Logo"
+        crossorigin="anonymous">
+      <span class="sticky-brand-title">ITSC Result Studio</span>
+      <span class="sticky-context-pill" id="stickyContextText">Eight • Sec A • Joba (2026)</span>
     </div>
-    <div class="header-text-container">
-      <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-      <h2>একাধিক শিক্ষার্থীর একসাথে মার্কস ইনপুট ও রেজাল্ট জেনারেটর</h2>
-      <div class="running-text-wrapper">
-        <div class="running-text">
-          <i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)
+
+    <div class="sticky-nav-actions">
+      <a href="#setupSection" class="nav-pill-btn"><i class="fa-solid fa-sliders"></i> সেটআপ</a>
+      <a href="#tableCardWrapper" class="nav-pill-btn"><i class="fa-solid fa-table"></i> মার্কস টেবিল</a>
+      <a href="#cloudHubSection" class="nav-pill-btn"><i class="fa-solid fa-cloud"></i> ক্লাউড ও ব্যাকআপ</a>
+      <a href="#reportCenterSection" class="nav-pill-btn"><i class="fa-solid fa-chart-pie"></i> রিপোর্ট</a>
+      <button type="button" class="nav-pill-btn nav-cta" onclick="printAllReports()">
+        <i class="fa-solid fa-print"></i> প্রিন্ট
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <div class="container" id="mainAppContainer">
+    <!-- Hero Header with Official School Logo -->
+    <header class="app-header">
+      <div class="brand-logo">
+        <img
+          src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD"
+          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD';"
+          alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো"
+          crossorigin="anonymous">
+      </div>
+      <div class="header-content">
+        <div class="header-top-row">
+          <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+          <span class="dev-pill"><i class="fa-solid fa-code"></i> প্রস্তুতকারক: ইঞ্জি: সাইফুল ইসলাম (সহ শিক্ষক, জবা শিফট)</span>
+        </div>
+        <h2>একাধিক শিক্ষার্থীর একসাথে মার্কস ইনপুট ও রেজাল্ট জেনারেটর (ষষ্ঠ – অষ্টম শ্রেণি)</h2>
+      </div>
+    </header>
+
+    <!-- Step 1: Class / Section / Shift / Year Setup -->
+    <section class="panel-card" id="setupSection">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> শ্রেণি, শাখা ও পরীক্ষার তথ্য সেটআপ</h3>
+        <div class="status-badges-wrap">
+          <span class="status-pill att-status-badge" id="attStatusBadge" style="display:none;"><i class="fa-solid fa-calendar-check"></i> হাজিরা সংযুক্ত</span>
+          <span class="status-pill save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="global-info-bar">
-    <div>
-      <label for="globalClass">শ্রেণি (Class)</label>
-      <select id="globalClass" onchange="handleContextSwitch()">
-        <option value="Six">Six</option>
-        <option value="Seven">Seven</option>
-        <option value="Eight" selected>Eight</option>
-      </select>
-    </div>
-    <div>
-      <label for="globalSection">শাখা (Section)</label>
-      <select id="globalSection" onchange="handleContextSwitch()">
-        <option value="A" selected>A</option>
-        <option value="B">B</option>
-        <option value="C">C</option>
-        <option value="D">D</option>
-        <option value="E">E</option>
-        <option value="F">F</option>
-      </select>
-    </div>
-    <div>
-      <label for="globalShift">শিফট (Shift)</label>
-      <select id="globalShift" onchange="handleContextSwitch()">
-        <option value="Joba" selected>Joba</option>
-        <option value="Beli">Beli</option>
-        <option value="Bokul">Bokul</option>
-        <option value="Shapla">Shapla</option>
-      </select>
-    </div>
-    <div>
-      <label for="globalExamYear">পরীক্ষার সাল</label>
-      <input type="text" id="globalExamYear" value="2026" onchange="handleContextSwitch()">
-    </div>
-  </div>
-
-  <div class="section-card">
-    <div class="section-title">
-      <span><i class="fa-solid fa-users-rectangle"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল</span>
-      <span class="save-status-badge" id="saveStatusBadge"><i class="fa-solid fa-circle-check"></i> অটো-সেভ চালু আছে</span>
-    </div>
-    <p style="font-size: 14px; color: #475569; margin-bottom: 12px; font-weight: 500;">
-      নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের ই.টি. (ET) ও টিউটোরিয়াল (Tu) নম্বর খালি ঘরে বসান। (অটোমেটিক ক্যালকুলেট হবে ও শ্রেণি-শাখা অনুযায়ী আলাদাভাবে সেভ থাকবে)
-    </p>
-
-    <!-- অনলাইন নম্বর লক কন্ট্রোল বার -->
-    <div class="online-lock-bar" id="onlineLockBar">
-      <div class="online-lock-info" id="onlineLockInfoText">
-        <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা টেবিলের হেডারের 🔒 বাটনে ক্লিক করে) বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন।
+      <div class="context-grid">
+        <div class="field-group">
+          <label for="globalClass"><i class="fa-solid fa-school"></i> শ্রেণি (Class)</label>
+          <select id="globalClass" class="class-highlight-select" onchange="handleContextSwitch()">
+            <option value="Six">Six</option>
+            <option value="Seven">Seven</option>
+            <option value="Eight" selected>Eight</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalSection"><i class="fa-solid fa-diagram-project"></i> শাখা (Section)</label>
+          <select id="globalSection" onchange="handleContextSwitch()">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalShift"><i class="fa-solid fa-sun"></i> শিফট (Shift)</label>
+          <select id="globalShift" onchange="handleContextSwitch()">
+            <option value="Joba" selected>Joba</option>
+            <option value="Beli">Beli</option>
+            <option value="Bokul">Bokul</option>
+            <option value="Shapla">Shapla</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="globalExamYear"><i class="fa-solid fa-calendar-check"></i> পরীক্ষার সাল</label>
+          <input type="text" id="globalExamYear" value="2026" onchange="handleContextSwitch()">
+        </div>
       </div>
-      <div class="online-lock-controls">
-        <select id="quickUnlockSelect">
-          <option value="b1">বাংলা-১</option>
-          <option value="b2">বাংলা-২</option>
-          <option value="e1">ইংরেজি-১</option>
-          <option value="e2">ইংরেজি-২</option>
-          <option value="math">গণিত</option>
-          <option value="rel">ধর্ম শিক্ষা</option>
-          <option value="arab">আরবী</option>
-          <option value="bgs">BGS</option>
-          <option value="sci">বিজ্ঞান</option>
-          <option value="ict">ICT</option>
-          <option value="agri">Agri/Home</option>
-          <option value="art">Art &amp; Craft</option>
-          <option value="spoken">Spoken Eng</option>
-          <option value="moral">Moral Activ</option>
-          <option value="drill">ড্রীল</option>
-        </select>
-        <button type="button" class="btn-quick-unlock" onclick="quickUnlockSelectedSubject()">
-          <i class="fa-solid fa-key"></i> বিষয় আনলক করুন
-        </button>
-        <button type="button" class="btn-relock-all" id="relockAllBtn" onclick="relockAllSubjects()" style="display:none;">
-          <i class="fa-solid fa-lock"></i> সব আবার লক করুন
+    </section>
+
+    <!-- Live Result KPI Dashboard -->
+    <section class="kpi-grid" aria-label="লাইভ ফলাফল পরিসংখ্যান">
+      <div class="kpi-card kpi-total">
+        <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">মোট শিক্ষার্থী</div><div class="kpi-value" id="kpiTotal">০</div></div>
+      </div>
+      <div class="kpi-card kpi-pass">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">পাশ করেছে</div><div class="kpi-value" id="kpiPass">০</div></div>
+      </div>
+      <div class="kpi-card kpi-fail">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">ফেল করেছে</div><div class="kpi-value" id="kpiFail">০</div></div>
+      </div>
+      <div class="kpi-card kpi-absent">
+        <div class="kpi-icon"><i class="fa-solid fa-user-clock"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">অনুপস্থিত</div><div class="kpi-value" id="kpiAbsent">০</div></div>
+      </div>
+      <div class="kpi-card kpi-aplus">
+        <div class="kpi-icon"><i class="fa-solid fa-award"></i></div>
+        <div class="kpi-meta"><div class="kpi-label">A+ পেয়েছে</div><div class="kpi-value" id="kpiAPlus">০</div></div>
+      </div>
+      <div class="kpi-card kpi-rate">
+        <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
+        <div class="kpi-meta">
+          <div class="kpi-label">পাশের হার</div>
+          <div class="kpi-value" id="kpiPassRate">০%</div>
+          <div class="kpi-progress-track"><div class="kpi-progress-fill" id="kpiPassBar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Marks Input Workspace -->
+    <section class="table-card-wrapper" id="tableCardWrapper">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa-solid fa-table"></i> শিক্ষার্থীদের তথ্য ও বিষয়ভিত্তিক নম্বর ইনপুট টেবিল</h3>
+        <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" id="expandTableBtn" onclick="toggleTableExpand()">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i> বড় ভিউ (Expand)
         </button>
       </div>
-    </div>
 
-    <div class="multi-table-container">
-      <table class="multi-input-table" id="mainInputTable">
-        <thead>
-          <tr>
-            <th rowspan="2" style="width: 70px;">রোল</th>
-            <th rowspan="2" style="width: 170px;">শিক্ষার্থীর নাম</th>
-            <th rowspan="2" style="width: 150px;">পিতার নাম</th>
-            <th rowspan="2" style="width: 150px;" class="border-right-thick">মাতার নাম</th>
+      <div class="helper-strip">
+        নিচের টেবিলে প্রতিটি শিক্ষার্থীর তথ্য এবং প্রতিটি বিষয়ের <b>ই.টি. (ET)</b> ও <b>টিউটোরিয়াল (Tu)</b> নম্বর খালি ঘরে বসান। (অটোমেটিক ক্যালকুলেট হবে ও শ্রেণি-শাখা অনুযায়ী আলাদাভাবে সেভ থাকবে)
+      </div>
 
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b1" onclick="handleSubjectLockClick('b1')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বাংলা-২ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b2" onclick="handleSubjectLockClick('b2')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e1" onclick="handleSubjectLockClick('e1')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ইংরেজি-২ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e2" onclick="handleSubjectLockClick('e2')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>গণিত (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-math" onclick="handleSubjectLockClick('math')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ধর্ম শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-rel" onclick="handleSubjectLockClick('rel')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>আরবী (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-arab" onclick="handleSubjectLockClick('arab')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>BGS (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-bgs" onclick="handleSubjectLockClick('bgs')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>বিজ্ঞান (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-sci" onclick="handleSubjectLockClick('sci')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ICT (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-ict" onclick="handleSubjectLockClick('ict')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Agri/Home (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-agri" onclick="handleSubjectLockClick('agri')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Art &amp; Craft (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-art" onclick="handleSubjectLockClick('art')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Spoken Eng (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-spoken" onclick="handleSubjectLockClick('spoken')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>Moral Activ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
-            <th colspan="4" class="border-right-thick"><div class="sub-th-inner"><span>ড্রীল (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-drill" onclick="handleSubjectLockClick('drill')"></button></div></th>
-            <th rowspan="2" style="width: 65px;">ডিলিট</th>
-          </tr>
-          <tr>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-            <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
-          </tr>
-        </thead>
-        <tbody id="mainTableBody">
-          <!-- Dynamic rows -->
-        </tbody>
-      </table>
-    </div>
+      <!-- অনলাইন নম্বর লক কন্ট্রোল বার -->
+      <div class="online-lock-bar" id="onlineLockBar">
+        <div class="online-lock-info" id="onlineLockInfoText">
+          <i class="fa-solid fa-shield-halved"></i> অনলাইন থেকে আনা বিষয়ভিত্তিক নম্বরগুলো <b>লক অবস্থায়</b> আছে। কোনো বিষয় এডিট করতে চাইলে ডানপাশ থেকে বিষয় বেছে (অথবা টেবিলের হেডারের 🔒 বাটনে ক্লিক করে) বিষয়ভিত্তিক পাসওয়ার্ড দিয়ে আনলক করুন।
+        </div>
+        <div class="online-lock-controls">
+          <select id="quickUnlockSelect">
+            <option value="b1">বাংলা-১</option>
+            <option value="b2">বাংলা-২</option>
+            <option value="e1">ইংরেজি-১</option>
+            <option value="e2">ইংরেজি-২</option>
+            <option value="math">গণিত</option>
+            <option value="rel">ধর্ম শিক্ষা</option>
+            <option value="arab">আরবী</option>
+            <option value="bgs">BGS</option>
+            <option value="sci">বিজ্ঞান</option>
+            <option value="ict">ICT</option>
+            <option value="agri">Agri/Home</option>
+            <option value="art">Art &amp; Craft</option>
+            <option value="spoken">Spoken Eng</option>
+            <option value="moral">Moral Activ</option>
+            <option value="drill">ড্রীল</option>
+          </select>
+          <button type="button" class="btn-ui btn-dark btn-ui-sm" onclick="quickUnlockSelectedSubject()">
+            <i class="fa-solid fa-key"></i> বিষয় আনলক করুন
+          </button>
+          <button type="button" class="btn-ui btn-danger btn-ui-sm" id="relockAllBtn" onclick="relockAllSubjects()" style="display:none;">
+            <i class="fa-solid fa-lock"></i> সব আবার লক করুন
+          </button>
+        </div>
+      </div>
 
-    <div class="btn-action-group">
-      <button class="btn-custom btn-add" onclick="addStudentRow(); saveDataToCache();"><i class="fa-solid fa-plus"></i> ১ জন যোগ করুন</button>
-      <button class="btn-custom btn-add-10" onclick="addMultipleRows(10)"><i class="fa-solid fa-user-plus"></i> ১০ জন যোগ করুন</button>
-      <button class="btn-custom btn-export-json" onclick="exportDataToJson()"><i class="fa-solid fa-file-export"></i> JSON ব্যাকআপ সেভ (Export)</button>
-      <input type="file" id="jsonImportInput" accept=".json" style="display:none;" onchange="importDataFromJson(event)">
-      <button class="btn-custom btn-import-json" onclick="document.getElementById('jsonImportInput').click()"><i class="fa-solid fa-file-import"></i> JSON ফাইল লোড (Import)</button>
-      <button class="btn-custom btn-cloud-push" id="cloudPushBtn" onclick="pushToGoogleSheet()"><i class="fa-solid fa-cloud-arrow-up"></i> ছাত্র তালিকা ক্লাউডে পাঠান</button>
-      <button class="btn-custom btn-cloud-names" id="syncNamesBtn" onclick="pullNamesFromGoogleSheet()"><i class="fa-solid fa-users"></i> ক্লাউড থেকে নাম আনুন (Sync Names)</button>
-      <button class="btn-custom btn-cloud-pull" id="cloudPullBtn" onclick="pullFromGoogleSheet()"><i class="fa-solid fa-cloud-arrow-down"></i> অনলাইন থেকে সব নম্বর আনুন (Sync)</button>
-      <button class="btn-custom btn-cloud-att" id="syncAttBtn" onclick="pullAttendanceFromGoogleSheet()"><i class="fa-solid fa-calendar-check"></i> অনলাইন থেকে হাজিরা আনুন (Sync Att.)</button>
-      <button class="btn-custom btn-clear-cache" onclick="clearCacheData()"><i class="fa-solid fa-trash-can"></i> বর্তমান শাখা রিসেট</button>
-    </div>
-  </div>
+      <!-- Table Toolbar: Search, Filter & Add Rows -->
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="studentSearchInput" placeholder="নাম বা রোল দিয়ে খুঁজুন..." oninput="applyTableFilter()">
+            <button type="button" class="search-clear-btn" id="clearSearchBtn" onclick="clearStudentSearch()" title="খোঁজা মুছুন">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
 
-  <div class="btn-action-group" style="margin-top: 20px;">
-    <button class="btn-custom btn-summary-sheet" onclick="openResultSummarySheet()">
-      <i class="fa-solid fa-chart-pie"></i> ফলাফল সামারি শীট (Full A4 Page)
-    </button>
-    <button class="btn-custom btn-poster-view" onclick="openPosterSummaryView()">
-      <i class="fa-solid fa-chalkboard-user"></i> এক নজরে সকল শিক্ষার্থীর মার্কস (Smart View)
-    </button>
-    <button class="btn-custom btn-download-all" id="downloadAllBtn" onclick="openStudentMeritList()">
-      <i class="fa-solid fa-list-ol"></i> ছাত্র তালিকা ডাউনলোড
-    </button>
-    <button class="btn-custom btn-print-all" onclick="printAllReports()">
-      <i class="fa-solid fa-print"></i> সব মার্কশীট প্রিন্ট
-    </button>
+          <div class="filter-group" role="group" aria-label="ফলাফল ফিল্টার">
+            <button type="button" class="filter-pill active" data-filter="all" onclick="setStatusFilter('all')">সব</button>
+            <button type="button" class="filter-pill" data-filter="pass" onclick="setStatusFilter('pass')">পাশ</button>
+            <button type="button" class="filter-pill" data-filter="fail" onclick="setStatusFilter('fail')">ফেল</button>
+            <button type="button" class="filter-pill" data-filter="absent" onclick="setStatusFilter('absent')">অনুপস্থিত</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" class="btn-ui btn-primary btn-ui-sm" onclick="addStudentRow(); saveDataToCache(); updateKpiAndFilters(); showToast('১ জন নতুন শিক্ষার্থীর সারি যোগ হয়েছে', 'success');">
+            <i class="fa-solid fa-plus"></i> ১ জন যোগ করুন
+          </button>
+          <button type="button" class="btn-ui btn-indigo-soft btn-ui-sm" onclick="addMultipleRows(10)">
+            <i class="fa-solid fa-user-plus"></i> ১০ জন যোগ করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Subject Jump Chips -->
+      <div class="jump-bar-wrap">
+        <span class="jump-label"><i class="fa-solid fa-compass"></i> দ্রুত যান:</span>
+        <div class="jump-bar" id="subjectJumpBar">
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('b1')">বাংলা-১</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('b2')">বাংলা-২</button>
+          <button type="button" class="jump-chip chip-comb" onclick="scrollToSubjectCol('b-comb')">বাংলা (১+২)</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('e1')">ইংরেজি-১</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('e2')">ইংরেজি-২</button>
+          <button type="button" class="jump-chip chip-comb" onclick="scrollToSubjectCol('e-comb')">ইংরেজি (১+২)</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('math')">গণিত</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('rel')">ধর্ম</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('arab')">আরবী</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('bgs')">BGS</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('sci')">বিজ্ঞান</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('ict')">ICT</button>
+          <button type="button" class="jump-chip" onclick="scrollToSubjectCol('agri')">Agri/Home</button>
+          <button type="button" class="jump-chip chip-extra" onclick="scrollToSubjectCol('art')">Art &amp; Craft</button>
+          <button type="button" class="jump-chip chip-extra" onclick="scrollToSubjectCol('spoken')">Spoken Eng</button>
+          <button type="button" class="jump-chip chip-extra" onclick="scrollToSubjectCol('moral')">Moral Activ</button>
+          <button type="button" class="jump-chip chip-extra" onclick="scrollToSubjectCol('drill')">ড্রীল</button>
+          <button type="button" class="jump-chip chip-summary" onclick="scrollToSubjectCol('live-sum')"><i class="fa-solid fa-star"></i> মোট ও GPA</button>
+        </div>
+      </div>
+
+      <div class="filter-empty-note" id="filterEmptyNote">
+        <i class="fa-solid fa-magnifying-glass"></i> আপনার খোঁজা বা ফিল্টার অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।
+      </div>
+
+      <!-- Main Dual-Sticky Scrollable Table -->
+      <div class="multi-table-container" id="tableScrollContainer">
+        <table class="multi-input-table" id="mainInputTable">
+          <thead id="mainTableHead">
+            <tr>
+              <th rowspan="2">রোল</th>
+              <th rowspan="2">শিক্ষার্থীর নাম</th>
+              <th rowspan="2" style="min-width: 145px;">পিতার নাম</th>
+              <th rowspan="2" style="min-width: 145px;" class="border-right-thick">মাতার নাম</th>
+
+              <th colspan="4" class="border-right-thick th-lang" data-sub-col="b1"><div class="sub-th-inner"><span>বাংলা-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b1" onclick="handleSubjectLockClick('b1')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-lang" data-sub-col="b2"><div class="sub-th-inner"><span>বাংলা-২ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-b2" onclick="handleSubjectLockClick('b2')"></button></div></th>
+              <th rowspan="2" class="comb-preview-th border-right-thick" data-sub-col="b-comb">বাংলা<br>(১+২)</th>
+
+              <th colspan="4" class="border-right-thick th-lang" data-sub-col="e1"><div class="sub-th-inner"><span>ইংরেজি-১ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e1" onclick="handleSubjectLockClick('e1')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-lang" data-sub-col="e2"><div class="sub-th-inner"><span>ইংরেজি-২ (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-e2" onclick="handleSubjectLockClick('e2')"></button></div></th>
+              <th rowspan="2" class="comb-preview-th border-right-thick" data-sub-col="e-comb">ইংরেজি<br>(১+২)</th>
+
+              <th colspan="4" class="border-right-thick th-core" data-sub-col="math"><div class="sub-th-inner"><span>গণিত (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-math" onclick="handleSubjectLockClick('math')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-core" data-sub-col="rel"><div class="sub-th-inner"><span>ধর্ম শিক্ষা (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-rel" onclick="handleSubjectLockClick('rel')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-core" data-sub-col="arab"><div class="sub-th-inner"><span>আরবী (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-arab" onclick="handleSubjectLockClick('arab')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-group" data-sub-col="bgs"><div class="sub-th-inner"><span>BGS (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-bgs" onclick="handleSubjectLockClick('bgs')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-group" data-sub-col="sci"><div class="sub-th-inner"><span>বিজ্ঞান (১০০)</span><button type="button" class="sub-lock-btn" id="lockBtn-sci" onclick="handleSubjectLockClick('sci')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-group" data-sub-col="ict"><div class="sub-th-inner"><span>ICT (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-ict" onclick="handleSubjectLockClick('ict')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-group" data-sub-col="agri"><div class="sub-th-inner"><span>Agri/Home (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-agri" onclick="handleSubjectLockClick('agri')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-extra" data-sub-col="art"><div class="sub-th-inner"><span>Art &amp; Craft (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-art" onclick="handleSubjectLockClick('art')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-extra" data-sub-col="spoken"><div class="sub-th-inner"><span>Spoken Eng (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-spoken" onclick="handleSubjectLockClick('spoken')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-extra" data-sub-col="moral"><div class="sub-th-inner"><span>Moral Activ (৫০)</span><button type="button" class="sub-lock-btn" id="lockBtn-moral" onclick="handleSubjectLockClick('moral')"></button></div></th>
+              <th colspan="4" class="border-right-thick th-extra" data-sub-col="drill"><div class="sub-th-inner"><span>ড্রীল (২৫)</span><button type="button" class="sub-lock-btn" id="lockBtn-drill" onclick="handleSubjectLockClick('drill')"></button></div></th>
+
+              <th rowspan="2" class="live-sum-th" data-sub-col="live-sum">মোট<br>নম্বর</th>
+              <th rowspan="2" class="live-gpa-th" data-sub-col="live-gpa">GPA /<br>অবস্থা</th>
+              <th rowspan="2" class="th-del">ডিলিট</th>
+            </tr>
+            <tr>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+              <th>ET</th><th>Tu</th><th>Tot</th><th class="border-right-thick">Gr</th>
+            </tr>
+          </thead>
+          <tbody id="mainTableBody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kbd-hint">
+        <span><i class="fa-regular fa-lightbulb"></i> <b>হিসাব নিয়ম:</b> সাধারণ <code>ET 70% + Tu</code> | বাংলা-২, ICT ও Agri <code>ET 70% + Tu 50%</code> | বাংলা (১+২) <code>১৫০-এ পাস ৬০</code> | ইংরেজি (১+২) <code>২০০-এ পাস ৮০</code></span>
+        <span><span class="kbd-key">Enter</span> / <span class="kbd-key">↓</span> নিচে &nbsp;|&nbsp; <span class="kbd-key">↑</span> উপরে &nbsp;|&nbsp; <span class="kbd-key">←</span> <span class="kbd-key">→</span> পাশে &nbsp;|&nbsp; <span class="kbd-key">Esc</span> বন্ধ</span>
+      </div>
+    </section>
+
+    <!-- Step 3: Organized Data Backup & Cloud Sync Hub -->
+    <section class="action-hub-grid" id="cloudHubSection" aria-label="ডেটা ব্যাকআপ ও ক্লাউড কন্ট্রোল">
+      <div class="hub-card backup-hub">
+        <div class="hub-label"><i class="fa-solid fa-hard-drive"></i> লোকাল ব্যাকআপ (JSON ফাইল)</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-cyan" onclick="exportDataToJson()">
+            <i class="fa-solid fa-file-export"></i> ব্যাকআপ সেভ
+          </button>
+          <input type="file" id="jsonImportInput" accept=".json" style="display:none;" onchange="importDataFromJson(event)">
+          <button type="button" class="btn-ui btn-teal" onclick="document.getElementById('jsonImportInput').click()">
+            <i class="fa-solid fa-file-import"></i> ফাইল লোড
+          </button>
+        </div>
+      </div>
+
+      <div class="hub-card cloud-hub">
+        <div class="hub-label"><i class="fa-solid fa-cloud"></i> গুগল শীট ক্লাউড সিঙ্ক</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-orange" id="syncNamesBtn" onclick="pullNamesFromGoogleSheet()">
+            <i class="fa-solid fa-users"></i> নাম আনুন
+          </button>
+          <button type="button" class="btn-ui btn-green" id="cloudPullBtn" onclick="pullFromGoogleSheet()">
+            <i class="fa-solid fa-cloud-arrow-down"></i> সব নম্বর আনুন
+          </button>
+          <button type="button" class="btn-ui btn-sky" id="syncAttBtn" onclick="pullAttendanceFromGoogleSheet()">
+            <i class="fa-solid fa-calendar-check"></i> হাজিরা আনুন
+          </button>
+          <button type="button" class="btn-ui btn-violet" id="cloudPushBtn" onclick="pushToGoogleSheet()">
+            <i class="fa-solid fa-cloud-arrow-up"></i> ক্লাউডে পাঠান
+          </button>
+        </div>
+      </div>
+
+      <div class="hub-card danger-hub">
+        <div class="hub-label"><i class="fa-solid fa-triangle-exclamation"></i> সতর্কতা জোন</div>
+        <div class="hub-btn-row">
+          <button type="button" class="btn-ui btn-danger-outline" onclick="clearCacheData()">
+            <i class="fa-solid fa-trash-can"></i> বর্তমান শাখা রিসেট
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Reports & Printing Center -->
+    <section class="report-center-card" id="reportCenterSection">
+      <div class="panel-heading" style="margin-bottom: 13px;">
+        <h3 class="panel-title"><i class="fa-solid fa-print"></i> রিপোর্ট ও প্রিন্ট সেন্টার</h3>
+        <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">প্রতিটি রিপোর্ট A4 প্রিন্ট ও PDF সেভ করার জন্য অপ্টিমাইজড</span>
+      </div>
+
+      <div class="report-center-grid">
+        <button type="button" class="report-btn rb-summary" onclick="openResultSummarySheet()">
+          <div class="report-btn-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">ফলাফল সামারি শীট</span>
+            <span class="report-btn-sub">পাশ-ফেল, GPA ও শীর্ষ ৩ তালিকা (A4)</span>
+          </div>
+        </button>
+
+        <button type="button" class="report-btn rb-poster" onclick="openPosterSummaryView()">
+          <div class="report-btn-icon"><i class="fa-solid fa-table-columns"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">এক নজরে সব মার্কস</span>
+            <span class="report-btn-sub">স্মার্ট ট্যাবুলেশন শীট (Landscape)</span>
+          </div>
+        </button>
+
+        <button type="button" class="report-btn rb-merit" id="downloadAllBtn" onclick="openStudentMeritList()">
+          <div class="report-btn-icon"><i class="fa-solid fa-list-ol"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">মেধাক্রম ছাত্র তালিকা</span>
+            <span class="report-btn-sub">তম অনুযায়ী সাজানো প্রিন্ট কপি</span>
+          </div>
+        </button>
+
+        <button type="button" class="report-btn rb-print" onclick="printAllReports()">
+          <div class="report-btn-icon"><i class="fa-solid fa-file-invoice"></i></div>
+          <div class="report-btn-text">
+            <span class="report-btn-title">সব মার্কশীট প্রিন্ট</span>
+            <span class="report-btn-sub">QR কোডসহ প্রোগ্রেস রিপোর্ট (A4)</span>
+          </div>
+        </button>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -761,19 +1672,24 @@
   </div>
 </div>
 
+<!-- Toast Notifications -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
 <div id="printArea"></div>
 
-<!-- পেজ লোড হওয়ার সাথে সাথেই লোগো ও অধ্যক্ষের স্বাক্ষর ক্যাশ মেমোরিতে লোড করে রাখবে -->
+<!-- পেজ লোড হওয়ার সাথে সাথেই লোগো ও স্বাক্ষরসমূহ ক্যাশ মেমোরিতে লোড করে রাখবে -->
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-logo">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-principal-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8a-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8b-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1jqFI8rRWr9Uvo8iwVA-Y0p4fgCigePAK" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-8c-teacher-sign">
 <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1RH4YOui2IOTZVAViAq3v1pi-ubS98sMa&trim=25" crossorigin="anonymous" style="width:1px; height:1px; opacity:0; position:fixed; pointer-events:none;" alt="preload-class-6b-teacher-sign">
-
+<!-- PART 1 END -->
+<!-- PART 2 START -->
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
   const LOGO_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
+  const LOGO_FALLBACK_URL = "https://lh3.googleusercontent.com/d/1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD";
   const PRINCIPAL_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1BNKX32ikL8Pn5Z5hd14SWmnFI05Qtm_3";
   const CLASS_8A_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1_dKZCtQ1JR2aLH6PoKIiFrs2_kYq7BhM";
   const CLASS_8B_TEACHER_SIGN_URL = "https://wsrv.nl/?url=https://drive.google.com/uc?id=1NskKomTjrfN9aKwY-wkEU204ONZwOtgX";
@@ -803,6 +1719,7 @@
 
   let currentContextKey = '';
   let saveTimer = null;
+  let currentStatusFilter = 'all';
 
   // অনলাইন থেকে আনা হাজিরা তথ্য (ইনপুট ঘর ছাড়াই ক্যাশ ও মার্কশীটে ব্যবহৃত হবে)
   let onlineWorkingDays = '';
@@ -813,6 +1730,31 @@
   let teacherLockedSubjects = new Set();   // যেসব বিষয় subteacher পোর্টালে শিক্ষকের পিন দিয়ে লক করা
   let sessionUnlockedPasswords = {};       // এই সেশনে পাসওয়ার্ড দিয়ে খোলা বিষয়গুলো { subId: verifiedPass }
   let pendingUnlockSubId = null;
+
+  /* =======================================================
+     TOAST NOTIFICATION HELPER
+     ======================================================= */
+  function showToast(message, type = 'info', duration = 3200) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const iconMap = {
+      success: 'fa-circle-check',
+      error: 'fa-circle-exclamation',
+      warning: 'fa-triangle-exclamation',
+      info: 'fa-circle-info'
+    };
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i><span>${escapeHtml(message)}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      setTimeout(() => toast.remove(), 260);
+    }, duration);
+  }
 
   /* =======================================================
      HELPER UTILITIES
@@ -889,6 +1831,28 @@
     };
   }
 
+  function updateStickyContextPill() {
+    const el = document.getElementById('stickyContextText');
+    if (!el) return;
+    const p = getContextParams();
+    el.textContent = `${p.cls} • Sec ${p.sec} • ${p.shift} (${p.year})`;
+  }
+
+  function updateAttStatusBadge() {
+    const badge = document.getElementById('attStatusBadge');
+    if (!badge) return;
+    const hasAttInfo = Boolean((onlineWorkingDays || '').trim() || (onlineHighestAtt || '').trim());
+    if (hasAttInfo) {
+      const parts = [];
+      if (onlineWorkingDays) parts.push(`কর্মদিবস: ${toBnNum(onlineWorkingDays)}`);
+      if (onlineHighestAtt) parts.push(`সর্বোচ্চ: ${toBnNum(onlineHighestAtt)}`);
+      badge.innerHTML = `<i class="fa-solid fa-calendar-check"></i> হাজিরা (${parts.join(' | ')})`;
+      badge.style.display = 'inline-flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
   function isClassEightSectionA(cls, sec) {
     return String(cls || '').trim().toLowerCase() === 'eight' && String(sec || '').trim().toUpperCase() === 'A';
   }
@@ -936,8 +1900,159 @@
       badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${escapeHtml(text)}`;
       badge.style.background = '#ecfdf5';
       badge.style.color = '#047857';
-      badge.style.borderColor = '#a7f3d0';
+      badge.style.borderColor = '#6ee7b7';
     }
+  }
+
+  /* =======================================================
+     UI INTERACTION: EXPAND, JUMP, SEARCH, FILTER & KEYBOARD
+     ======================================================= */
+  function toggleTableExpand() {
+    const wrap = document.getElementById('tableCardWrapper');
+    const btn = document.getElementById('expandTableBtn');
+    if (!wrap || !btn) return;
+    const expanded = wrap.classList.toggle('is-expanded');
+    document.body.style.overflow = expanded ? 'hidden' : '';
+    btn.innerHTML = expanded
+      ? '<i class="fa-solid fa-down-left-and-up-right-to-center"></i> স্বাভাবিক ভিউ (Shrink)'
+      : '<i class="fa-solid fa-up-right-and-down-left-from-center"></i> বড় ভিউ (Expand)';
+  }
+
+  function scrollToSubjectCol(colKey) {
+    const container = document.getElementById('tableScrollContainer');
+    const targetTh = document.querySelector(`#mainTableHead th[data-sub-col="${colKey}"]`);
+    if (!container || !targetTh) return;
+
+    if (colKey === 'live-sum' || colKey === 'live-gpa') {
+      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+      return;
+    }
+
+    const stickyOffset = window.innerWidth >= 769 ? 256 : 80;
+    const leftPos = Math.max(0, targetTh.offsetLeft - stickyOffset);
+    container.scrollTo({ left: leftPos, behavior: 'smooth' });
+  }
+
+  function setStatusFilter(filter) {
+    currentStatusFilter = filter;
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.filter === filter);
+    });
+    applyTableFilter();
+  }
+
+  function clearStudentSearch() {
+    const inp = document.getElementById('studentSearchInput');
+    if (inp) inp.value = '';
+    applyTableFilter();
+    if (inp) inp.focus();
+  }
+
+  function applyTableFilter() {
+    const searchEl = document.getElementById('studentSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const rawQuery = (searchEl?.value || '').trim().toLowerCase();
+    const normQueryDigits = toEnDigits(rawQuery);
+    if (clearBtn) clearBtn.style.display = rawQuery ? 'inline-flex' : 'none';
+
+    const rows = Array.from(document.querySelectorAll('#mainTableBody tr'));
+    let visibleCount = 0;
+
+    rows.forEach(tr => {
+      const roll = toEnDigits(tr.querySelector('.in-roll')?.value || '').trim().toLowerCase();
+      const name = (tr.querySelector('.in-name')?.value || '').trim().toLowerCase();
+      const rowStatus = tr.dataset.rowStatus || 'empty';
+
+      const matchesSearch = !rawQuery || name.includes(rawQuery) || roll.includes(normQueryDigits);
+      const matchesStatus =
+        currentStatusFilter === 'all' ||
+        (currentStatusFilter === 'pass' && rowStatus === 'pass') ||
+        (currentStatusFilter === 'fail' && rowStatus === 'fail') ||
+        (currentStatusFilter === 'absent' && rowStatus === 'absent');
+
+      const show = matchesSearch && matchesStatus;
+      tr.classList.toggle('row-hidden-by-filter', !show);
+      if (show) visibleCount++;
+    });
+
+    const emptyNote = document.getElementById('filterEmptyNote');
+    if (emptyNote) {
+      const hasActiveFilter = Boolean(rawQuery) || currentStatusFilter !== 'all';
+      emptyNote.style.display = (hasActiveFilter && rows.length > 0 && visibleCount === 0) ? 'block' : 'none';
+    }
+  }
+
+  function handleTableKeyNavigation(e) {
+    const target = e.target;
+    if (!target || target.tagName !== 'INPUT') return;
+    if (!['Enter', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+
+    const tr = target.closest('tr');
+    if (!tr) return;
+
+    if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const visibleRows = Array.from(document.querySelectorAll('#mainTableBody tr:not(.row-hidden-by-filter)'));
+      const rowIdx = visibleRows.indexOf(tr);
+      const targetRowIdx = (e.key === 'ArrowUp') ? rowIdx - 1 : rowIdx + 1;
+      if (targetRowIdx < 0 || targetRowIdx >= visibleRows.length) return;
+
+      const sameClass = target.className.split(' ').find(Boolean);
+      const nextTr = visibleRows[targetRowIdx];
+      const nextInp = sameClass ? nextTr.querySelector(`input.${CSS.escape(sameClass)}:not(:disabled)`) : null;
+      if (nextInp) {
+        nextInp.focus();
+        nextInp.select();
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (target.type === 'text') {
+        if (e.key === 'ArrowLeft' && target.selectionStart > 0) return;
+        if (e.key === 'ArrowRight' && target.selectionEnd < target.value.length) return;
+      }
+      const rowInputs = Array.from(tr.querySelectorAll('input:not(:disabled)'));
+      const idx = rowInputs.indexOf(target);
+      const nextIdx = e.key === 'ArrowLeft' ? idx - 1 : idx + 1;
+      if (nextIdx >= 0 && nextIdx < rowInputs.length) {
+        e.preventDefault();
+        rowInputs[nextIdx].focus();
+        rowInputs[nextIdx].select();
+      }
+    }
+  }
+
+  function updateKpiAndFilters() {
+    const evaluated = getActiveEvaluatedStudents();
+    let passCount = 0, failCount = 0, absentCount = 0, aPlusCount = 0;
+
+    evaluated.forEach(st => {
+      if (st.isAbsent) {
+        absentCount++;
+      } else if (st.failedCount > 0) {
+        failCount++;
+      } else {
+        passCount++;
+        if (st.finalGPA >= 5.00) aPlusCount++;
+      }
+    });
+
+    const total = evaluated.length;
+    const examinees = passCount + failCount;
+    const passRate = examinees > 0 ? Math.round((passCount / examinees) * 100) : 0;
+
+    document.getElementById('kpiTotal').textContent = toBnNum(total);
+    document.getElementById('kpiPass').textContent = toBnNum(passCount);
+    document.getElementById('kpiFail').textContent = toBnNum(failCount);
+    document.getElementById('kpiAbsent').textContent = toBnNum(absentCount);
+    document.getElementById('kpiAPlus').textContent = toBnNum(aPlusCount);
+    document.getElementById('kpiPassRate').textContent = `${toBnNum(passRate)}%`;
+
+    const passBar = document.getElementById('kpiPassBar');
+    if (passBar) passBar.style.width = `${passRate}%`;
+
+    applyTableFilter();
   }
 
   /* =======================================================
@@ -1004,9 +2119,9 @@
 
   function handleSubjectLockClick(subId) {
     if (!isSubjectLockedOnPage(subId)) {
-      // আগে থেকেই আনলক করা আছে -> আবার লক করে দেওয়া
       delete sessionUnlockedPasswords[subId];
       applyAllSubjectLockStates();
+      showToast('বিষয়টি পুনরায় লক করা হয়েছে', 'info');
       return;
     }
     openSubjectUnlockModal(subId);
@@ -1016,7 +2131,7 @@
     const subId = document.getElementById('quickUnlockSelect').value;
     if (!subId) return;
     if (!isSubjectLockedOnPage(subId)) {
-      alert('এই বিষয়টি ইতিমধ্যেই এডিটের জন্য খোলা আছে!');
+      showToast('এই বিষয়টি ইতিমধ্যেই এডিটের জন্য খোলা আছে!', 'warning');
       return;
     }
     openSubjectUnlockModal(subId);
@@ -1025,6 +2140,7 @@
   function relockAllSubjects() {
     sessionUnlockedPasswords = {};
     applyAllSubjectLockStates();
+    showToast('সব বিষয় আবার লক করা হয়েছে', 'info');
   }
 
   function openSubjectUnlockModal(subId) {
@@ -1113,14 +2229,13 @@
       sessionUnlockedPasswords[subId] = pass;
       closeSubjectUnlockModal();
       applyAllSubjectLockStates();
+      scrollToSubjectCol(subId);
 
-      // আনলক করা বিষয়ের প্রথম ইনপুট ঘরে ফোকাস করা
       const firstInp = document.querySelector(`#mainTableBody .${subId}-et`);
       if (firstInp) {
-        firstInp.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-        firstInp.focus();
+        setTimeout(() => firstInp.focus(), 200);
       }
-      alert('✅ ' + (data.message || 'বিষয়টি এখন এডিট করতে পারবেন!'));
+      showToast(data.message || 'বিষয়টি এখন এডিট করতে পারবেন!', 'success');
     } catch (err) {
       console.error(err);
       errBox.innerText = '❌ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।';
@@ -1138,10 +2253,26 @@
     migrateLegacyV5IfNeeded();
     loadLastSelectionAndData();
 
+    document.getElementById('mainTableBody').addEventListener('keydown', handleTableKeyNavigation);
+
     document.getElementById('unlockModalPass').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         submitSubjectUnlock();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('subjectUnlockModal');
+        if (modal && modal.classList.contains('open')) {
+          closeSubjectUnlockModal();
+          return;
+        }
+        const wrap = document.getElementById('tableCardWrapper');
+        if (wrap && wrap.classList.contains('is-expanded')) {
+          toggleTableExpand();
+        }
       }
     });
   };
@@ -1238,22 +2369,29 @@
       localStorage.setItem(keyToUse, JSON.stringify(payload));
       localStorage.setItem('itsc_last_selection_v6', JSON.stringify(params));
       updateSaveStatus(`${params.cls} (${params.sec}) সেভ হয়েছে`);
+      updateStickyContextPill();
+      updateAttStatusBadge();
     } catch (err) {
       console.error('localStorage save error:', err);
       updateSaveStatus('লোকাল স্টোরেজ পূর্ণ!', false);
+      showToast('ব্রাউজারের লোকাল স্টোরেজ পূর্ণ হয়ে গেছে—JSON ব্যাকআপ সেভ করে রাখুন।', 'warning', 4500);
     }
   }
 
   function saveDataToCacheDebounced() {
     updateSaveStatus('', true);
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => saveDataToCache(), 350);
+    saveTimer = setTimeout(() => {
+      saveDataToCache();
+      updateKpiAndFilters();
+    }, 300);
   }
 
   function loadCurrentContextData() {
     const params = getContextParams();
     currentContextKey = buildStorageKey(params);
     localStorage.setItem('itsc_last_selection_v6', JSON.stringify(params));
+    updateStickyContextPill();
 
     sessionUnlockedPasswords = {};
     onlineMarksLockActive = false;
@@ -1275,6 +2413,8 @@
         if (Array.isArray(parsed.students) && parsed.students.length > 0) {
           parsed.students.forEach(st => addStudentRow(st));
           applyAllSubjectLockStates();
+          updateAttStatusBadge();
+          updateKpiAndFilters();
           updateSaveStatus(`${params.cls} (${params.sec}) লোড হয়েছে`);
           return;
         }
@@ -1287,6 +2427,8 @@
     onlineHighestAtt = '';
     addMultipleRows(3, false);
     applyAllSubjectLockStates();
+    updateAttStatusBadge();
+    updateKpiAndFilters();
     updateSaveStatus(`${params.cls} (${params.sec}) নতুন তালিকা`);
   }
 
@@ -1314,7 +2456,7 @@
 
     let html = `
       <td><input type="text" class="in-roll" value="${escapeHtml(rollVal)}" oninput="saveDataToCacheDebounced()"></td>
-      <td><input type="text" class="in-name" value="${escapeHtml(nameVal)}" oninput="saveDataToCacheDebounced()"></td>
+      <td><input type="text" class="in-name" value="${escapeHtml(nameVal)}" placeholder="নাম লিখুন" oninput="saveDataToCacheDebounced()"></td>
       <td><input type="text" class="in-fname" value="${escapeHtml(fnameVal)}" oninput="saveDataToCacheDebounced()"></td>
       <td class="border-right-thick"><input type="text" class="in-mname" value="${escapeHtml(mnameVal)}" oninput="saveDataToCacheDebounced()"></td>
     `;
@@ -1329,14 +2471,25 @@
         <td><span class="${sub.id}-tot">-</span></td>
         <td class="border-right-thick"><span class="${sub.id}-gr">${sub.id === 'moral' ? '' : '-'}</span></td>
       `;
+
+      if (sub.id === 'b2') {
+        html += `<td class="comb-preview-td border-right-thick"><span class="comb-badge b-comb-badge">-</span></td>`;
+      }
+      if (sub.id === 'e2') {
+        html += `<td class="comb-preview-td border-right-thick"><span class="comb-badge e-comb-badge">-</span></td>`;
+      }
     });
 
-    html += `<td><button type="button" onclick="deleteStudentRow(this)" title="সারি মুছুন" style="background:#ef4444; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;"><i class="fa-solid fa-trash"></i></button></td>`;
+    html += `
+      <td class="live-sum-td"><span class="row-live-total">-</span></td>
+      <td class="live-gpa-td"><span class="live-gpa-badge absent row-live-gpa">-</span></td>
+      <td class="td-del"><button type="button" class="btn-row-del" onclick="deleteStudentRow(this)" title="সারি মুছুন"><i class="fa-solid fa-trash"></i></button></td>
+    `;
 
     tr.innerHTML = html;
     tbody.appendChild(tr);
 
-    if (data) updateRowSummary(tr.querySelector('.in-roll'));
+    updateRowSummary(tr.querySelector('.in-roll'));
   }
 
   function deleteStudentRow(btn) {
@@ -1346,12 +2499,18 @@
     if (confirm(`রোল ${roll} (${name})-এর সারিটি কি সত্যিই মুছে ফেলতে চান?`)) {
       row.remove();
       saveDataToCache();
+      updateKpiAndFilters();
+      showToast(`রোল ${roll}-এর সারি মুছে ফেলা হয়েছে`, 'warning');
     }
   }
 
   function addMultipleRows(num, shouldSave = true) {
     for (let i = 0; i < num; i++) addStudentRow();
-    if (shouldSave) saveDataToCache();
+    if (shouldSave) {
+      saveDataToCache();
+      updateKpiAndFilters();
+      showToast(`${toBnNum(num)} জন শিক্ষার্থীর নতুন সারি যোগ হয়েছে`, 'success');
+    }
   }
 
   function clearCacheData() {
@@ -1366,11 +2525,14 @@
       document.getElementById('mainTableBody').innerHTML = '';
       addMultipleRows(3, true);
       applyAllSubjectLockStates();
+      updateAttStatusBadge();
+      updateKpiAndFilters();
+      showToast('বর্তমান শাখার ডেটা রিসেট করা হয়েছে', 'warning');
     }
   }
 
   /* =======================================================
-     UNIFIED GRADING & CALCULATION ENGINE
+     UNIFIED GRADING & CALCULATION ENGINE (UNCHANGED)
      ======================================================= */
   function getGrading(percentage) {
     if (percentage >= 80) return { lg: 'A+', gp: 5.00 };
@@ -1447,6 +2609,7 @@
 
   function updateRowSummary(element) {
     const tr = element.closest('tr');
+    if (!tr) return;
     subjectsConfig.forEach(sub => {
       const res = calculateSubject(tr, sub);
       const etEl = tr.querySelector(`.${sub.id}-et`);
@@ -1474,6 +2637,58 @@
         }
       }
     });
+
+    // Update live preview badges (Bangla 1+2, English 1+2, Total, GPA)
+    const ev = evaluateStudentRow(tr);
+
+    const bBadge = tr.querySelector('.b-comb-badge');
+    if (bBadge) {
+      const hasB = ev.results.b1.hasInput || ev.results.b2.hasInput;
+      if (hasB) {
+        bBadge.innerHTML = `${ev.banglaTotal}<small>${ev.banglaRes.lg}</small>`;
+        bBadge.classList.toggle('is-fail', ev.banglaRes.lg === 'F');
+      } else {
+        bBadge.innerHTML = '-';
+        bBadge.classList.remove('is-fail');
+      }
+    }
+
+    const eBadge = tr.querySelector('.e-comb-badge');
+    if (eBadge) {
+      const hasE = ev.results.e1.hasInput || ev.results.e2.hasInput;
+      if (hasE) {
+        eBadge.innerHTML = `${ev.englishTotal}<small>${ev.englishRes.lg}</small>`;
+        eBadge.classList.toggle('is-fail', ev.englishRes.lg === 'F');
+      } else {
+        eBadge.innerHTML = '-';
+        eBadge.classList.remove('is-fail');
+      }
+    }
+
+    const liveTot = tr.querySelector('.row-live-total');
+    if (liveTot) liveTot.textContent = ev.isAbsent ? '-' : ev.grandTotalMarks;
+
+    const liveGpa = tr.querySelector('.row-live-gpa');
+    if (liveGpa) {
+      liveGpa.classList.remove('pass', 'fail', 'absent');
+      if (ev.isEmptyPlaceholder) {
+        liveGpa.textContent = '-';
+        liveGpa.classList.add('absent');
+        tr.dataset.rowStatus = 'empty';
+      } else if (ev.isAbsent) {
+        liveGpa.textContent = 'AB';
+        liveGpa.classList.add('absent');
+        tr.dataset.rowStatus = 'absent';
+      } else if (ev.failedCount > 0) {
+        liveGpa.textContent = `F${ev.failedCount}`;
+        liveGpa.classList.add('fail');
+        tr.dataset.rowStatus = 'fail';
+      } else {
+        liveGpa.textContent = `${ev.finalGPA.toFixed(2)} (${ev.overallLG})`;
+        liveGpa.classList.add('pass');
+        tr.dataset.rowStatus = 'pass';
+      }
+    }
   }
 
   function evaluateStudentRow(row, fallbackIdx = 0) {
@@ -1581,7 +2796,7 @@
   }
 
   /* =======================================================
-     GOOGLE SHEETS CLOUD SYNC FUNCTIONS
+     GOOGLE SHEETS CLOUD SYNC FUNCTIONS (LOGIC UNCHANGED)
      ======================================================= */
   async function pushToGoogleSheet() {
     saveDataToCache();
@@ -1590,12 +2805,12 @@
     const studentsData = collectCurrentStudentsData();
 
     if (!cls || !sec || !shift || !year) {
-      alert("⚠️ অনুগ্রহ করে উপরের শ্রেণি (Class), শাখা (Section), শিফট (Shift) এবং পরীক্ষার সাল সঠিকভাবে পূরণ করুন!");
+      showToast('শ্রেণি, শাখা, শিফট এবং পরীক্ষার সাল সঠিকভাবে পূরণ করুন।', 'warning');
       return;
     }
 
     if (studentsData.length === 0) {
-      alert("টেবিলে কোনো শিক্ষার্থী নেই!");
+      showToast('টেবিলে কোনো শিক্ষার্থী নেই!', 'warning');
       return;
     }
 
@@ -1608,7 +2823,7 @@
     if (enteredPin === null) return;
     const cleanPin = enteredPin.trim();
     if (!cleanPin) {
-      alert("❌ পিন নম্বর দেওয়া আবশ্যক!");
+      showToast('পিন নম্বর দেওয়া আবশ্যক!', 'error');
       return;
     }
 
@@ -1616,7 +2831,7 @@
     const originalHTML = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউড যাচাই হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> যাচাই হচ্ছে...';
     }
 
     try {
@@ -1647,7 +2862,7 @@
         );
 
         if (userConfirmation === null || userConfirmation.trim().toUpperCase() !== confirmKeyword) {
-          alert("⛔ ডেটা পাঠানো বাতিল করা হয়েছে! ক্লাউডের আগের তথ্য সম্পূর্ণ নিরাপদ আছে।");
+          showToast('ডেটা পাঠানো বাতিল করা হয়েছে; আগের তথ্য নিরাপদ আছে।', 'warning');
           return;
         }
       } else {
@@ -1657,7 +2872,7 @@
       }
 
       if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ক্লাউডে পাঠানো হচ্ছে...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> পাঠানো হচ্ছে...';
       }
 
       const res = await fetch(SCRIPT_URL, {
@@ -1675,10 +2890,10 @@
         })
       });
       const data = await res.json();
-      alert(data.message || "✅ সম্পন্ন হয়েছে!");
+      showToast(data.message || 'ক্লাউডে ডেটা পাঠানো সম্পন্ন হয়েছে!', data.status === 'ok' ? 'success' : 'warning', 4200);
     } catch (err) {
       console.error(err);
-      alert("⚠️ ক্লাউড যাচাই বা ডেটা পাঠাতে সমস্যা হয়েছে! নিরাপত্তার স্বার্থে পুশ বাতিল করা হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।");
+      showToast('ক্লাউড যাচাই বা ডেটা পাঠাতে সমস্যা হয়েছে! ইন্টারনেট যাচাই করুন।', 'error', 4500);
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1696,7 +2911,7 @@
     const originalHTML = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> নাম সিঙ্ক হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> সিঙ্ক হচ্ছে...';
     }
 
     try {
@@ -1705,12 +2920,12 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        alert(data.message || "ক্লাউড থেকে নাম আনা যায়নি।");
+        showToast(data.message || 'ক্লাউড থেকে নাম আনা যায়নি।', 'error');
         return;
       }
 
       if (!Array.isArray(data.students) || data.students.length === 0) {
-        alert("ক্লাউডে এই শ্রেণি/শাখার কোনো শিক্ষার্থীর নাম পাওয়া যায়নি।");
+        showToast('ক্লাউডে এই শ্রেণি/শাখার কোনো শিক্ষার্থীর নাম পাওয়া যায়নি।', 'warning');
         return;
       }
 
@@ -1798,11 +3013,12 @@
       finalStudents.forEach(st => addStudentRow(st));
       applyAllSubjectLockStates();
       saveDataToCache();
+      updateKpiAndFilters();
 
-      alert(`✅ সফলভাবে ক্লাউড থেকে ${data.students.length} জন শিক্ষার্থীর নাম সিঙ্ক হয়েছে! (লোকাল নম্বরসমূহ অক্ষত আছে)`);
+      showToast(`${toBnNum(data.students.length)} জন শিক্ষার্থীর নাম সিঙ্ক হয়েছে (নম্বর অক্ষত আছে)`, 'success', 4000);
     } catch (err) {
       console.error(err);
-      alert("ক্লাউড থেকে নাম আনতে সমস্যা হয়েছে! ইন্টারনেট যাচাই করুন।");
+      showToast('ক্লাউড থেকে নাম আনতে সমস্যা হয়েছে! ইন্টারনেট যাচাই করুন।', 'error');
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1820,7 +3036,7 @@
     const originalHTML = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> নম্বর লোড হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
     }
 
     try {
@@ -1829,16 +3045,15 @@
       const data = await res.json();
 
       if (data.status !== 'ok') {
-        alert(data.message || "ডেটা আনা যায়নি।");
+        showToast(data.message || 'ডেটা আনা যায়নি।', 'error');
         return;
       }
 
       if (!Array.isArray(data.students) || data.students.length === 0) {
-        alert("ক্লাউডে এই শ্রেণি/শাখার কোনো ডেটা পাওয়া যায়নি।");
+        showToast('ক্লাউডে এই শ্রেণি/শাখার কোনো ডেটা পাওয়া যায়নি।', 'warning');
         return;
       }
 
-      // আগে থেকে সিঙ্ক করা লোকাল হাজিরা সংরক্ষণ করে রাখা
       const existingAttByNormRoll = new Map();
       document.querySelectorAll('#mainTableBody tr').forEach(row => {
         const normKey = normalizeRollKey(row.querySelector('.in-roll').value);
@@ -1857,7 +3072,6 @@
         onlineHighestAtt = String(data.highestAttendance).trim();
       }
 
-      // অনলাইন থেকে আনা সব বিষয়ের নম্বর লক করে দেওয়া হচ্ছে
       onlineMarksLockActive = true;
       teacherLockedSubjects = new Set(Array.isArray(data.lockedSubjects) ? data.lockedSubjects : []);
       sessionUnlockedPasswords = {};
@@ -1875,11 +3089,13 @@
       });
       applyAllSubjectLockStates();
       saveDataToCache();
+      updateAttStatusBadge();
+      updateKpiAndFilters();
 
-      alert(`🔒 সফলভাবে ${data.students.length} জন শিক্ষার্থীর সর্বশেষ নম্বর লোড হয়েছে এবং সব বিষয় লক অবস্থায় রয়েছে!\n\nকোনো বিষয় এডিট করতে চাইলে সেই বিষয়ের পাসওয়ার্ড দিয়ে আনলক করুন।`);
+      showToast(`🔒 ${toBnNum(data.students.length)} জনের নম্বর লোড হয়েছে (সব বিষয় লক অবস্থায় রয়েছে)`, 'success', 4500);
     } catch (err) {
       console.error(err);
-      alert("অনলাইন থেকে ডেটা আনতে সমস্যা হয়েছে!");
+      showToast('অনলাইন থেকে ডেটা আনতে সমস্যা হয়েছে!', 'error');
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1897,7 +3113,7 @@
     const originalHTML = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> হাজিরা লোড হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> হাজিরা লোড...';
     }
 
     try {
@@ -1921,7 +3137,7 @@
       }
 
       if (!data || data.status !== 'ok') {
-        alert((data && data.message) || "অনলাইন থেকে হাজিরা আনা যায়নি।");
+        showToast((data && data.message) || 'অনলাইন থেকে হাজিরা আনা যায়নি।', 'error');
         return;
       }
 
@@ -1930,7 +3146,7 @@
         : (Array.isArray(data.students) ? data.students : (Array.isArray(data.records) ? data.records : []));
 
       if (rawList.length === 0) {
-        alert("ক্লাউডে এই শ্রেণি/শাখার কোনো হাজিরা পাওয়া যায়নি।");
+        showToast('ক্লাউডে এই শ্রেণি/শাখার কোনো হাজিরা পাওয়া যায়নি।', 'warning');
         return;
       }
 
@@ -1973,6 +3189,7 @@
       });
 
       saveDataToCache();
+      updateAttStatusBadge();
 
       alert(
         `✅ অনলাইন থেকে হাজিরা সফলভাবে সিঙ্ক হয়েছে!\n\n` +
@@ -1982,7 +3199,7 @@
       );
     } catch (err) {
       console.error(err);
-      alert("অনলাইন থেকে হাজিরা আনতে সমস্যা হয়েছে! ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।");
+      showToast('অনলাইন থেকে হাজিরা আনতে সমস্যা হয়েছে! ইন্টারনেট যাচাই করুন।', 'error');
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1992,7 +3209,7 @@
   }
 
   /* =======================================================
-     JSON FILE EXPORT & IMPORT FUNCTIONS
+     JSON FILE EXPORT & IMPORT FUNCTIONS (UNCHANGED)
      ======================================================= */
   function exportDataToJson() {
     saveDataToCache();
@@ -2028,6 +3245,7 @@
       a.remove();
       URL.revokeObjectURL(url);
     }
+    showToast(`ব্যাকআপ ডাউনলোড হয়েছে: ${fileName}`, 'success');
   }
 
   function importDataFromJson(event) {
@@ -2063,13 +3281,15 @@
 
           applyAllSubjectLockStates();
           saveDataToCache(currentContextKey);
-          alert('JSON ফাইল থেকে সকল ডেটা সফলভাবে লোড এবং সংরক্ষণ করা হয়েছে!');
+          updateAttStatusBadge();
+          updateKpiAndFilters();
+          showToast(`JSON ফাইল থেকে ${toBnNum(backup.students.length)} জনের ডেটা লোড হয়েছে!`, 'success');
         } else {
-          alert('ভুল ফাইল ফরম্যাট! অনুগ্রহ করে সঠিক ব্যাকআপ JSON ফাইল নির্বাচন করুন।');
+          showToast('ভুল ফাইল ফরম্যাট! অনুগ্রহ করে সঠিক ব্যাকআপ JSON ফাইল নির্বাচন করুন।', 'error');
         }
       } catch (err) {
         console.error(err);
-        alert('ফাইলটি পড়া যায়নি! এটি সঠিক JSON ফাইল কি না তা যাচাই করুন।');
+        showToast('ফাইলটি পড়া যায়নি! এটি সঠিক JSON ফাইল কি না তা যাচাই করুন।', 'error');
       } finally {
         event.target.value = '';
       }
@@ -2078,7 +3298,7 @@
   }
 
   /* =======================================================
-     PROGRESS REPORT HTML GENERATION & PRINTING
+     PROGRESS REPORT HTML GENERATION & PRINTING (UNCHANGED)
      ======================================================= */
   function generateReportHTML(st, meritMap) {
     const { cls: className, sec: section, shift, year: examYear } = getContextParams();
@@ -2138,16 +3358,17 @@
     const b1Lg = fmtLg(results.b1);
     const banglaCombLg = banglaHasInput ? st.banglaRes.lg : (st.isAbsent ? 'AB' : 'F');
     const englishCombLg = englishHasInput ? st.englishRes.lg : (st.isAbsent ? 'AB' : 'F');
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
 
     return `
       <div class="print-report-wrapper">
-        <img src="${LOGO_URL}" class="pr-watermark" alt="Watermark" crossorigin="anonymous">
+        <img src="${LOGO_URL}" ${logoErrAttr} class="pr-watermark" alt="Watermark" crossorigin="anonymous">
         <div class="pr-content-layer">
           <div class="pr-header-section">
             <div class="pr-header-left">
               <div class="pr-progress-badge">Progress Report</div>
               <div class="pr-class-badge">(Six - Eight)</div>
-              <img src="${LOGO_URL}" alt="Logo" class="pr-logo" crossorigin="anonymous">
+              <img src="${LOGO_URL}" ${logoErrAttr} alt="Logo" class="pr-logo" crossorigin="anonymous">
             </div>
 
             <div class="pr-header-center">
@@ -2315,7 +3536,7 @@
     saveDataToCache();
     const evaluatedList = getActiveEvaluatedStudents();
     if (evaluatedList.length === 0) {
-      alert('প্রিন্ট করার মতো কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।');
+      showToast('প্রিন্ট করার মতো কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।', 'warning');
       return;
     }
 
@@ -2340,20 +3561,20 @@
   function openPopupSafely() {
     const win = window.open('', '_blank');
     if (!win) {
-      alert('⚠️ ব্রাউজার পপ-আপ ব্লক করেছে! অনুগ্রহ করে এই সাইটের জন্য Pop-up Allow করে আবার চেষ্টা করুন।');
+      showToast('ব্রাউজার পপ-আপ ব্লক করেছে! Pop-up Allow করে আবার চেষ্টা করুন।', 'warning', 4500);
       return null;
     }
     return win;
   }
 
   /* =====================================================================
-     MERIT-WISE STUDENT LIST (তম অনুযায়ী ছাত্র তালিকা - Kalpurush Font, Max 2 Pages A4)
+     MERIT-WISE STUDENT LIST (তম অনুযায়ী ছাত্র তালিকা - UNCHANGED)
      ===================================================================== */
   function openStudentMeritList() {
     saveDataToCache();
     const studentsList = getActiveEvaluatedStudents();
     if (studentsList.length === 0) {
-      alert('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।');
+      showToast('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।', 'warning');
       return;
     }
 
@@ -2361,6 +3582,7 @@
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
     const classTeacherSignExtraClass = isClassSixSectionB(className, section) ? ' sign-img-6b' : '';
     const todayStr = toBnNum(new Date().toLocaleDateString('en-GB'));
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
 
     const sorted = [...studentsList].sort((a, b) => {
       const rankGroup = (st) => st.isAbsent ? 2 : (st.failedCount === 0 ? 0 : 1);
@@ -2477,7 +3699,7 @@
           <div class="sheet-border">
             <div class="top-wrap ${shouldFillFullPage ? 'fill-top-wrap' : ''}">
               <div class="inst-header">
-                <img src="${LOGO_URL}" class="inst-logo" alt="Logo" crossorigin="anonymous">
+                <img src="${LOGO_URL}" ${logoErrAttr} class="inst-logo" alt="Logo" crossorigin="anonymous">
                 <div class="inst-center">
                   <div class="inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</div>
                   <div class="inst-address" contenteditable="true">টমছমব্রীজ, কুমিল্লা | বার্ষিক পরীক্ষা - ${escapeHtml(toBnNum(examYear))}</div>
@@ -2547,79 +3769,33 @@
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          body {
-            background: #cbd5e1;
-            color: #0f172a;
-            padding: 15px 0;
-            min-width: 1080px;
-          }
+          body { background: #cbd5e1; color: #0f172a; padding: 15px 0; min-width: 1080px; }
           .toolbar {
-            width: 1050px;
-            margin: 0 auto 14px auto;
-            background: #ffffff;
-            padding: 12px 22px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            width: 1050px; margin: 0 auto 14px auto; background: #ffffff;
+            padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            display: flex; justify-content: space-between; align-items: center;
           }
           .toolbar-info { font-size: 16px; font-weight: 700; color: #1e3a8a; }
           .toolbar-actions { display: flex; gap: 12px; }
-          .btn {
-            padding: 10px 20px; border-radius: 8px; border: none; font-size: 16px;
-            font-weight: 700; cursor: pointer; color: #fff;
-          }
+          .btn { padding: 10px 20px; border-radius: 8px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; color: #fff; }
           .btn-print { background: #1e3a8a; }
           .btn-print:hover { background: #172554; }
-
-          #allPagesWrapper {
-            width: 1050px;
-            margin: 0 auto;
-          }
+          #allPagesWrapper { width: 1050px; margin: 0 auto; }
           .a4-sheet {
-            width: 1050px;
-            height: 1485px;
-            margin: 0 auto 15px auto;
-            background: #ffffff;
-            padding: 22px 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            overflow: hidden;
-            page-break-after: always;
-            page-break-inside: avoid;
+            width: 1050px; height: 1485px; margin: 0 auto 15px auto; background: #ffffff;
+            padding: 22px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden; page-break-after: always; page-break-inside: avoid;
           }
-          .a4-sheet:last-child {
-            page-break-after: auto;
-            margin-bottom: 0;
-          }
+          .a4-sheet:last-child { page-break-after: auto; margin-bottom: 0; }
           .sheet-border {
-            border: 2.5px solid #1e3a8a;
-            padding: 14px 18px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            border: 2.5px solid #1e3a8a; padding: 14px 18px; height: 100%;
+            display: flex; flex-direction: column; justify-content: space-between;
           }
-          .fill-top-wrap {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-          }
-          .fill-table-holder {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            margin-bottom: 4px;
-          }
+          .fill-top-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+          .fill-table-holder { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-bottom: 4px; }
           .inst-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px double #1e3a8a;
-            padding-bottom: 8px;
-            margin-bottom: 8px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 2px double #1e3a8a; padding-bottom: 8px; margin-bottom: 8px;
           }
           .inst-logo { width: 65px; height: 65px; }
           .inst-center { text-align: center; flex: 1; }
@@ -2627,44 +3803,20 @@
           .inst-address { font-size: 15px; color: #334155; font-weight: 600; }
           .badge-row { margin-top: 4px; }
           .title-pill {
-            display: inline-block;
-            background: #1e3a8a;
-            color: #ffffff;
-            padding: 3px 18px;
-            border-radius: 99px;
-            font-size: 16px;
-            font-weight: 700;
+            display: inline-block; background: #1e3a8a; color: #ffffff;
+            padding: 3px 18px; border-radius: 99px; font-size: 16px; font-weight: 700;
           }
           .meta-bar {
-            display: flex;
-            justify-content: space-between;
-            background: #f1f5f9;
-            border: 1.5px solid #64748b;
-            border-radius: 6px;
-            padding: 6px 14px;
-            font-size: 15px;
-            margin-bottom: 8px;
+            display: flex; justify-content: space-between; background: #f1f5f9;
+            border: 1.5px solid #64748b; border-radius: 6px; padding: 6px 14px; font-size: 15px; margin-bottom: 8px;
           }
-          table.merit-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: ${fontSizePx}px;
-          }
-          table.merit-table.stretch-table {
-            flex: 1;
-            height: 100%;
-          }
+          table.merit-table { width: 100%; border-collapse: collapse; font-size: ${fontSizePx}px; }
+          table.merit-table.stretch-table { flex: 1; height: 100%; }
           table.merit-table th, table.merit-table td {
-            border: 1px solid #334155;
-            padding: ${cellPadV}px 5px;
-            text-align: center;
-            line-height: 1.15;
+            border: 1px solid #334155; padding: ${cellPadV}px 5px; text-align: center; line-height: 1.15;
           }
           table.merit-table th {
-            background: #1e293b;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: ${Math.min(fontSizePx + 0.5, 15.5)}px;
+            background: #1e293b; color: #ffffff; font-weight: 700; font-size: ${Math.min(fontSizePx + 0.5, 15.5)}px;
           }
           table.merit-table tbody tr:nth-child(even) { background: #f8fafc; }
           table.merit-table tr.fail-row { background: #fef2f2 !important; }
@@ -2672,82 +3824,32 @@
           .tom-pass { font-weight: 700; color: #1e3a8a; background: #eff6ff; }
           .tom-fail { font-weight: 700; color: #b91c1c; background: #fee2e2; font-family: 'Poppins', 'Kalpurush', sans-serif !important; }
           .tom-absent { font-weight: 700; color: #b45309; background: #fef3c7; }
-
-          .sig-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-top: 28px;
-            text-align: center;
-          }
-          .sig-box {
-            position: relative;
-            border-top: 1.5px dashed #0f172a;
-            padding-top: 5px;
-            font-size: 15px;
-            font-weight: 700;
-          }
+          .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; text-align: center; }
+          .sig-box { position: relative; border-top: 1.5px dashed #0f172a; padding-top: 5px; font-size: 15px; font-weight: 700; }
           .principal-sign-img {
-            position: absolute;
-            bottom: calc(100% + 2px);
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: 150px;
-            max-height: 44px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            pointer-events: none;
-            mix-blend-mode: multiply;
+            position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%);
+            max-width: 150px; max-height: 44px; width: auto; height: auto; object-fit: contain; pointer-events: none; mix-blend-mode: multiply;
           }
-          .principal-sign-img.sign-img-6b {
-            bottom: calc(100% + 1px);
-            max-width: 160px;
-            max-height: 48px;
-          }
+          .principal-sign-img.sign-img-6b { bottom: calc(100% + 1px); max-width: 160px; max-height: 48px; }
           .footer-note {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #475569;
-            border-top: 1px solid #cbd5e1;
-            padding-top: 4px;
-            margin-top: 6px;
-            font-weight: 600;
+            display: flex; justify-content: space-between; font-size: 13px; color: #475569;
+            border-top: 1px solid #cbd5e1; padding-top: 4px; margin-top: 6px; font-weight: 600;
           }
-
           @media print {
             @page { size: A4 portrait; margin: 0mm; }
-            html, body {
-              width: 1050px !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-            }
+            html, body { width: 1050px !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
             .toolbar { display: none !important; }
             #allPagesWrapper { width: 1050px !important; margin: 0 !important; }
-            .a4-sheet {
-              box-shadow: none !important;
-              margin: 0 !important;
-              width: 1050px !important;
-              height: 1485px !important;
-            }
+            .a4-sheet { box-shadow: none !important; margin: 0 !important; width: 1050px !important; height: 1485px !important; }
           }
         </style>
       </head>
       <body>
         <div class="toolbar">
-          <div class="toolbar-info">
-            ✅ মেধাক্রম (তম) অনুযায়ী ছাত্র তালিকা (Kalpurush ফন্ট, সর্বোচ্চ ${toBnNum(maxPages)} পৃষ্ঠায় A4 সেট করা হয়েছে)
-          </div>
-          <div class="toolbar-actions">
-            <button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট করুন (A4)</button>
-          </div>
+          <div class="toolbar-info">✅ মেধাক্রম (তম) অনুযায়ী ছাত্র তালিকা (Kalpurush ফন্ট, সর্বোচ্চ ${toBnNum(maxPages)} পৃষ্ঠায় A4 সেট করা হয়েছে)</div>
+          <div class="toolbar-actions"><button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট করুন (A4)</button></div>
         </div>
-
-        <div id="allPagesWrapper">
-          ${pagesHTML}
-        </div>
+        <div id="allPagesWrapper">${pagesHTML}</div>
       </body>
       </html>
     `);
@@ -2755,19 +3857,20 @@
   }
 
   /* =====================================================================
-     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (পরীক্ষার ফলাফল ও তথ্য বিবরণী — স্পষ্ট ফন্ট ও ঘর)
+     FULL-PAGE FITTED A4 RESULT SUMMARY SHEET (UNCHANGED)
      ===================================================================== */
   function openResultSummarySheet() {
     saveDataToCache();
     const evaluatedList = getActiveEvaluatedStudents();
     if (evaluatedList.length === 0) {
-      alert('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।');
+      showToast('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।', 'warning');
       return;
     }
 
     const { cls: className, sec: section, shift, year: examYear } = getContextParams();
     const classTeacherSignUrl = getClassTeacherSignUrl(className, section);
     const classTeacherSignExtraClass = isClassSixSectionB(className, section) ? ' sign-img-6b' : '';
+    const logoErrAttr = `onerror="this.onerror=null;this.src='${LOGO_FALLBACK_URL}';"`;
 
     const classBnMap = { Six: '৬ষ্ঠ', Seven: '৭ম', Eight: '৮ম' };
     const shiftBnMap = { Joba: 'জবা', Beli: 'বেলি', Bokul: 'বকুল', Shapla: 'শাপলা' };
@@ -2831,14 +3934,12 @@
       }
     });
 
-    // ০৮. বিষয় ভিত্তিক সর্বাধিক ফেলকৃত ৩টি বিষয়
     const topFailSubjects = corePaperMeta
       .map(p => ({ label: p.label, fail: subFailMap[p.id] }))
       .filter(item => item.fail > 0)
       .sort((a, b) => b.fail - a.fail)
       .slice(0, 3);
 
-    // ০৯. মেধা ভিত্তিক ১ম, ২য়, ৩য় স্থান
     const meritTop3 = [...passedList]
       .sort((a, b) => {
         if (b.finalGPA !== a.finalGPA) return b.finalGPA - a.finalGPA;
@@ -2847,17 +3948,10 @@
       })
       .slice(0, 3);
 
-    // ১০. উপস্থিতির ভিত্তিতে ১ম, ২য়, ৩য় স্থান
     const attendanceTop3 = evaluatedList
-      .map(st => ({
-        ...st,
-        attNum: parseFloat(toEnDigits(st.att).trim())
-      }))
+      .map(st => ({ ...st, attNum: parseFloat(toEnDigits(st.att).trim()) }))
       .filter(st => !Number.isNaN(st.attNum) && st.attNum > 0)
-      .sort((a, b) => {
-        if (b.attNum !== a.attNum) return b.attNum - a.attNum;
-        return a.rollNum - b.rollNum;
-      })
+      .sort((a, b) => (b.attNum !== a.attNum ? b.attNum - a.attNum : a.rollNum - b.rollNum))
       .slice(0, 3);
 
     const bn2 = (n) => toBnNum(String(n).padStart(2, '0'));
@@ -2925,679 +4019,160 @@
         <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
         <style>
-          * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            -webkit-font-smoothing: antialiased;
-          }
-          body {
-            background: #cbd5e1;
-            color: #0f172a;
-            padding: 14px 10px 24px;
-          }
-
-          .toolbar {
-            width: 210mm;
-            max-width: 100%;
-            margin: 0 auto 12px auto;
-            background: #ffffff;
-            padding: 12px 18px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-          }
+          * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kalpurush', 'Noto Serif Bengali', sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; -webkit-font-smoothing: antialiased; }
+          body { background: #cbd5e1; color: #0f172a; padding: 14px 10px 24px; }
+          .toolbar { width: 210mm; max-width: 100%; margin: 0 auto 12px auto; background: #ffffff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
           .toolbar-info { font-size: 13.5px; color: #334155; font-weight: 700; }
           .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-          .btn {
-            padding: 9px 16px; border-radius: 8px; border: none; font-size: 14px;
-            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff;
-          }
+          .btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
           .btn:disabled { opacity: 0.65; cursor: not-allowed; }
           .btn-print { background: #1e3a8a; }
           .btn-print:hover { background: #172554; }
           .btn-pdf { background: #dc2626; }
           .btn-pdf:hover { background: #b91c1c; }
-
-          .sheet-scroll-wrap {
-            width: 100%;
-            overflow-x: auto;
-            padding-bottom: 6px;
-          }
-
-          .a4-sheet {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 11mm 13mm 10mm 13mm;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            color: #0f172a;
-          }
-
-          .form-main {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-          }
-
-          /* Header */
-          .form-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #0f172a;
-          }
-          .form-logo {
-            width: 68px;
-            height: 68px;
-            object-fit: contain;
-            flex-shrink: 0;
-          }
-          .form-title-block {
-            text-align: center;
-            line-height: 1.2;
-          }
-          .form-inst-name {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 30px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: 0.2px;
-          }
-          .form-subtitle {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 19.5px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-top: 3px;
-          }
-
-          /* Class / Section / Shift dotted line */
-          .meta-line {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 22px;
-            margin: 2px 0 6px 0;
-          }
-          .meta-field {
-            display: flex;
-            align-items: flex-end;
-            flex: 1;
-            gap: 8px;
-          }
-          .meta-field-label {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            white-space: nowrap;
-            font-size: 15.5px;
-            font-weight: 700;
-            color: #334155;
-          }
-          .meta-dotted {
-            flex: 1;
-            border-bottom: 1.6px dotted #0f172a;
-            text-align: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 18.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            min-height: 24px;
-            line-height: 1.2;
-            padding-bottom: 1px;
-          }
-
-          /* Common Entry Box (Distinctly crisp & clearly separated from labels) */
-          .box {
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            min-height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            padding: 2px 7px;
-            background: #ffffff;
-            line-height: 1.15;
-            letter-spacing: 0.2px;
-          }
-          .box:focus, [contenteditable="true"]:focus {
-            outline: 2px solid #2563eb;
-            background: #eff6ff;
-          }
-
-          /* Section 01-06 + Compact Total Fail Box on the Right */
-          .stat-top-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-          }
-          .stat-list {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .stat-row {
-            display: flex;
-            align-items: center;
-          }
-          .stat-label {
-            width: 248px;
-            flex-shrink: 0;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 600;
-            color: #1e293b;
-          }
-          .stat-single-box {
-            width: 210px;
-            height: 30px;
-          }
-          .stat-triple-box {
-            width: 210px;
-            height: 30px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            background: #ffffff;
-            overflow: hidden;
-          }
-          .stat-triple-cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            border-right: 1.5px solid #0f172a;
-            line-height: 1.15;
-          }
-          .stat-triple-cell:last-child {
-            border-right: none;
-          }
-          .stat-unit {
-            margin-left: 20px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-
-          .total-fail-box {
-            width: 132px;
-            flex-shrink: 0;
-            border: 1.6px solid #0f172a;
-            border-radius: 3px;
-            overflow: hidden;
-            text-align: center;
-            background: #ffffff;
-          }
-          .total-fail-hdr {
-            background: #e2e8f0;
-            border-bottom: 1.5px solid #0f172a;
-            padding: 5px 6px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .total-fail-val {
-            padding: 9px 6px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: #b91c1c;
-            line-height: 1.2;
-          }
-
-          /* Section 07 GPA Row */
-          .gpa-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 2px;
-          }
-          .gpa-label {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .gpa-table {
-            flex: 1;
-            border-collapse: collapse;
-            table-layout: fixed;
-            border: 1.6px solid #0f172a;
-          }
-          .gpa-table td {
-            border: 1.4px solid #0f172a;
-            height: 30px;
-            text-align: center;
-            vertical-align: middle;
-            padding: 1px 3px;
-          }
-          .gpa-table td.gpa-hdr {
-            background: #e2e8f0;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #0f172a;
-          }
-          .gpa-table td.gpa-val {
-            background: #ffffff;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b3d91;
-          }
-
-          /* Section 08 Subject-wise fail (Spacious Teacher Name Boxes) */
-          .subfail-section {
-            display: flex;
-            align-items: flex-start;
-            gap: 6px;
-            margin-top: 2px;
-          }
-          .subfail-title {
-            width: 162px;
-            flex-shrink: 0;
-            padding-top: 6px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: #0f172a;
-            white-space: nowrap;
-          }
-          .subfail-rows {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .subfail-row {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-          }
-          .subfail-ord {
-            width: 56px;
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .subfail-name {
-            width: 102px;
-            min-height: 32px;
-            flex-shrink: 0;
-            justify-content: flex-start;
-            padding-left: 6px;
-            font-size: 15.5px;
-          }
-          .inline-lbl {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #334155;
-            padding: 0 2px;
-          }
-          .subfail-cnt {
-            width: 44px;
-            min-height: 32px;
-            flex-shrink: 0;
-          }
-          .subfail-teacher {
-            flex: 1;
-            min-width: 185px;
-            min-height: 32px;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-
-          /* Section 09 & 10 Headings & Rows */
-          .section-block {
-            margin-top: 4px;
-          }
-          .block-heading {
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 8px;
-            padding-bottom: 2px;
-            border-bottom: 1.5px solid #cbd5e1;
-            display: inline-block;
-          }
-          .rows-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-          }
-          .merit-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-          }
-          .rank-lbl {
-            width: 112px;
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .merit-name {
-            flex: 1;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-          .merit-roll {
-            width: 72px;
-            flex-shrink: 0;
-          }
-          .merit-marks {
-            width: 78px;
-            flex-shrink: 0;
-          }
-          .merit-gpa {
-            width: 68px;
-            flex-shrink: 0;
-          }
-
-          /* Section 10 Attendance position */
-          .att-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-          }
-          .att-name {
-            flex: 1;
-            justify-content: flex-start;
-            padding-left: 8px;
-            font-size: 16.5px;
-          }
-          .att-days-lbl {
-            white-space: nowrap;
-            margin-left: 14px;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-          .att-days {
-            width: 122px;
-            flex-shrink: 0;
-          }
-          .unit-lbl {
-            margin-left: 4px;
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #334155;
-          }
-
-          /* Section 11 Advice & Remarks */
-          .remarks-section {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-top: 6px;
-          }
-          .remarks-label {
-            white-space: nowrap;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15.5px;
-            font-weight: 700;
-            color: #0f172a;
-            padding-top: 4px;
-          }
-          .remarks-box {
-            flex: 1;
-            min-height: 90px;
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            padding: 6px 10px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 16.5px;
-            font-weight: 700;
-            color: #0b3d91;
-            line-height: 1.4;
-            background: #ffffff;
-          }
-
-          /* Bottom Signature Boxes */
-          .bottom-signatures {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 24px;
-            margin-top: 20px;
-          }
-          .sig-card {
-            border: 1.6px solid #0f172a;
-            border-radius: 2px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-          }
-          .sig-card.teacher-card {
-            width: 56%;
-          }
-          .sig-card.sign-date-card {
-            width: 34%;
-          }
-          .sig-card-top {
-            height: 46px;
-            border-bottom: 1.5px solid #0f172a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 2px 10px;
-            font-family: 'Kalpurush', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: #0b3d91;
-            background: #ffffff;
-          }
-          .sig-card-bottom {
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-            background: #f1f5f9;
-          }
-          .class-teacher-sign-img {
-            max-width: 120px;
-            max-height: 40px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            pointer-events: none;
-            mix-blend-mode: multiply;
-          }
-          .class-teacher-sign-img.sign-img-6b {
-            max-width: 132px;
-            max-height: 42px;
-          }
-
-          @page {
-            size: A4 portrait;
-            margin: 0mm;
-          }
-
+          .sheet-scroll-wrap { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+          .a4-sheet { width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff; padding: 11mm 13mm 10mm 13mm; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: space-between; color: #0f172a; }
+          .form-main { display: flex; flex-direction: column; gap: 10px; }
+          .form-header { display: flex; align-items: center; justify-content: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #0f172a; }
+          .form-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
+          .form-title-block { text-align: center; line-height: 1.2; }
+          .form-inst-name { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 30px; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; }
+          .form-subtitle { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 19.5px; font-weight: 700; color: #1e293b; margin-top: 3px; }
+          .meta-line { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 2px 0 6px 0; }
+          .meta-field { display: flex; align-items: flex-end; flex: 1; gap: 8px; }
+          .meta-field-label { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; white-space: nowrap; font-size: 15.5px; font-weight: 700; color: #334155; }
+          .meta-dotted { flex: 1; border-bottom: 1.6px dotted #0f172a; text-align: center; font-family: 'Kalpurush', sans-serif; font-size: 18.5px; font-weight: 700; color: #0b3d91; min-height: 24px; line-height: 1.2; padding-bottom: 1px; }
+          .box { border: 1.6px solid #0f172a; border-radius: 2px; min-height: 30px; display: flex; align-items: center; justify-content: center; font-family: 'Kalpurush', sans-serif; font-size: 17.5px; font-weight: 700; color: #0b3d91; padding: 2px 7px; background: #ffffff; line-height: 1.15; letter-spacing: 0.2px; }
+          .box:focus, [contenteditable="true"]:focus { outline: 2px solid #2563eb; background: #eff6ff; }
+          .stat-top-wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+          .stat-list { display: flex; flex-direction: column; gap: 7px; }
+          .stat-row { display: flex; align-items: center; }
+          .stat-label { width: 248px; flex-shrink: 0; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 600; color: #1e293b; }
+          .stat-single-box { width: 210px; height: 30px; }
+          .stat-triple-box { width: 210px; height: 30px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1.6px solid #0f172a; border-radius: 2px; background: #ffffff; overflow: hidden; }
+          .stat-triple-cell { display: flex; align-items: center; justify-content: center; font-family: 'Kalpurush', sans-serif; font-size: 17.5px; font-weight: 700; color: #0b3d91; border-right: 1.5px solid #0f172a; line-height: 1.15; }
+          .stat-triple-cell:last-child { border-right: none; }
+          .stat-unit { margin-left: 20px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .total-fail-box { width: 132px; flex-shrink: 0; border: 1.6px solid #0f172a; border-radius: 3px; overflow: hidden; text-align: center; background: #ffffff; }
+          .total-fail-hdr { background: #e2e8f0; border-bottom: 1.5px solid #0f172a; padding: 5px 6px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 700; color: #0f172a; }
+          .total-fail-val { padding: 9px 6px; font-family: 'Kalpurush', sans-serif; font-size: 20px; font-weight: 700; color: #b91c1c; line-height: 1.2; }
+          .gpa-row { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+          .gpa-label { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 700; color: #0f172a; }
+          .gpa-table { flex: 1; border-collapse: collapse; table-layout: fixed; border: 1.6px solid #0f172a; }
+          .gpa-table td { border: 1.4px solid #0f172a; height: 30px; text-align: center; vertical-align: middle; padding: 1px 3px; }
+          .gpa-table td.gpa-hdr { background: #e2e8f0; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 700; color: #0f172a; }
+          .gpa-table td.gpa-val { background: #ffffff; font-family: 'Kalpurush', sans-serif; font-size: 17.5px; font-weight: 700; color: #0b3d91; }
+          .subfail-section { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; }
+          .subfail-title { width: 162px; flex-shrink: 0; padding-top: 6px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14px; font-weight: 700; color: #0f172a; white-space: nowrap; }
+          .subfail-rows { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+          .subfail-row { display: flex; align-items: center; gap: 4px; }
+          .subfail-ord { width: 56px; flex-shrink: 0; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14px; font-weight: 600; color: #334155; }
+          .subfail-name { width: 102px; min-height: 32px; flex-shrink: 0; justify-content: flex-start; padding-left: 6px; font-size: 15.5px; }
+          .inline-lbl { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 13.5px; font-weight: 600; color: #334155; padding: 0 2px; }
+          .subfail-cnt { width: 44px; min-height: 32px; flex-shrink: 0; }
+          .subfail-teacher { flex: 1; min-width: 185px; min-height: 32px; justify-content: flex-start; padding-left: 8px; font-size: 16.5px; }
+          .section-block { margin-top: 4px; }
+          .block-heading { font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px; padding-bottom: 2px; border-bottom: 1.5px solid #cbd5e1; display: inline-block; }
+          .rows-stack { display: flex; flex-direction: column; gap: 7px; }
+          .merit-row, .att-row { display: flex; align-items: center; gap: 6px; }
+          .rank-lbl { width: 112px; flex-shrink: 0; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .merit-name, .att-name { flex: 1; justify-content: flex-start; padding-left: 8px; font-size: 16.5px; }
+          .merit-roll { width: 72px; flex-shrink: 0; }
+          .merit-marks { width: 78px; flex-shrink: 0; }
+          .merit-gpa { width: 68px; flex-shrink: 0; }
+          .att-days-lbl { white-space: nowrap; margin-left: 14px; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .att-days { width: 122px; flex-shrink: 0; }
+          .unit-lbl { margin-left: 4px; white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 14.5px; font-weight: 600; color: #334155; }
+          .remarks-section { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
+          .remarks-label { white-space: nowrap; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15.5px; font-weight: 700; color: #0f172a; padding-top: 4px; }
+          .remarks-box { flex: 1; min-height: 90px; border: 1.6px solid #0f172a; border-radius: 2px; padding: 6px 10px; font-family: 'Kalpurush', sans-serif; font-size: 16.5px; font-weight: 700; color: #0b3d91; line-height: 1.4; background: #ffffff; }
+          .bottom-signatures { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 20px; }
+          .sig-card { border: 1.6px solid #0f172a; border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; }
+          .sig-card.teacher-card { width: 56%; }
+          .sig-card.sign-date-card { width: 34%; }
+          .sig-card-top { height: 46px; border-bottom: 1.5px solid #0f172a; display: flex; align-items: center; justify-content: center; position: relative; padding: 2px 10px; font-family: 'Kalpurush', sans-serif; font-size: 18px; font-weight: 700; color: #0b3d91; background: #ffffff; }
+          .sig-card-bottom { height: 30px; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif Bengali', 'Kalpurush', serif; font-size: 15px; font-weight: 700; color: #0f172a; background: #f1f5f9; }
+          .class-teacher-sign-img { max-width: 120px; max-height: 40px; width: auto; height: auto; object-fit: contain; pointer-events: none; mix-blend-mode: multiply; }
+          .class-teacher-sign-img.sign-img-6b { max-width: 132px; max-height: 42px; }
+          @page { size: A4 portrait; margin: 0mm; }
           @media print {
-            html, body {
-              width: 210mm !important;
-              min-width: 0 !important;
-              height: auto !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-              overflow: visible !important;
-            }
+            html, body { width: 210mm !important; min-width: 0 !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
             .toolbar { display: none !important; }
-            .sheet-scroll-wrap {
-              overflow: visible !important;
-              padding: 0 !important;
-            }
-            .a4-sheet {
-              width: 210mm !important;
-              min-height: 296mm !important;
-              box-shadow: none !important;
-              margin: 0 !important;
-              padding: 10mm 13mm 10mm 13mm !important;
-            }
+            .sheet-scroll-wrap { overflow: visible !important; padding: 0 !important; }
+            .a4-sheet { width: 210mm !important; min-height: 296mm !important; box-shadow: none !important; margin: 0 !important; padding: 10mm 13mm 10mm 13mm !important; }
           }
         </style>
       </head>
       <body>
         <div class="toolbar">
-          <div class="toolbar-info">
-            ✅ পরীক্ষার ফলাফল ও তথ্য বিবরণী (A4 ফরম্যাট — যেকোনো ঘরে ক্লিক করে সরাসরি এডিট করা যাবে)
-          </div>
+          <div class="toolbar-info">✅ পরীক্ষার ফলাফল ও তথ্য বিবরণী (A4 ফরম্যাট — যেকোনো ঘরে ক্লিক করে সরাসরি এডিট করা যাবে)</div>
           <div class="toolbar-actions">
             <button class="btn btn-print" onclick="window.print()">🖨️ প্রিন্ট / Save as PDF (A4)</button>
             <button class="btn btn-pdf" id="pdfBtn" onclick="downloadPDF()">📥 সরাসরি PDF ডাউনলোড</button>
           </div>
         </div>
-
         <div class="sheet-scroll-wrap">
           <div class="a4-sheet" id="summarySheetArea">
             <div class="form-main">
-              <!-- শিরোনাম -->
               <div class="form-header">
-                <img src="${LOGO_URL}" class="form-logo" alt="Logo" crossorigin="anonymous">
+                <img src="${LOGO_URL}" ${logoErrAttr} class="form-logo" alt="Logo" crossorigin="anonymous">
                 <div class="form-title-block">
                   <div class="form-inst-name" contenteditable="true">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
                   <div class="form-subtitle" contenteditable="true">পরীক্ষার ফলাফল ও তথ্য বিবরণী</div>
                 </div>
               </div>
-
-              <!-- শ্রেণি / শাখা / শিফট -->
               <div class="meta-line">
-                <div class="meta-field">
-                  <span class="meta-field-label">শ্রেণি:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span>
-                </div>
-                <div class="meta-field">
-                  <span class="meta-field-label">শাখা:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span>
-                </div>
-                <div class="meta-field">
-                  <span class="meta-field-label">শিফট:</span>
-                  <span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span>
-                </div>
+                <div class="meta-field"><span class="meta-field-label">শ্রেণি:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(classBn)}</span></div>
+                <div class="meta-field"><span class="meta-field-label">শাখা:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(section)}</span></div>
+                <div class="meta-field"><span class="meta-field-label">শিফট:</span><span class="meta-dotted" contenteditable="true">${escapeHtml(shiftBn)}</span></div>
               </div>
-
-              <!-- ০১ - ০৬ ও ডানে ছোট করে মোট ফেল -->
               <div class="stat-top-wrap">
                 <div class="stat-list">
-                  <div class="stat-row">
-                    <span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
-                  <div class="stat-row">
-                    <span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
-                  <div class="stat-row">
-                    <span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span>
-                    <div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div>
-                    <span class="stat-unit">জন</span>
-                  </div>
-
+                  <div class="stat-row"><span class="stat-label">০১. শ্রেণিতে মোট শিক্ষার্থী সংখ্যা:</span><div class="box stat-single-box" contenteditable="true">${bn2(totalStudents)}</div><span class="stat-unit">জন</span></div>
+                  <div class="stat-row"><span class="stat-label">০২. পরীক্ষায় অংশগ্রহণ করেছে:</span><div class="box stat-single-box" contenteditable="true">${bn2(totalExaminees)}</div><span class="stat-unit">জন</span></div>
+                  <div class="stat-row"><span class="stat-label">০৩. সব বিষয়ে পাশ করেছে:</span><div class="box stat-single-box" contenteditable="true">${bn2(overallPassCount)}</div><span class="stat-unit">জন</span></div>
                   <div class="stat-row">
                     <span class="stat-label">০৪. এক/দুই/তিন বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[1])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[2])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[3])}</div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
-
                   <div class="stat-row">
                     <span class="stat-label">০৫. চার/পাঁচ/ছয় বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[4])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[5])}</div>
                       <div class="stat-triple-cell" contenteditable="true">${bn2(failBucket[6])}</div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
-
                   <div class="stat-row">
                     <span class="stat-label">০৬. সব বিষয়ে ফেল করেছে:</span>
                     <div class="stat-triple-box">
                       <div class="stat-triple-cell" contenteditable="true">${failBucket.all > 0 ? bn2(failBucket.all) : ''}</div>
                       <div class="stat-triple-cell" contenteditable="true"></div>
                       <div class="stat-triple-cell" contenteditable="true"></div>
-                    </div>
-                    <span class="stat-unit">জন</span>
+                    </div><span class="stat-unit">জন</span>
                   </div>
                 </div>
-
                 <div class="total-fail-box">
                   <div class="total-fail-hdr">মোট ফেল</div>
                   <div class="total-fail-val" contenteditable="true">${bn2(overallFailCount)} জন</div>
                 </div>
               </div>
-
-              <!-- ০৭. জিপিএ-এর হিসাব -->
               <div class="gpa-row">
                 <span class="gpa-label">০৭. জিপিএ-এর হিসাব:</span>
                 <table class="gpa-table">
                   <tr>
-                    <td class="gpa-hdr">৫.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
-                    <td class="gpa-hdr">৪.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
-                    <td class="gpa-hdr">৩.৫০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
-                    <td class="gpa-hdr">৩.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
-                    <td class="gpa-hdr">২.০০</td>
-                    <td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
+                    <td class="gpa-hdr">৫.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['5.00'])}</td>
+                    <td class="gpa-hdr">৪.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['4.00'])}</td>
+                    <td class="gpa-hdr">৩.৫০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.50'])}</td>
+                    <td class="gpa-hdr">৩.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['3.00'])}</td>
+                    <td class="gpa-hdr">২.০০</td><td class="gpa-val" contenteditable="true">${bn2(gpaDist['2.00'])}</td>
                   </tr>
                 </table>
               </div>
-
-              <!-- ০৮. বিষয় ভিত্তিক ফেল করেছে -->
               <div class="subfail-section">
                 <span class="subfail-title">০৮. বিষয় ভিত্তিক ফেল করেছে:</span>
                 <div class="subfail-rows">
@@ -3606,8 +4181,6 @@
                   ${failSubRow(2, '৩য় বিষয়:')}
                 </div>
               </div>
-
-              <!-- ০৯. মেধা ভিত্তিক অবস্থান -->
               <div class="section-block">
                 <div class="block-heading">০৯. মেধা ভিত্তিক অবস্থান</div>
                 <div class="rows-stack">
@@ -3616,8 +4189,6 @@
                   ${meritRow(2, 'তৃতীয় স্থান : নাম')}
                 </div>
               </div>
-
-              <!-- ১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান -->
               <div class="section-block">
                 <div class="block-heading">১০. উপস্থিতির ভিত্তিতে অর্জিত অবস্থান</div>
                 <div class="rows-stack">
@@ -3626,15 +4197,11 @@
                   ${attRow(2, 'তৃতীয় স্থান : নাম')}
                 </div>
               </div>
-
-              <!-- ১১. পরামর্শ ও মন্তব্য -->
               <div class="remarks-section">
                 <span class="remarks-label">১১. পরামর্শ ও মন্তব্য:</span>
                 <div class="remarks-box" contenteditable="true"></div>
               </div>
             </div>
-
-            <!-- নিচের স্বাক্ষর ও শ্রেণি শিক্ষকের নাম -->
             <div class="bottom-signatures">
               <div class="sig-card teacher-card">
                 <div class="sig-card-top" contenteditable="true"></div>
@@ -3647,34 +4214,22 @@
             </div>
           </div>
         </div>
-
         <script>
           async function downloadPDF() {
             const btn = document.getElementById('pdfBtn');
             btn.innerText = '⏳ জেনারেট হচ্ছে...';
             btn.disabled = true;
-
             try {
-              if (document.fonts && document.fonts.ready) {
-                await document.fonts.ready;
-              }
+              if (document.fonts && document.fonts.ready) await document.fonts.ready;
               const element = document.getElementById('summarySheetArea');
-              const opt = {
+              await html2pdf().set({
                 margin: 0,
                 filename: 'Result_Summary_${safeFilePart(className)}_${safeFilePart(section)}_${safeFilePart(examYear)}.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                  scale: 2,
-                  useCORS: true,
-                  allowTaint: false,
-                  scrollX: 0,
-                  scrollY: 0
-                },
+                html2canvas: { scale: 2, useCORS: true, allowTaint: false, scrollX: 0, scrollY: 0 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                 pagebreak: { mode: ['avoid-all'] }
-              };
-
-              await html2pdf().set(opt).from(element).save();
+              }).from(element).save();
             } catch (err) {
               console.error(err);
               alert('সরাসরি PDF তৈরিতে সমস্যা হয়েছে। অনুগ্রহ করে "প্রিন্ট / Save as PDF (A4)" বাটন ব্যবহার করুন।');
@@ -3691,13 +4246,13 @@
   }
 
   /* =====================================================================
-     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস — 100% Landscape Fit & Readable Print)
+     SMART TABULATION SHEET (এক নজরে সকল শিক্ষার্থীর মার্কস - UNCHANGED)
      ===================================================================== */
   function openPosterSummaryView() {
     saveDataToCache();
     const evaluatedList = getActiveEvaluatedStudents();
     if (evaluatedList.length === 0) {
-      alert('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।');
+      showToast('দয়া করে অন্তত একজন শিক্ষার্থীর তথ্য ইনপুট দিন।', 'warning');
       return;
     }
 
@@ -3784,104 +4339,26 @@
         <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
         <style>
           @page { size: landscape; margin: 4mm; }
-          * {
-            box-sizing: border-box;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          html, body {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
-            color: #1e293b;
-            background: #f8fafc;
-          }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          html, body { width: 100%; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; color: #1e293b; background: #f8fafc; }
           body { padding: 12px; }
-          .sheet-container {
-            width: 100%;
-            background: #fff;
-            padding: 12px 14px;
-            border-radius: 10px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border: 1px solid #e2e8f0;
-          }
-          .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #1e3a8a;
-          }
+          .sheet-container { width: 100%; background: #fff; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+          .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #1e3a8a; }
           .header-left { text-align: left; }
           .header h1 { margin: 0; font-size: 20px; color: #1e3a8a; font-weight: 800; line-height: 1.2; }
           .header h2 { margin: 2px 0 0 0; font-size: 12.5px; color: #475569; font-weight: 600; line-height: 1.2; }
           .info-badges { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
-          .badge {
-            background: #e0e7ff;
-            color: #1e3a8a;
-            padding: 3px 11px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #c7d2fe;
-          }
-          .poster-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 11px;
-            text-align: center;
-            margin-bottom: 12px;
-          }
+          .badge { background: #e0e7ff; color: #1e3a8a; padding: 3px 11px; border-radius: 14px; font-size: 12px; font-weight: 700; border: 1px solid #c7d2fe; }
+          .poster-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; text-align: center; margin-bottom: 12px; }
           .poster-table thead { display: table-header-group; }
           .poster-table tr { page-break-inside: avoid; break-inside: avoid; }
-          .poster-table th, .poster-table td {
-            border: 1px solid #94a3b8;
-            padding: 4.5px 1px;
-            vertical-align: middle;
-            line-height: 1.25;
-            overflow: hidden;
-          }
-          .poster-table thead th {
-            background: #1e293b;
-            color: #f8fafc;
-            font-weight: 700;
-            font-size: 10.5px;
-            padding: 6px 2px;
-            line-height: 1.35;
-            border: 1px solid #475569;
-            overflow: visible;
-            white-space: nowrap;
-          }
-          .poster-table thead th.th-wrap {
-            white-space: normal;
-            font-size: 9.5px;
-            line-height: 1.28;
-            padding: 5px 1px;
-          }
-          .poster-table thead tr:nth-child(2) th {
-            background: #334155;
-            font-size: 9.5px;
-            color: #e2e8f0;
-            padding: 3.5px 0.5px;
-            line-height: 1.25;
-          }
+          .poster-table th, .poster-table td { border: 1px solid #94a3b8; padding: 4.5px 1px; vertical-align: middle; line-height: 1.25; overflow: hidden; }
+          .poster-table thead th { background: #1e293b; color: #f8fafc; font-weight: 700; font-size: 10.5px; padding: 6px 2px; line-height: 1.35; border: 1px solid #475569; overflow: visible; white-space: nowrap; }
+          .poster-table thead th.th-wrap { white-space: normal; font-size: 9.5px; line-height: 1.28; padding: 5px 1px; }
+          .poster-table thead tr:nth-child(2) th { background: #334155; font-size: 9.5px; color: #e2e8f0; padding: 3.5px 0.5px; line-height: 1.25; }
           .poster-table tbody tr:nth-child(even) { background-color: #f1f5f9; }
           .poster-table tbody tr:hover { background-color: #e2e8f0; }
-          .poster-table td.name-col {
-            text-align: left;
-            padding-left: 4px;
-            padding-right: 3px;
-            font-size: 11px;
-            font-weight: 600;
-            line-height: 1.2;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-          }
+          .poster-table td.name-col { text-align: left; padding-left: 4px; padding-right: 3px; font-size: 11px; font-weight: 600; line-height: 1.2; word-break: break-word; overflow-wrap: anywhere; }
           .poster-table td.comb-cell { background: #e0e7ff; line-height: 1.1; }
           .poster-table td.moral-col { background: #f3e8ff; color: #581c87; }
           .comb-gr { display: block; font-size: 9px; font-weight: 700; line-height: 1.05; }
@@ -3890,88 +4367,22 @@
           .subject-divider { border-right: 2px solid #334155 !important; }
           .print-btn-container { text-align: center; margin: 14px 0 4px 0; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
           .print-hint { font-size: 12.5px; font-weight: 600; color: #334155; }
-          .print-btn {
-            background: #4f46e5;
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
-          }
+          .print-btn { background: #4f46e5; color: white; border: none; padding: 10px 22px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3); }
           .print-btn:hover { background: #4338ca; }
-
           @media print {
-            html, body {
-              width: 100% !important;
-              background: #fff !important;
-              padding: 0 !important;
-              margin: 0 !important;
-            }
-            .sheet-container {
-              width: 100% !important;
-              padding: 0 !important;
-              box-shadow: none !important;
-              border: none !important;
-              border-radius: 0 !important;
-            }
-            .header {
-              margin-bottom: 6px !important;
-              padding-bottom: 4px !important;
-              border-bottom: 1.5px solid #000 !important;
-            }
+            html, body { width: 100% !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
+            .sheet-container { width: 100% !important; padding: 0 !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            .header { margin-bottom: 6px !important; padding-bottom: 4px !important; border-bottom: 1.5px solid #000 !important; }
             .header h1 { font-size: 16px !important; color: #000 !important; }
             .header h2 { font-size: 11px !important; color: #111 !important; }
-            .badge {
-              font-size: 10px !important;
-              padding: 2px 8px !important;
-              background: #e2e8f0 !important;
-              color: #000 !important;
-              border: 1px solid #475569 !important;
-            }
+            .badge { font-size: 10px !important; padding: 2px 8px !important; background: #e2e8f0 !important; color: #000 !important; border: 1px solid #475569 !important; }
             .print-btn-container { display: none !important; }
-            .poster-table {
-              width: 100% !important;
-              table-layout: fixed !important;
-              font-size: 9.8px !important;
-              margin-bottom: 0 !important;
-            }
-            .poster-table th, .poster-table td {
-              border: 0.8px solid #000 !important;
-              padding: 4px 0.5px !important;
-              line-height: 1.22 !important;
-            }
-            .poster-table thead th {
-              background: #e2e8f0 !important;
-              color: #000 !important;
-              font-size: 9px !important;
-              padding: 4.5px 1px !important;
-              line-height: 1.32 !important;
-              border: 0.8px solid #000 !important;
-              overflow: visible !important;
-              white-space: nowrap !important;
-            }
-            .poster-table thead th.th-wrap {
-              white-space: normal !important;
-              font-size: 8.2px !important;
-              line-height: 1.25 !important;
-              padding: 4px 0.5px !important;
-            }
-            .poster-table thead tr:nth-child(2) th {
-              background: #f1f5f9 !important;
-              color: #000 !important;
-              font-size: 8.4px !important;
-              padding: 2.8px 0.5px !important;
-              line-height: 1.22 !important;
-            }
-            .poster-table td.name-col {
-              font-size: 10.5px !important;
-              padding-left: 3px !important;
-              padding-right: 2px !important;
-              line-height: 1.2 !important;
-            }
+            .poster-table { width: 100% !important; table-layout: fixed !important; font-size: 9.8px !important; margin-bottom: 0 !important; }
+            .poster-table th, .poster-table td { border: 0.8px solid #000 !important; padding: 4px 0.5px !important; line-height: 1.22 !important; }
+            .poster-table thead th { background: #e2e8f0 !important; color: #000 !important; font-size: 9px !important; padding: 4.5px 1px !important; line-height: 1.32 !important; border: 0.8px solid #000 !important; overflow: visible !important; white-space: nowrap !important; }
+            .poster-table thead th.th-wrap { white-space: normal !important; font-size: 8.2px !important; line-height: 1.25 !important; padding: 4px 0.5px !important; }
+            .poster-table thead tr:nth-child(2) th { background: #f1f5f9 !important; color: #000 !important; font-size: 8.4px !important; padding: 2.8px 0.5px !important; line-height: 1.22 !important; }
+            .poster-table td.name-col { font-size: 10.5px !important; padding-left: 3px !important; padding-right: 2px !important; line-height: 1.2 !important; }
             .poster-table td.comb-cell { background: #e0e7ff !important; }
             .poster-table td.moral-col { background: #f3e8ff !important; color: #000 !important; }
             .comb-gr { font-size: 8.5px !important; }
@@ -4055,3 +4466,4 @@
 <script src="portal-control.js" data-page="generator"></script>
 </body>
 </html>
+<!-- PART 2 END -->
