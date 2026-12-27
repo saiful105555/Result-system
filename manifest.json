@@ -1,0 +1,33 @@
+{
+  "id": "./index.html",
+  "name": "ইবনে তাইমিয়া স্কুল এন্ড কলেজ — রেজাল্ট সিস্টেম",
+  "short_name": "ITSC রেজাল্ট",
+  "description": "ইবনে তাইমিয়া স্কুল এন্ড কলেজের অটোমেটিক রেজাল্ট, নম্বর এন্ট্রি ও হাজিরা পোর্টাল",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d3b66",
+  "theme_color": "#0d3b66",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=512&h=512&fit=contain&bg=ffffff&output=png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=512&h=512&fit=contain&bg=ffffff&output=png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
