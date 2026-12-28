@@ -541,4 +541,264 @@
                 </span>
                 <span class="sheet-tag" id="activeSheetTag">
                     <i class="fa-solid fa-table"></i> ট্যাব: Eight_A_Joba_2026
+                </span>
+            </div>
+        </header>
+
+        <section class="stats-grid no-print">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <span id="statContextLabel">নির্বাচিত শাখায় মোট</span>
+                    <strong id="statTotal">০</strong>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="stat-info">
+                    <span>পিতা-মাতার নাম সম্পূর্ণ</span>
+                    <strong id="statComplete">০</strong>
+                </div>
+            </div>
+            <div class="stat-card rose">
+                <div class="stat-icon"><i class="fa-solid fa-user-pen"></i></div>
+                <div class="stat-info">
+                    <span>তথ্য আপডেট বাকি</span>
+                    <strong id="statIncomplete">০</strong>
+                </div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-icon"><i class="fa-solid fa-hashtag"></i></div>
+                <div class="stat-info">
+                    <span>পরবর্তী সাজেশন রোল</span>
+                    <strong id="statNextRoll">১</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card no-print">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-user-plus"></i> <span id="formTitle">নতুন ছাত্রের তথ্য এন্ট্রি / আপডেট</span></h2>
+                <span id="editBadge" style="display:none; background:#fef3c7; color:#b45309; padding:4px 12px; border-radius:20px; font-size:0.84rem; font-weight:700;">
+                    <i class="fa-solid fa-pen"></i> এডিট মোড চালু (রোল নম্বরসহ আপডেট হবে)
+                </span>
+            </div>
+
+            <div class="notice-strip" id="fallbackNotice"></div>
+
+            <!-- Context Selector matching Result System tab names -->
+            <div class="context-bar">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-sun"></i> শিফট (Shift)</label>
+                    <select id="ctxShift" class="form-control" onchange="handleContextChange()">
+                        <option value="Joba" selected>জবা শিফট (Joba)</option>
+                        <option value="Beli">বেলি শিফট (Beli)</option>
+                        <option value="Bokul">বকুল শিফট (Bokul)</option>
+                        <option value="Shapla">শাপলা শিফট (Shapla)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-chalkboard"></i> শ্রেণি (Class)</label>
+                    <select id="ctxClass" class="form-control" onchange="handleContextChange()">
+                        <option value="Six">৬ষ্ঠ শ্রেণি (Six)</option>
+                        <option value="Seven">৭ম শ্রেণি (Seven)</option>
+                        <option value="Eight" selected>৮ম শ্রেণি (Eight)</option>
+                        <option value="Nine">৯ম শ্রেণি (Nine)</option>
+                        <option value="Ten">১০ম শ্রেণি (Ten)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-code-branch"></i> শাখা (Section)</label>
+                    <select id="ctxSection" class="form-control" onchange="handleContextChange()">
+                        <option value="A" selected>শাখা - A</option>
+                        <option value="B">শাখা - B</option>
+                        <option value="C">শাখা - C</option>
+                        <option value="D">শাখা - D</option>
+                        <option value="E">শাখা - E</option>
+                        <option value="F">শাখা - F</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar"></i> পরীক্ষার সাল (Year)</label>
+                    <select id="ctxYear" class="form-control" onchange="handleContextChange()">
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                    </select>
+                </div>
+
+                <div>
+                    <button type="button" class="btn btn-sky" style="width:100%;" id="loadCloudBtn" onclick="loadFromGoogleSheet(true)">
+                        <i class="fa-solid fa-rotate"></i> শিট থেকে লোড
+                    </button>
+                </div>
+            </div>
+
+            <form id="studentForm" onsubmit="saveStudent(event)">
+                <input type="hidden" id="editOriginalRoll">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>রোল নং <span class="req">*</span></label>
+                        <input type="number" id="stuRoll" class="form-control" min="1" placeholder="যেমন: 1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ছাত্রের নাম (শিটে যাবে) <span class="req">*</span></label>
+                        <input type="text" id="stuNameBn" class="form-control" placeholder="পূর্ণ নাম লিখুন" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>পিতার নাম (শিটে যাবে)</label>
+                        <input type="text" id="stuFather" class="form-control" placeholder="পিতার নাম লিখুন">
+                    </div>
+
+                    <div class="form-group">
+                        <label>মাতার নাম (শিটে যাবে)</label>
+                        <input type="text" id="stuMother" class="form-control" placeholder="মাতার নাম লিখুন">
+                    </div>
+
+                    <div class="form-group">
+                        <label>নাম (ইংরেজিতে - ঐচ্ছিক)</label>
+                        <input type="text" id="stuNameEn" class="form-control" placeholder="Full Name in English">
+                    </div>
+
+                    <div class="form-group">
+                        <label>অভিভাবকের মোবাইল</label>
+                        <input type="tel" id="stuPhone" class="form-control" placeholder="01XXXXXXXXX">
+                    </div>
+
+                    <div class="form-group" id="groupFieldWrap">
+                        <label>বিভাগ (৯ম–১০ম শ্রেণি)</label>
+                        <select id="stuGroup" class="form-control">
+                            <option value="সাধারণ">সাধারণ</option>
+                            <option value="বিজ্ঞান">বিজ্ঞান</option>
+                            <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
+                            <option value="মানবিক">মানবিক</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="optSubjectWrap">
+                        <label>৪র্থ বিষয় (ঐচ্ছিক)</label>
+                        <select id="stuOptSubject" class="form-control">
+                            <option value="প্রযোজ্য নয়">প্রযোজ্য নয়</option>
+                            <option value="উচ্চতর গণিত">উচ্চতর গণিত</option>
+                            <option value="জীববিজ্ঞান">জীববিজ্ঞান</option>
+                            <option value="কৃষি শিক্ষা">কৃষি শিক্ষা</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>জন্ম তারিখ</label>
+                        <input type="date" id="stuDob" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>রক্তের গ্রুপ</label>
+                        <select id="stuBlood" class="form-control">
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>বর্তমান ঠিকানা</label>
+                        <input type="text" id="stuAddress" class="form-control" placeholder="বাসা/গ্রাম, রোড, এলাকা, কুমিল্লা">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> সংরক্ষণ ও গুগল শিটে পাঠান
+                    </button>
+                    <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="resetForm()">
+                        <i class="fa-solid fa-xmark"></i> বাতিল করুন
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="clearInputsOnly()">
+                        <i class="fa-solid fa-eraser"></i> ফর্ম ক্লিয়ার
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="print-only-header">
+                <h2>ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</h2>
+                <p>১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</p>
+                <p><strong id="printMetaTitle">ছাত্রদের তথ্যের তালিকা</strong></p>
+            </div>
+
+            <div class="card-header no-print">
+                <h2><i class="fa-solid fa-table-list"></i> এন্ট্রিকৃত ছাত্রদের তালিকা</h2>
+                <div class="view-toggle">
+                    <button type="button" id="btnFilterAll" class="active" onclick="setListFilter('all')">সব</button>
+                    <button type="button" id="btnFilterComplete" onclick="setListFilter('complete')">সম্পূর্ণ</button>
+                    <button type="button" id="btnFilterMissing" onclick="setListFilter('missing')">পিতা/মাতা বাকি</button>
+                </div>
+            </div>
+
+            <div class="toolbar no-print">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="নাম, রোল বা মোবাইল নম্বর দিয়ে খুঁজুন..." oninput="renderTable()">
+                </div>
+
+                <div class="toolbar-buttons">
+                    <button type="button" class="btn btn-purple btn-sm" id="bulkSyncBtn" onclick="bulkSyncToSheet()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> সব শিটে পাঠান
+                    </button>
+                    <button type="button" class="btn btn-success btn-sm" onclick="exportCSV()">
+                        <i class="fa-solid fa-file-excel"></i> Excel (CSV)
+                    </button>
+                    <button type="button" class="btn btn-sky btn-sm" onclick="exportJSON()">
+                        <i class="fa-solid fa-download"></i> JSON ব্যাকআপ
+                    </button>
+                    <label class="btn btn-warning btn-sm" style="margin:0;">
+                        <i class="fa-solid fa-upload"></i> রিস্টোর
+                        <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="importJSON(event)">
+                    </label>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="printStudentList()">
+                        <i class="fa-solid fa-print"></i> প্রিন্ট / PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>রোল</th>
+                            <th>ছাত্রের নাম</th>
+                            <th>পিতার নাম</th>
+                            <th>মাতার নাম</th>
+                            <th>মোবাইল</th>
+                            <th>বিভাগ / রক্ত</th>
+                            <th class="no-print">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="print-only-footer">
+                <div class="sig-line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
+                <div class="sig-line">শিফট ইনচার্জ</div>
+                <div class="sig-line">প্রিন্সিপাল মহোদয়ের স্বাক্ষর</div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg">সফল হয়েছে</span></div>
+
           
