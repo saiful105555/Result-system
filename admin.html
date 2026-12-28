@@ -360,7 +360,7 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 150px;
+      min-width: 140px;
       border: none;
       background: transparent;
       color: var(--text-secondary);
@@ -576,6 +576,95 @@
 
     .sec-tile.is-off .sec-tile-state { color: var(--red-text); }
 
+    /* ==================== SLIDER MANAGER STYLES ==================== */
+    .upload-dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: var(--bg-shell);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--gold-500);
+      background: var(--amber-bg);
+    }
+
+    .upload-dropzone i {
+      font-size: 30px;
+      color: var(--navy-700);
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .upload-dropzone i { color: #fde047; }
+
+    .url-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .url-add-row .form-input { flex: 1; min-width: 220px; }
+
+    .slider-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .slide-admin-card {
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-thumb-box {
+      position: relative;
+      height: 155px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .slide-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-order-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 32, 73, 0.9);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(234, 179, 8, 0.5);
+    }
+
+    .slide-admin-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slide-admin-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
     /* Password Strength Meter */
     .strength-track {
       height: 7px;
@@ -691,7 +780,7 @@
     @media (max-width: 640px) {
       .container { padding: 14px 12px; }
       .header { padding: 14px; }
-      .tab-btn { min-width: 125px; font-size: 12.5px; padding: 9px 8px; }
+      .tab-btn { min-width: 120px; font-size: 12.5px; padding: 9px 8px; }
       .sec-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -760,16 +849,19 @@
       <!-- নেভিগেশন ট্যাব -->
       <div class="nav-tabs">
         <button type="button" class="tab-btn active" onclick="switchTab('pages', this)">
-          <i class="fa-solid fa-power-off"></i> পেইজ ও স্থগিত কন্ট্রোল
+          <i class="fa-solid fa-power-off"></i> পেইজ ও স্থগিত
         </button>
         <button type="button" class="tab-btn" onclick="switchTab('entry', this)">
-          <i class="fa-solid fa-pen-to-square"></i> নম্বর এন্ট্রি (২য় কোড)
+          <i class="fa-solid fa-pen-to-square"></i> নম্বর এন্ট্রি
         </button>
         <button type="button" class="tab-btn" onclick="switchTab('result', this)">
-          <i class="fa-solid fa-square-poll-vertical"></i> ব্যক্তিগত রেজাল্ট (৩য় কোড)
+          <i class="fa-solid fa-square-poll-vertical"></i> ব্যক্তিগত রেজাল্ট
         </button>
         <button type="button" class="tab-btn" onclick="switchTab('notice', this)">
           <i class="fa-solid fa-bullhorn"></i> লাইভ নোটিশ
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('slider', this)">
+          <i class="fa-solid fa-images"></i> ইমেজ স্লাইডার
         </button>
         <button type="button" class="tab-btn" onclick="switchTab('security', this)">
           <i class="fa-solid fa-key"></i> পাসওয়ার্ড ও লগ
@@ -933,7 +1025,7 @@
             <div class="input-group">
               <label for="noticeTargetSelect">কোন পেইজে দেখাবে?</label>
               <select id="noticeTargetSelect" class="form-select" onchange="onNoticeChange()">
-                <option value="all">সব পেইজে (৩টি পেইজেই)</option>
+                <option value="all">সব পেইজে (হোমপেজ ও ৩টি পেইজেই)</option>
                 <option value="subteacher">শুধু নম্বর এন্ট্রি পোর্টাল (২য় কোড)</option>
                 <option value="presult">শুধু ব্যক্তিগত রেজাল্ট পোর্টাল (৩য় কোড)</option>
                 <option value="generator">শুধু মাস্টার জেনারেটর (১ম কোড)</option>
@@ -956,7 +1048,39 @@
         </div>
       </section>
 
-      <!-- ট্যাব ৫: নিরাপত্তা, পাসওয়ার্ড পরিবর্তন ও লগ -->
+      <!-- ট্যাব ৫ (নতুন): হোমপেজ ইমেজ স্লাইডার ম্যানেজার -->
+      <section id="tab-slider" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-images"></i> হোমপেজ ইমেজ স্লাইডার ম্যানেজার</h3>
+            <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);">সর্বোচ্চ ১০টি ছবি রাখা যাবে</span>
+          </div>
+
+          <!-- সরাসরি ডিভাইস থেকে আপলোড -->
+          <div class="upload-dropzone" onclick="triggerSlideUpload(-1)">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h4 style="font-size:15px;margin-bottom:3px;" id="uploadZoneTitle">মোবাইল বা কম্পিউটার থেকে নতুন ব্যানার ছবি আপলোড করুন</h4>
+            <p style="font-size:12.5px;color:var(--text-muted);">ক্লিক করে ছবি নির্বাচন করুন (JPG / PNG / WebP) — অটো কম্প্রেস হয়ে Google Drive-এ পাবলিক লিংক তৈরি হবে</p>
+          </div>
+          <input type="file" id="sliderFileInput" accept="image/*" style="display:none;" onchange="handleSliderFileSelect(event)">
+
+          <!-- অথবা সরাসরি লিংক দিয়ে যোগ করুন -->
+          <div class="input-group" style="margin-bottom:6px;">
+            <label for="manualSlideUrl">অথবা Google Drive শেয়ার লিংক / ছবির সরাসরি URL দিয়ে যোগ করুন</label>
+          </div>
+          <div class="url-add-row">
+            <input type="url" id="manualSlideUrl" class="form-input" placeholder="https://drive.google.com/file/d/... অথবা যেকোনো ছবির লিংক">
+            <button type="button" class="btn btn-primary btn-sm" onclick="addSlideByUrl()">
+              <i class="fa-solid fa-plus"></i> লিংক যোগ করুন
+            </button>
+          </div>
+
+          <!-- বর্তমান স্লাইডগুলোর প্রিভিউ লিস্ট -->
+          <div class="slider-admin-grid" id="sliderAdminGrid"></div>
+        </div>
+      </section>
+
+      <!-- ট্যাব ৬: নিরাপত্তা, পাসওয়ার্ড পরিবর্তন ও লগ -->
       <section id="tab-security" class="tab-panel">
         <div class="card">
           <div class="card-head">
@@ -1041,12 +1165,19 @@
       Nine:  '৯ম শ্রেণি — Business Studies (Nine)'
     };
 
+    const DEFAULT_SLIDER_IMAGES = [
+      { url: 'https://lh3.googleusercontent.com/d/1wK00G0c0jw8YpqT_i-H_zbKe_tAk7zIq=w1600', caption: 'ক্যাম্পাস ব্যানার ১' },
+      { url: 'https://lh3.googleusercontent.com/d/1C8azr1CtJuOsVx74a7UlgYWKoyXS51ku=w1600', caption: 'ক্যাম্পাস ব্যানার ২' },
+      { url: 'https://lh3.googleusercontent.com/d/1JFgc3DnG7h0uscQndI7vydfO9PwGkS1e=w1600', caption: 'ক্যাম্পাস ব্যানার ৩' }
+    ];
+
     let adminToken = sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
     let siteConfig = null;
     let adminLogs = [];
     let hasUnsaved = false;
     let activeEntryShift = 'Joba';
     let activeResultShift = 'Joba';
+    let replaceSlideIndex = -1;
 
     window.onload = function() {
       const savedTheme = localStorage.getItem('itsc_admin_theme');
@@ -1077,7 +1208,7 @@
       div.className = 'toast';
       div.innerHTML = `<i class="fa-solid ${icon}" style="color:${color};font-size:16px;"></i><span>${escapeHtml(msg)}</span>`;
       wrap.appendChild(div);
-      setTimeout(() => div.remove(), 3400);
+      setTimeout(() => div.remove(), 3500);
     }
 
     function togglePass(inputId, iconId) {
@@ -1216,7 +1347,10 @@
     function renderAllUI() {
       if (!siteConfig) return;
 
-      // Global & Page toggles
+      if (!Array.isArray(siteConfig.sliderImages) || !siteConfig.sliderImages.length) {
+        siteConfig.sliderImages = DEFAULT_SLIDER_IMAGES.map(s => ({ ...s }));
+      }
+
       document.getElementById('toggleGlobalMaint').checked = Boolean(siteConfig.globalMaintenance);
       document.getElementById('maintTitleInput').value = siteConfig.maintenanceTitle || '';
       document.getElementById('maintMsgInput').value = siteConfig.maintenanceMessage || '';
@@ -1232,7 +1366,6 @@
       document.getElementById('entryClosedMsgInput').value  = siteConfig.entryClosedMessage || '';
       document.getElementById('resultHiddenMsgInput').value = siteConfig.resultHiddenMessage || '';
 
-      // Notice
       document.getElementById('toggleNoticeEnabled').checked = Boolean(siteConfig.announcement.enabled);
       document.getElementById('noticeTargetSelect').value    = siteConfig.announcement.target || 'all';
       document.getElementById('noticeTypeSelect').value      = siteConfig.announcement.type || 'info';
@@ -1243,6 +1376,7 @@
       renderShiftPills('result');
       renderMatrix('entry');
       renderMatrix('result');
+      renderSliderManager();
       renderLogs();
     }
 
@@ -1359,6 +1493,199 @@
       container.innerHTML = html;
     }
 
+    /* ==================== SLIDER MANAGER LOGIC ==================== */
+    function normalizeImageUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return '';
+      // Google Drive শেয়ার লিংক হলে ক্রস-ব্রাউজার CDN লিংকে রূপান্তর
+      const match1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const match2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const driveId = match1 ? match1[1] : (match2 ? match2[1] : '');
+      if (driveId && url.includes('drive.google.com')) {
+        return `https://lh3.googleusercontent.com/d/${driveId}=w1600`;
+      }
+      return url;
+    }
+
+    function renderSliderManager() {
+      const grid = document.getElementById('sliderAdminGrid');
+      const slides = siteConfig.sliderImages || [];
+      if (!slides.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);font-size:13.5px;">কোনো স্লাইডার ছবি নেই। উপরে থেকে ছবি আপলোড করুন।</p>';
+        return;
+      }
+
+      grid.innerHTML = slides.map((item, idx) => `
+        <div class="slide-admin-card">
+          <div class="slide-thumb-box">
+            <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.caption || 'Banner')}"
+                 onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://wsrv.nl/?url='+encodeURIComponent('${escapeHtml(item.url)}');}">
+            <span class="slide-order-badge">স্লাইড ${toBn(idx + 1)}</span>
+          </div>
+          <div class="slide-admin-body">
+            <input type="text" class="form-input" style="padding:7px 10px;font-size:13px;"
+                   value="${escapeHtml(item.caption || '')}"
+                   placeholder="ছবির বিবরণ (ঐচ্ছিক)"
+                   oninput="updateSlideCaption(${idx}, this.value)">
+            <div class="slide-admin-actions">
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="btn btn-subtle btn-sm" onclick="moveSlideItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="আগে নিন">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" class="btn btn-subtle btn-sm" onclick="moveSlideItem(${idx}, 1)" ${idx === slides.length - 1 ? 'disabled' : ''} title="পরে নিন">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="triggerSlideUpload(${idx})">
+                  <i class="fa-solid fa-arrows-rotate"></i> বদলান
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSlideItem(${idx})">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function triggerSlideUpload(index) {
+      if (index === -1 && (siteConfig.sliderImages || []).length >= 10) {
+        showToast('সর্বোচ্চ ১০টি ছবি যোগ করা যাবে। আগে একটি মুছে নিন।', 'warn');
+        return;
+      }
+      replaceSlideIndex = index;
+      const inp = document.getElementById('sliderFileInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    function compressImageToBase64(file, maxWidth = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ফাইল পড়া যায়নি'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('সঠিক ইমেজ ফাইল নয়'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              base64Data: dataUrl.split(',')[1],
+              mimeType: 'image/jpeg'
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSliderFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const titleEl = document.getElementById('uploadZoneTitle');
+      const oldTitle = titleEl.textContent;
+      titleEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ছবি কম্প্রেস ও Google Drive-এ আপলোড হচ্ছে...';
+      showToast('ছবি আপলোড হচ্ছে, অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন...', 'warn');
+
+      try {
+        const { base64Data, mimeType } = await compressImageToBase64(file);
+        const safeName = 'ITSC_Slide_' + Date.now() + '.jpg';
+
+        const data = await postApi({
+          action: 'adminUploadSliderImage',
+          token: adminToken,
+          fileName: safeName,
+          mimeType: mimeType,
+          base64Data: base64Data
+        });
+
+        if (data.status !== 'ok' || !data.url) {
+          showToast(data.message || 'ছবি আপলোড ব্যর্থ হয়েছে। AdminControl.gs আপডেট ও নতুন ভার্সনে ডিপ্লয় আছে কিনা দেখুন।', 'error');
+          if (data.code === 'UNAUTHORIZED') handleLogout();
+          return;
+        }
+
+        if (replaceSlideIndex >= 0 && siteConfig.sliderImages[replaceSlideIndex]) {
+          siteConfig.sliderImages[replaceSlideIndex].url = data.url;
+          showToast('স্লাইডের ছবি পরিবর্তন হয়েছে — লাইভ করতে নিচে সেভ করুন!', 'success');
+        } else {
+          siteConfig.sliderImages.push({
+            url: data.url,
+            caption: 'ক্যাম্পাস ব্যানার ' + toBn(siteConfig.sliderImages.length + 1)
+          });
+          showToast('নতুন ছবি যুক্ত হয়েছে — লাইভ করতে নিচে সেভ করুন!', 'success');
+        }
+
+        renderSliderManager();
+        markUnsaved(true);
+      } catch (err) {
+        showToast('আপলোডে ত্রুটি: ' + err.message, 'error');
+      } finally {
+        titleEl.textContent = oldTitle;
+        replaceSlideIndex = -1;
+      }
+    }
+
+    function addSlideByUrl() {
+      const inp = document.getElementById('manualSlideUrl');
+      const cleanUrl = normalizeImageUrl(inp.value);
+      if (!/^https?:\/\//i.test(cleanUrl)) {
+        showToast('একটি সঠিক https:// ছবির লিংক দিন', 'error');
+        return;
+      }
+      if ((siteConfig.sliderImages || []).length >= 10) {
+        showToast('সর্বোচ্চ ১০টি ছবি যোগ করা যাবে', 'warn');
+        return;
+      }
+      siteConfig.sliderImages.push({
+        url: cleanUrl,
+        caption: 'ক্যাম্পাস ব্যানার ' + toBn(siteConfig.sliderImages.length + 1)
+      });
+      inp.value = '';
+      renderSliderManager();
+      markUnsaved(true);
+      showToast('ছবির লিংক যুক্ত হয়েছে — লাইভ করতে সেভ করুন', 'success');
+    }
+
+    function updateSlideCaption(idx, val) {
+      if (!siteConfig.sliderImages[idx]) return;
+      siteConfig.sliderImages[idx].caption = val;
+      markUnsaved(true);
+    }
+
+    function moveSlideItem(idx, dir) {
+      const target = idx + dir;
+      const arr = siteConfig.sliderImages;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderSliderManager();
+      markUnsaved(true);
+    }
+
+    function deleteSlideItem(idx) {
+      if (siteConfig.sliderImages.length <= 1) {
+        showToast('স্লাইডারে কমপক্ষে ১টি ছবি থাকতে হবে', 'warn');
+        return;
+      }
+      siteConfig.sliderImages.splice(idx, 1);
+      renderSliderManager();
+      markUnsaved(true);
+    }
+
     function renderLogs() {
       const ul = document.getElementById('auditLogList');
       if (!adminLogs.length) {
@@ -1440,7 +1767,7 @@
 
       const summary = siteConfig.globalMaintenance
         ? 'গ্লোবাল স্থগিত (Maintenance) চালু রেখে সেটিংস সেভ করা হয়েছে'
-        : 'পেইজ, এন্ট্রি ও রেজাল্ট কন্ট্রোল সেটিংস হালনাগাদ করা হয়েছে';
+        : 'পেইজ, স্লাইডার, এন্ট্রি ও রেজাল্ট সেটিংস হালনাগাদ করা হয়েছে';
 
       try {
         const data = await postApi({
