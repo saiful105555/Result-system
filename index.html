@@ -1,785 +1,2520 @@
 <!DOCTYPE html>
 <html lang="bn" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ইবনে তাইমিয়া স্কুল এন্ড কলেজ - অটোমেটিক রেজাল্ট সিস্টেম</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ইবনে তাইমিয়া স্কুল এন্ড কলেজ — স্মার্ট রেজাল্ট ও একাডেমিক পোর্টাল</title>
+  <meta name="description" content="ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা — অটোমেটিক রেজাল্ট প্রস্তুতকরণ, নম্বর এন্ট্রি ও অনলাইন মার্কশীট পোর্টাল।">
 
-    <!-- PWA Manifest & App Icons -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0d3b66">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ITSC রেজাল্ট">
-    <link rel="icon" type="image/png" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
-    <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
+  <!-- PWA Manifest & App Icons -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070d1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ITSC রেজাল্ট">
+  <link rel="icon" type="image/png" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
+  <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <style>
-        :root {
-            --primary-gradient: linear-gradient(135deg, #0d3b66 0%, #0077b6 50%, #00b4d8 100%);
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --text-color: #2b2d42;
-            --sub-text: #64748b;
-            --heading-color: #0f172a;
-            --nav-bg: #ffffff;
-            --nav-hover: #f8fafc;
-        }
+  <!-- Instant Theme Restore (No Flash) -->
+  <script>
+    (function () {
+      if (localStorage.getItem('itsc_theme_v2') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 
-        [data-theme="dark"] {
-            --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-            --card-bg: rgba(30, 41, 59, 0.95);
-            --text-color: #f1f5f9;
-            --sub-text: #94a3b8;
-            --heading-color: #ffffff;
-            --nav-bg: #1e293b;
-            --nav-hover: #334155;
-        }
+  <style>
+    :root {
+      --bg-body: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-glass: rgba(255, 255, 255, 0.82);
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
+      --text-primary: #0b132b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
 
-        body {
-            background: var(--primary-gradient);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            color: var(--text-color);
-            padding: 20px 15px;
-            position: relative;
-        }
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
 
-        .page-view {
-            width: 100%;
-            min-height: calc(100vh - 40px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-        }
+      --navy-950: #050a18;
+      --navy-900: #0b1736;
+      --navy-800: #132758;
+      --navy-700: #1d3c84;
 
-        /* Preloader */
-        #preloader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #0d3b66; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; z-index: 9999;
-            color: white; transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-        .spinner {
-            width: 60px; height: 60px; border: 5px solid rgba(255,255,255,0.3);
-            border-radius: 50%; border-top-color: #ffb703;
-            animation: spin 1s ease-in-out infinite; margin-bottom: 15px;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
+      --gold-600: #b45309;
+      --gold-500: #d99b07;
+      --gold-400: #facc15;
+      --gold-300: #fef08a;
+      --gold-glow: rgba(234, 179, 8, 0.18);
 
-        /* Theme Toggle */
-        .theme-toggle {
-            position: absolute; top: 20px; right: 20px;
-            background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4);
-            color: white; width: 45px; height: 45px; border-radius: 50%;
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            backdrop-filter: blur(5px); z-index: 10;
-        }
-        .theme-toggle:hover { background: rgba(255, 255, 255, 0.4); }
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #047857;
 
-        /* Cute Sparkling Corner Admin Button */
-        .corner-admin-btn {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 15px;
-            border-radius: 50px;
-            text-decoration: none;
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            background: linear-gradient(135deg, #ff4d8d, #9333ea, #06b6d4, #ffb703);
-            background-size: 300% 300%;
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 4px 15px rgba(255, 77, 141, 0.45), 0 0 12px rgba(255, 183, 3, 0.4);
-            backdrop-filter: blur(6px);
-            z-index: 20;
-            overflow: hidden;
-            animation: adminGradientShift 4s ease infinite, adminGlowPulse 2.2s ease-in-out infinite alternate;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-        }
-        .corner-admin-btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -75%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg);
-            animation: adminShineSweep 3s ease-in-out infinite;
-        }
-        .corner-admin-btn:hover {
-            transform: translateY(-2px) scale(1.07);
-            box-shadow: 0 6px 22px rgba(255, 77, 141, 0.7), 0 0 20px rgba(255, 255, 255, 0.7);
-        }
-        .corner-admin-btn i {
-            font-size: 0.9rem;
-            color: #fff3b0;
-            filter: drop-shadow(0 0 4px rgba(255, 243, 176, 0.9));
-        }
-        @keyframes adminGradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes adminGlowPulse {
-            0% { box-shadow: 0 4px 12px rgba(147, 51, 234, 0.45), 0 0 8px rgba(255, 183, 3, 0.35); }
-            100% { box-shadow: 0 4px 20px rgba(255, 77, 141, 0.75), 0 0 18px rgba(255, 255, 255, 0.65); }
-        }
-        @keyframes adminShineSweep {
-            0% { left: -75%; }
-            55%, 100% { left: 135%; }
-        }
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #be123c;
 
-        /* Top Header */
-        .top-header-wrapper {
-            width: 100%; max-width: 850px; display: flex; align-items: center;
-            justify-content: center; gap: 25px; margin-top: 35px; margin-bottom: 15px; padding: 0 10px;
-        }
-        .top-left-logo-container {
-            flex-shrink: 0; width: 140px; height: 140px; border-radius: 50%; padding: 5px;
-            background: linear-gradient(45deg, #ffb703, #e63946, #00b4d8, #ffffff);
-            background-size: 300% 300%;
-            animation: gradientBorder 3s ease infinite, strongPulseFloat 2.5s ease-in-out infinite alternate;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; z-index: 5;
-        }
-        .top-left-logo {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: contain;
-            border: 3px solid #ffffff; background-color: #ffffff;
-        }
-        @keyframes gradientBorder {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes strongPulseFloat {
-            0% { box-shadow: 0 0 15px rgba(255, 183, 3, 0.6); transform: translateY(0px) scale(1); }
-            100% { box-shadow: 0 0 40px rgba(255, 183, 3, 1), 0 0 25px rgba(0, 180, 216, 0.8); transform: translateY(-8px) scale(1.08); }
-        }
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
 
-        .header { text-align: left; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); flex-grow: 1; }
-        .header h1 { font-size: 2.1rem; font-weight: 700; margin-bottom: 4px; color: #ffffff; letter-spacing: 0.5px; line-height: 1.2; }
-        .header p.address { font-size: 1.05rem; opacity: 0.95; margin-bottom: 8px; color: #e0f2fe; }
-        .header .subtitle {
-            display: inline-block; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);
-            padding: 5px 16px; border-radius: 30px; font-size: 1.1rem; font-weight: 600; color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
 
-        /* Clock Bar */
-        .clock-bar {
-            width: 100%; max-width: 850px;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8));
-            backdrop-filter: blur(12px); border: 1px solid rgba(255, 183, 3, 0.4);
-            padding: 10px 22px; border-radius: 16px; color: #ffffff;
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-        }
-        .clock-bar div { display: flex; align-items: center; gap: 8px; }
-        .clock-bar .date-box { color: #38bdf8; }
-        .clock-bar .time-box {
-            color: #ffb703; font-family: monospace; font-size: 1.1rem; letter-spacing: 1px;
-            background: rgba(255, 183, 3, 0.1); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(255, 183, 3, 0.3);
-        }
+      --shadow-xs: 0 1px 3px rgba(11, 19, 43, 0.04);
+      --shadow-sm: 0 4px 16px rgba(11, 19, 43, 0.05);
+      --shadow-md: 0 14px 36px rgba(11, 19, 43, 0.09);
+      --shadow-hero: 0 28px 65px rgba(5, 10, 24, 0.34);
 
-        /* Notice Board */
-        .notice-board {
-            width: 100%; max-width: 850px; background: var(--card-bg); backdrop-filter: blur(10px);
-            padding: 10px 15px; border-radius: 12px; margin-bottom: 20px; display: flex;
-            align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.2);
-        }
-        .notice-badge {
-            background: #e63946; color: white; padding: 5px 12px; border-radius: 6px;
-            font-size: 0.85rem; font-weight: bold; white-space: nowrap; display: flex; align-items: center; gap: 5px; z-index: 2;
-        }
-        .notice-text-wrapper { width: 100%; overflow: hidden; position: relative; white-space: nowrap; display: flex; align-items: center; }
-        .scrolling-text { display: inline-block; padding-left: 100%; animation: scrollText 20s linear infinite; color: var(--text-color); font-size: 0.95rem; font-weight: 600; }
-        .scrolling-text:hover { animation-play-state: paused; }
-        @keyframes scrollText { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+    }
 
-        /* Image Slider */
-        .image-slider-container {
-            width: 100%; max-width: 850px; height: 380px; border-radius: 20px; overflow: hidden;
-            margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); border: 2px solid rgba(255, 183, 3, 0.5);
-            position: relative; background: var(--card-bg); user-select: none;
-        }
-        .slider-wrapper { width: 100%; height: 100%; position: relative; }
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out; }
-        .slide.active { opacity: 1; visibility: visible; }
-        .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .slider-nav-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            width: 38px; height: 38px; border-radius: 50%;
-            background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center;
-            z-index: 6; backdrop-filter: blur(4px);
-        }
-        .slider-nav-btn:hover { background: #ffb703; color: #0f172a; border-color: #ffb703; }
-        .slider-prev { left: 12px; }
-        .slider-next { right: 12px; }
-        .slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; flex-wrap: wrap; justify-content: center; max-width: 90%; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: background 0.3s ease, transform 0.3s ease; }
-        .dot.active { background: #ffb703; transform: scale(1.2); }
+    [data-theme="dark"] {
+      --bg-body: #050914;
+      --bg-surface: #0d162a;
+      --bg-elevated: #121e38;
+      --bg-glass: rgba(13, 22, 42, 0.85);
 
-        /* Mega Glowing Buttons */
-        .mega-eknojor-container { width: 100%; max-width: 850px; margin-bottom: 20px; text-align: center; }
-        .mega-eknojor-btn, .mega-eknojor-btn-2, .mega-eknojor-btn-3, .mega-eknojor-btn-4, .mega-eknojor-btn-5, .mega-eknojor-btn-6 {
-            display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%;
-            color: #ffffff; text-decoration: none; padding: 22px 25px; border-radius: 18px;
-            font-size: 1.45rem; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.4);
-            position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .mega-eknojor-btn {
-            background: linear-gradient(135deg, #ff007f 0%, #7928ca 50%, #4facfe 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(121, 40, 202, 0.4);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse 2s infinite alternate;
-        }
-        .mega-eknojor-btn-3 {
-            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #06b6d4 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse3 2s infinite alternate; margin-top: 15px;
-        }
-        .mega-eknojor-btn-5 {
-            background: linear-gradient(135deg, #0d9488 0%, #0284c7 50%, #6366f1 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(13, 148, 136, 0.45);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse5 2s infinite alternate; margin-top: 15px;
-        }
-        .mega-eknojor-btn-6 {
-            background: linear-gradient(135deg, #9333ea 0%, #db2777 50%, #f59e0b 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(219, 39, 119, 0.45);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse6 2s infinite alternate; margin-top: 15px;
-        }
-        .mega-eknojor-btn-4 {
-            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #0284c7 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.45);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse4 2s infinite alternate; margin-top: 15px;
-        }
-        .mega-eknojor-btn-2 {
-            background: linear-gradient(135deg, #ff512f 0%, #f09819 50%, #ff512f 100%);
-            background-size: 250% 250%; box-shadow: 0 10px 30px rgba(240, 152, 25, 0.4);
-            animation: megaGlowAnim 4s ease infinite, buttonPulse2 2s infinite alternate; margin-top: 15px;
-        }
-        .mega-eknojor-btn:hover, .mega-eknojor-btn-2:hover, .mega-eknojor-btn-3:hover, .mega-eknojor-btn-4:hover, .mega-eknojor-btn-5:hover, .mega-eknojor-btn-6:hover { transform: translateY(-5px) scale(1.02); }
-        .btn-shine-icon {
-            font-size: 1.8rem; background: rgba(255, 255, 255, 0.2); padding: 12px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-            animation: iconBounce 1.5s infinite alternate;
-        }
-        @keyframes megaGlowAnim { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes buttonPulse { 0% { box-shadow: 0 0 15px rgba(79, 172, 254, 0.5); } 100% { box-shadow: 0 0 30px rgba(255, 0, 127, 0.8), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes buttonPulse2 { 0% { box-shadow: 0 0 15px rgba(255, 81, 47, 0.5); } 100% { box-shadow: 0 0 30px rgba(240, 152, 25, 0.8), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes buttonPulse3 { 0% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.5); } 100% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.8), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes buttonPulse4 { 0% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); } 100% { box-shadow: 0 0 30px rgba(79, 70, 229, 0.85), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes buttonPulse5 { 0% { box-shadow: 0 0 15px rgba(2, 132, 199, 0.5); } 100% { box-shadow: 0 0 30px rgba(13, 148, 136, 0.85), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes buttonPulse6 { 0% { box-shadow: 0 0 15px rgba(147, 51, 234, 0.5); } 100% { box-shadow: 0 0 30px rgba(219, 39, 119, 0.85), 0 0 10px rgba(255, 255, 255, 0.8); } }
-        @keyframes iconBounce { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
 
-        /* Principal Card */
-        .principal-message-card {
-            width: 100%; max-width: 850px; background: var(--card-bg); backdrop-filter: blur(12px);
-            border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255, 183, 3, 0.4); text-align: center; position: relative; z-index: 1;
-        }
-        .principal-message-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
-            background: linear-gradient(90deg, #0d3b66, #ffb703, #e63946); border-top-left-radius: 20px; border-top-right-radius: 20px;
-        }
-        .principal-img-container {
-            width: 100%; max-height: 420px; border-radius: 14px; overflow: hidden; margin-bottom: 18px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 3px solid rgba(255, 183, 3, 0.6);
-            position: relative; background: var(--card-bg); display: flex; align-items: center; justify-content: center;
-        }
-        .principal-img { width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; margin: 0 auto; position: relative; z-index: 2; }
-        .principal-title-badge {
-            display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0d3b66, #0077b6);
-            color: #ffffff; padding: 8px 22px; border-radius: 30px; font-size: 1.1rem; font-weight: 700; margin-bottom: 15px;
-        }
-        .principal-text {
-            font-size: 1.1rem; line-height: 1.7; color: var(--text-color); font-style: italic;
-            background: rgba(0, 119, 182, 0.05); padding: 18px 22px; border-radius: 12px; border-left: 5px solid #ffb703; text-align: left; margin-bottom: 20px;
-        }
-        .animated-author-name {
-            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800; font-style: italic;
-            letter-spacing: 1.5px; display: inline-block;
-            background: linear-gradient(270deg, #ffb703, #e63946, #3b82f6, #10b981, #ffb703);
-            background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: glowingTextAnimation 6s ease infinite; padding: 10px 20px; border-radius: 10px;
-        }
-        @keyframes glowingTextAnimation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+      --border-subtle: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.24);
 
-        /* Navigation Grid */
-        .main-container { width: 100%; max-width: 850px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 25px; }
-        .nav-btn {
-            background: var(--nav-bg); text-decoration: none; padding: 22px 20px; border-radius: 16px;
-            display: flex; align-items: center; gap: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-            transition: all 0.4s ease; position: relative; overflow: hidden; border-left: 6px solid #0077b6; cursor: pointer;
-        }
-        .nav-btn:hover { transform: translateY(-7px) scale(1.02); background: var(--nav-hover); }
-        .btn-6 { border-left-color: #ec4899; } .btn-7 { border-left-color: #06b6d4; } .btn-8 { border-left-color: #8b5cf6; }
-        .btn-icon { font-size: 1.8rem; width: 55px; height: 55px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
-        .btn-6 .btn-icon { background: linear-gradient(135deg, #ec4899, #be185d); }
-        .btn-7 .btn-icon { background: linear-gradient(135deg, #06b6d4, #0284c7); }
-        .btn-8 .btn-icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .btn-text h3 { font-size: 1.15rem; color: var(--heading-color); margin-bottom: 4px; }
-        .btn-text p { font-size: 0.85rem; color: var(--sub-text); }
+      --emerald-bg: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(52, 211, 153, 0.3);
+      --emerald-text: #6ee7b7;
 
-        /* Support & Developer */
-        .support-section { width: 100%; max-width: 850px; background: var(--card-bg); padding: 22px; border-radius: 15px; margin-bottom: 25px; text-align: center; border: 1px solid rgba(255, 183, 3, 0.4); }
-        .support-title { font-size: 1.25rem; color: var(--heading-color); margin-bottom: 8px; font-weight: 700; }
-        .support-desc { color: var(--sub-text); margin-bottom: 18px; font-size: 0.95rem; }
-        .support-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .support-btn { padding: 10px 22px; border-radius: 30px; text-decoration: none; color: white; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
-        .support-btn.email { background: #ea4335; } .support-btn.whatsapp { background: #25d366; }
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.32);
+      --rose-text: #fda4af;
 
-        .developer-card { background: var(--card-bg); width: 100%; max-width: 850px; border-radius: 20px; padding: 30px 25px; text-align: center; margin-bottom: 20px; }
-        .supervisor-title { font-size: 1rem; font-weight: 700; color: #0077b6; text-transform: uppercase; margin-bottom: 20px; display: inline-block; }
-        .developers-wrapper { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
-        .dev-profile-box { flex: 1; min-width: 280px; max-width: 360px; display: flex; flex-direction: column; align-items: center; }
-        .profile-frame { width: 130px; height: 130px; margin: 0 auto 18px; border-radius: 50%; padding: 5px; background: linear-gradient(45deg, #0077b6, #00b4d8, #ffb703, #e63946); }
-        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; }
-        .dev-name { font-size: 1.5rem; font-weight: 700; color: var(--heading-color); margin-bottom: 4px; }
-        .dev-degree { font-size: 0.9rem; color: #0284c7; font-weight: 600; margin-bottom: 12px; }
-        .dev-details { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--text-color); }
-        .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 15px; }
-        .badge { background: rgba(0, 119, 182, 0.15); color: #0284c7; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
-        .copyright-footer { width: 100%; max-width: 850px; text-align: center; padding: 15px 10px; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 10px; }
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.32);
+      --amber-text: #fcd34d;
 
-        @media (max-width: 768px) {
-            .corner-admin-btn { top: 18px; left: 15px; padding: 6px 12px; font-size: 0.78rem; }
-            .top-header-wrapper { flex-direction: column; text-align: center; gap: 15px; }
-            .header { text-align: center; }
-            .header h1 { font-size: 1.5rem; }
-            .clock-bar { flex-direction: column; gap: 8px; text-align: center; }
-            .main-container { grid-template-columns: 1fr; }
-            .mega-eknojor-btn, .mega-eknojor-btn-2, .mega-eknojor-btn-3, .mega-eknojor-btn-4, .mega-eknojor-btn-5, .mega-eknojor-btn-6 { font-size: 1.15rem; padding: 18px 15px; }
-            .image-slider-container { height: 240px; }
-            .slider-nav-btn { width: 32px; height: 32px; }
-        }
-    </style>
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.32);
+      --blue-text: #93c5fd;
+
+      --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.52);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* Subtle Ambient Architectural Background */
+    .page-bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(29, 60, 132, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.06) 0%, transparent 45%);
+    }
+
+    [data-theme="dark"] .page-bg-mesh {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
+    }
+
+    /* ==================== MINIMALIST PRELOADER ==================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--navy-950);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-crest {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #facc15, rgba(250, 204, 21, 0.12), #38bdf8, #facc15);
+      animation: spinCrest 1.2s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-crest-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+
+    .loader-crest-inner img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      animation: spinCrestReverse 1.2s linear infinite;
+    }
+
+    .loader-label {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    @keyframes spinCrest { to { transform: rotate(360deg); } }
+    @keyframes spinCrestReverse { to { transform: rotate(-360deg); } }
+
+    /* ==================== STICKY GLASS NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(5, 10, 24, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+    }
+
+    .navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #ffffff;
+      min-width: 0;
+    }
+
+    .nav-brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(145deg, #fde047, #b45309);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-brand-title {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.72rem;
+      color: #fde047;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(250, 204, 21, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn-pill.icon-circle {
+      width: 36px;
+      padding: 0;
+    }
+
+    .nav-btn-pill.install-cta {
+      display: none;
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #a7f3d0;
+    }
+
+    .nav-btn-pill.admin-cta {
+      background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
+      color: #050a18;
+      border-color: #fef08a;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.28);
+    }
+
+    .nav-btn-pill.admin-cta:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.42);
+    }
+
+    /* ==================== MAIN LAYOUT CONTAINER ==================== */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ==================== GLOBAL MAINTENANCE ALERT ==================== */
+    .maint-alert {
+      display: none;
+      background: var(--rose-bg);
+      border: 1.5px solid var(--rose-border);
+      color: var(--rose-text);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .maint-alert.visible { display: flex; }
+
+    .maint-alert-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(225, 29, 72, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .maint-alert h4 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+    .maint-alert p { font-size: 0.9rem; font-weight: 500; opacity: 0.95; }
+
+    /* ==================== HERO BENTO (IDENTITY + LIVE SLIDER) ==================== */
+    .hero-bento {
+      position: relative;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(234, 179, 8, 0.18) 0%, transparent 45%),
+        linear-gradient(140deg, #050a18 0%, #0b1736 52%, #112554 100%);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      box-shadow: var(--shadow-hero);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      color: #ffffff;
+    }
+
+    /* Subtle architectural grid lines in hero */
+    .hero-bento::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-status-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-live-pill.is-maint {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: livePulse 2s infinite;
+    }
+
+    .hero-live-pill.is-maint .pulse-dot {
+      background: #f43f5e;
+      animation: none;
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: rgba(250, 204, 21, 0.13);
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      color: #fef08a;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-crest {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(145deg, #fef08a 0%, #eab308 55%, #a16207 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      flex-shrink: 0;
+    }
+
+    .hero-crest img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+
+    .hero-title-wrap h1 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-location {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .hero-location i { color: var(--gold-400); }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      max-width: 52ch;
+      line-height: 1.62;
+    }
+
+    /* Quick Hero Action Buttons */
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .cta-btn.primary {
+      background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
+      color: #050a18;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3);
+    }
+
+    .cta-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(234, 179, 8, 0.45);
+    }
+
+    .cta-btn.secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .cta-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold-400);
+      transform: translateY(-2px);
+    }
+
+    /* Integrated Telemetry Strip (Live Clock & Date) */
+    .hero-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .telemetry-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .telemetry-item i { color: var(--gold-400); }
+
+    .telemetry-time {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fef08a;
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Right: Dynamic Showcase Slider */
+    .hero-slider-frame {
+      position: relative;
+      z-index: 2;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 320px;
+      background: #081024;
+      border: 1.5px solid rgba(250, 204, 21, 0.34);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .slides-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.01);
+      transition: transform 4.8s ease-out;
+    }
+
+    .slide.active img {
+      transform: scale(1.06);
+    }
+
+    .slider-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(5, 10, 24, 0.82) 0%,
+        rgba(5, 10, 24, 0.12) 45%,
+        rgba(5, 10, 24, 0.2) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .slider-top-meta {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .slider-badge {
+      background: rgba(5, 10, 24, 0.62);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-badge i { color: var(--gold-400); }
+
+    .slider-counter {
+      background: rgba(5, 10, 24, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #fde047;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+    }
+
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(5, 10, 24, 0.52);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .slider-nav-btn:hover {
+      background: var(--gold-400);
+      color: #050a18;
+      border-color: var(--gold-300);
+    }
+
+    .slider-prev { left: 12px; }
+    .slider-next { right: 12px; }
+
+    .slider-bottom-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slider-caption {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .slider-dot.active {
+      width: 24px;
+      background: var(--gold-400);
+    }
+
+    .slider-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 6;
+    }
+
+    .slider-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #eab308, #fef08a);
+    }
+
+    /* ==================== LIVE NOTICE TICKER ==================== */
+    .notice-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--navy-700);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .notice-strip.type-info {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      border-left-color: #2563eb;
+    }
+
+    .notice-strip.type-warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left-color: #d97706;
+    }
+
+    .notice-strip.type-danger {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      border-left-color: #e11d48;
+    }
+
+    .notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      background: var(--navy-900);
+      color: #fde047;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .notice-strip.type-warn .notice-pill { background: #b45309; color: #ffffff; }
+    .notice-strip.type-danger .notice-pill { background: #e11d48; color: #ffffff; }
+
+    .notice-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+
+    .notice-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      animation: noticeScroll 26s linear infinite;
+    }
+
+    .notice-track:hover { animation-play-state: paused; }
+
+    @keyframes noticeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ==================== SERVICES WORKSPACE ==================== */
+    .section-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title-block .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-600);
+      margin-bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-theme="dark"] .section-title-block .eyebrow { color: var(--gold-400); }
+
+    .section-title-block h2 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-field i {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      pointer-events: none;
+    }
+
+    .search-field input {
+      height: 40px;
+      width: 225px;
+      padding: 0 14px 0 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.25s;
+    }
+
+    .search-field input:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    .filter-segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover { color: var(--text-primary); }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 23, 54, 0.22);
+    }
+
+    .filter-btn.active i { color: var(--gold-400); }
+
+    .group-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .group-wrapper:last-child { margin-bottom: 0; }
+
+    .group-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .group-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Mouse-Tracking Spotlight Service Card */
+    .module-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), var(--spot, rgba(234, 179, 8, 0.12)), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .module-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: var(--accent, #1d3c84);
+      opacity: 0.85;
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(234, 179, 8, 0.55);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-card:hover::before { opacity: 1; }
+    .module-card.is-hidden { display: none; }
+
+    .module-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--icon-bg);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.28rem;
+      flex-shrink: 0;
+      border: 1px solid var(--icon-border);
+      transition: transform 0.25s ease;
+    }
+
+    .module-card:hover .module-icon {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+    }
+
+    .status-chip .s-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .status-chip.is-closed {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .status-chip.is-closed .s-dot { background: #e11d48; }
+
+    .status-chip.is-utility {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .status-chip.is-utility .s-dot { background: var(--gold-500); }
+
+    .module-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .module-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .module-body p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .module-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-700);
+    }
+
+    [data-theme="dark"] .module-footer { color: #fde047; }
+
+    .module-footer .arrow-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .module-card:hover .arrow-circle {
+      transform: translateX(3px);
+      background: var(--navy-900);
+      color: #fde047;
+      border-color: var(--navy-900);
+    }
+
+    [data-theme="dark"] .module-card:hover .arrow-circle {
+      background: var(--gold-400);
+      color: #050a18;
+    }
+
+    /* Curated Harmonious Color Accents */
+    .c-navy    { --accent: #1d4ed8; --icon-bg: rgba(29, 78, 216, 0.1);  --icon-border: rgba(29, 78, 216, 0.2);  --spot: rgba(59, 130, 246, 0.12); }
+    .c-emerald { --accent: #059669; --icon-bg: rgba(5, 150, 105, 0.1);  --icon-border: rgba(5, 150, 105, 0.2);  --spot: rgba(16, 185, 129, 0.12); }
+    .c-teal    { --accent: #0d9488; --icon-bg: rgba(13, 148, 136, 0.1); --icon-border: rgba(13, 148, 136, 0.2); --spot: rgba(20, 184, 166, 0.12); }
+    .c-violet  { --accent: #7c3aed; --icon-bg: rgba(124, 58, 237, 0.1); --icon-border: rgba(124, 58, 237, 0.2); --spot: rgba(139, 92, 246, 0.12); }
+    .c-indigo  { --accent: #4338ca; --icon-bg: rgba(67, 56, 202, 0.1);  --icon-border: rgba(67, 56, 202, 0.2);  --spot: rgba(99, 102, 241, 0.12); }
+    .c-amber   { --accent: #d97706; --icon-bg: rgba(217, 119, 6, 0.11); --icon-border: rgba(217, 119, 6, 0.22); --spot: rgba(245, 158, 11, 0.14); }
+    .c-sky     { --accent: #0284c7; --icon-bg: rgba(2, 132, 199, 0.1);  --icon-border: rgba(2, 132, 199, 0.2);  --spot: rgba(14, 165, 233, 0.12); }
+    .c-rose    { --accent: #be185d; --icon-bg: rgba(190, 24, 93, 0.1);  --icon-border: rgba(190, 24, 93, 0.2);  --spot: rgba(236, 72, 153, 0.11); }
+
+    [data-theme="dark"] .c-navy   { --accent: #60a5fa; }
+    [data-theme="dark"] .c-indigo { --accent: #818cf8; }
+    [data-theme="dark"] .c-violet { --accent: #a78bfa; }
+    [data-theme="dark"] .c-rose   { --accent: #f472b6; }
+
+    .empty-search-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== EDITORIAL PRINCIPAL SECTION ==================== */
+    .principal-showcase {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .principal-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy-900), var(--gold-400), var(--navy-700));
+    }
+
+    .principal-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(234, 179, 8, 0.4);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .principal-frame img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .principal-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .principal-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--navy-900);
+      color: #fde047;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .principal-quote-box {
+      position: relative;
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--gold-500);
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-size: 1.05rem;
+      line-height: 1.78;
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .principal-signature {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .principal-signature h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--navy-900);
+    }
+
+    [data-theme="dark"] .principal-signature h3 { color: #fde047; }
+
+    .principal-signature span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==================== SUPPORT BANNER ==================== */
+    .support-banner {
+      background:
+        radial-gradient(circle at 95% 20%, rgba(250, 204, 21, 0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #070f26 0%, #112554 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .support-copy h3 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-copy h3 i { color: var(--gold-400); }
+
+    .support-copy p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      max-width: 54ch;
+    }
+
+    .support-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .support-action:hover { transform: translateY(-2px); }
+
+    .support-action.mail {
+      background: #ffffff;
+      color: #0b1736;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .support-action.wa {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ==================== DEVELOPERS / SUPERVISION ==================== */
+    .supervision-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .supervision-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .supervision-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 15px;
+      border-radius: 99px;
+      background: var(--gold-glow);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .supervision-pill { color: #fde047; }
+
+    .supervision-head h2 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1.3rem;
+      color: var(--text-primary);
+    }
+
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .dev-profile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .dev-profile:hover {
+      border-color: rgba(234, 179, 8, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .dev-photo-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--navy-800), var(--gold-400));
+      flex-shrink: 0;
+    }
+
+    .dev-photo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg-surface);
+      display: block;
+    }
+
+    .dev-content h3 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .dev-degree {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-700);
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .dev-degree { color: #60a5fa; }
+
+    .dev-roles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .dev-roles i { color: var(--gold-500); width: 16px; }
+
+    .dev-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .dev-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dev-tag i { color: var(--gold-500); }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer strong { color: var(--text-primary); }
+
+    /* ==================== SUSPENDED PAGE MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(5, 10, 24, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--rose-border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+      animation: modalPop 0.22s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      margin: 0 auto 14px;
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .modal-box h3 {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .modal-btn.close-primary {
+      background: var(--navy-900);
+      color: #fde047;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back To Top */
+    .back-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 90;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: var(--navy-900);
+      color: #fde047;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(5, 10, 24, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .back-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hero-bento { grid-template-columns: 1fr; padding: 22px; gap: 22px; }
+      .hero-slider-frame { min-height: 300px; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .principal-showcase { grid-template-columns: 1fr; }
+      .principal-frame img { max-height: 280px; margin: 0 auto; }
+      .dev-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar-inner { padding: 9px 14px; }
+      .nav-brand-sub { display: none; }
+      .nav-btn-pill .pill-text { display: none; }
+      .nav-btn-pill.admin-cta .pill-text { display: inline; }
+
+      .shell { padding: 14px 12px 36px; gap: 20px; }
+      .hero-bento { padding: 18px 16px; border-radius: 22px; }
+      .hero-brand-row { flex-direction: column; text-align: center; gap: 12px; }
+      .hero-location { justify-content: center; }
+      .hero-status-row { justify-content: center; }
+      .hero-desc { text-align: center; font-size: 0.88rem; }
+      .hero-cta-row { justify-content: center; }
+      .cta-btn { flex: 1; min-width: 140px; padding: 10px 14px; font-size: 0.86rem; }
+      .hero-telemetry { justify-content: center; text-align: center; }
+      .hero-slider-frame { min-height: 225px; }
+
+      .toolbar-controls { width: 100%; }
+      .search-field { width: 100%; }
+      .search-field input { width: 100%; }
+      .filter-segmented { width: 100%; }
+      .filter-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 0.8rem; }
+
+      .bento-grid { grid-template-columns: 1fr; gap: 12px; }
+      .principal-showcase, .supervision-section { padding: 20px 16px; }
+      .support-banner { padding: 20px 16px; }
+      .dev-profile { flex-direction: column; text-align: center; }
+      .dev-tags { justify-content: center; }
+      .footer { justify-content: center; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-    <div id="preloader">
-        <div class="spinner"></div>
-        <h3>লোড হচ্ছে...</h3>
+  <div class="page-bg-mesh" aria-hidden="true"></div>
+
+  <!-- Minimalist Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-crest">
+      <div class="loader-crest-inner">
+        <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png" alt="ITSC">
+      </div>
+    </div>
+    <div class="loader-label">ইবনে তাইমিয়া ডিজিটাল পোর্টাল লোড হচ্ছে...</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="nav-brand">
+        <div class="nav-brand-logo">
+          <img src="https://wsrv.nl/?url=https://drive.google.com/uc?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&w=192&h=192&fit=contain&bg=ffffff&output=png" alt="ITSC Logo">
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</span>
+          <span class="nav-brand-sub">স্মার্ট রেজাল্ট ও একাডেমিক পোর্টাল</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#services">সেবাসমূহ</a>
+        <a href="#principal">প্রিন্সিপালের বাণী</a>
+        <a href="#support">সাপোর্ট</a>
+        <a href="#supervision">তত্ত্বাবধানে</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn-pill install-cta" id="pwaInstallBtn" title="অ্যাপ ইনস্টল করুন">
+          <i class="fa-solid fa-download"></i>
+          <span class="pill-text">অ্যাপ ইনস্টল</span>
+        </button>
+
+        <button type="button" class="nav-btn-pill icon-circle" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক/লাইট মোড" aria-label="থিম পরিবর্তন">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a href="admin.html" class="nav-btn-pill admin-cta" title="এডমিন কন্ট্রোল প্যানেল">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="pill-text">এডমিন</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Shell -->
+  <div class="shell">
+
+    <!-- Global Maintenance Alert (AdminControl.gs থেকে ডাইনামিক) -->
+    <div class="maint-alert" id="globalMaintAlert" role="alert">
+      <div class="maint-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div>
+        <h4 id="maintTitleText">সিস্টেম সাময়িকভাবে স্থগিত রয়েছে</h4>
+        <p id="maintMsgText">ফলাফল হালনাগাদ ও রক্ষণাবেক্ষণের কাজ চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।</p>
+      </div>
     </div>
 
-    <a href="admin.html" class="corner-admin-btn" title="এডমিন প্যানেলে যান">
-        <i class="fa-solid fa-crown"></i> এডমিন প্যানেল
-    </a>
-
-    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক/লাইট মোড পরিবর্তন করুন">
-        <i class="fa-solid fa-moon" id="themeIcon"></i>
-    </button>
-
-    <!-- =========================================
-         HOMEPAGE VIEW
-         ========================================= -->
-    <div id="homePageView" class="page-view">
-
-        <div class="top-header-wrapper">
-            <div class="top-left-logo-container">
-                <img src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000" alt="School Logo" class="top-left-logo">
-            </div>
-
-            <header class="header">
-                <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
-                <p class="address"><i class="fa-solid fa-location-dot"></i> ১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</p>
-                <div class="subtitle"><i class="fa-solid fa-calculator"></i> অটোমেটিক রেজাল্ট প্রস্তুতকরণ</div>
-            </header>
+    <!-- Asymmetric Hero Bento (Identity + Dynamic Campus Slider) -->
+    <header class="hero-bento">
+      <div class="hero-left">
+        <div class="hero-status-row">
+          <span class="hero-live-pill" id="heroLivePill">
+            <span class="pulse-dot"></span>
+            <span id="heroLiveText">সিস্টেম সচল রয়েছে</span>
+          </span>
+          <span class="hero-tag-pill">
+            <i class="fa-solid fa-microchip"></i> অটোমেটিক রেজাল্ট সিস্টেম
+          </span>
         </div>
 
-        <div class="clock-bar">
-            <div class="date-box"><i class="fa-solid fa-calendar-days"></i> <span id="currentDate">তারিখ লোড হচ্ছে...</span></div>
-            <div class="time-box"><i class="fa-solid fa-clock"></i> <span id="currentTime">00:00:00</span></div>
+        <div class="hero-brand-row">
+          <div class="hero-crest">
+            <img src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w1000" alt="ইবনে তাইমিয়া স্কুল এন্ড কলেজ লোগো">
+          </div>
+          <div class="hero-title-wrap">
+            <h1>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</h1>
+            <p class="hero-location"><i class="fa-solid fa-location-dot"></i> ১নং ইপিজেড রোড, টমছমব্রীজ, কুমিল্লা</p>
+          </div>
         </div>
 
-        <div class="notice-board">
-            <div class="notice-badge">
-                <i class="fa-solid fa-bullhorn"></i> জরুরি বিজ্ঞপ্তি:
-            </div>
-            <div class="notice-text-wrapper">
-                <div class="scrolling-text" id="noticeDisplay">
-                    সকল বিষয়ের নাম্বারফর্দ এবং অটোমেটিক মার্কশীট তৈরির কাজ নির্দিষ্ট সময়ের মধ্যে সম্পন্ন করার জন্য সম্মানিত শিক্ষকদের অনুরোধ করা যাচ্ছে।
-                </div>
-            </div>
+        <p class="hero-desc">
+          নম্বর এন্ট্রি, লাইভ লক মনিটরিং, অটোমেটিক মার্কশীট-ট্যাবুলেশন ও শিক্ষার্থীদের অনলাইন ফলাফল যাচাইয়ের সমন্বিত ডিজিটাল একাডেমিক পোর্টাল।
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="subteacher.html" class="cta-btn primary" data-guard-page="subteacher">
+            <i class="fa-solid fa-pen-to-square"></i> নম্বর এন্ট্রি পোর্টাল
+          </a>
+          <a href="presult.html" class="cta-btn secondary" data-guard-page="presult">
+            <i class="fa-solid fa-square-poll-vertical"></i> অনলাইন রেজাল্ট দেখুন
+          </a>
         </div>
 
-        <div class="image-slider-container" id="campusSlider">
-            <div class="slider-wrapper" id="sliderWrapper"></div>
-            <button type="button" class="slider-nav-btn slider-prev" onclick="moveSlide(-1)" aria-label="পূর্ববর্তী ছবি">
-                <i class="fa-solid fa-chevron-left"></i>
+        <div class="hero-telemetry" aria-live="polite">
+          <div class="telemetry-item">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span id="currentDate">তারিখ লোড হচ্ছে...</span>
+          </div>
+          <div class="telemetry-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="telemetry-time" id="currentTime">০০:০০:০০</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dynamic Showcase Slider -->
+      <div class="hero-slider-frame" id="campusSlider" aria-label="ক্যাম্পাস গ্যালারি">
+        <div class="slides-stage" id="slidesStage"></div>
+        <div class="slider-vignette"></div>
+
+        <div class="slider-top-meta">
+          <span class="slider-badge"><i class="fa-solid fa-camera-retro"></i> ক্যাম্পাস গ্যালারি</span>
+          <span class="slider-counter" id="sliderCounter">১ / ৩</span>
+        </div>
+
+        <button type="button" class="slider-nav-btn slider-prev" onclick="moveSlide(-1)" aria-label="পূর্ববর্তী ছবি">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="slider-nav-btn slider-next" onclick="moveSlide(1)" aria-label="পরবর্তী ছবি">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="slider-bottom-bar">
+          <div class="slider-caption" id="sliderCaption"></div>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <div class="slider-progress-track">
+          <div class="slider-progress-fill" id="sliderProgress"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Notice Ticker -->
+    <section class="notice-strip" id="noticeStrip" aria-label="জরুরি বিজ্ঞপ্তি">
+      <div class="notice-pill">
+        <i class="fa-solid fa-bullhorn"></i> জরুরি বিজ্ঞপ্তি
+      </div>
+      <div class="notice-viewport">
+        <div class="notice-track" id="noticeDisplay">
+          সকল বিষয়ের নম্বরফর্দ এবং অটোমেটিক মার্কশীট তৈরির কাজ নির্দিষ্ট সময়ের মধ্যে সম্পন্ন করার জন্য সম্মানিত শিক্ষকদের অনুরোধ করা যাচ্ছে।
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Bento Workspace -->
+    <main id="services">
+      <div class="section-toolbar">
+        <div class="section-title-block">
+          <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> একাডেমিক ওয়ার্কস্পেস</span>
+          <h2>পোর্টাল ও অটোমেশন সেবাসমূহ</h2>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-field">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="serviceSearch" placeholder="সেবা খুঁজুন (যেমন: হাজিরা, রেজাল্ট)..." oninput="applyFilters()">
+          </div>
+
+          <div class="filter-segmented" role="tablist" aria-label="ভূমিকা অনুযায়ী ফিল্টার">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="setRoleFilter('all', this)">
+              <i class="fa-solid fa-grid-2 fa-table-cells-large"></i> সবগুলো
             </button>
-            <button type="button" class="slider-nav-btn slider-next" onclick="moveSlide(1)" aria-label="পরবর্তী ছবি">
-                <i class="fa-solid fa-chevron-right"></i>
+            <button type="button" class="filter-btn" data-filter="teacher" onclick="setRoleFilter('teacher', this)">
+              <i class="fa-solid fa-chalkboard-user"></i> শিক্ষক
             </button>
-            <div class="slider-dots" id="sliderDots"></div>
+            <button type="button" class="filter-btn" data-filter="student" onclick="setRoleFilter('student', this)">
+              <i class="fa-solid fa-user-graduate"></i> শিক্ষার্থী
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 1: Teacher & Result Engine -->
+      <div class="group-wrapper" id="groupAcademic">
+        <div class="group-divider">শিক্ষক ও রেজাল্ট ম্যানেজমেন্ট</div>
+        <div class="bento-grid">
+
+          <a href="eknojor.html" class="module-card c-navy" data-role="teacher" data-guard-page="generator" data-keywords="এক নজরে রেজাল্ট তৈরি ৬ষ্ঠ ৭ম ৮ম মার্কশীট ট্যাবুলেশন eknojor">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-file-invoice"></i></div>
+              <span class="status-chip" data-status-for="generator"><span class="s-dot"></span> <span class="st-lbl">চালু আছে</span></span>
+            </div>
+            <div class="module-body">
+              <h3>এক নজরে রেজাল্ট ও তৈরি (৬ষ্ঠ–৮ম শ্রেণি)</h3>
+              <p>৬ষ্ঠ থেকে ৮ম শ্রেণির পূর্ণাঙ্গ ট্যাবুলেশন, মার্কশীট ও ফলাফল সামারি প্রস্তুত করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>মডিউলে প্রবেশ করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="subteacher.html" class="module-card c-emerald" data-role="teacher" data-guard-page="subteacher" data-keywords="বিষয় শিক্ষক নম্বর ইনপুট এন্ট্রি marks subteacher">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+              <span class="status-chip" data-status-for="subteacher"><span class="s-dot"></span> <span class="st-lbl">চালু আছে</span></span>
+            </div>
+            <div class="module-body">
+              <h3>বিষয় শিক্ষকদের নম্বর ইনপুট সেকশন</h3>
+              <p>শ্রেণি ও বিষয়ভিত্তিক লিখিত, বহুনির্বাচনি ও ব্যবহারিক নম্বর সরাসরি জমা দিন।</p>
+            </div>
+            <div class="module-footer">
+              <span>নম্বর এন্ট্রি করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="attendance.html" class="module-card c-teal" data-role="teacher" data-keywords="হাজিরা উপস্থিতি ইনপুট attendance">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <span class="status-chip is-utility"><span class="s-dot"></span> নিয়মিত</span>
+            </div>
+            <div class="module-body">
+              <h3>হাজিরা ইনপুট সেকশন</h3>
+              <p>শাখাভিত্তিক শিক্ষার্থীদের মোট কার্যদিবস ও উপস্থিতির হিসাব নম্বরফর্দে যুক্ত করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>হাজিরা আপডেট করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="stentry.html" class="module-card c-violet" data-role="teacher" data-keywords="ছাত্রদের ডাটা এন্ট্রি শিক্ষার্থী ভর্তি রোল নাম মোবাইল stentry">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-user-plus"></i></div>
+              <span class="status-chip is-utility"><span class="s-dot"></span> ডাটাবেস</span>
+            </div>
+            <div class="module-body">
+              <h3>ছাত্রদের ডাটা এন্ট্রি</h3>
+              <p>শিক্ষার্থীদের রোল, নাম, শাখা ও অভিভাবকের মোবাইল নম্বর যুক্ত ও সংশোধন করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>তথ্য হালনাগাদ করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="dash2.html" class="module-card c-indigo" data-role="teacher" data-keywords="লাইভ নম্বর আপলোড লক স্ট্যাটাস ড্যাশবোর্ড মনিটর dash">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <span class="status-chip is-utility"><span class="s-dot"></span> লাইভ মনিটর</span>
+            </div>
+            <div class="module-body">
+              <h3>লাইভ নম্বর আপলোড ও লক স্ট্যাটাস ড্যাশবোর্ড</h3>
+              <p>সকল শ্রেণি ও বিষয়ের নম্বর জমার অগ্রগতি ও লক স্ট্যাটাস রিয়েল-টাইমে পর্যবেক্ষণ করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>ড্যাশবোর্ড খুলুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="notice.html" class="module-card c-amber" data-role="teacher" data-guard-page="generator" data-keywords="এক নজরে রেজাল্ট তৈরি ৯ম দশম শ্রেণি ssc বিজ্ঞান ব্যবসায়">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-award"></i></div>
+              <span class="status-chip" data-status-for="generator"><span class="s-dot"></span> <span class="st-lbl">চালু আছে</span></span>
+            </div>
+            <div class="module-body">
+              <h3>এক নজরে রেজাল্ট ও তৈরি (৯ম–১০ম শ্রেণি)</h3>
+              <p>৯ম ও ১০ম শ্রেণির বিভাগভিত্তিক রেজাল্ট শিট ও মেধাক্রম স্বয়ংক্রিয়ভাবে তৈরি করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>মডিউলে প্রবেশ করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Group 2: Student Portal & Generators -->
+      <div class="group-wrapper" id="groupTools">
+        <div class="group-divider">শিক্ষার্থী পোর্টাল ও অটোমেশন জেনারেটর</div>
+        <div class="bento-grid">
+
+          <a href="presult.html" class="module-card c-sky" data-role="student" data-guard-page="presult" data-keywords="অনলাইন রেজাল্ট পোর্টাল ব্যক্তিগত ফলাফল মার্কশীট ডাউনলোড presult">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+              <span class="status-chip" data-status-for="presult"><span class="s-dot"></span> <span class="st-lbl">চালু আছে</span></span>
+            </div>
+            <div class="module-body">
+              <h3>অনলাইন রেজাল্ট পোর্টাল</h3>
+              <p>শিক্ষার্থীদের ব্যক্তিগত ফলাফল, জিপিএ ও প্রিন্ট-রেডি মার্কশীট অনলাইনে ডাউনলোড করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>ফলাফল যাচাই করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="seatslip.html" class="module-card c-violet" data-role="student" data-keywords="সিট স্লিপ জেনারেটর পরীক্ষা রোল কার্ড seatslip">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-ticket"></i></div>
+              <span class="status-chip is-utility"><span class="s-dot"></span> পরীক্ষা টুল</span>
+            </div>
+            <div class="module-body">
+              <h3>সিট স্লিপ জেনারেটর</h3>
+              <p>পরীক্ষার হলের আসনবিন্যাস ও রোলভিত্তিক অটোমেটিক সিট স্লিপ এক ক্লিকে তৈরি করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>সিট স্লিপ তৈরি করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="idcard.html" class="module-card c-rose" data-role="teacher" data-keywords="শিক্ষক আইডি কার্ড জেনারেটর প্রিন্ট idcard">
+            <div class="module-head">
+              <div class="module-icon"><i class="fa-solid fa-id-badge"></i></div>
+              <span class="status-chip is-utility"><span class="s-dot"></span> অফিস টুল</span>
+            </div>
+            <div class="module-body">
+              <h3>শিক্ষক আইডি কার্ড জেনারেটর</h3>
+              <p>সম্মানিত শিক্ষকদের জন্য প্রাতিষ্ঠানিক ব্র্যান্ডিংসহ প্রফেশনাল আইডি কার্ড তৈরি করুন।</p>
+            </div>
+            <div class="module-footer">
+              <span>কার্ড জেনারেট করুন</span>
+              <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="empty-search-state" id="emptySearchState">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:1.8rem;margin-bottom:8px;opacity:0.5;"></i>
+        <p style="font-weight:700;">এই নামে কোনো সেবা পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</p>
+      </div>
+    </main>
+
+    <!-- Principal's Message -->
+    <section id="principal" class="principal-showcase reveal" aria-label="প্রিন্সিপাল মহোদয়ের বাণী">
+      <div class="principal-frame">
+        <img src="https://drive.google.com/thumbnail?id=1dCF3FHhrMLlDYnnHQ4XYTcFBJFwIv1l9&sz=w1000" alt="অধ্যক্ষ অধ্যাপক ড. মো. শফিকুল আলম হেলাল" loading="lazy">
+      </div>
+      <div class="principal-editorial">
+        <span class="principal-label">
+          <i class="fa-solid fa-quote-left"></i> প্রিন্সিপাল মহোদয়ের বাণী
+        </span>
+        <blockquote class="principal-quote-box">
+          "Ibn Taimiya School &amp; College is one of the best institutions all over the country. Friendly learning environment is the quality of it. The teaching staff and management of Ibn Taimiya School &amp; College is excellent and favorite to the students."
+        </blockquote>
+        <div class="principal-signature">
+          <h3>Professor Dr. Md. Shafiqul Alam Helal</h3>
+          <span>অধ্যক্ষ, ইবনে তাইমিয়া স্কুল এন্ড কলেজ, কুমিল্লা</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Support -->
+    <section id="support" class="support-banner reveal" aria-label="টেকনিক্যাল সাপোর্ট">
+      <div class="support-copy">
+        <h3><i class="fa-solid fa-headset"></i> টেকনিক্যাল সাপোর্ট ও যোগাযোগ</h3>
+        <p>সিস্টেম ব্যবহারে কোনো কারিগরি সমস্যা, নম্বর এন্ট্রি সহায়তা কিংবা নতুন ফিচারের প্রয়োজনে সরাসরি আইটি টিমের সাথে যোগাযোগ করুন।</p>
+      </div>
+      <div class="support-cta-group">
+        <a href="mailto:Saiful.cou10@gmail.com" class="support-action mail">
+          <i class="fa-solid fa-envelope"></i> ইমেইল করুন
+        </a>
+        <a href="https://wa.me/8801622186812" class="support-action wa" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ
+        </a>
+      </div>
+    </section>
+
+    <!-- Supervision & Development Team -->
+    <section id="supervision" class="supervision-section reveal" aria-label="সার্বিক তত্ত্বাবধানে">
+      <div class="supervision-head">
+        <span class="supervision-pill"><i class="fa-solid fa-code"></i> কারিগরি ও একাডেমিক নেতৃত্ব</span>
+        <h2>সার্বিক তত্ত্বাবধানে</h2>
+      </div>
+
+      <div class="dev-grid">
+        <div class="dev-profile">
+          <div class="dev-photo-ring">
+            <img src="https://lh3.googleusercontent.com/d/1VT8Sn4JUUQdq3NIk9pNb4a4Id-SdcPSP" alt="সাইফুল ইসলাম" loading="lazy">
+          </div>
+          <div class="dev-content">
+            <h3>সাইফুল ইসলাম</h3>
+            <div class="dev-degree">এমএসসি, বিএসসি (ইঞ্জি:) কম্পিউটার সাইন্স, কুবি</div>
+            <div class="dev-roles">
+              <span><i class="fa-solid fa-chalkboard-user"></i> সহকারী শিক্ষক, ইবনে তাইমিয়া স্কুল এন্ড কলেজ</span>
+              <span><i class="fa-solid fa-award"></i> জেলা মাস্টার ট্রেইনার — কুমিল্লা বিভাগীয় অঞ্চল</span>
+            </div>
+            <div class="dev-tags">
+              <span class="dev-tag"><i class="fa-solid fa-code"></i> ফুল স্ট্যাক ডেভেলপার</span>
+              <span class="dev-tag"><i class="fa-solid fa-trophy"></i> প্রোগ্রামিং রানার্সআপ</span>
+            </div>
+          </div>
         </div>
 
-        <section class="principal-message-card">
-            <div class="principal-img-container">
-                <img src="https://drive.google.com/thumbnail?id=1dCF3FHhrMLlDYnnHQ4XYTcFBJFwIv1l9&sz=w1000" alt="Principal Message" class="principal-img">
+        <div class="dev-profile">
+          <div class="dev-photo-ring">
+            <img src="https://lh3.googleusercontent.com/d/1YZMgZOfJ0MJEFzjdlkeG7Y7wwe-9scoL" alt="ইঞ্জিঃ ইমদাদুল হক ইমরান" loading="lazy">
+          </div>
+          <div class="dev-content">
+            <h3>ইঞ্জিঃ ইমদাদুল হক ইমরান</h3>
+            <div class="dev-degree">B.Sc in CSE (DIU), M.Sc in CSE (CoU)</div>
+            <div class="dev-roles">
+              <span><i class="fa-solid fa-chalkboard-user"></i> সহঃ শিক্ষক, ইবনে তাইমিয়া স্কুল এন্ড কলেজ</span>
             </div>
-            <div class="principal-title-badge">
-                <i class="fa-solid fa-quote-left"></i> প্রিন্সিপাল মহোদয়ের বাণী <i class="fa-solid fa-quote-right"></i>
+            <div class="dev-tags">
+              <span class="dev-tag"><i class="fa-solid fa-laptop-code"></i> সফটওয়্যার ডেভেলপার</span>
             </div>
-            <p class="principal-text">
-                "Ibn Taimiya School & College is one of the best institutions all over the country. Friendly learning environment is the quality of it. The teaching stuff and management of Ibn Taimiya School & College is excellent and favorite to the students."
-            </p>
-            <div class="animated-author-name">
-                Professor Dr. Md. Shafiqul Alam Helal.
-            </div>
-        </section>
-
-        <div class="mega-eknojor-container">
-            <a href="eknojor.html" class="mega-eknojor-btn">
-                <div class="btn-shine-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
-                <span>এক নজরে সকলের রেজাল্ট এবং এক নজরে রেজাল্ট তৈরী (৬ষ্ঠ শ্রেণী থেকে অষ্টম শ্রেণী)</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
-
-            <a href="subteacher.html" class="mega-eknojor-btn-3">
-                <div class="btn-shine-icon"><i class="fa-solid fa-pen-to-square"></i></div>
-                <span>বিষয় শিক্ষক দের নাম্বার ইনপুট সেকশন</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
-
-            <a href="attendance.html" class="mega-eknojor-btn-5">
-                <div class="btn-shine-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                <span>হাজিরা ইনপুট সেকশন</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
-
-            <a href="stentry.html" class="mega-eknojor-btn-6">
-                <div class="btn-shine-icon"><i class="fa-solid fa-user-plus"></i></div>
-                <span>ছাত্রদের ডাটা এন্ট্রি</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
-
-            <a href="dash2.html" class="mega-eknojor-btn-4">
-                <div class="btn-shine-icon"><i class="fa-solid fa-chart-line"></i></div>
-                <span>লাইভ নম্বর আপলোড ও লক স্ট্যাটাস ড্যাশবোর্ড</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
-
-            <a href="notice.html" class="mega-eknojor-btn-2">
-                <div class="btn-shine-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
-                <span>এক নজরে সকলের রেজাল্ট এবং এক নজরে রেজাল্ট তৈরী (৯ম শ্রেণী থেকে দশম শ্রেণী)</span>
-                <div class="btn-shine-icon"><i class="fa-solid fa-angles-right"></i></div>
-            </a>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <main class="main-container">
-            <a href="idcard.html" class="nav-btn btn-6">
-                <div class="btn-icon"><i class="fa-solid fa-id-badge"></i></div>
-                <div class="btn-text">
-                    <h3>শিক্ষক আইডি কার্ড জেনারেটর</h3>
-                    <p>অটোমেটিক প্রফেশনাল আইডি কার্ড তৈরি</p>
-                </div>
-            </a>
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© ২০২৪ - ২০২৬ <strong>ইবনে তাইমিয়া স্কুল এন্ড কলেজ</strong>। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>Developed by IT Department, ITSC Cumilla</span>
+    </footer>
 
-            <a href="presult.html" class="nav-btn btn-7">
-                <div class="btn-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
-                <div class="btn-text">
-                    <h3>অনলাইন রেজাল্ট পোর্টাল</h3>
-                    <p>শিক্ষার্থীদের ফলাফল ও মার্কশীট ডাউনলোড</p>
-                </div>
-            </a>
+  </div>
 
-            <a href="seatslip.html" class="nav-btn btn-8">
-                <div class="btn-icon"><i class="fa-solid fa-ticket"></i></div>
-                <div class="btn-text">
-                    <h3>সীট স্লিপ জেনারেটর</h3>
-                    <p>পরীক্ষার অটোমেটিক সীট স্লিপ তৈরি</p>
-                </div>
-            </a>
-        </main>
-
-        <section class="support-section">
-            <h3 class="support-title"><i class="fa-solid fa-headset"></i> টেকনিক্যাল সাপোর্ট ও যোগাযোগ</h3>
-            <p class="support-desc">সিস্টেম ব্যবহারে কোনো সমস্যা হলে বা নতুন ফিচার প্রয়োজন হলে সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
-            <div class="support-buttons">
-                <a href="mailto:Saiful.cou10@gmail.com" class="support-btn email">
-                    <i class="fa-solid fa-envelope"></i> ইমেইল করুন
-                </a>
-                <a href="https://wa.me/8801622186812" class="support-btn whatsapp" target="_blank">
-                    <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ
-                </a>
-            </div>
-        </section>
-
-        <footer class="developer-card">
-            <div class="supervisor-title">সার্বিক তত্ত্বাবধানে</div>
-            <div class="developers-wrapper">
-                <div class="dev-profile-box">
-                    <div class="profile-frame">
-                        <img src="https://lh3.googleusercontent.com/d/1VT8Sn4JUUQdq3NIk9pNb4a4Id-SdcPSP" alt="Saiful Islam" class="profile-img">
-                    </div>
-                    <h2 class="dev-name">সাইফুল ইসলাম</h2>
-                    <div class="dev-degree">এমএসসি, বিএসসি (ইঞ্জি:) কম্পিউটার সাইন্স, কুবি</div>
-                    <div class="dev-details">
-                        <p><i class="fa-solid fa-chalkboard-user"></i> সহকারী শিক্ষক: ইবনে তাইমিয়া স্কুল এন্ড কলেজ</p>
-                        <p><i class="fa-solid fa-award"></i> জেলা মাস্টার ট্রেইনার - কুমিল্লা বিভাগীয় অঞ্চল</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="badge"><i class="fa-solid fa-code"></i> ফুল স্ট্যাক ডেভেলপার</span>
-                        <span class="badge"><i class="fa-solid fa-trophy"></i> প্রোগ্রামিং রানার্সআপ</span>
-                    </div>
-                </div>
-
-                <div class="dev-profile-box">
-                    <div class="profile-frame">
-                        <img src="https://lh3.googleusercontent.com/d/1YZMgZOfJ0MJEFzjdlkeG7Y7wwe-9scoL" alt="Engr. Imdadul Haque Imran" class="profile-img">
-                    </div>
-                    <h2 class="dev-name">ইঞ্জিঃ ইমদাদুল হক ইমরান</h2>
-                    <div class="dev-degree">B.Sc in CSE (DIU), M.Sc in CSE (CoU)</div>
-                    <div class="dev-details">
-                        <p><i class="fa-solid fa-chalkboard-user"></i> সহঃ শিক্ষক, ইবনে তাইমিয়া স্কুল এন্ড কলেজ</p>
-                    </div>
-                    <div class="badge-container">
-                        <span class="badge"><i class="fa-solid fa-laptop-code"></i> সফটওয়্যার ডেভেলপার</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-        <div class="copyright-footer">
-            © ২০২৪ - ২০২৬ ইবনে তাইমিয়া স্কুল এন্ড কলেজ। সর্বস্বত্ব সংরক্ষিত। | Developed by IT Department.
-        </div>
-
+  <!-- Suspended Page Modal -->
+  <div class="modal-backdrop" id="suspendModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-circle-pause"></i></div>
+      <h3 id="modalTitle">সেবাটি সাময়িকভাবে স্থগিত রয়েছে</h3>
+      <p id="modalMessage">এডমিন কর্তৃক এই পোর্টালটি সাময়িকভাবে বন্ধ রাখা হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn close-primary" onclick="closeSuspendModal()">ঠিক আছে</button>
+      </div>
     </div>
+  </div>
 
+  <!-- Floating Back To Top -->
+  <button type="button" class="back-top-btn" id="backTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে ফিরে যান">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
-    <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
-        const SLIDE_CACHE_KEY = "itsc_cached_slides_v1";
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+    const SLIDE_CACHE_KEY = "itsc_cached_slides_v2";
+    const SLIDE_DURATION = 4500;
 
-        const BIN_ID = "6a70d4e5da38895dfeb4c7eb";
-        const MASTER_KEY = "$2a$10$TWz.OzRyzXF60E/1W/sGU.2237MZoNS0LIz/IbxEYeaSIaZL16Bt6";
-        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+    const FALLBACK_SLIDES = [
+      { url: 'https://lh3.googleusercontent.com/d/1wK00G0c0jw8YpqT_i-H_zbKe_tAk7zIq=w1600', caption: 'ইবনে তাইমিয়া স্কুল এন্ড কলেজ ক্যাম্পাস' },
+      { url: 'https://lh3.googleusercontent.com/d/1C8azr1CtJuOsVx74a7UlgYWKoyXS51ku=w1600', caption: 'সম্মানিত শিক্ষকবৃন্দ ও একাডেমিক পরিবেশ' },
+      { url: 'https://lh3.googleusercontent.com/d/1JFgc3DnG7h0uscQndI7vydfO9PwGkS1e=w1600', caption: 'শিক্ষার্থীদের সহশিক্ষা ও প্রাতিষ্ঠানিক কার্যক্রম' }
+    ];
 
-        const DEFAULT_SLIDES = [
-            { url: "https://lh3.googleusercontent.com/d/1wK00G0c0jw8YpqT_i-H_zbKe_tAk7zIq=w1600", caption: "Banner 1" },
-            { url: "https://lh3.googleusercontent.com/d/1C8azr1CtJuOsVx74a7UlgYWKoyXS51ku=w1600", caption: "Banner 2" },
-            { url: "https://lh3.googleusercontent.com/d/1JFgc3DnG7h0uscQndI7vydfO9PwGkS1e=w1600", caption: "Banner 3" }
-        ];
+    let liveConfig = null;
+    let activeSlides = [];
+    let currentSlideIdx = 0;
+    let sliderTimer = null;
+    let activeRoleFilter = 'all';
 
-        let activeSlides = [];
-        let slideIndex = 0;
-        let sliderTimer = null;
+    /* ==================== INIT & FAST PRELOADER ==================== */
+    function hidePreloader() {
+      const el = document.getElementById('preloader');
+      if (el) el.classList.add('hidden');
+    }
 
-        function hidePreloader() {
-            const preloader = document.getElementById('preloader');
-            if (!preloader) return;
-            preloader.style.opacity = '0';
-            setTimeout(() => { preloader.style.visibility = 'hidden'; }, 400);
+    document.addEventListener('DOMContentLoaded', () => {
+      syncThemeIcon();
+      updateClock();
+      initCachedSlider();
+      initSpotlightCards();
+      initScrollReveal();
+      initPageGuards();
+      fetchLiveConfig();
+      setTimeout(hidePreloader, 260);
+    });
+    setTimeout(hidePreloader, 1100);
+
+    /* ==================== THEME TOGGLE ==================== */
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('itsc_theme_v2', next);
+      syncThemeIcon();
+    }
+
+    /* ==================== LIVE BENGALI CLOCK ==================== */
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('currentDate').textContent = now.toLocaleDateString('bn-BD', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const period = h >= 12 ? 'অপরাহ্ন' : 'পূর্বাহ্ন';
+      h = h % 12 || 12;
+      document.getElementById('currentTime').textContent = `${toBn(String(h).padStart(2, '0'))}:${toBn(m)}:${toBn(s)} ${period}`;
+    }
+    setInterval(updateClock, 1000);
+
+    /* ==================== DYNAMIC SLIDER ENGINE ==================== */
+    function initCachedSlider() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(SLIDE_CACHE_KEY) || 'null');
+        if (Array.isArray(cached) && cached.length > 0) {
+          renderDynamicSlider(cached);
+          return;
+        }
+      } catch (e) {}
+      renderDynamicSlider(FALLBACK_SLIDES);
+    }
+
+    function renderDynamicSlider(images) {
+      if (!Array.isArray(images) || !images.length) return;
+      const stage = document.getElementById('slidesStage');
+      const dotsWrap = document.getElementById('sliderDots');
+      if (!stage || !dotsWrap) return;
+
+      activeSlides = images;
+      stage.innerHTML = '';
+
+      images.forEach((item, i) => {
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'slide' + (i === 0 ? ' active' : '');
+
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.caption || ('ক্যাম্পাস ব্যানার ' + toBn(i + 1));
+        if (i > 0) img.loading = 'lazy';
+
+        img.onerror = function () {
+          if (!this.dataset.fb) {
+            this.dataset.fb = '1';
+            this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(item.url) + '&w=1400&output=webp';
+          }
+        };
+
+        slideDiv.appendChild(img);
+        stage.appendChild(slideDiv);
+      });
+
+      dotsWrap.innerHTML = images.map((_, i) =>
+        `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="স্লাইড ${i + 1}"></button>`
+      ).join('');
+
+      currentSlideIdx = 0;
+      updateSlideMeta();
+      startSlider();
+    }
+
+    function updateSlideMeta() {
+      const total = activeSlides.length;
+      const counter = document.getElementById('sliderCounter');
+      const caption = document.getElementById('sliderCaption');
+      if (counter && total > 0) counter.textContent = `${toBn(currentSlideIdx + 1)} / ${toBn(total)}`;
+      if (caption && activeSlides[currentSlideIdx]) {
+        caption.textContent = (activeSlides[currentSlideIdx].caption || '').trim();
+      }
+    }
+
+    function restartProgressBar() {
+      const bar = document.getElementById('sliderProgress');
+      if (!bar) return;
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      void bar.offsetWidth; // reflow
+      if (activeSlides.length > 1) {
+        bar.style.transition = `width ${SLIDE_DURATION}ms linear`;
+        bar.style.width = '100%';
+      }
+    }
+
+    function renderSlide(idx) {
+      const slides = document.querySelectorAll('#slidesStage .slide');
+      const dots = document.querySelectorAll('#sliderDots .slider-dot');
+      if (!slides.length) return;
+      currentSlideIdx = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlideIdx));
+      updateSlideMeta();
+      restartProgressBar();
+    }
+
+    function startSlider() {
+      stopSlider();
+      restartProgressBar();
+      if (activeSlides.length > 1) {
+        sliderTimer = setInterval(() => renderSlide(currentSlideIdx + 1), SLIDE_DURATION);
+      }
+    }
+
+    function stopSlider() {
+      if (sliderTimer) clearInterval(sliderTimer);
+    }
+
+    function moveSlide(step) {
+      renderSlide(currentSlideIdx + step);
+      startSlider();
+    }
+
+    function goToSlide(idx) {
+      renderSlide(idx);
+      startSlider();
+    }
+
+    // Hover pause & Touch swipe
+    const sliderBox = document.getElementById('campusSlider');
+    sliderBox.addEventListener('mouseenter', stopSlider);
+    sliderBox.addEventListener('mouseleave', startSlider);
+
+    let touchStartX = 0;
+    sliderBox.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    sliderBox.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    /* ==================== LIVE CONFIG SYNC (AdminControl.gs) ==================== */
+    async function fetchLiveConfig() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getSiteConfig&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const cfg = data.config || data;
+        if (!cfg || typeof cfg !== 'object') return;
+        liveConfig = cfg;
+
+        // ১. গ্লোবাল মেইনটেন্যান্স স্ট্যাটাস
+        const isMaint = Boolean(cfg.globalMaintenance);
+        const maintEl = document.getElementById('globalMaintAlert');
+        const heroPill = document.getElementById('heroLivePill');
+        const heroText = document.getElementById('heroLiveText');
+
+        if (isMaint) {
+          if (cfg.maintenanceTitle) document.getElementById('maintTitleText').textContent = cfg.maintenanceTitle;
+          if (cfg.maintenanceMessage) document.getElementById('maintMsgText').textContent = cfg.maintenanceMessage;
+          maintEl.classList.add('visible');
+          heroPill.classList.add('is-maint');
+          heroText.textContent = 'সিস্টেম সাময়িক স্থগিত';
+        } else {
+          maintEl.classList.remove('visible');
+          heroPill.classList.remove('is-maint');
+          heroText.textContent = 'সিস্টেম সচল রয়েছে';
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            if (localStorage.getItem('itsc_theme') === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                document.getElementById('themeIcon').className = 'fa-solid fa-sun';
-            }
-            initCachedSlider();
-            fetchLiveAdminConfig();
-            setTimeout(hidePreloader, 350);
+        // ২. লাইভ নোটিশ ব্যানার
+        if (cfg.announcement && cfg.announcement.enabled && cfg.announcement.text) {
+          const strip = document.getElementById('noticeStrip');
+          document.getElementById('noticeDisplay').textContent = cfg.announcement.text;
+          strip.classList.remove('type-info', 'type-warn', 'type-danger');
+          if (['info', 'warn', 'danger'].includes(cfg.announcement.type)) {
+            strip.classList.add('type-' + cfg.announcement.type);
+          }
+        }
+
+        // ৩. পেইজভিত্তিক চালু / সাময়িক বন্ধ স্ট্যাটাস ব্যাজ
+        const pages = cfg.pages || {};
+        ['generator', 'subteacher', 'presult'].forEach(key => {
+          const isOpen = !isMaint && pages[key] !== false;
+          document.querySelectorAll(`[data-status-for="${key}"]`).forEach(chip => {
+            chip.classList.toggle('is-closed', !isOpen);
+            const lbl = chip.querySelector('.st-lbl');
+            if (lbl) lbl.textContent = isOpen ? 'চালু আছে' : 'সাময়িক বন্ধ';
+          });
         });
 
-        window.addEventListener('load', function() {
-            hidePreloader();
-            fetchNotice();
+        // ৪. ডাইনামিক স্লাইডার ছবি আপডেট
+        if (Array.isArray(cfg.sliderImages) && cfg.sliderImages.length > 0) {
+          const prevJson = JSON.stringify(activeSlides);
+          const nextJson = JSON.stringify(cfg.sliderImages);
+          try { localStorage.setItem(SLIDE_CACHE_KEY, nextJson); } catch (e) {}
+          if (prevJson !== nextJson) {
+            renderDynamicSlider(cfg.sliderImages);
+          }
+        }
+      } catch (err) {
+        console.warn('Live config sync skipped:', err);
+      }
+    }
+
+    /* ==================== SMART SUSPENSION GUARD MODAL ==================== */
+    function initPageGuards() {
+      document.querySelectorAll('[data-guard-page]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (!liveConfig) return;
+          const key = link.getAttribute('data-guard-page');
+          const isMaint = Boolean(liveConfig.globalMaintenance);
+          const isClosed = liveConfig.pages && liveConfig.pages[key] === false;
+
+          if (isMaint || isClosed) {
+            e.preventDefault();
+            const title = isMaint
+              ? (liveConfig.maintenanceTitle || 'সিস্টেম সাময়িকভাবে স্থগিত রয়েছে')
+              : 'সেবাটি সাময়িকভাবে স্থগিত রয়েছে';
+            const msg = isMaint
+              ? (liveConfig.maintenanceMessage || 'রক্ষণাবেক্ষণের কাজ চলছে। কিছুক্ষণ পর চেষ্টা করুন।')
+              : ((liveConfig.pageMessages && liveConfig.pageMessages[key]) || 'এডমিন কর্তৃক এই পোর্টালটি সাময়িকভাবে বন্ধ রাখা হয়েছে।');
+            openSuspendModal(title, msg);
+          }
         });
+      });
+    }
 
-        function fetchNotice() {
-            fetch(API_URL, { headers: { 'X-Master-Key': MASTER_KEY } })
-            .then(response => response.json())
-            .then(data => {
-                const noticeText = data.record ? data.record.notice : data.notice;
-                const el = document.getElementById('noticeDisplay');
-                if (noticeText && !el.dataset.fromAdmin) {
-                    el.innerText = noticeText;
-                }
-            })
-            .catch(error => console.log('Error fetching notice:', error));
-        }
+    function openSuspendModal(title, msg) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = msg;
+      document.getElementById('suspendModal').classList.add('open');
+    }
 
-        // AdminControl.gs থেকে ডাইনামিক স্লাইডার ও লাইভ নোটিশ লোড
-        async function fetchLiveAdminConfig() {
-            try {
-                const res = await fetch(`${SCRIPT_URL}?action=getSiteConfig&t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) return;
-                const data = await res.json();
-                const cfg = data.config || data;
-                if (!cfg || typeof cfg !== 'object') return;
+    function closeSuspendModal() {
+      document.getElementById('suspendModal').classList.remove('open');
+    }
 
-                // এডমিন প্যানেলের লাইভ নোটিশ চালু থাকলে তা দেখাবে
-                if (cfg.announcement && cfg.announcement.enabled && cfg.announcement.text) {
-                    const noticeEl = document.getElementById('noticeDisplay');
-                    noticeEl.innerText = cfg.announcement.text;
-                    noticeEl.dataset.fromAdmin = '1';
-                }
+    document.getElementById('suspendModal').addEventListener('click', (e) => {
+      if (e.target.id === 'suspendModal') closeSuspendModal();
+    });
 
-                // এডমিন প্যানেলের সব স্লাইডার ছবি (৫টি বা যতগুলো সেভ আছে) লোড
-                if (Array.isArray(cfg.sliderImages) && cfg.sliderImages.length > 0) {
-                    const prevStr = JSON.stringify(activeSlides);
-                    const nextStr = JSON.stringify(cfg.sliderImages);
-                    try { localStorage.setItem(SLIDE_CACHE_KEY, nextStr); } catch (e) {}
-                    if (prevStr !== nextStr) {
-                        renderDynamicSlider(cfg.sliderImages);
-                    }
-                }
-            } catch (err) {
-                console.log('Admin config sync skipped:', err);
-            }
-        }
+    /* ==================== ROLE FILTER + INSTANT SEARCH ==================== */
+    function setRoleFilter(role, btnEl) {
+      activeRoleFilter = role;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      applyFilters();
+    }
 
-        function initCachedSlider() {
-            try {
-                const cached = JSON.parse(localStorage.getItem(SLIDE_CACHE_KEY) || 'null');
-                if (Array.isArray(cached) && cached.length > 0) {
-                    renderDynamicSlider(cached);
-                    return;
-                }
-            } catch (e) {}
-            renderDynamicSlider(DEFAULT_SLIDES);
-        }
+    function applyFilters() {
+      const q = (document.getElementById('serviceSearch').value || '').trim().toLowerCase();
+      let totalVisible = 0;
 
-        function renderDynamicSlider(images) {
-            if (!Array.isArray(images) || !images.length) return;
-            const wrapper = document.getElementById('sliderWrapper');
-            const dotsWrap = document.getElementById('sliderDots');
-            if (!wrapper || !dotsWrap) return;
+      document.querySelectorAll('.module-card').forEach(card => {
+        const role = card.getAttribute('data-role');
+        const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+        const matchRole = activeRoleFilter === 'all' || role === activeRoleFilter;
+        const matchQuery = !q || text.includes(q);
+        const visible = matchRole && matchQuery;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) totalVisible++;
+      });
 
-            activeSlides = images;
-            wrapper.innerHTML = '';
+      ['groupAcademic', 'groupTools'].forEach(id => {
+        const grp = document.getElementById(id);
+        const count = grp.querySelectorAll('.module-card:not(.is-hidden)').length;
+        grp.style.display = count > 0 ? 'block' : 'none';
+      });
 
-            images.forEach((item, idx) => {
-                const slideDiv = document.createElement('div');
-                slideDiv.className = 'slide' + (idx === 0 ? ' active' : '');
+      document.getElementById('emptySearchState').style.display = totalVisible === 0 ? 'block' : 'none';
+    }
 
-                const img = document.createElement('img');
-                img.src = item.url;
-                img.alt = item.caption || ('Banner ' + (idx + 1));
-                if (idx > 0) img.loading = 'lazy';
+    /* ==================== SPOTLIGHT HOVER + SCROLL REVEAL ==================== */
+    function initSpotlightCards() {
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+    }
 
-                // সব ব্রাউজারে ছবি সাপোর্টের জন্য অটো ফ্যালব্যাক
-                img.onerror = function() {
-                    if (!this.dataset.fb) {
-                        this.dataset.fb = '1';
-                        this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(item.url) + '&w=1400&output=webp';
-                    }
-                };
+    function initScrollReveal() {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
 
-                slideDiv.appendChild(img);
-                wrapper.appendChild(slideDiv);
-            });
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backTopBtn');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
 
-            dotsWrap.innerHTML = images.map((_, idx) =>
-                `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="currentSlide(${idx})"></span>`
-            ).join('');
+    /* ==================== PWA INSTALL & SERVICE WORKER ==================== */
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('pwaInstallBtn');
 
-            slideIndex = 0;
-            startSliderTimer();
-        }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.style.display = 'inline-flex';
+    });
 
-        function showSlideByIndex(n) {
-            const slides = document.querySelectorAll('#sliderWrapper .slide');
-            const dots = document.querySelectorAll('#sliderDots .dot');
-            if (!slides.length) return;
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      });
+    }
 
-            slideIndex = (n + slides.length) % slides.length;
-            slides.forEach((slide, i) => slide.classList.toggle('active', i === slideIndex));
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === slideIndex));
-        }
+    window.addEventListener('appinstalled', () => {
+      if (installBtn) installBtn.style.display = 'none';
+    });
 
-        function startSliderTimer() {
-            if (sliderTimer) clearInterval(sliderTimer);
-            if (activeSlides.length > 1) {
-                sliderTimer = setInterval(() => showSlideByIndex(slideIndex + 1), 3500);
-            }
-        }
-
-        function currentSlide(n) {
-            showSlideByIndex(n);
-            startSliderTimer();
-        }
-
-        function moveSlide(step) {
-            showSlideByIndex(slideIndex + step);
-            startSliderTimer();
-        }
-
-        // মোবাইল টাচ সোয়াইপ সাপোর্ট
-        let touchStartX = 0;
-        const sliderBox = document.getElementById('campusSlider');
-        sliderBox.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        sliderBox.addEventListener('touchend', e => {
-            const diff = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
-        }, { passive: true });
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const themeIcon = document.getElementById('themeIcon');
-            if (html.getAttribute('data-theme') === 'light') {
-                html.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fa-solid fa-sun';
-                localStorage.setItem('itsc_theme', 'dark');
-            } else {
-                html.setAttribute('data-theme', 'light');
-                themeIcon.className = 'fa-solid fa-moon';
-                localStorage.setItem('itsc_theme', 'light');
-            }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-            const dateStr = now.toLocaleDateString('bn-BD', options);
-            document.getElementById('currentDate').innerText = dateStr;
-
-            let hours = now.getHours(), minutes = now.getMinutes(), seconds = now.getSeconds();
-            let ampm = hours >= 12 ? 'অপরাহ্ন' : 'পূর্বাহ্ন';
-            hours = hours % 12 || 12;
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-
-            const timeStr = `${hours}:${minutes}:${seconds} ${ampm}`;
-            document.getElementById('currentTime').innerText = timeStr;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // PWA Service Worker Registration
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('./sw.js')
-                    .catch(function(err) { console.log('SW registration error:', err); });
-            });
-        }
-    </script>
-
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW error:', err));
+      });
+    }
+  </script>
 </body>
 </html>
