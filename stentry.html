@@ -800,5 +800,705 @@
     </div>
 
     <div id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg">সফল হয়েছে</span></div>
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+        const PIN_SESSION_KEY = "itsc_student_entry_pin";
+
+        let students = [];
+        let listFilter = "all";
+        let toastTimer = null;
+
+        function toBnDigits(num) {
+            const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+            return String(num ?? '').replace(/\d/g, d => bn[d]);
+        }
+
+        function toEnDigits(val) {
+            return String(val ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        }
+
+        function normRoll(val) {
+            const c = toEnDigits(val).trim();
+            return /^\d+$/.test(c) ? String(parseInt(c, 10)) : c.toLowerCase();
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showToast(message, type = "success", duration = 3500) {
+            const toast = document.getElementById("toast");
+            const msg = document.getElementById("toastMsg");
+            const icon = toast.querySelector("i");
+            msg.innerText = message;
+            toast.className = type === "success" ? "show" : `${type} show`;
+            icon.className = type === "error"
+                ? "fa-solid fa-circle-exclamation"
+                : (type === "warning" ? "fa-solid fa-triangle-exclamation" : "fa-solid fa-circle-check");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.remove("show"); }, duration);
+        }
+
+        function setCloudPill(text, mode = "ok") {
+            const pill = document.getElementById("cloudStatusPill");
+            pill.className = "cloud-pill" + (mode === "ok" ? "" : ` ${mode}`);
+            const icon = mode === "loading" ? "fa-spinner fa-spin"
+                : (mode === "warn" ? "fa-triangle-exclamation" : (mode === "info" ? "fa-cloud" : "fa-circle-check"));
+            pill.innerHTML = `<i class="fa-solid ${icon}"></i> ${escapeHtml(text)}`;
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            if (html.getAttribute("data-theme") === "light") {
+                html.setAttribute("data-theme", "dark");
+                icon.className = "fa-solid fa-sun";
+                localStorage.setItem("itsc_theme", "dark");
+            } else {
+                html.setAttribute("data-theme", "light");
+                icon.className = "fa-solid fa-moon";
+                localStorage.setItem("itsc_theme", "light");
+            }
+        }
+
+        function getContext() {
+            return {
+                shift: document.getElementById("ctxShift").value,
+                cls: document.getElementById("ctxClass").value,
+                sec: document.getElementById("ctxSection").value,
+                year: document.getElementById("ctxYear").value
+            };
+        }
+
+        function getSheetTabName(ctx = getContext()) {
+            return `${ctx.cls}_${ctx.sec}_${ctx.shift}_${ctx.year}`;
+        }
+
+        function getStorageKey(ctx = getContext()) {
+            return `itsc_stu_profiles_v2_${getSheetTabName(ctx)}`;
+        }
+
+        function persistCache() {
+            try {
+                localStorage.setItem(getStorageKey(), JSON.stringify(students));
+                localStorage.setItem("itsc_stu_last_ctx_v2", JSON.stringify(getContext()));
+            } catch (e) {}
+        }
+
+        function updatePinUi() {
+            const pin = sessionStorage.getItem(PIN_SESSION_KEY);
+            document.getElementById("pinBtnText").innerText = pin ? "পিন সেট করা আছে" : "পিন সেট করুন";
+        }
+
+        function manageSessionPin() {
+            const current = sessionStorage.getItem(PIN_SESSION_KEY) || "";
+            const input = prompt(
+                "গুগল শিটে তথ্য সেভ, এডিট ও ডিলিট করতে শাখা পিন, অ্যাডমিন পিন বা মাস্টার পিন লিখুন:",
+                current
+            );
+            if (input === null) return;
+            const trimmed = input.trim();
+            if (!trimmed) {
+                sessionStorage.removeItem(PIN_SESSION_KEY);
+                showToast("সেশন পিন মুছে ফেলা হয়েছে।", "warning");
+            } else {
+                sessionStorage.setItem(PIN_SESSION_KEY, trimmed);
+                showToast("পিন সংরক্ষিত হয়েছে।", "success");
+            }
+            updatePinUi();
+        }
+
+        function getOrPromptPin() {
+            let pin = sessionStorage.getItem(PIN_SESSION_KEY);
+            if (pin) return pin;
+            const entered = prompt("গুগল শিটে সেভ/পরিবর্তন করতে শাখা পিন, অ্যাডমিন পিন বা মাস্টার পিন দিন:");
+            if (!entered || !entered.trim()) return null;
+            pin = entered.trim();
+            sessionStorage.setItem(PIN_SESSION_KEY, pin);
+            updatePinUi();
+            return pin;
+        }
+
+        function updateClassSpecificFields() {
+            const cls = document.getElementById("ctxClass").value;
+            const isSenior = (cls === "Nine" || cls === "Ten");
+            document.getElementById("groupFieldWrap").style.opacity = isSenior ? "1" : "0.6";
+            document.getElementById("optSubjectWrap").style.opacity = isSenior ? "1" : "0.6";
+            if (!isSenior) {
+                document.getElementById("stuGroup").value = "সাধারণ";
+                document.getElementById("stuOptSubject").value = "প্রযোজ্য নয়";
+            }
+        }
+
+        function getNextRoll() {
+            if (students.length === 0) return 1;
+            const nums = students.map(s => parseInt(toEnDigits(s.roll), 10)).filter(n => !Number.isNaN(n));
+            return nums.length ? Math.max(...nums) + 1 : 1;
+        }
+
+        function updateStats() {
+            const ctx = getContext();
+            const complete = students.filter(s => (s.fname || "").trim() && (s.mname || "").trim()).length;
+            const incomplete = students.length - complete;
+
+            document.getElementById("activeSheetTag").innerHTML = `<i class="fa-solid fa-table"></i> ট্যাব: ${escapeHtml(getSheetTabName(ctx))}`;
+            document.getElementById("statContextLabel").innerText = `${ctx.cls} (${ctx.sec}) • ${ctx.shift}`;
+            document.getElementById("statTotal").innerText = toBnDigits(students.length);
+            document.getElementById("statComplete").innerText = toBnDigits(complete);
+            document.getElementById("statIncomplete").innerText = toBnDigits(incomplete);
+            document.getElementById("statNextRoll").innerText = toBnDigits(getNextRoll());
+        }
+
+        function setListFilter(mode) {
+            listFilter = mode;
+            document.getElementById("btnFilterAll").classList.toggle("active", mode === "all");
+            document.getElementById("btnFilterComplete").classList.toggle("active", mode === "complete");
+            document.getElementById("btnFilterMissing").classList.toggle("active", mode === "missing");
+            renderTable();
+        }
+
+        function showNotice(htmlText) {
+            const box = document.getElementById("fallbackNotice");
+            if (!htmlText) {
+                box.classList.remove("show");
+                box.innerHTML = "";
+                return;
+            }
+            box.innerHTML = htmlText;
+            box.classList.add("show");
+        }
+
+        function handleContextChange() {
+            updateClassSpecificFields();
+            resetForm(false);
+
+            try {
+                const cached = JSON.parse(localStorage.getItem(getStorageKey()) || "[]");
+                students = Array.isArray(cached) ? cached : [];
+            } catch (e) { students = []; }
+
+            document.getElementById("stuRoll").value = getNextRoll();
+            updateStats();
+            renderTable();
+            loadFromGoogleSheet(false);
+        }
+
+        async function loadFromGoogleSheet(showPopupToast = true) {
+            const ctx = getContext();
+            const tabName = getSheetTabName(ctx);
+            const qs = `cls=${encodeURIComponent(ctx.cls)}&sec=${encodeURIComponent(ctx.sec)}&shift=${encodeURIComponent(ctx.shift)}&year=${encodeURIComponent(ctx.year)}`;
+            const btn = document.getElementById("loadCloudBtn");
+            const prevHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লোড হচ্ছে...';
+            setCloudPill("শিট থেকে লোড হচ্ছে...", "loading");
+
+            try {
+                let usedFallback = false;
+                let resData = null;
+
+                // ১) নতুন getStudentProfiles এন্ডপয়েন্ট চেষ্টা
+                try {
+                    const r1 = await fetch(`${SCRIPT_URL}?action=getStudentProfiles&${qs}`);
+                    if (r1.ok) {
+                        const d1 = await r1.json();
+                        if (d1 && d1.status === "ok" && Array.isArray(d1.students)) {
+                            resData = d1;
+                        }
+                    }
+                } catch (e) {}
+
+                // ২) নতুন Code.gs ডিপ্লয় করা না থাকলে পুরোনো getAll থেকে ফলব্যাক
+                if (!resData) {
+                    usedFallback = true;
+                    const r2 = await fetch(`${SCRIPT_URL}?action=getAll&${qs}`);
+                    if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+                    const d2 = await r2.json();
+                    if (d2 && d2.status === "ok" && Array.isArray(d2.students)) {
+                        const localByRoll = new Map(students.map(s => [normRoll(s.roll), s]));
+                        resData = {
+                            status: "ok",
+                            sheetExists: true,
+                            students: d2.students.map(st => {
+                                const prev = localByRoll.get(normRoll(st.roll)) || {};
+                                const hasMarks = Object.keys(st).some(k => /(et|tu)$/.test(k) && String(st[k] ?? "").trim() !== "") || String(st.att ?? "").trim() !== "";
+                                return {
+                                    roll: String(st.roll ?? "").trim(),
+                                    name: String(st.name ?? "").trim(),
+                                    fname: String(st.fname ?? "").trim(),
+                                    mname: String(st.mname ?? "").trim(),
+                                    nameEn: prev.nameEn || "",
+                                    phone: prev.phone || "",
+                                    group: prev.group || "সাধারণ",
+                                    optSubject: prev.optSubject || "প্রযোজ্য নয়",
+                                    dob: prev.dob || "",
+                                    blood: prev.blood || "",
+                                    address: prev.address || "",
+                                    hasMarks: hasMarks
+                                };
+                            })
+                        };
+                    } else {
+                        throw new Error((d2 && d2.message) || `"${tabName}" ট্যাব পাওয়া যায়নি।`);
+                    }
+                }
+
+                students = resData.students;
+                persistCache();
+                if (!document.getElementById("editOriginalRoll").value) {
+                    document.getElementById("stuRoll").value = getNextRoll();
+                }
+                updateStats();
+                renderTable();
+
+                if (resData.sheetExists === false) {
+                    setCloudPill(`নতুন ট্যাব (${tabName})`, "info");
+                    showNotice(`<i class="fa-solid fa-circle-info"></i> গুগল শিটে এখনো <strong>${escapeHtml(tabName)}</strong> নামে কোনো ট্যাব নেই। প্রথম ছাত্রের তথ্য সেভ করলেই ট্যাবটি স্বয়ংক্রিয়ভাবে তৈরি হয়ে যাবে।`);
+                } else if (usedFallback) {
+                    setCloudPill("রিড মোড (New Version Deploy বাকি)", "info");
+                    showNotice('<i class="fa-solid fa-circle-info"></i> <strong>পুরোনো getAll দিয়ে তথ্য লোড হয়েছে।</strong> সেভ, এডিট ও ডিলিট চালু করতে Apps Script এডিটরে <strong>Deploy → Manage deployments → Edit → New version → Deploy</strong> সম্পন্ন করুন।');
+                } else {
+                    setCloudPill(`সিঙ্কড (${tabName})`, "ok");
+                    showNotice("");
+                }
+
+                if (showPopupToast) {
+                    showToast(`${toBnDigits(students.length)} জন শিক্ষার্থীর তথ্য লোড হয়েছে!`, "success");
+                }
+            } catch (err) {
+                console.error(err);
+                setCloudPill("লোড ব্যর্থ / ক্যাশ মোড", "warn");
+                showNotice(`<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(err.message || "গুগল শিটের সাথে সংযোগ পাওয়া যায়নি।")}`);
+                if (showPopupToast) {
+                    showToast(err.message || "গুগল শিট থেকে লোড করা যায়নি!", "error", 4500);
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = prevHtml;
+            }
+        }
+
+        async function saveStudent(e) {
+            e.preventDefault();
+            const ctx = getContext();
+            const oldRollRaw = document.getElementById("editOriginalRoll").value.trim();
+            const newRollRaw = document.getElementById("stuRoll").value.trim();
+            const oldKey = oldRollRaw ? normRoll(oldRollRaw) : "";
+            const newKey = normRoll(newRollRaw);
+
+            const dup = students.find(s => normRoll(s.roll) === newKey && (!oldKey || normRoll(s.roll) !== oldKey));
+            if (dup) {
+                showToast(`রোল ${toBnDigits(newRollRaw)} এই শাখায় ইতোমধ্যে আছে!`, "error");
+                return;
+            }
+
+            const existing = students.find(s => normRoll(s.roll) === (oldKey || newKey));
+            const stuObj = {
+                roll: newRollRaw,
+                name: document.getElementById("stuNameBn").value.trim(),
+                fname: document.getElementById("stuFather").value.trim(),
+                mname: document.getElementById("stuMother").value.trim(),
+                nameEn: document.getElementById("stuNameEn").value.trim(),
+                phone: document.getElementById("stuPhone").value.trim(),
+                group: document.getElementById("stuGroup").value,
+                optSubject: document.getElementById("stuOptSubject").value,
+                dob: document.getElementById("stuDob").value,
+                blood: document.getElementById("stuBlood").value,
+                address: document.getElementById("stuAddress").value.trim(),
+                hasMarks: existing ? Boolean(existing.hasMarks) : false
+            };
+
+            if (oldKey) {
+                const idx = students.findIndex(s => normRoll(s.roll) === oldKey);
+                if (idx !== -1) students[idx] = stuObj;
+                else students.push(stuObj);
+            } else {
+                students.push(stuObj);
+            }
+            persistCache();
+            updateStats();
+            renderTable();
+
+            const pin = getOrPromptPin();
+            if (!pin) {
+                showToast("লোকালে সেভ হয়েছে (পিন না দেওয়ায় শিটে পাঠানো হয়নি)।", "warning", 4200);
+                resetForm();
+                return;
+            }
+
+            const btn = document.getElementById("submitBtn");
+            const prevHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> শিটে সেভ হচ্ছে...';
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "saveStudentInfo",
+                        pin: pin,
+                        cls: ctx.cls,
+                        sec: ctx.sec,
+                        shift: ctx.shift,
+                        year: ctx.year,
+                        oldRoll: oldRollRaw || "",
+                        student: stuObj
+                    })
+                });
+                const data = await res.json();
+                if (data.status === "ok") {
+                    setCloudPill(`সিঙ্কড (${getSheetTabName(ctx)})`, "ok");
+                    showNotice("");
+                    showToast(data.message || "গুগল শিটে সংরক্ষিত হয়েছে!", "success");
+                    resetForm();
+                } else {
+                    if ((data.message || "").includes("ভুল পিন")) sessionStorage.removeItem(PIN_SESSION_KEY);
+                    updatePinUi();
+                    showToast(data.message || "শিটে সেভ হয়নি (New Version Deploy যাচাই করুন)।", "error", 5000);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("লোকালে সেভ হয়েছে, কিন্তু ক্লাউডে পাঠানো যায়নি। ইন্টারনেট যাচাই করুন।", "warning", 5000);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = prevHtml;
+            }
+        }
+
+        async function bulkSyncToSheet() {
+            if (students.length === 0) {
+                showToast("পাঠানোর মতো কোনো ছাত্রের তথ্য নেই!", "warning");
+                return;
+            }
+            const ctx = getContext();
+            if (!confirm(`${getSheetTabName(ctx)} ট্যাবে বর্তমান তালিকার ${toBnDigits(students.length)} জনের তথ্য আপডেট করবেন?\n\n(কোনো পরীক্ষার নম্বর বা হাজিরা পরিবর্তন হবে না)`)) return;
+
+            const pin = getOrPromptPin();
+            if (!pin) return;
+
+            const btn = document.getElementById("bulkSyncBtn");
+            const prevHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> সিঙ্ক হচ্ছে...';
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "bulkSaveStudentInfo",
+                        pin: pin,
+                        cls: ctx.cls,
+                        sec: ctx.sec,
+                        shift: ctx.shift,
+                        year: ctx.year,
+                        students: students
+                    })
+                });
+                const data = await res.json();
+                if (data.status === "ok") {
+                    setCloudPill(`সিঙ্কড (${getSheetTabName(ctx)})`, "ok");
+                    showNotice("");
+                    showToast(data.message || "সব তথ্য গুগল শিটে সিঙ্ক হয়েছে!", "success", 4500);
+                } else {
+                    if ((data.message || "").includes("ভুল পিন")) sessionStorage.removeItem(PIN_SESSION_KEY);
+                    updatePinUi();
+                    showToast(data.message || "সিঙ্ক ব্যর্থ হয়েছে!", "error", 5000);
+                }
+            } catch (err) {
+                showToast("শিটে পাঠাতে সমস্যা হয়েছে! ইন্টারনেট ও Deploy যাচাই করুন।", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = prevHtml;
+            }
+        }
+
+        function editStudent(rollVal) {
+            const key = normRoll(rollVal);
+            const s = students.find(item => normRoll(item.roll) === key);
+            if (!s) return;
+
+            document.getElementById("editOriginalRoll").value = s.roll;
+            document.getElementById("stuRoll").value = s.roll;
+            document.getElementById("stuNameBn").value = s.name || "";
+            document.getElementById("stuFather").value = s.fname || "";
+            document.getElementById("stuMother").value = s.mname || "";
+            document.getElementById("stuNameEn").value = s.nameEn || "";
+            document.getElementById("stuPhone").value = s.phone || "";
+            document.getElementById("stuGroup").value = s.group || "সাধারণ";
+            document.getElementById("stuOptSubject").value = s.optSubject || "প্রযোজ্য নয়";
+            document.getElementById("stuDob").value = s.dob || "";
+            document.getElementById("stuBlood").value = s.blood || "";
+            document.getElementById("stuAddress").value = s.address || "";
+
+            document.getElementById("formTitle").innerText = `রোল ${toBnDigits(s.roll)} এর তথ্য এডিট করুন`;
+            document.getElementById("submitBtn").innerHTML = '<i class="fa-solid fa-check"></i> আপডেট ও শিটে সেভ করুন';
+            document.getElementById("editBadge").style.display = "inline-block";
+            document.getElementById("cancelEditBtn").style.display = "inline-flex";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            document.getElementById("stuFather").focus();
+        }
+
+        async function deleteStudent(rollVal, forceDeleteWithMarks = false) {
+            const key = normRoll(rollVal);
+            const s = students.find(item => normRoll(item.roll) === key);
+            if (!s) return;
+
+            if (!forceDeleteWithMarks) {
+                if (!confirm(`আপনি কি নিশ্চিতভাবে "${s.name}" (রোল: ${toBnDigits(s.roll)}) এর তথ্য মুছে ফেলতে চান?`)) return;
+            }
+
+            const ctx = getContext();
+            const pin = getOrPromptPin();
+            if (!pin) return;
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "deleteStudentInfo",
+                        pin: pin,
+                        cls: ctx.cls,
+                        sec: ctx.sec,
+                        shift: ctx.shift,
+                        year: ctx.year,
+                        roll: s.roll,
+                        forceDeleteWithMarks: forceDeleteWithMarks
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === "warning" && data.hasMarks) {
+                    if (confirm(`⚠️ সতর্কতা!\n\n${data.message}\nতবুও কি এই ছাত্রের সম্পূর্ণ সারি (নম্বরসহ) মুছে ফেলতে চান?`)) {
+                        deleteStudent(rollVal, true);
+                    }
+                    return;
+                }
+
+                if (data.status === "ok") {
+                    students = students.filter(item => normRoll(item.roll) !== key);
+                    persistCache();
+                    updateStats();
+                    renderTable();
+                    showToast(data.message || "মুছে ফেলা হয়েছে।", "success");
+                } else {
+                    if ((data.message || "").includes("ভুল পিন")) sessionStorage.removeItem(PIN_SESSION_KEY);
+                    updatePinUi();
+                    showToast(data.message || "মুছা যায়নি!", "error");
+                }
+            } catch (err) {
+                showToast("শিট থেকে মুছতে সমস্যা হয়েছে! ইন্টারনেট ও Deploy যাচাই করুন।", "error");
+            }
+        }
+
+        function clearInputsOnly() {
+            document.getElementById("stuNameBn").value = "";
+            document.getElementById("stuFather").value = "";
+            document.getElementById("stuMother").value = "";
+            document.getElementById("stuNameEn").value = "";
+            document.getElementById("stuPhone").value = "";
+            document.getElementById("stuDob").value = "";
+            document.getElementById("stuBlood").value = "";
+            document.getElementById("stuAddress").value = "";
+            document.getElementById("stuRoll").value = getNextRoll();
+        }
+
+        function resetForm(shouldClear = true) {
+            document.getElementById("editOriginalRoll").value = "";
+            document.getElementById("formTitle").innerText = "নতুন ছাত্রের তথ্য এন্ট্রি / আপডেট";
+            document.getElementById("submitBtn").innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> সংরক্ষণ ও গুগল শিটে পাঠান';
+            document.getElementById("editBadge").style.display = "none";
+            document.getElementById("cancelEditBtn").style.display = "none";
+            if (shouldClear) clearInputsOnly();
+        }
+
+        function getFilteredList() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const qDigits = toEnDigits(q);
+
+            return students
+                .filter(s => {
+                    const isComplete = Boolean((s.fname || "").trim() && (s.mname || "").trim());
+                    if (listFilter === "complete" && !isComplete) return false;
+                    if (listFilter === "missing" && isComplete) return false;
+                    if (!q) return true;
+                    return (
+                        toEnDigits(s.roll).includes(qDigits) ||
+                        (s.name || "").toLowerCase().includes(q) ||
+                        (s.nameEn || "").toLowerCase().includes(q) ||
+                        (s.fname || "").toLowerCase().includes(q) ||
+                        (s.mname || "").toLowerCase().includes(q) ||
+                        (s.phone || "").includes(qDigits)
+                    );
+                })
+                .sort((a, b) => (parseInt(toEnDigits(a.roll), 10) || 99999) - (parseInt(toEnDigits(b.roll), 10) || 99999));
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("studentTableBody");
+            const list = getFilteredList();
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>কোনো ছাত্রের তথ্য পাওয়া যায়নি।</p>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(s => {
+                const isMissing = !(s.fname || "").trim() || !(s.mname || "").trim();
+                return `
+                <tr>
+                    <td><span class="roll-pill">${toBnDigits(s.roll)}</span></td>
+                    <td>
+                        <strong>${escapeHtml(s.name)}</strong>
+                        ${s.nameEn ? `<br><small style="color:var(--sub-text);">${escapeHtml(s.nameEn)}</small>` : ""}
+                        <div>
+                            ${s.hasMarks ? '<span class="mini-badge marks">নম্বর আছে</span>' : ""}
+                            ${isMissing ? '<span class="mini-badge missing">তথ্য বাকি</span>' : ""}
+                        </div>
+                    </td>
+                    <td>${escapeHtml(s.fname || "—")}</td>
+                    <td>${escapeHtml(s.mname || "—")}</td>
+                    <td>${escapeHtml(s.phone || "—")}</td>
+                    <td>
+                        ${escapeHtml(s.group || "সাধারণ")}
+                        ${s.blood ? `<br><small style="color:#ef4444; font-weight:700;">রক্ত: ${escapeHtml(s.blood)}</small>` : ""}
+                    </td>
+                    <td class="no-print">
+                        <div class="action-btns">
+                            <button type="button" class="icon-btn edit" onclick="editStudent('${escapeHtml(s.roll)}')" title="এডিট">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" class="icon-btn delete" onclick="deleteStudent('${escapeHtml(s.roll)}')" title="মুছুন">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join("");
+        }
+
+        function exportCSV() {
+            const list = getFilteredList();
+            if (list.length === 0) {
+                showToast("ডাউনলোড করার মতো তথ্য নেই!", "warning");
+                return;
+            }
+            const ctx = getContext();
+            const headers = ["রোল","নাম (বাংলা)","পিতার নাম","মাতার নাম","নাম (ইংরেজি)","মোবাইল","বিভাগ","৪র্থ বিষয়","জন্ম তারিখ","রক্তের গ্রুপ","ঠিকানা"];
+            const rows = list.map(s => [
+                s.roll, s.name, s.fname, s.mname, s.nameEn, s.phone,
+                s.group, s.optSubject, s.dob, s.blood, s.address
+            ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+
+            const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Students_${getSheetTabName(ctx)}.csv`;
+            link.click();
+            showToast("Excel (CSV) ফাইল ডাউনলোড হয়েছে!", "success");
+        }
+
+        function exportJSON() {
+            if (students.length === 0) {
+                showToast("ব্যাকআপ করার মতো তথ্য নেই!", "warning");
+                return;
+            }
+            const ctx = getContext();
+            const payload = { context: ctx, sheetName: getSheetTabName(ctx), students };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `ITSC_Students_${getSheetTabName(ctx)}.json`;
+            link.click();
+            showToast("JSON ব্যাকআপ সেভ হয়েছে!", "success");
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const raw = JSON.parse(e.target.result);
+                    const imported = Array.isArray(raw) ? raw : (Array.isArray(raw.students) ? raw.students : null);
+                    if (!imported) throw new Error("Invalid");
+                    if (confirm(`এই ফাইলে ${toBnDigits(imported.length)} জনের তথ্য আছে। বর্তমান তালিকার সাথে যুক্ত/আপডেট করবেন?`)) {
+                        const map = new Map(students.map(s => [normRoll(s.roll), s]));
+                        imported.forEach(item => {
+                            const k = normRoll(item.roll);
+                            if (!k) return;
+                            map.set(k, {
+                                roll: String(item.roll || "").trim(),
+                                name: String(item.name || item.nameBn || "").trim(),
+                                fname: String(item.fname || item.father || "").trim(),
+                                mname: String(item.mname || item.mother || "").trim(),
+                                nameEn: String(item.nameEn || "").trim(),
+                                phone: String(item.phone || "").trim(),
+                                group: String(item.group || "সাধারণ"),
+                                optSubject: String(item.optSubject || "প্রযোজ্য নয়"),
+                                dob: String(item.dob || ""),
+                                blood: String(item.blood || ""),
+                                address: String(item.address || ""),
+                                hasMarks: Boolean(map.get(k)?.hasMarks)
+                            });
+                        });
+                        students = Array.from(map.values());
+                        persistCache();
+                        updateStats();
+                        renderTable();
+                        showToast("JSON ডেটা লোড হয়েছে! শিটে পাঠাতে 'সব শিটে পাঠান' চাপুন।", "success", 4200);
+                    }
+                } catch (err) {
+                    showToast("সঠিক JSON ফাইল নির্বাচন করুন!", "error");
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        function printStudentList() {
+            const ctx = getContext();
+            document.getElementById("printMetaTitle").innerText =
+                `ছাত্রদের তথ্যের তালিকা — শিফট: ${ctx.shift} | শ্রেণি: ${ctx.cls} (${ctx.sec}) | সাল: ${ctx.year}`;
+            window.print();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("itsc_theme") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                document.getElementById("themeIcon").className = "fa-solid fa-sun";
+            }
+            try {
+                const last = JSON.parse(localStorage.getItem("itsc_stu_last_ctx_v2") || "null");
+                if (last) {
+                    if (last.shift) document.getElementById("ctxShift").value = last.shift;
+                    if (last.cls) document.getElementById("ctxClass").value = last.cls;
+                    if (last.sec) document.getElementById("ctxSection").value = last.sec;
+                    if (last.year) document.getElementById("ctxYear").value = last.year;
+                }
+            } catch (e) {}
+            updatePinUi();
+            handleContextChange();
+        });
+    </script>
+
+</body>
+</html>
+
 
           
