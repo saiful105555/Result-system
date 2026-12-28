@@ -221,13 +221,23 @@
         .image-slider-container {
             width: 100%; max-width: 850px; height: 380px; border-radius: 20px; overflow: hidden;
             margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); border: 2px solid rgba(255, 183, 3, 0.5);
-            position: relative; background: var(--card-bg);
+            position: relative; background: var(--card-bg); user-select: none;
         }
         .slider-wrapper { width: 100%; height: 100%; position: relative; }
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity 1s ease-in-out, visibility 1s ease-in-out; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out; }
         .slide.active { opacity: 1; visibility: visible; }
-        .slide img { width: 100%; height: 100%; object-fit: cover; }
-        .slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .slider-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            z-index: 6; backdrop-filter: blur(4px);
+        }
+        .slider-nav-btn:hover { background: #ffb703; color: #0f172a; border-color: #ffb703; }
+        .slider-prev { left: 12px; }
+        .slider-next { right: 12px; }
+        .slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; flex-wrap: wrap; justify-content: center; max-width: 90%; }
         .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: background 0.3s ease, transform 0.3s ease; }
         .dot.active { background: #ffb703; transform: scale(1.2); }
 
@@ -363,6 +373,7 @@
             .main-container { grid-template-columns: 1fr; }
             .mega-eknojor-btn, .mega-eknojor-btn-2, .mega-eknojor-btn-3, .mega-eknojor-btn-4, .mega-eknojor-btn-5, .mega-eknojor-btn-6 { font-size: 1.15rem; padding: 18px 15px; }
             .image-slider-container { height: 240px; }
+            .slider-nav-btn { width: 32px; height: 32px; }
         }
     </style>
 </head>
@@ -414,23 +425,15 @@
             </div>
         </div>
 
-        <div class="image-slider-container">
-            <div class="slider-wrapper" id="sliderWrapper">
-                <div class="slide active">
-                    <img src="https://lh3.googleusercontent.com/d/1wK00G0c0jw8YpqT_i-H_zbKe_tAk7zIq" alt="Banner 1">
-                </div>
-                <div class="slide">
-                    <img src="https://lh3.googleusercontent.com/d/1C8azr1CtJuOsVx74a7UlgYWKoyXS51ku" alt="Banner 2">
-                </div>
-                <div class="slide">
-                    <img src="https://lh3.googleusercontent.com/d/1JFgc3DnG7h0uscQndI7vydfO9PwGkS1e" alt="Banner 3">
-                </div>
-            </div>
-            <div class="slider-dots" id="sliderDots">
-                <span class="dot active" onclick="currentSlide(0)"></span>
-                <span class="dot" onclick="currentSlide(1)"></span>
-                <span class="dot" onclick="currentSlide(2)"></span>
-            </div>
+        <div class="image-slider-container" id="campusSlider">
+            <div class="slider-wrapper" id="sliderWrapper"></div>
+            <button type="button" class="slider-nav-btn slider-prev" onclick="moveSlide(-1)" aria-label="পূর্ববর্তী ছবি">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="slider-nav-btn slider-next" onclick="moveSlide(1)" aria-label="পরবর্তী ছবি">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="slider-dots" id="sliderDots"></div>
         </div>
 
         <section class="principal-message-card">
@@ -568,14 +571,42 @@
 
 
     <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9KSjyhSkoLNVwKWfp6aT2J06QPX08Fp-OQJqFC7Utm9jgmdC3IlDLgJN6FDi7b0v6hw/exec";
+        const SLIDE_CACHE_KEY = "itsc_cached_slides_v1";
+
         const BIN_ID = "6a70d4e5da38895dfeb4c7eb";
         const MASTER_KEY = "$2a$10$TWz.OzRyzXF60E/1W/sGU.2237MZoNS0LIz/IbxEYeaSIaZL16Bt6";
         const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
-        window.addEventListener('load', function() {
+        const DEFAULT_SLIDES = [
+            { url: "https://lh3.googleusercontent.com/d/1wK00G0c0jw8YpqT_i-H_zbKe_tAk7zIq=w1600", caption: "Banner 1" },
+            { url: "https://lh3.googleusercontent.com/d/1C8azr1CtJuOsVx74a7UlgYWKoyXS51ku=w1600", caption: "Banner 2" },
+            { url: "https://lh3.googleusercontent.com/d/1JFgc3DnG7h0uscQndI7vydfO9PwGkS1e=w1600", caption: "Banner 3" }
+        ];
+
+        let activeSlides = [];
+        let slideIndex = 0;
+        let sliderTimer = null;
+
+        function hidePreloader() {
             const preloader = document.getElementById('preloader');
+            if (!preloader) return;
             preloader.style.opacity = '0';
-            setTimeout(() => { preloader.style.visibility = 'hidden'; }, 500);
+            setTimeout(() => { preloader.style.visibility = 'hidden'; }, 400);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('itsc_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+            }
+            initCachedSlider();
+            fetchLiveAdminConfig();
+            setTimeout(hidePreloader, 350);
+        });
+
+        window.addEventListener('load', function() {
+            hidePreloader();
             fetchNotice();
         });
 
@@ -584,12 +615,130 @@
             .then(response => response.json())
             .then(data => {
                 const noticeText = data.record ? data.record.notice : data.notice;
-                if (noticeText) {
-                    document.getElementById('noticeDisplay').innerText = noticeText;
+                const el = document.getElementById('noticeDisplay');
+                if (noticeText && !el.dataset.fromAdmin) {
+                    el.innerText = noticeText;
                 }
             })
             .catch(error => console.log('Error fetching notice:', error));
         }
+
+        // AdminControl.gs থেকে ডাইনামিক স্লাইডার ও লাইভ নোটিশ লোড
+        async function fetchLiveAdminConfig() {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=getSiteConfig&t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const cfg = data.config || data;
+                if (!cfg || typeof cfg !== 'object') return;
+
+                // এডমিন প্যানেলের লাইভ নোটিশ চালু থাকলে তা দেখাবে
+                if (cfg.announcement && cfg.announcement.enabled && cfg.announcement.text) {
+                    const noticeEl = document.getElementById('noticeDisplay');
+                    noticeEl.innerText = cfg.announcement.text;
+                    noticeEl.dataset.fromAdmin = '1';
+                }
+
+                // এডমিন প্যানেলের সব স্লাইডার ছবি (৫টি বা যতগুলো সেভ আছে) লোড
+                if (Array.isArray(cfg.sliderImages) && cfg.sliderImages.length > 0) {
+                    const prevStr = JSON.stringify(activeSlides);
+                    const nextStr = JSON.stringify(cfg.sliderImages);
+                    try { localStorage.setItem(SLIDE_CACHE_KEY, nextStr); } catch (e) {}
+                    if (prevStr !== nextStr) {
+                        renderDynamicSlider(cfg.sliderImages);
+                    }
+                }
+            } catch (err) {
+                console.log('Admin config sync skipped:', err);
+            }
+        }
+
+        function initCachedSlider() {
+            try {
+                const cached = JSON.parse(localStorage.getItem(SLIDE_CACHE_KEY) || 'null');
+                if (Array.isArray(cached) && cached.length > 0) {
+                    renderDynamicSlider(cached);
+                    return;
+                }
+            } catch (e) {}
+            renderDynamicSlider(DEFAULT_SLIDES);
+        }
+
+        function renderDynamicSlider(images) {
+            if (!Array.isArray(images) || !images.length) return;
+            const wrapper = document.getElementById('sliderWrapper');
+            const dotsWrap = document.getElementById('sliderDots');
+            if (!wrapper || !dotsWrap) return;
+
+            activeSlides = images;
+            wrapper.innerHTML = '';
+
+            images.forEach((item, idx) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = 'slide' + (idx === 0 ? ' active' : '');
+
+                const img = document.createElement('img');
+                img.src = item.url;
+                img.alt = item.caption || ('Banner ' + (idx + 1));
+                if (idx > 0) img.loading = 'lazy';
+
+                // সব ব্রাউজারে ছবি সাপোর্টের জন্য অটো ফ্যালব্যাক
+                img.onerror = function() {
+                    if (!this.dataset.fb) {
+                        this.dataset.fb = '1';
+                        this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(item.url) + '&w=1400&output=webp';
+                    }
+                };
+
+                slideDiv.appendChild(img);
+                wrapper.appendChild(slideDiv);
+            });
+
+            dotsWrap.innerHTML = images.map((_, idx) =>
+                `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="currentSlide(${idx})"></span>`
+            ).join('');
+
+            slideIndex = 0;
+            startSliderTimer();
+        }
+
+        function showSlideByIndex(n) {
+            const slides = document.querySelectorAll('#sliderWrapper .slide');
+            const dots = document.querySelectorAll('#sliderDots .dot');
+            if (!slides.length) return;
+
+            slideIndex = (n + slides.length) % slides.length;
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === slideIndex));
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === slideIndex));
+        }
+
+        function startSliderTimer() {
+            if (sliderTimer) clearInterval(sliderTimer);
+            if (activeSlides.length > 1) {
+                sliderTimer = setInterval(() => showSlideByIndex(slideIndex + 1), 3500);
+            }
+        }
+
+        function currentSlide(n) {
+            showSlideByIndex(n);
+            startSliderTimer();
+        }
+
+        function moveSlide(step) {
+            showSlideByIndex(slideIndex + step);
+            startSliderTimer();
+        }
+
+        // মোবাইল টাচ সোয়াইপ সাপোর্ট
+        let touchStartX = 0;
+        const sliderBox = document.getElementById('campusSlider');
+        sliderBox.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        sliderBox.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
+        }, { passive: true });
 
         function toggleTheme() {
             const html = document.documentElement;
@@ -597,9 +746,11 @@
             if (html.getAttribute('data-theme') === 'light') {
                 html.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fa-solid fa-sun';
+                localStorage.setItem('itsc_theme', 'dark');
             } else {
                 html.setAttribute('data-theme', 'light');
                 themeIcon.className = 'fa-solid fa-moon';
+                localStorage.setItem('itsc_theme', 'light');
             }
         }
 
@@ -621,33 +772,6 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        let slideIndex = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-
-        function showSlides() {
-            slides.forEach((slide, index) => {
-                slide.classList.remove('active');
-                dots[index].classList.remove('active');
-            });
-            slideIndex++;
-            if (slideIndex > slides.length) slideIndex = 1;
-            slides[slideIndex - 1].classList.add('active');
-            dots[slideIndex - 1].classList.add('active');
-            setTimeout(showSlides, 3500);
-        }
-
-        function currentSlide(n) {
-            slideIndex = n;
-            slides.forEach((slide, index) => {
-                slide.classList.remove('active');
-                dots[index].classList.remove('active');
-            });
-            slides[n].classList.add('active');
-            dots[n].classList.add('active');
-        }
-        setTimeout(showSlides, 3500);
-
         // PWA Service Worker Registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
@@ -659,4 +783,3 @@
 
 </body>
 </html>
-
